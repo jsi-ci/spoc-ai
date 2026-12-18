@@ -1,0 +1,7 @@
+# Linux x86-64, CPython 3.12. Install PyKEP separately via pk2.py.
+numpy==2.3.5
+scipy==1.17.0
+heyoka==7.15.0
+cloudpickle==3.1.3
+zstandard==0.25.0
+matplotlib==3.10.8

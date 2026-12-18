@@ -1,0 +1,27 @@
+{
+  "total": 1013283,
+  "by_evaluator": {
+    "screen": 1013077,
+    "ESA": 206
+  },
+  "by_stage": {
+    "survey": 28000,
+    "check": 6,
+    "evolve": 99113,
+    "resonance": 70000,
+    "fill": 2168,
+    "rings": 201120,
+    "fill2": 1932,
+    "polish": 144049,
+    "fill3": 1881,
+    "dense": 147886,
+    "fill4": 1893,
+    "target": 218798,
+    "local": 89430,
+    "quality": 6807,
+    "verify": 100,
+    "replay": 100
+  },
+  "optimization_start_ns": 1797617544642000997,
+  "last_evaluation_ns": 1797618149543546079
+}

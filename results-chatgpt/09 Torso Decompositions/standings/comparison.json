@@ -1,0 +1,29 @@
+{
+  "small": {
+    "public_best": -1829919.0,
+    "users": 14,
+    "score": -1829923,
+    "rank": 1,
+    "ties": 0
+  },
+  "medium": {
+    "public_best": -1745122.0,
+    "users": 10,
+    "score": -1755492,
+    "rank": 1,
+    "ties": 0
+  },
+  "large": {
+    "public_best": -5493062.0,
+    "users": 11,
+    "score": -5503437,
+    "rank": 1,
+    "ties": 0
+  },
+  "combined": {
+    "public_best": 38.44444444444444,
+    "score": 41.111111111111114,
+    "rank": 1,
+    "ties": 0
+  }
+}

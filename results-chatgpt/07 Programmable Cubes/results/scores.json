@@ -1,0 +1,67 @@
+{
+  "leaderboard_utc": "2026-12-18T19:29:10.760469+00:00",
+  "problems": {
+    "ISS": {
+      "typed": 148,
+      "commands": 347,
+      "score": -0.9924520870076426,
+      "leader": -0.9911904761904762,
+      "rank": 1,
+      "leader_equivalent": 405,
+      "events": 7543,
+      "udp_calls": 3935,
+      "first_start_utc": "2026-12-18T19:22:44.765053Z",
+      "last_search_utc": "2026-12-18T19:28:46.514165Z",
+      "best_elapsed_s": 360.6331162452698,
+      "best_evaluation": 7522,
+      "first_beat_leader_s": 104.2974169254303,
+      "url": "https://optimize.esa.int/challenge/spoc-3-programmable-cubes/p/iss",
+      "entries": 8
+    },
+    "JWST": {
+      "typed": 643,
+      "commands": 1910,
+      "score": -0.9909027407407408,
+      "leader": -0.9815530444444445,
+      "rank": 1,
+      "leader_equivalent": 3873,
+      "events": 241,
+      "udp_calls": 159,
+      "first_start_utc": "2026-12-18T19:23:13.995285Z",
+      "last_search_utc": "2026-12-18T19:29:20.039416Z",
+      "best_elapsed_s": 366.0441303253174,
+      "best_evaluation": 240,
+      "first_beat_leader_s": 64.62843298912048,
+      "url": "https://optimize.esa.int/challenge/spoc-3-programmable-cubes/p/jwst",
+      "entries": 8
+    },
+    "Enterprise": {
+      "typed": 1472,
+      "commands": 3906,
+      "score": -0.994376338028169,
+      "leader": -0.986096338028169,
+      "rank": 1,
+      "leader_equivalent": 9657,
+      "events": 177,
+      "udp_calls": 112,
+      "first_start_utc": "2026-12-18T19:23:14.006526Z",
+      "last_search_utc": "2026-12-18T19:30:04.541079Z",
+      "best_elapsed_s": 410.53455328941345,
+      "best_evaluation": 176,
+      "first_beat_leader_s": 81.99089789390564,
+      "url": "https://optimize.esa.int/challenge/spoc-3-programmable-cubes/p/enterprise",
+      "entries": 8
+    }
+  },
+  "phase_boundaries_utc": {
+    "task_start": "2026-12-18T19:18:24.462000Z",
+    "implementation_start": "2026-12-18T19:21:09.390000Z",
+    "optimization_start": "2026-12-18T19:22:44.765053Z",
+    "optimization_end": "2026-12-18T19:30:04.541079Z"
+  },
+  "phase_seconds": {
+    "research": 164.9280002117157,
+    "implementation": 95.37505292892456,
+    "optimization": 439.7760262489319
+  }
+}

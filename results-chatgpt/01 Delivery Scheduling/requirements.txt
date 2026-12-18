@@ -1,0 +1,4 @@
+numpy==2.3.5
+matplotlib==3.10.8
+highspy==1.16.1
+ortools==9.15.6755
