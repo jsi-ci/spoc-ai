@@ -1,0 +1,1254 @@
+{
+  "delivery-scheduling": {
+    "plot": "delivery-scheduling.png",
+    "source": "01 Delivery Scheduling/evaluations.csv",
+    "points": 296,
+    "kind": "Official evaluator values; running minimum",
+    "milestones": [
+      {
+        "evaluation": 1,
+        "elapsed_s": 83.734951,
+        "score": -3.1866867542266846,
+        "phase": "lp9.55709594_flex0_seed101"
+      },
+      {
+        "evaluation": 2,
+        "elapsed_s": 83.74397,
+        "score": -8.819514274597168,
+        "phase": "lp9.55709594_flex0_seed101"
+      },
+      {
+        "evaluation": 3,
+        "elapsed_s": 83.774511,
+        "score": -9.17920207977295,
+        "phase": "lp9.55709594_flex0_seed101"
+      },
+      {
+        "evaluation": 27,
+        "elapsed_s": 164.22973,
+        "score": -9.523691177368164,
+        "phase": "lp9.62010345_flex130_seed301"
+      },
+      {
+        "evaluation": 145,
+        "elapsed_s": 895.238957,
+        "score": -9.593937873840332,
+        "phase": "subset_dp_station7_C"
+      }
+    ],
+    "best_logged": -9.593937873840332,
+    "first_best_evaluation": 145,
+    "first_best_seconds": 895.238957,
+    "eligible_rows": 296
+  },
+  "trappist-tour": {
+    "plot": "trappist-tour.png",
+    "source": "evaluations(1)(1).csv",
+    "points": 192718,
+    "kind": "Full journal. Exact 100-tour capped hypervolume over feasible official objective pairs at log-spaced checkpoints and stage boundaries. Not the sum of single-tour scores.",
+    "milestones": [
+      {
+        "evaluation": 1,
+        "elapsed_s": 0.002908716,
+        "score": -3604940.327900243,
+        "phase": "pilot"
+      },
+      {
+        "evaluation": 2,
+        "elapsed_s": 0.003938058,
+        "score": -4669675.645622287,
+        "phase": "pilot"
+      },
+      {
+        "evaluation": 3,
+        "elapsed_s": 0.005260102,
+        "score": -5698882.51113318,
+        "phase": "pilot"
+      },
+      {
+        "evaluation": 10,
+        "elapsed_s": 0.013172063,
+        "score": -5815470.92326729,
+        "phase": "pilot"
+      },
+      {
+        "evaluation": 192134,
+        "elapsed_s": 442.153776841,
+        "score": -5906932.477832508,
+        "phase": "finalpolish"
+      }
+    ],
+    "best_logged": -5906932.477832508,
+    "first_best_evaluation": 192134,
+    "first_best_seconds": 442.153776841,
+    "best_time_kind": "First sampled checkpoint or stage boundary matching the final capped score to 1e-6 (floating-point tolerance).",
+    "sha256": "914db47bf92c601eb03d18659692bb36cef924af9d52980cdbd206a8f86b88b4",
+    "evaluator_counts": {
+      "ESA": 192718
+    },
+    "phase_counts": {
+      "pilot": 484,
+      "wide": 72756,
+      "focused": 19301,
+      "elite": 1459,
+      "polish": 1760,
+      "dense": 50005,
+      "refine": 31085,
+      "anchor": 3820,
+      "finalpolish": 11464,
+      "replay": 484,
+      "verify": 100
+    },
+    "stage_times": {
+      "pilot": [
+        0.002908716,
+        0.475687656,
+        484
+      ],
+      "wide": [
+        8.704431294,
+        19.795823824,
+        72756
+      ],
+      "focused": [
+        77.09548909,
+        98.613117653,
+        19301
+      ],
+      "elite": [
+        106.474811094,
+        150.193682157,
+        1459
+      ],
+      "polish": [
+        173.630377169,
+        173.796616903,
+        1760
+      ],
+      "dense": [
+        200.975853636,
+        310.523839236,
+        50005
+      ],
+      "refine": [
+        338.276881212,
+        340.694791584,
+        31085
+      ],
+      "anchor": [
+        386.749878414,
+        427.117328878,
+        3820
+      ],
+      "finalpolish": [
+        441.291525189,
+        442.153776841,
+        11464
+      ],
+      "replay": [
+        478.350256802,
+        478.818311489,
+        484
+      ],
+      "verify": [
+        485.562918445,
+        485.581412819,
+        100
+      ]
+    },
+    "stage_scores": [
+      {
+        "phase": "pilot",
+        "last_evaluation": 484,
+        "elapsed_s": 0.475687656,
+        "capped_score": -5870418.049932053
+      },
+      {
+        "phase": "wide",
+        "last_evaluation": 73240,
+        "elapsed_s": 19.795823824,
+        "capped_score": -5892076.9126125425
+      },
+      {
+        "phase": "focused",
+        "last_evaluation": 92541,
+        "elapsed_s": 98.613117653,
+        "capped_score": -5901345.568179515
+      },
+      {
+        "phase": "elite",
+        "last_evaluation": 94000,
+        "elapsed_s": 150.193682157,
+        "capped_score": -5903304.712442751
+      },
+      {
+        "phase": "polish",
+        "last_evaluation": 95760,
+        "elapsed_s": 173.796616903,
+        "capped_score": -5905569.493273474
+      },
+      {
+        "phase": "dense",
+        "last_evaluation": 145765,
+        "elapsed_s": 310.523839236,
+        "capped_score": -5905918.167622655
+      },
+      {
+        "phase": "refine",
+        "last_evaluation": 176850,
+        "elapsed_s": 340.694791584,
+        "capped_score": -5906886.910859552
+      },
+      {
+        "phase": "anchor",
+        "last_evaluation": 180670,
+        "elapsed_s": 427.117328878,
+        "capped_score": -5906932.461966132
+      },
+      {
+        "phase": "finalpolish",
+        "last_evaluation": 192134,
+        "elapsed_s": 442.153776841,
+        "capped_score": -5906932.477832508
+      },
+      {
+        "phase": "replay",
+        "last_evaluation": 192618,
+        "elapsed_s": 478.818311489,
+        "capped_score": -5906932.477832508
+      },
+      {
+        "phase": "verify",
+        "last_evaluation": 192718,
+        "elapsed_s": 485.581412819,
+        "capped_score": -5906932.477832772
+      }
+    ],
+    "feasible_rows": 192718,
+    "external_log": true
+  },
+  "mine-the-belt": {
+    "plot": "mine-the-belt.png",
+    "source": "03 Mining/evaluations.csv",
+    "points": 12169,
+    "kind": "Official evaluator values; running minimum",
+    "milestones": [
+      {
+        "evaluation": 1,
+        "elapsed_s": 2.926628096,
+        "score": -9.439820317927264,
+        "phase": "initial/graph"
+      },
+      {
+        "evaluation": 7,
+        "elapsed_s": 2.955586103,
+        "score": -9.827726811624698,
+        "phase": "initial/graph"
+      },
+      {
+        "evaluation": 626,
+        "elapsed_s": 94.455093137,
+        "score": -10.362747236034192,
+        "phase": "sweep/0/117/0/polish"
+      },
+      {
+        "evaluation": 1563,
+        "elapsed_s": 225.623629077,
+        "score": -10.61474116120109,
+        "phase": "sweep/0/308/5/polish"
+      },
+      {
+        "evaluation": 9523,
+        "elapsed_s": 456.116790893,
+        "score": -11.046300325581022,
+        "phase": "paired/7598/9431/1/1/24-26/46-49"
+      }
+    ],
+    "best_logged": -11.046300325581022,
+    "first_best_evaluation": 9523,
+    "first_best_seconds": 456.116790893,
+    "eligible_rows": 12169
+  },
+  "quantum-communications-constellations": {
+    "plot": "quantum-communications-constellations.png",
+    "source": "evaluations(3)(1).csv",
+    "points": 1013283,
+    "kind": "Full journal. Exact 100-design capped hypervolume reconstructed from feasible accelerated objective pairs at sampled checkpoints. Separate official full-set checks use the recorded ESA score, not a mixed screening/evaluator archive.",
+    "milestones": [
+      {
+        "evaluation": 1,
+        "elapsed_s": 0.03686192,
+        "score": -2146.904007647217,
+        "phase": "survey"
+      },
+      {
+        "evaluation": 2,
+        "elapsed_s": 0.037184442,
+        "score": -2850.589638637895,
+        "phase": "survey"
+      },
+      {
+        "evaluation": 4,
+        "elapsed_s": 0.038296564,
+        "score": -3521.3925516204667,
+        "phase": "survey"
+      },
+      {
+        "evaluation": 6,
+        "elapsed_s": 0.039026815,
+        "score": -5156.047437501554,
+        "phase": "survey"
+      },
+      {
+        "evaluation": 1013083,
+        "elapsed_s": 506.164931673,
+        "score": -6484.757542639706,
+        "phase": "quality"
+      },
+      {
+        "evaluation": 1013183,
+        "elapsed_s": 538.831440037,
+        "score": -6484.75753784174,
+        "phase": "verify \u2013 official 100-set"
+      }
+    ],
+    "best_logged": -6484.75753784174,
+    "first_best_evaluation": 1013183,
+    "first_best_seconds": 538.831440037,
+    "best_time_kind": "First recorded complete official 100-design validation; screening convergence is separate.",
+    "sha256": "bed7f7794d27f829e31af38e4a15623516705ee9766bc00a1b71dfdff90a4466",
+    "evaluator_counts": {
+      "screen": 1013077,
+      "ESA": 206
+    },
+    "phase_counts": {
+      "survey": 28000,
+      "check": 6,
+      "evolve": 99113,
+      "resonance": 70000,
+      "fill": 2168,
+      "rings": 201120,
+      "fill2": 1932,
+      "polish": 144049,
+      "fill3": 1881,
+      "dense": 147886,
+      "fill4": 1893,
+      "target": 218798,
+      "local": 89430,
+      "quality": 6807,
+      "verify": 100,
+      "replay": 100
+    },
+    "stage_times": {
+      "survey": [
+        0.03686192,
+        12.33423861,
+        28000
+      ],
+      "check": [
+        25.687278561,
+        29.824633432,
+        6
+      ],
+      "evolve": [
+        75.819363675,
+        94.493554006,
+        99113
+      ],
+      "resonance": [
+        138.183506825,
+        153.345928967,
+        70000
+      ],
+      "fill": [
+        172.774644914,
+        172.855321198,
+        2168
+      ],
+      "rings": [
+        217.817458807,
+        239.337464284,
+        201120
+      ],
+      "fill2": [
+        245.665954298,
+        245.730096977,
+        1932
+      ],
+      "polish": [
+        307.245714668,
+        320.237923208,
+        144049
+      ],
+      "fill3": [
+        328.495664867,
+        328.56235905,
+        1881
+      ],
+      "dense": [
+        363.257802643,
+        392.938529857,
+        147886
+      ],
+      "fill4": [
+        402.281163952,
+        402.35864101,
+        1893
+      ],
+      "target": [
+        427.385583922,
+        445.357155952,
+        218798
+      ],
+      "local": [
+        474.977433821,
+        489.653321644,
+        89430
+      ],
+      "quality": [
+        506.0596453,
+        506.164931673,
+        6807
+      ],
+      "verify": [
+        536.155391429,
+        538.831440037,
+        100
+      ],
+      "replay": [
+        602.123114234,
+        604.901545082,
+        100
+      ]
+    },
+    "stage_scores": [
+      {
+        "phase": "survey",
+        "last_evaluation": 28000,
+        "elapsed_s": 12.33423861,
+        "capped_score": -5684.790064682479
+      },
+      {
+        "phase": "check",
+        "last_evaluation": 28006,
+        "elapsed_s": 29.824633432,
+        "capped_score": -5684.790064682479
+      },
+      {
+        "phase": "evolve",
+        "last_evaluation": 127119,
+        "elapsed_s": 94.493554006,
+        "capped_score": -6035.841443528647
+      },
+      {
+        "phase": "resonance",
+        "last_evaluation": 197119,
+        "elapsed_s": 153.345928967,
+        "capped_score": -6062.755642678556
+      },
+      {
+        "phase": "fill",
+        "last_evaluation": 199287,
+        "elapsed_s": 172.855321198,
+        "capped_score": -6402.600369323744
+      },
+      {
+        "phase": "rings",
+        "last_evaluation": 400407,
+        "elapsed_s": 239.337464284,
+        "capped_score": -6423.999237713779
+      },
+      {
+        "phase": "fill2",
+        "last_evaluation": 402339,
+        "elapsed_s": 245.730096977,
+        "capped_score": -6433.022052968441
+      },
+      {
+        "phase": "polish",
+        "last_evaluation": 546388,
+        "elapsed_s": 320.237923208,
+        "capped_score": -6448.25372333096
+      },
+      {
+        "phase": "fill3",
+        "last_evaluation": 548269,
+        "elapsed_s": 328.56235905,
+        "capped_score": -6453.085401858922
+      },
+      {
+        "phase": "dense",
+        "last_evaluation": 696155,
+        "elapsed_s": 392.938529857,
+        "capped_score": -6470.711984703838
+      },
+      {
+        "phase": "fill4",
+        "last_evaluation": 698048,
+        "elapsed_s": 402.35864101,
+        "capped_score": -6470.832636986777
+      },
+      {
+        "phase": "target",
+        "last_evaluation": 916846,
+        "elapsed_s": 445.357155952,
+        "capped_score": -6471.956406111838
+      },
+      {
+        "phase": "local",
+        "last_evaluation": 1006276,
+        "elapsed_s": 489.653321644,
+        "capped_score": -6472.465674029312
+      },
+      {
+        "phase": "quality",
+        "last_evaluation": 1013083,
+        "elapsed_s": 506.164931673,
+        "capped_score": -6484.757542639706
+      },
+      {
+        "phase": "verify",
+        "last_evaluation": 1013183,
+        "elapsed_s": 538.831440037,
+        "capped_score": -6484.757542639706
+      },
+      {
+        "phase": "replay",
+        "last_evaluation": 1013283,
+        "elapsed_s": 604.901545082,
+        "capped_score": -6484.757542639706
+      }
+    ],
+    "feasible_rows": 1010566,
+    "external_log": true,
+    "screen_best": -6484.757542639706,
+    "front_plot": "quantum-communications-constellations-front.png",
+    "front_source": "04 Quantum Communications Constellations/frontier.csv"
+  },
+  "morphing-rovers": {
+    "plot": "morphing-rovers.png",
+    "source": "05 Morphing Rovers /full_evaluations.csv",
+    "points": 2445,
+    "kind": "Whole-mission evaluations only, retaining the original global evaluation numbers. Official and accelerated scores are separate. Individual route trials have different semantics.",
+    "milestones": [
+      {
+        "evaluation": 1,
+        "elapsed_s": 20.711116486,
+        "score": 2.2726402282714844,
+        "phase": "base"
+      },
+      {
+        "evaluation": 119306,
+        "elapsed_s": 118.142186237,
+        "score": 1.6134682893753052,
+        "phase": "routecheck"
+      },
+      {
+        "evaluation": 214830,
+        "elapsed_s": 201.365910626,
+        "score": 1.4887243509292603,
+        "phase": "beamcheck"
+      },
+      {
+        "evaluation": 585611,
+        "elapsed_s": 398.234091743,
+        "score": 1.4332168102264404,
+        "phase": "deepcheck"
+      },
+      {
+        "evaluation": 999999,
+        "elapsed_s": 634.946155257,
+        "score": 1.364320993423462,
+        "phase": "transfercheck"
+      }
+    ],
+    "best_logged": 1.364320993423462,
+    "first_best_evaluation": 999999,
+    "first_best_seconds": 634.946155257,
+    "eligible_rows": 10
+  },
+  "wormhole-transportation-network": {
+    "plot": "wormhole-transportation-network.png",
+    "source": "06 Wormhole Transportation Network/evaluations.csv",
+    "points": 25,
+    "kind": "Official evaluator values; running minimum",
+    "milestones": [
+      {
+        "evaluation": 1,
+        "elapsed_s": 191.269041,
+        "score": 273.3113622707606,
+        "phase": "run"
+      },
+      {
+        "evaluation": 2,
+        "elapsed_s": 199.308276,
+        "score": 273.2498964815022,
+        "phase": "run"
+      }
+    ],
+    "best_logged": 273.2498964815022,
+    "first_best_evaluation": 2,
+    "first_best_seconds": 199.308276,
+    "eligible_rows": 25
+  },
+  "iss": {
+    "plot": "iss.png",
+    "source": "07 Programmable Cubes/results/ISS_evaluations.csv",
+    "points": 7543,
+    "kind": "Complete command vectors, including partial matches and replays. Archived report states all search scores were independently scored by the original evaluator.",
+    "milestones": [
+      {
+        "evaluation": 1,
+        "elapsed_s": 1.325463,
+        "score": -0.23413639035861258,
+        "phase": "iss_search/a.csv"
+      },
+      {
+        "evaluation": 3,
+        "elapsed_s": 3.894345,
+        "score": -0.2814074074074074,
+        "phase": "iss_search/a.csv"
+      },
+      {
+        "evaluation": 7,
+        "elapsed_s": 9.54619,
+        "score": -0.9885584950029396,
+        "phase": "iss_search/a.csv"
+      },
+      {
+        "evaluation": 80,
+        "elapsed_s": 103.094227,
+        "score": -0.9907119341563786,
+        "phase": "iss_search/c.csv"
+      },
+      {
+        "evaluation": 7522,
+        "elapsed_s": 360.633116,
+        "score": -0.9924520870076426,
+        "phase": "campaign/ISSfinal.csv"
+      }
+    ],
+    "best_logged": -0.9924520870076426,
+    "first_best_evaluation": 7522,
+    "first_best_seconds": 360.633116,
+    "eligible_rows": 7543
+  },
+  "jwst": {
+    "plot": "jwst.png",
+    "source": "07 Programmable Cubes/results/JWST_evaluations.csv",
+    "points": 241,
+    "kind": "Complete command vectors, including partial matches and replays. Archived report states all search scores were independently scored by the original evaluator.",
+    "milestones": [
+      {
+        "evaluation": 1,
+        "elapsed_s": 0.489178,
+        "score": -0.19155437777777776,
+        "phase": "meet/JWST_v1.csv"
+      },
+      {
+        "evaluation": 2,
+        "elapsed_s": 6.896697,
+        "score": -0.4424035185185185,
+        "phase": "reverse/evaluations.csv"
+      },
+      {
+        "evaluation": 3,
+        "elapsed_s": 64.628433,
+        "score": -0.9841679111111111,
+        "phase": "reverse/evaluations.csv"
+      },
+      {
+        "evaluation": 15,
+        "elapsed_s": 126.094777,
+        "score": -0.9864493703703704,
+        "phase": "polish/jwst1.csv"
+      },
+      {
+        "evaluation": 240,
+        "elapsed_s": 366.04413,
+        "score": -0.9909027407407408,
+        "phase": "campaign/JWSTfinal.csv"
+      }
+    ],
+    "best_logged": -0.9909027407407408,
+    "first_best_evaluation": 240,
+    "first_best_seconds": 366.04413,
+    "eligible_rows": 241
+  },
+  "enterprise": {
+    "plot": "enterprise.png",
+    "source": "07 Programmable Cubes/results/Enterprise_evaluations.csv",
+    "points": 177,
+    "kind": "Complete command vectors, including partial matches and replays. Archived report states all search scores were independently scored by the original evaluator.",
+    "milestones": [
+      {
+        "evaluation": 1,
+        "elapsed_s": 0.295163,
+        "score": -0.2138699217527388,
+        "phase": "meet/Enterprise_v1.csv"
+      },
+      {
+        "evaluation": 2,
+        "elapsed_s": 18.51275,
+        "score": -0.43753549295774646,
+        "phase": "reverse/evaluations.csv"
+      },
+      {
+        "evaluation": 3,
+        "elapsed_s": 81.990898,
+        "score": -0.98975186228482,
+        "phase": "reverse/evaluations.csv"
+      },
+      {
+        "evaluation": 9,
+        "elapsed_s": 119.44872,
+        "score": -0.9914953990610329,
+        "phase": "reverse/evaluations.csv"
+      },
+      {
+        "evaluation": 176,
+        "elapsed_s": 410.534553,
+        "score": -0.994376338028169,
+        "phase": "campaign/Enterprisefinal.csv"
+      }
+    ],
+    "best_logged": -0.994376338028169,
+    "first_best_evaluation": 176,
+    "first_best_seconds": 410.534553,
+    "eligible_rows": 177
+  },
+  "tiny-observatory-in-dro": {
+    "plot": "tiny-observatory-in-dro.png",
+    "source": "08 Interferometric Mission/logs/tiny.csv",
+    "points": 7,
+    "kind": "Official tiny scores.",
+    "milestones": [
+      {
+        "evaluation": 1,
+        "elapsed_s": 0.00128612,
+        "score": -0.12471655328798185,
+        "phase": "sample"
+      },
+      {
+        "evaluation": 4,
+        "elapsed_s": 0.003628614,
+        "score": -0.13378684807256236,
+        "phase": "sample"
+      },
+      {
+        "evaluation": 7,
+        "elapsed_s": 0.005798487,
+        "score": -0.14285714285714285,
+        "phase": "sample"
+      }
+    ],
+    "best_logged": -0.14285714285714285,
+    "first_best_evaluation": 7,
+    "first_best_seconds": 0.005798487,
+    "eligible_rows": 7
+  },
+  "large-observatory-in-dro": {
+    "plot": "large-observatory-in-dro.png",
+    "source": "08 Interferometric Mission/logs/dro.csv",
+    "points": 228092,
+    "kind": "Search chronology with archived ESA replay score for each formation. Search used exact discrete baseline counts.",
+    "milestones": [
+      {
+        "evaluation": 1,
+        "elapsed_s": 0.000341054,
+        "score": -1.3236168947055322,
+        "phase": "dro_1"
+      },
+      {
+        "evaluation": 2,
+        "elapsed_s": 0.001910693,
+        "score": -1.379535990481856,
+        "phase": "dro_1"
+      },
+      {
+        "evaluation": 4,
+        "elapsed_s": 0.003984503,
+        "score": -1.4651992861392027,
+        "phase": "dro_1"
+      },
+      {
+        "evaluation": 14,
+        "elapsed_s": 0.014287983,
+        "score": -1.6555621653777515,
+        "phase": "dro_1"
+      },
+      {
+        "evaluation": 192232,
+        "elapsed_s": 285.49292993,
+        "score": -1.9851279000594886,
+        "phase": "dro_19"
+      }
+    ],
+    "best_logged": -1.9851279000594886,
+    "first_best_evaluation": 192232,
+    "first_best_seconds": 285.49292993,
+    "eligible_rows": 228092
+  },
+  "large-observatory-in-halo": {
+    "plot": "large-observatory-in-halo.png",
+    "source": "08 Interferometric Mission/logs/halo.csv",
+    "points": 221257,
+    "kind": "Search chronology with archived ESA replay score for each formation. Search used exact discrete baseline counts.",
+    "milestones": [
+      {
+        "evaluation": 1,
+        "elapsed_s": 0.000317269,
+        "score": -0.9571683521713266,
+        "phase": "halo_3"
+      },
+      {
+        "evaluation": 2,
+        "elapsed_s": 0.001998396,
+        "score": -1.0095181439619274,
+        "phase": "halo_3"
+      },
+      {
+        "evaluation": 16,
+        "elapsed_s": 0.033195127,
+        "score": -1.2105889351576442,
+        "phase": "halo_1"
+      },
+      {
+        "evaluation": 50305,
+        "elapsed_s": 96.705624723,
+        "score": -1.629387269482451,
+        "phase": "halo_19"
+      },
+      {
+        "evaluation": 172780,
+        "elapsed_s": 259.626192552,
+        "score": -1.7209994051160025,
+        "phase": "halo_37"
+      }
+    ],
+    "best_logged": -1.7209994051160025,
+    "first_best_evaluation": 172780,
+    "first_best_seconds": 259.626192552,
+    "eligible_rows": 221257
+  },
+  "small-graph": {
+    "plot": "small-graph.png",
+    "source": "09 Torso Decompositions/results/small/evaluations.csv",
+    "points": 34,
+    "kind": "Exact capped hypervolume over logged bitset/evaluator objectives at sampled checkpoints. Timing is that of the last row in each checkpoint, not a separately measured selection time.",
+    "milestones": [
+      {
+        "evaluation": 1,
+        "elapsed_s": 0.017408,
+        "score": -1821094.0,
+        "phase": "grid_k15"
+      },
+      {
+        "evaluation": 2,
+        "elapsed_s": 0.026766,
+        "score": -1822333.0,
+        "phase": "grid_k14"
+      },
+      {
+        "evaluation": 3,
+        "elapsed_s": 0.038779,
+        "score": -1823454.0,
+        "phase": "grid_k13"
+      },
+      {
+        "evaluation": 4,
+        "elapsed_s": 0.054139,
+        "score": -1824459.0,
+        "phase": "grid_k12"
+      },
+      {
+        "evaluation": 16,
+        "elapsed_s": 0.322593,
+        "score": -1829923.0,
+        "phase": "grid_k0"
+      }
+    ],
+    "best_logged": -1829923.0,
+    "first_best_evaluation": 16,
+    "first_best_seconds": 0.322593,
+    "best_time_kind": "First sampled checkpoint or logged population selection attaining final reconstructed score."
+  },
+  "medium-graph": {
+    "plot": "medium-graph.png",
+    "source": "09 Torso Decompositions/results/medium/evaluations.csv",
+    "points": 97620,
+    "kind": "Exact capped hypervolume over logged bitset/evaluator objectives at sampled checkpoints. Timing is that of the last row in each checkpoint, not a separately measured selection time.",
+    "milestones": [
+      {
+        "evaluation": 1,
+        "elapsed_s": 112.735626,
+        "score": -11136.0,
+        "phase": "anchor_7"
+      },
+      {
+        "evaluation": 288,
+        "elapsed_s": 112.921893,
+        "score": -1598306.0,
+        "phase": "anchor_15"
+      },
+      {
+        "evaluation": 4489,
+        "elapsed_s": 115.039658,
+        "score": -1681710.0,
+        "phase": "anchor_127"
+      },
+      {
+        "evaluation": 11591,
+        "elapsed_s": 249.803278,
+        "score": -1738639.0,
+        "phase": "anchor_222"
+      },
+      {
+        "evaluation": 97599,
+        "elapsed_s": 384.438757,
+        "score": -1755492.0,
+        "phase": "DP population selection"
+      }
+    ],
+    "best_logged": -1755492.0,
+    "first_best_evaluation": 97599,
+    "first_best_seconds": 384.438757,
+    "best_time_kind": "First sampled checkpoint or logged population selection attaining final reconstructed score."
+  },
+  "large-graph": {
+    "plot": "large-graph.png",
+    "source": "09 Torso Decompositions/results/large/evaluations.csv",
+    "points": 116669,
+    "kind": "Exact capped hypervolume over logged bitset/evaluator objectives at sampled checkpoints. Timing is that of the last row in each checkpoint, not a separately measured selection time.",
+    "milestones": [
+      {
+        "evaluation": 1,
+        "elapsed_s": 49.317977,
+        "score": -4674902.0,
+        "phase": "satellite_499"
+      },
+      {
+        "evaluation": 504,
+        "elapsed_s": 49.574538,
+        "score": -4983291.0,
+        "phase": "satellite_399"
+      },
+      {
+        "evaluation": 1005,
+        "elapsed_s": 49.79592,
+        "score": -5095787.0,
+        "phase": "satellite_340"
+      },
+      {
+        "evaluation": 1518,
+        "elapsed_s": 49.996884,
+        "score": -5171100.0,
+        "phase": "satellite_299"
+      },
+      {
+        "evaluation": 116647,
+        "elapsed_s": 490.229612,
+        "score": -5503437.0,
+        "phase": "DP population selection"
+      }
+    ],
+    "best_logged": -5503437.0,
+    "first_best_evaluation": 116647,
+    "first_best_seconds": 490.229612,
+    "best_time_kind": "First sampled checkpoint or logged population selection attaining final reconstructed score."
+  },
+  "small": {
+    "plot": "small.png",
+    "source": "10 Keplerian Tomato Traveling Salesperson/results/small.csv",
+    "points": 118,
+    "kind": "Official evaluator values; running minimum",
+    "milestones": [
+      {
+        "evaluation": 1,
+        "elapsed_s": 37.819731279,
+        "score": 122.96023851142456,
+        "phase": "subset-dp-1"
+      },
+      {
+        "evaluation": 3,
+        "elapsed_s": 37.827889913,
+        "score": 121.4705387122506,
+        "phase": "subset-dp-1"
+      },
+      {
+        "evaluation": 9,
+        "elapsed_s": 37.852260169,
+        "score": 118.12523915181131,
+        "phase": "subset-dp-1"
+      },
+      {
+        "evaluation": 59,
+        "elapsed_s": 38.073878628,
+        "score": 111.88533639806057,
+        "phase": "subset-dp-1"
+      },
+      {
+        "evaluation": 99,
+        "elapsed_s": 452.472974427,
+        "score": 111.75601477258442,
+        "phase": "small-final-two-burns"
+      }
+    ],
+    "best_logged": 111.75601477258442,
+    "first_best_evaluation": 99,
+    "first_best_seconds": 452.472974427,
+    "eligible_rows": 118
+  },
+  "medium": {
+    "plot": "medium.png",
+    "source": "10 Keplerian Tomato Traveling Salesperson/results/medium.csv",
+    "points": 94,
+    "kind": "Official evaluator values; running minimum",
+    "milestones": [
+      {
+        "evaluation": 1,
+        "elapsed_s": 148.680596439,
+        "score": 179.22236187599742,
+        "phase": "beam-r0f0-w24c50-b4l-1-p1-s1-h1.0n0.0-a0.04"
+      },
+      {
+        "evaluation": 31,
+        "elapsed_s": 292.726343064,
+        "score": 163.28612364992443,
+        "phase": "beam-r0f1-w220c100-b7l0-p1-s1-h1.0n0.0-a0.12"
+      },
+      {
+        "evaluation": 37,
+        "elapsed_s": 403.204044028,
+        "score": 153.34234275111584,
+        "phase": "variable-cuts"
+      },
+      {
+        "evaluation": 67,
+        "elapsed_s": 656.448804726,
+        "score": 146.09535785834527,
+        "phase": "forward"
+      },
+      {
+        "evaluation": 78,
+        "elapsed_s": 720.385678914,
+        "score": 146.06411871561562,
+        "phase": "retime-3"
+      }
+    ],
+    "best_logged": 146.06411871561562,
+    "first_best_evaluation": 78,
+    "first_best_seconds": 720.385678914,
+    "eligible_rows": 94
+  },
+  "large": {
+    "plot": "large.png",
+    "source": "10 Keplerian Tomato Traveling Salesperson/results/large.csv",
+    "points": 88,
+    "kind": "Official evaluator values; running minimum",
+    "milestones": [
+      {
+        "evaluation": 1,
+        "elapsed_s": 149.669010095,
+        "score": 313.71008612096705,
+        "phase": "beam-r0f0-w24c50-b4l-1-p1-s1-h1.0n0.0-a0.04"
+      },
+      {
+        "evaluation": 5,
+        "elapsed_s": 196.342509569,
+        "score": 283.941151791494,
+        "phase": "beam-r1f1-w100c160-b6l0-p1-s1-h1.0n0.0-a0.04"
+      },
+      {
+        "evaluation": 21,
+        "elapsed_s": 251.992166147,
+        "score": 261.7834923931034,
+        "phase": "hybrid-r1f1-w4c110-b10k2l0-p1-s1-h1.3n0.0-a0.04d2-end553"
+      },
+      {
+        "evaluation": 29,
+        "elapsed_s": 348.45209464,
+        "score": 243.40273237054473,
+        "phase": "hybrid-fast-r1f1-w3c165-b12k3l0-p1-s1-h1.4n0.0-a0.12d3-end946"
+      },
+      {
+        "evaluation": 78,
+        "elapsed_s": 721.613929624,
+        "score": 240.95926798181318,
+        "phase": "retime-3"
+      }
+    ],
+    "best_logged": 240.95926798181318,
+    "first_best_evaluation": 78,
+    "first_best_seconds": 721.613929624,
+    "eligible_rows": 88
+  },
+  "tie-breaker": {
+    "plot": "tie-breaker.png",
+    "source": "11 Luna Tomato Advertising/evaluations.csv",
+    "points": 2660,
+    "kind": "Official two-tier objective: infeasible signal-reconstruction scores retain their penalty. Log score axis handles the jump at feasibility.",
+    "milestones": [
+      {
+        "evaluation": 1,
+        "elapsed_s": 49.973425,
+        "score": 3907.443106286375,
+        "phase": "wave28-0"
+      },
+      {
+        "evaluation": 2,
+        "elapsed_s": 50.032704,
+        "score": 3904.1640811373572,
+        "phase": "wave28-0_ramp"
+      },
+      {
+        "evaluation": 7,
+        "elapsed_s": 50.195441,
+        "score": 3900.3004410723,
+        "phase": "wave28-3"
+      },
+      {
+        "evaluation": 33,
+        "elapsed_s": 51.00942,
+        "score": 29.0,
+        "phase": "wave29-0"
+      },
+      {
+        "evaluation": 248,
+        "elapsed_s": 128.567991,
+        "score": 28.0,
+        "phase": "w28_13-7_ramp"
+      }
+    ],
+    "best_logged": 28.0,
+    "first_best_evaluation": 248,
+    "first_best_seconds": 128.567991,
+    "eligible_rows": 2660
+  },
+  "matching-i": {
+    "plot": "matching-i.png",
+    "source": "12 Luna Tomato Logistics/matching/matching-i.csv.gz",
+    "points": 7155,
+    "kind": "Official evaluator values; running minimum",
+    "milestones": [
+      {
+        "evaluation": 1,
+        "elapsed_s": 0.057602,
+        "score": -33414.39599999997,
+        "phase": "cal"
+      },
+      {
+        "evaluation": 3,
+        "elapsed_s": 0.184888,
+        "score": -33446.739000000016,
+        "phase": "cal"
+      },
+      {
+        "evaluation": 15,
+        "elapsed_s": 0.94154,
+        "score": -33495.316999999995,
+        "phase": "cal"
+      },
+      {
+        "evaluation": 31,
+        "elapsed_s": 10.494243,
+        "score": -33535.837999999974,
+        "phase": "tune"
+      },
+      {
+        "evaluation": 5895,
+        "elapsed_s": 1186.611738,
+        "score": -33567.56399999998,
+        "phase": "div2"
+      }
+    ],
+    "best_logged": -33567.56399999998,
+    "first_best_evaluation": 5895,
+    "first_best_seconds": 1186.611738,
+    "eligible_rows": 7155
+  },
+  "matching-ii": {
+    "plot": "matching-ii.png",
+    "source": "12 Luna Tomato Logistics/matching/matching-ii.csv.gz",
+    "points": 633,
+    "kind": "Official evaluator values; running minimum",
+    "milestones": [
+      {
+        "evaluation": 1,
+        "elapsed_s": 0.217597,
+        "score": -73242.96100000013,
+        "phase": "cal"
+      },
+      {
+        "evaluation": 3,
+        "elapsed_s": 0.716755,
+        "score": -73392.02700000018,
+        "phase": "cal"
+      },
+      {
+        "evaluation": 9,
+        "elapsed_s": 2.170368,
+        "score": -73477.82699999996,
+        "phase": "cal"
+      },
+      {
+        "evaluation": 32,
+        "elapsed_s": 9.973362,
+        "score": -73646.31100000007,
+        "phase": "tune"
+      },
+      {
+        "evaluation": 522,
+        "elapsed_s": 383.290504,
+        "score": -73815.84700000014,
+        "phase": "final"
+      }
+    ],
+    "best_logged": -73815.84700000014,
+    "first_best_evaluation": 522,
+    "first_best_seconds": 383.290504,
+    "eligible_rows": 633
+  },
+  "trajectory-matching": {
+    "plot": "trajectory-matching.png",
+    "source": "12 Luna Tomato Logistics/results/trajectory/evaluations.csv",
+    "points": 6,
+    "kind": "Official evaluator values; running minimum",
+    "milestones": [
+      {
+        "evaluation": 1,
+        "elapsed_s": 280.122506,
+        "score": -309990.1671645838,
+        "phase": "001_direct"
+      },
+      {
+        "evaluation": 2,
+        "elapsed_s": 488.286304,
+        "score": -519778.31619780144,
+        "phase": "003_mixed"
+      },
+      {
+        "evaluation": 3,
+        "elapsed_s": 683.045407,
+        "score": -523491.95033312065,
+        "phase": "004_capacity"
+      },
+      {
+        "evaluation": 4,
+        "elapsed_s": 718.153804,
+        "score": -525968.8295732276,
+        "phase": "005_polished"
+      },
+      {
+        "evaluation": 6,
+        "elapsed_s": 1030.860741,
+        "score": -526064.3204493131,
+        "phase": "006_optimized"
+      }
+    ],
+    "best_logged": -526064.3204493131,
+    "first_best_evaluation": 6,
+    "first_best_seconds": 1030.860741,
+    "eligible_rows": 6
+  }
+}

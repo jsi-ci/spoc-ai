@@ -1,0 +1,246 @@
+{
+  "01": {
+    "summary": "A difficult multi-material allocation problem becomes manageable by separating station-window selection from binary asteroid assignment.",
+    "steps": [
+      [
+        "Window search",
+        "Simulated annealing over station orders and handovers uses adaptive prices for scarce materials. A linear relaxation screens candidate windows."
+      ],
+      [
+        "Integer assignment",
+        "HiGHS maximizes the common floor across 36 station-material totals, allowing at most one transfer per asteroid. Relaxed choice sets, shifted boundaries and CP-SAT were tried. The winning MILP used unrestricted eligible transfers for its fixed windows."
+      ],
+      [
+        "Numerical polish",
+        "An exact subset dynamic program orders the 24 additions at the bottleneck station to maximize the float32 sum. The ID-ordered schedule equals the public best. Reordering the same 314 transfers yields the entire reported 0.000005722 advantage."
+      ]
+    ],
+    "note": "The strict improvement is a floating-point effect, not additional physical material. The schedule's global optimality has not been proved."
+  },
+  "02": {
+    "summary": "The orbital structure was exploited to reduce the dimensionality of the encounter search, then the best trade-off set was selected exactly from the candidate archive.",
+    "steps": [
+      [
+        "Fast capture",
+        "Fix the first two encounters to planets b and c, sample entry speed and geometry, propagate back to the starting sphere, and spend fuel near the first stellar periapsis."
+      ],
+      [
+        "Encounter matching",
+        "A C++ orbital kernel solves arrival time and latitude by varying outgoing energy and out-of-plane velocity. Beam search keeps alternatives and both inward and outward crossings."
+      ],
+      [
+        "Refinement and population",
+        "SLSQP reduces fuel while preserving the encounter cycles. Dynamic programming maximizes two-dimensional hypervolume for up to 100 feasible tours. The winning set contains 27 visit orders."
+      ]
+    ],
+    "note": "The 192,718-row official evaluation journal was supplied separately from the main ZIP and is used here to reconstruct capped hypervolume. The result remains heuristic rather than a global optimality proof."
+  },
+  "03": {
+    "summary": "A huge padded chromosome is replaced by a route graph and a continuous timing problem. The key is balancing the three mined materials against the time cost of refuelling.",
+    "steps": [
+      [
+        "Transfer screening",
+        "C++ computes nearby candidate Lambert transfers, translating delta-v into equivalent refuelling days. Two directed graphs retain roughly 24.6 and 50.1 million edges."
+      ],
+      [
+        "Route construction",
+        "Dynamic programming with changing material and fuel prices generates promising asteroid/day states. The route collects mostly material 2 early, then moves inward for scarce materials 0 and 1."
+      ],
+      [
+        "Paired exchanges",
+        "Forward and backward beam search replace route segments together to compensate material losses at distant locations. The last paired improvements move the yield floor from about 10.93868 to 11.04630."
+      ],
+      [
+        "Time polish",
+        "A primal-dual interior-point solver adjusts arrival and stay times, harvest and fuel levels for a fixed route; each scored route passes the official evaluator."
+      ]
+    ],
+    "note": "The best has 60 distinct stops including the uncredited start, 44 material stops and 15 refuelling stops. The official evaluator checks the last arrival deadline, not the end of the last stay. The final credited stay follows day 1827."
+  },
+  "04": {
+    "summary": "The search uses SGP4 orbital-period structure, batched graph computation and joint rover placement to build a population of cost–quality trade-offs.",
+    "steps": [
+      [
+        "Resonance and geometry",
+        "Tune the annual angular advance of Walker constellations relative to the planet, comparing equatorial, inclined and polar geometries. Mutations couple semi-major axis to eccentricity and inclination."
+      ],
+      [
+        "Rover placement",
+        "Propagate each geometry once and compute shortest paths from the seven motherships jointly. Branch and bound selects four compatible sites, ultimately restricting attention to 29 promising sites."
+      ],
+      [
+        "Cost exchange and annealing",
+        "Evolutionary populations share geometries across infrastructure budgets. Annealing polishes elements. Link-usage counts allocate quality spending, and routes are recomputed after adjustments."
+      ],
+      [
+        "Exact subset selection",
+        "Select up to 100 nondominated feasible designs by dynamic programming for the capped hypervolume, then check every design with ESA's full NetworkX evaluator."
+      ]
+    ],
+    "note": "The separately supplied full journal confirms 1,013,077 accelerated evaluations and 206 official calls. The screen-based convergence curve uses a capped archive score; its slight numeric difference from ESA's score is shown separately. All 100 final vectors were independently replayed."
+  },
+  "05": {
+    "summary": "A specialized recurrent controller uses the published mission geometries, rather than trying to learn a general policy from scratch.",
+    "steps": [
+      [
+        "Direct steering and masks",
+        "Evolve four terrain masks using forward/sideways slopes and curvature; begin with direct steering. Initial official score 2.272640 with 27 recovered samples."
+      ],
+      [
+        "Route-conditioned steering",
+        "Distinct initial bearings identify the 30 scenarios. A recurrent network remembers a bearing sector and selects steering corrections as distance decreases. Ten-band evolved steering and beam search improve the score to 1.488724."
+      ],
+      [
+        "Thirty-band controller",
+        "Fit 30 route corrections within the prescribed architecture. C++ beam search explores terrain-aware alternatives, with the simulator enforcing mode timing and cooldown. Score 1.433217, all 30 recovered."
+      ],
+      [
+        "Wider beams and route replacements",
+        "Refine masks and recheck promising routes in ESA's simulator; combine individual improvements. Eight of nine replacements improve the aggregate, yielding 1.364321."
+      ]
+    ],
+    "note": "The solution is tailored to the 30 published test scenarios. No generalization to unseen terrain is demonstrated. Full-scenario scores and individual-route simulations are not interchangeable."
+  },
+  "06": {
+    "summary": "The two ships with the largest initial time separation dominate the synchronization difficulty. Solving them together leaves a much simpler routing problem for the other ships.",
+    "steps": [
+      [
+        "Price the network",
+        "Use a flow relaxation to price time gain and shared node capacity. Add profitable edges and eliminate disconnected cycles."
+      ],
+      [
+        "Branch on path edges",
+        "Fix fractional edges to zero or one and reuse LP bases. Choose disjoint connected routes with at most 500 jumps; restricted edges and unresolved branches make this heuristic."
+      ],
+      [
+        "Complete the fleet",
+        "Reserve the extreme ships' nodes, then use a jump-count dynamic program for each other ship to track time, variance and visits. Prefer minimum-variance direct or short paths when possible."
+      ]
+    ],
+    "note": "The best was first logged on evaluation 2 after 199.308 s; much of the work occurs inside optimization and graph pruning before a whole-fleet score exists. The final fleet uses 1,286 distinct departure nodes."
+  },
+  "07": {
+    "summary": "Bidirectional assembly searches turn a single long, difficult construction sequence into two matching partial layouts, followed by path shortening.",
+    "steps": [
+      [
+        "ISS bidirectional beam",
+        "Search forward from the initial layout and backward from the target. Minimum-cost matching by cube type ranks layouts, and graph connectivity checks reject illegal removals."
+      ],
+      [
+        "JWST and Enterprise",
+        "For larger structures, find positions reachable from both sides with BFS. Matching prices, obstruction penalties and local obstacle relocation make it easier for the two layouts to meet by type."
+      ],
+      [
+        "Shorten legal paths",
+        "Freeze the other commands to create a time-dependent surface, then use dynamic programming to replace one cube's trajectory, including equal-type destination swaps. Alternate time direction and window size to unlock further shortcuts."
+      ]
+    ],
+    "note": "The final layouts have complete typed matches (148, 643 and 1,472 cubes) using 347, 1,910 and 3,906 commands respectively. The original report records a corrected search-bound assertion and all 6,163 commands checked independently."
+  },
+  "08": {
+    "summary": "The interferometric score can be computed without repeated FFTs: count distinct baselines on each grid plane and epoch, then enforce feasibility back in orbital state space.",
+    "steps": [
+      [
+        "Tiny DRO",
+        "Sample six well-conditioned linear position coordinates and reject states outside the grid. Five satellites attain the maximum ten unordered pairs per plane on the seventh trial; this certifies optimality under the official evaluator."
+      ],
+      [
+        "Large DRO",
+        "Represent each satellite by nine cell indices. Linear interval feasibility establishes whether a triple of projected positions can be realized. Annealing and weighted marginal baseline gains improve the worst observation."
+      ],
+      [
+        "Large HALO",
+        "Allow some satellites to leave the last grid to relax the geometry. Solve the first two observation positions, precompute compatible cells and use local repair. Best visibility is 40, 40 and 37."
+      ],
+      [
+        "Robust state reconstruction",
+        "Use linear programming to maximize the distance from cell boundaries. Every logged discrete formation reportedly received the same score from the original evaluator."
+      ]
+    ],
+    "note": "The written specification says maximum, but the downloadable evaluator negates the minimum epoch score. The search follows the latter, including the precise grid and scaling conventions."
+  },
+  "09": {
+    "summary": "Exploit graph separators and clique structure to find elimination orders, then select at most twenty threshold/width trade-offs.",
+    "steps": [
+      [
+        "Small graph",
+        "Sweep the eight attached square grids by width; preserve a triangle and corner where the width permits, use local chordal orders and include a one-vertex torso at width zero."
+      ],
+      [
+        "Medium graph",
+        "Separate the dense 370-vertex region from the remaining 1,029 vertices around eight interface vertices. Collapse identical closed neighborhoods, anneal weighted orders, and search small boundaries. Allow the interface vertices to move after eliminating the dense region, reducing full-graph width from 274 to 220."
+      ],
+      [
+        "Large graph",
+        "Handle the 300-, 400- and 500-vertex cliques through external-neighbor costs, dynamic programming and minimum-cut separator choices. Remove low-degree neighbors with cliques at intermediate widths."
+      ],
+      [
+        "Capped Pareto set",
+        "Use bitsets for fill simulation across cutoffs. The width penalty caps excessive degree at 501. Remove dominated points and choose up to 20 orders by exact dynamic programming for hypervolume."
+      ]
+    ],
+    "note": "The DP selection is exact for the candidate archive, not a proof of globally optimal graph decompositions. Our convergence reconstruction uses the logged objective pairs and the same set-size cap."
+  },
+  "10": {
+    "summary": "The targets cluster in orbital inclination and altitude bands. Time-aware route search exploits secular orbital phase and reserves five exceptional burns for transitions.",
+    "steps": [
+      [
+        "Small",
+        "Subset dynamic programming over remaining targets, last target and exception count uses degree and connectivity pruning. Wider launch windows, timing grids and SciPy polishing reach the same displayed score, still behind the public leader."
+      ],
+      [
+        "Medium",
+        "The first forward beam missed good exits from dense groups. Backward searches from selected exits and forward reconstruction reduce 152.875 days to 146.064."
+      ],
+      [
+        "Large",
+        "Track orbital phase in a rotating frame, join dense groups through sparse bands, and vary phase-sweep group boundaries. The best falls from 313.710 to 240.959 days."
+      ],
+      [
+        "Transfer validation",
+        "C++ kernels propagate trajectories and price Lambert arcs; tighten feasible departure/flight windows, then use ESA's PyKEP evaluator, enforcing the stricter published minimum flight times."
+      ]
+    ],
+    "note": "All three final vectors use five exceptional burns and satisfy the published local scoring constraints. Discretized searches may miss narrow windows. Small is the sole instance behind the public leader."
+  },
+  "11": {
+    "summary": "Advertising is a sparse coverage problem with a continuous phase variable and a sharp feasibility threshold on signal error.",
+    "steps": [
+      [
+        "Pulse patterns",
+        "Enumerate the phase crossings implied by the sampled signal, retaining 293,888 individual patterns with sufficiently large coverage gain."
+      ],
+      [
+        "Complementary coverage",
+        "Use LP prices for difficult samples, graph-based pattern swaps, occasional worsening moves, and mixed-integer patches that alter multiple orbits jointly."
+      ],
+      [
+        "Pulse-edge tuning",
+        "Use the narrow linear transitions at sample boundaries for continuous least-squares phase refinement. The best 28-spacecraft configuration has MSE 0.0492619926, below the 0.05 threshold."
+      ]
+    ],
+    "note": "The 27-spacecraft trials did not attain feasibility (best reported MSE 0.058487085); no certificate excludes a feasible 27-spacecraft solution. The 28-spacecraft result ties the public best."
+  },
+  "12": {
+    "summary": "Two three-dimensional matchings use fast combinatorial searches; the trajectory problem adds transfer integration and mass-cap assignment.",
+    "steps": [
+      [
+        "Matching I",
+        "Update vertex classes in turn with message passing and penalties for repeated choices. Recombine the candidates with three exact minimum cuts to close the final gap."
+      ],
+      [
+        "Matching II",
+        "Pool edges from 106 exploratory searches, rerun message passing on the restricted set, and combine parents by minimum cut with alternating exchanges."
+      ],
+      [
+        "Trajectory Matching",
+        "Integrate backward from lunar periapses, fit promising paths to real orbit pairs and minimize impulses while preserving continuity. Use short arcs for bottleneck destinations and a linear assignment with actual rate-capped delivered mass."
+      ],
+      [
+        "Refinement",
+        "The first designs used the wrong delivery-rate ordering. Explicit route IDs fixed this. Later long coasts and polished capacity assignments led to 400 distinct triples, including 325 flights over 15 days."
+      ]
+    ],
+    "note": "The full six-score trajectory journal includes the early mistakes; three interrupted attempts returned no score and are documented separately. The matching I result is an exact score tie; the live ordering of a new exact tie is unknown."
+  }
+}
