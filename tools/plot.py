@@ -12,6 +12,42 @@ OUT=P/"docs/charts"; OUT.mkdir(exist_ok=True)
 data=json.loads((P/"docs/data.json").read_text())
 parser=argparse.ArgumentParser(description=__doc__); parser.add_argument("archive",type=Path); parser.add_argument("--trappist-log",type=Path); parser.add_argument("--quantum-log",type=Path); args=parser.parse_args()
 z=zipfile.ZipFile(args.archive)
+class ArchiveJournal:
+    """Stream a CSV or gzip-compressed CSV inside the ZIP without extracting large files."""
+    def __init__(self,archive,member):
+        self.archive=archive;self.member=member;self.name=member
+    def open(self,mode="r",newline=None):
+        raw=self.archive.open(self.member)
+        if self.member.endswith(".gz"):
+            # gzip.GzipFile does not own fileobj, so close both through a wrapper.
+            class OwnedGzip(gzip.GzipFile):
+                def close(self):
+                    super().close();raw.close()
+            raw_data=OwnedGzip(fileobj=raw)
+        else:raw_data=raw
+        if mode=="rb":return raw_data
+        return io.TextIOWrapper(raw_data,encoding="utf-8-sig",newline=newline)
+def find_journal(folder,required):
+    # The complete archive normally places each journal in its own challenge folder.
+    # Match the schema instead of assuming a particular filename.
+    candidates=[n for n in z.namelist() if n.startswith("results-all-chatgpt/") and n.endswith((".csv",".csv.gz")) and "/"+folder+"/" in n]
+    for n in candidates:
+        j=ArchiveJournal(z,n)
+        with j.open() as f:
+            if required.issubset(set(next(csv.reader(f),[]))): return j
+    # Some archives preserve uploaded filenames at the root rather than inside the folder.
+    for n in z.namelist():
+        if n.startswith("__MACOSX/") or not n.endswith((".csv",".csv.gz")):continue
+        j=ArchiveJournal(z,n)
+        try:
+            with j.open() as f:
+                if required.issubset(set(next(csv.reader(f),[]))):return j
+        except (UnicodeDecodeError,csv.Error,OSError):continue
+    return None
+trappist_journal=args.trappist_log or find_journal("02 Trappist Tour",{"evaluation","elapsed_s","delta_v_m_s","days","ineq_m","phase","vector"})
+quantum_journal=args.quantum_log or find_journal("04 Quantum Communications Constellations",{"evaluation","elapsed_s","J1","J2","completed_set_score","evaluator"})
+if not trappist_journal or not quantum_journal:
+    raise RuntimeError("The complete archive must contain both bi-objective search journals.")
 def rows(name):
     with z.open("results-all-chatgpt/"+name) as f:
         yield from csv.DictReader(io.TextIOWrapper(gzip.GzipFile(fileobj=f) if name.endswith(".gz") else f, encoding="utf-8-sig"))
@@ -201,8 +237,8 @@ chart_data={}
 for p in data["problems"]:
     id=p["id"]; f=p["folder"]; c=int(f[:2])
     if c==5:f=f.rstrip()+" "
-    if c==2 and args.trappist_log:
-        m=pareto_log(p,args.trappist_log)
+    if c==2 and trappist_journal:
+        m=pareto_log(p,trappist_journal)
     elif c==2:
         trace=[]; count=0
         name=f+"/milestones.csv"
@@ -212,9 +248,9 @@ for p in data["problems"]:
         best=min(trace,key=lambda r:r[2]);m["first_best_evaluation"]=best[0];m["first_best_seconds"]=best[1];m["points"]=count;m["best_time_kind"]="First recorded milestone with final score, not necessarily first occurrence."
     elif c==4:
         name=f+"/frontier.csv"; a=list(rows(name)); x=[float(r["J1"]) for r in a]; y=[float(r["J2"]) for r in a]
-        fig,ax=plt.subplots(figsize=(8,4),dpi=150); ax.scatter(x,y,s=17,c="#1565c0"); ax.set_xlabel("J1 – normalized communication cost (minimize)");ax.set_ylabel("J2 – infrastructure cost (minimize)");ax.grid(alpha=.22);fig.tight_layout();fig.savefig(OUT/(id+("-front.png" if args.quantum_log else ".png")),bbox_inches="tight");plt.close(fig)
-        if args.quantum_log:
-            m=pareto_log(p,args.quantum_log,quantum=True);m["front_plot"]=id+"-front.png";m["front_source"]=name
+        fig,ax=plt.subplots(figsize=(8,4),dpi=150); ax.scatter(x,y,s=17,c="#1565c0"); ax.set_xlabel("J1 – normalized communication cost (minimize)");ax.set_ylabel("J2 – infrastructure cost (minimize)");ax.grid(alpha=.22);fig.tight_layout();fig.savefig(OUT/(id+("-front.png" if quantum_journal else ".png")),bbox_inches="tight");plt.close(fig)
+        if quantum_journal:
+            m=pareto_log(p,quantum_journal,quantum=True);m["front_plot"]=id+"-front.png";m["front_source"]=name
         else: m=dict(plot=id+".png",source=name,points=100,kind="Final archived Pareto front; the full evaluations CSV is missing, so convergence and first-best evaluation cannot be reconstructed.",milestones=[])
     elif c==9:
         name=f+"/results/"+id.split("-")[0]+"/evaluations.csv"
@@ -256,3 +292,7 @@ for p in data["problems"]:
     chart_data[id]=m
     print(id,m.get("best_logged"),m.get("first_best_evaluation"),m["points"],flush=True)
 (P/"docs/chart-data.json").write_text(json.dumps(chart_data,indent=2)+"\n")
+
+# Final objective-pair plots are generated from independently replayed solutions.
+from fronts import generate
+generate()

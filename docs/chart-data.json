@@ -225,7 +225,17 @@
       }
     ],
     "feasible_rows": 192718,
-    "external_log": true
+    "external_log": true,
+    "front_plot": "trappist-tour-front.png",
+    "front_count": 100,
+    "front_axes": [
+      "Total velocity increment \u0394v (m/s)",
+      "Total tour duration (days)"
+    ],
+    "front_reference": [
+      2500,
+      4000
+    ]
   },
   "mine-the-belt": {
     "plot": "mine-the-belt.png",
@@ -523,7 +533,16 @@
     "external_log": true,
     "screen_best": -6484.757542639706,
     "front_plot": "quantum-communications-constellations-front.png",
-    "front_source": "04 Quantum Communications Constellations/frontier.csv"
+    "front_source": "04 Quantum Communications Constellations/frontier.csv",
+    "front_count": 100,
+    "front_axes": [
+      "Normalized mean communication cost",
+      "Normalized infrastructure cost"
+    ],
+    "front_reference": [
+      1.2,
+      1.4
+    ]
   },
   "morphing-rovers": {
     "plot": "morphing-rovers.png",
@@ -871,7 +890,17 @@
     "best_logged": -1829923.0,
     "first_best_evaluation": 16,
     "first_best_seconds": 0.322593,
-    "best_time_kind": "First sampled checkpoint or logged population selection attaining final reconstructed score."
+    "best_time_kind": "First sampled checkpoint or logged population selection attaining final reconstructed score.",
+    "front_plot": "small-graph-front.png",
+    "front_count": 16,
+    "front_axes": [
+      "Maximum elimination degree after cutoff",
+      "Cutoff (initially eliminated vertices)"
+    ],
+    "front_reference": [
+      1357,
+      1357
+    ]
   },
   "medium-graph": {
     "plot": "medium-graph.png",
@@ -913,7 +942,17 @@
     "best_logged": -1755492.0,
     "first_best_evaluation": 97599,
     "first_best_seconds": 384.438757,
-    "best_time_kind": "First sampled checkpoint or logged population selection attaining final reconstructed score."
+    "best_time_kind": "First sampled checkpoint or logged population selection attaining final reconstructed score.",
+    "front_plot": "medium-graph-front.png",
+    "front_count": 20,
+    "front_axes": [
+      "Maximum elimination degree after cutoff",
+      "Cutoff (initially eliminated vertices)"
+    ],
+    "front_reference": [
+      1399,
+      1399
+    ]
   },
   "large-graph": {
     "plot": "large-graph.png",
@@ -955,7 +994,17 @@
     "best_logged": -5503437.0,
     "first_best_evaluation": 116647,
     "first_best_seconds": 490.229612,
-    "best_time_kind": "First sampled checkpoint or logged population selection attaining final reconstructed score."
+    "best_time_kind": "First sampled checkpoint or logged population selection attaining final reconstructed score.",
+    "front_plot": "large-graph-front.png",
+    "front_count": 20,
+    "front_axes": [
+      "Maximum elimination degree after cutoff",
+      "Cutoff (initially eliminated vertices)"
+    ],
+    "front_reference": [
+      2426,
+      2426
+    ]
   },
   "small": {
     "plot": "small.png",

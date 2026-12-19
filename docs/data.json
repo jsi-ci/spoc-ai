@@ -11,7 +11,7 @@
       "folder": "01 Delivery Scheduling",
       "year": 2022,
       "type": "Mixed-integer scheduling",
-      "description": "24 station-window endpoints and 340 asteroid triplets. Assign each asteroid, its delivery station, and a transfer opportunity. Maximize the weakest station/material delivery total.",
+      "description": "The task couples a schedule for twelve delivery stations to the allocation of 340 asteroids. A station is active only during its chosen window, and selecting a station and transfer opportunity for an asteroid determines both its arrival time and contribution to the three material inventories. The objective maximizes the smallest of the 36 station–material totals, so improving an already well-supplied station is irrelevant unless it frees resources for a bottleneck. Each asteroid must occur once, the opportunity must exist, handover gaps must be long enough, and assigned arrivals must fall inside the appropriate window. The evaluator reports the negative of the minimum total.",
       "constraints": "2 equality and 2 inequality residuals, plus bounds and assignment validity.",
       "objectives": 1,
       "dimensions": 1044,
@@ -21,7 +21,12 @@
       "comparison": "better",
       "local_numeric": "-9.593937873840332",
       "public_numeric": "-9.593932151794434",
-      "difference": "-0.000005722045898"
+      "difference": "-0.000005722045898",
+      "equalities": 2,
+      "inequalities": 2,
+      "encoding": "24 real-valued time-window endpoints and 1,020 integer-coded asteroid/station/opportunity fields.",
+      "objective_description": "Negative minimum delivered material quantity (maximin allocation).",
+      "encoding_note": "The evaluator's get_nix() reports 680 integer components, but its actual documented chromosome and decoder use three integer-coded fields per asteroid (1,020 fields). The count here describes the encoding."
     },
     {
       "label": "TRAPPIST Tour",
@@ -34,7 +39,7 @@
       "folder": "02 Trappist Tour",
       "year": 2022,
       "type": "Mixed-integer trajectory design",
-      "description": "Design a tour of the seven TRAPPIST-1 planets with planet order, flyby geometry and transfer times. Minimize total velocity change and mission duration.",
+      "description": "The tour visits each of the seven planets of the TRAPPIST-1 system exactly once. The system's name comes from the Transiting Planets and Planetesimals Small Telescope (TRAPPIST). The decision combines their visiting order with parameters describing interplanetary flight times, arrival geometry and maneuvers. Close planetary flybys can change the heliocentric velocity without the same propellant cost as an impulsive burn, creating strong coupling between consecutive encounters and a difficult discrete–continuous search. One residual enforces a planet permutation and the other enforces stellar clearance. Fuel expenditure, represented by total velocity increment, and time of flight are competing objectives. Up to 100 feasible trajectories contribute to the dominated hypervolume relative to 2,500 m/s and 4,000 days.",
       "constraints": "1 equality (permutation) and 1 inequality (stellar clearance), plus bounds. Set limit 100.",
       "objectives": 2,
       "dimensions": 34,
@@ -44,7 +49,12 @@
       "comparison": "better",
       "local_numeric": "-5906932.47783245",
       "public_numeric": "-5870436.818",
-      "difference": "-36495.65983245"
+      "difference": "-36495.65983245",
+      "equalities": 1,
+      "inequalities": 1,
+      "encoding": "27 continuous trajectory parameters and seven integer planet-order entries.",
+      "objective_description": "Total velocity increment (Δv, m/s) and total tour duration (days), both minimized.",
+      "set_limit": 100
     },
     {
       "label": "Mine the Belt",
@@ -57,7 +67,7 @@
       "folder": "03 Mining",
       "year": 2022,
       "type": "Mixed-integer routing and scheduling",
-      "description": "Select an asteroid sequence, arrival epochs and mining durations while balancing three target materials and using fuel asteroids to replenish propellant. Maximize the minimum collected quantity.",
+      "description": "A spacecraft must harvest three material types from a catalogue of 10,000 asteroids, using other asteroids to replenish its propellant. Visiting a body consumes travel time and fuel, and productive stays compete with both travel and refueling for the mission's time budget. The sequence, arrival epochs and stay durations are optimized jointly; the scalar reward is the minimum of the three material yields. The published encoding includes the entire asteroid permutation and two timing arrays, although a practical solution visits only a small fraction of the catalogue. The constraint interface returns one permutation residual and 9,999 inequality slots for visiting epochs; other physical and fuel validity checks are incorporated in evaluation.",
       "constraints": "1 equality and 9,999 inequality slots; physical feasibility and fuel limits enforced by the evaluator. Unused sequence slots are padding.",
       "objectives": 1,
       "dimensions": 30000,
@@ -67,7 +77,11 @@
       "comparison": "better",
       "local_numeric": "-11.046300325581022",
       "public_numeric": "-10.82479917043413",
-      "difference": "-0.221501155146892"
+      "difference": "-0.221501155146892",
+      "equalities": 1,
+      "inequalities": 9999,
+      "encoding": "10,000 integer asteroid indices and 20,000 continuous arrival/stay parameters, including unused padding.",
+      "objective_description": "Negative smallest total of the three collected materials."
     },
     {
       "label": "Quantum Communications Constellations",
@@ -80,7 +94,7 @@
       "folder": "04 Quantum Communications Constellations",
       "year": 2023,
       "type": "Mixed-integer network/orbit design",
-      "description": "Two Walker orbital layers relay communications between seven motherships and four surface rovers. Minimize communication cost and weighted satellite infrastructure cost.",
+      "description": "Seven fixed motherships must communicate with four rovers on a planetary surface through two Walker satellite constellations. Each design determines the two orbital geometries, the constellation sizes and phasing, link-quality parameters, and four rover sites from a finite candidate set. At sampled annual epochs, the evaluator forms a communication network and computes shortest-path costs, which depend on the satellites' positions and link qualities. The alternative objective penalizes the amount and quality of satellite infrastructure. Geometric separation requirements for rovers and satellites return two inequality residuals. The competition evaluates up to 100 designs by the hypervolume of their trade-offs, scaled by a factor of 10,000.",
       "constraints": "2 inequality residuals for satellite clearance and rover spacing. Set limit 100.",
       "objectives": 2,
       "dimensions": 20,
@@ -90,7 +104,12 @@
       "comparison": "better",
       "local_numeric": "-6484.75753784174",
       "public_numeric": "-6466.645",
-      "difference": "-18.11253784174"
+      "difference": "-18.11253784174",
+      "equalities": 0,
+      "inequalities": 2,
+      "encoding": "10 real-valued orbital/quality parameters and 10 integer constellation and rover-placement choices.",
+      "objective_description": "Normalized average communication cost and normalized infrastructure cost, both minimized.",
+      "set_limit": 100
     },
     {
       "label": "Morphing Rovers",
@@ -103,8 +122,8 @@
       "folder": "05 Morphing Rovers",
       "year": 2023,
       "type": "Controller and morphology optimization",
-      "description": "Optimize a rover’s mode definitions and neural controller for a simulated sample-recovery task on six published terrain maps, five scenarios per map. Minimize average mission fitness.",
-      "constraints": "Bounds and simulation-based penalties; seven discrete components.",
+      "description": "A morphing rover must drive to a target sample on six terrain maps with five published scenarios per map. A single parameter vector determines both terrain-dependent mode definitions and the neural controller used to steer and select a mode. The controller receives local observations and the permitted navigation information rather than a full trajectory as its output. The simulated score penalizes unsuccessful recovery and inefficient traversal, and the same vector is assessed across all thirty missions. Mode constraints, changes of morphology and their safety/timing effects occur within the simulator and bounds rather than through separately returned constraint residuals.",
+      "constraints": "Bounds and simulation-based penalties; seven discrete components. Enforced through bounds, encoding, or fitness; no separately returned residual.",
       "objectives": 1,
       "dimensions": 19133,
       "source": "https://api.optimize.esa.int/media/problems/spoc-2-morphing-rovers-morphing-rovers-1681397490623.py",
@@ -113,7 +132,11 @@
       "comparison": "better",
       "local_numeric": "1.364320993423462",
       "public_numeric": "1.8563424348831177",
-      "difference": "-0.4920214414596557"
+      "difference": "-0.4920214414596557",
+      "equalities": 0,
+      "inequalities": 0,
+      "encoding": "19,126 continuous controller/morphology parameters and seven integer entries.",
+      "objective_description": "Average mission fitness across 30 sample-recovery scenarios."
     },
     {
       "label": "Wormhole Transportation Network",
@@ -126,7 +149,7 @@
       "folder": "06 Wormhole Transportation Network",
       "year": 2023,
       "type": "Discrete network routing",
-      "description": "Choose routes for twelve ships through a directed network with travel-time means and variances. Minimize the maximum variance while bringing ships to their destination within a shared arrival window.",
+      "description": "Twelve ships must reach a common destination through a directed network of wormholes. Each edge has a travel-time mean and variance; the accumulated mean determines a ship's expected arrival, while the accumulated variance measures its uncertainty. The objective minimizes the largest arrival-time variance among the ships, subject to all mean arrivals lying within a prescribed synchronization window. Two equality residuals enforce starting-node membership and valid connected paths, and an inequality residual checks the maximum difference in mean arrival times. Reusing departure nodes attracts a penalty, so the routes must be planned jointly even though the path costs can be computed individually.",
       "constraints": "2 equality and 1 inequality residual. Up to 500 node slots per ship, including padding.",
       "objectives": 1,
       "dimensions": 6000,
@@ -136,10 +159,14 @@
       "comparison": "better",
       "local_numeric": "273.2498964815022",
       "public_numeric": "273.335",
-      "difference": "-0.0851035184978"
+      "difference": "-0.0851035184978",
+      "equalities": 2,
+      "inequalities": 1,
+      "encoding": "6,000 integer node indices across twelve paths with up to 500 slots per ship, including padding.",
+      "objective_description": "Maximum variance of the fleet's arrival times."
     },
     {
-      "label": "Programmable Cubes — ISS",
+      "label": "Programmable Cubes — International Space Station (ISS)",
       "report": "results-chatgpt/07 Programmable Cubes/Approach.md",
       "local": "−0.992452087008; 148/148 cubes",
       "public": "−0.991190476190",
@@ -149,8 +176,8 @@
       "folder": "07 Programmable Cubes",
       "year": 2024,
       "type": "Discrete command planning",
-      "description": "Assemble a target spacecraft by moving programmable cubes using a specified set of legal pivot commands. The simulator scores matching the target and economy of commands.",
-      "constraints": "Discrete command legality, state evolution, command limits and stop marker.",
+      "description": "The starting configuration contains 148 typed programmable cubes that must be rearranged to form the International Space Station (ISS) target. Each command selects a cube and a permitted pivot operation, with legality determined by the current local geometry and overall connectivity. The target distinguishes cube types, so reaching a target location with the wrong type does not count as a full match. Candidate command sequences are decoded and simulated in order, and the score rewards the quality of the final typed layout and fewer commands. The simulator handles illegal transitions and the command limit; there are no separate equality or inequality residuals.",
+      "constraints": "Discrete command legality, state evolution, command limits and stop marker. Enforced through bounds, encoding, or fitness; no separately returned residual.",
       "objectives": 1,
       "dimensions": 12001,
       "source": "https://api.optimize.esa.int/media/problems/spoc-3-programmable-cubes-iss-1737044022682.py",
@@ -159,10 +186,14 @@
       "comparison": "better",
       "local_numeric": "-0.992452087008",
       "public_numeric": "-0.991190476190",
-      "difference": "-0.001261610818"
+      "difference": "-0.001261610818",
+      "equalities": 0,
+      "inequalities": 0,
+      "encoding": "12,001 integer command fields (up to 6,000 command pairs plus a stop marker).",
+      "objective_description": "Target-layout mismatch and command economy combined into a scalar score."
     },
     {
-      "label": "Programmable Cubes — JWST",
+      "label": "Programmable Cubes — James Webb Space Telescope (JWST)",
       "report": "results-chatgpt/07 Programmable Cubes/Approach.md",
       "local": "−0.990902740741; 643/643 cubes",
       "public": "−0.981553044444",
@@ -172,8 +203,8 @@
       "folder": "07 Programmable Cubes",
       "year": 2024,
       "type": "Discrete command planning",
-      "description": "Same cube assembly task, with the JWST target configuration.",
-      "constraints": "Discrete command legality, state evolution, command limits and stop marker.",
+      "description": "This larger programmable-cube instance asks for an assembly of the James Webb Space Telescope (JWST), using 643 typed cubes. The same legal movement model and scalar fitness as the International Space Station instance apply. The challenge is to plan a long sequence of interdependent moves while intermediate configurations remain legal; the positions available to a cube change whenever its neighbors move. A full typed match establishes the desired assembly, while shorter valid sequences receive a better score. The increased size makes direct search over complete command sequences impractical and favors search methods that organize or decompose the structure.",
+      "constraints": "Discrete command legality, state evolution, command limits and stop marker. Enforced through bounds, encoding, or fitness; no separately returned residual.",
       "objectives": 1,
       "dimensions": 60001,
       "source": "https://api.optimize.esa.int/media/problems/spoc-3-programmable-cubes-jwst-1737044036375.py",
@@ -182,7 +213,11 @@
       "comparison": "better",
       "local_numeric": "-0.990902740741",
       "public_numeric": "-0.981553044444",
-      "difference": "-0.009349696297"
+      "difference": "-0.009349696297",
+      "equalities": 0,
+      "inequalities": 0,
+      "encoding": "60,001 integer command fields (up to 30,000 command pairs plus a stop marker).",
+      "objective_description": "Target-layout mismatch and command economy combined into a scalar score."
     },
     {
       "label": "Programmable Cubes — Enterprise",
@@ -195,8 +230,8 @@
       "folder": "07 Programmable Cubes",
       "year": 2024,
       "type": "Discrete command planning",
-      "description": "Same cube assembly task, with the Enterprise target configuration.",
-      "constraints": "Discrete command legality, state evolution, command limits and stop marker.",
+      "description": "Enterprise is the largest programmable-cube assembly instance, involving 1,472 typed cubes and the same local pivot commands as the smaller spacecraft. The task is a high-dimensional discrete planning problem in which a legal action depends on the evolving connected configuration. The scorer judges progress towards the precise typed target and rewards economical command sequences. Its nominal vector includes a large amount of unused padding once the stop marker is reached. The solver must conserve connectivity and maneuverable surface access while bringing cubes of every type to their intended positions.",
+      "constraints": "Discrete command legality, state evolution, command limits and stop marker. Enforced through bounds, encoding, or fitness; no separately returned residual.",
       "objectives": 1,
       "dimensions": 200001,
       "source": "https://api.optimize.esa.int/media/problems/spoc-3-programmable-cubes-enterprise-1737043826459.py",
@@ -205,10 +240,14 @@
       "comparison": "better",
       "local_numeric": "-0.994376338028",
       "public_numeric": "-0.986096338028",
-      "difference": "-0.008280000000"
+      "difference": "-0.008280000000",
+      "equalities": 0,
+      "inequalities": 0,
+      "encoding": "200,001 integer command fields (up to 100,000 command pairs plus a stop marker).",
+      "objective_description": "Target-layout mismatch and command economy combined into a scalar score."
     },
     {
-      "label": "Interferometric Mission — Tiny DRO",
+      "label": "Interferometric Mission — Tiny distant retrograde orbit (DRO)",
       "report": "results-chatgpt/08 Interferometric Mission/Interferometric-Mission.md",
       "local": "−0.14285714285714285",
       "public": "−0.14285714285714285",
@@ -218,8 +257,8 @@
       "folder": "08 Interferometric Mission",
       "year": 2024,
       "type": "Continuous constellation design",
-      "description": "Design initial position and velocity offsets for five satellites in a distant retrograde orbit. Increase projected-baseline coverage over observation epochs in the orbital model.",
-      "constraints": "Bounded initial states and simulation-dependent satellite/observation validity; score uses worst observation.",
+      "description": "The tiny interferometric observatory consists of five satellites arranged around a reference trajectory in a distant retrograde orbit (DRO). The design variables are their relative initial positions and velocities. At prescribed observation epochs the orbital model maps these states to positions, and projected pairwise baselines populate a discretized spatial-frequency grid. A richer coverage of distinct baselines improves the imaging configuration; the official score negates the worst observation value across epochs. Coordinate bounds and the orbital/grid scoring model determine feasible and useful designs. With only five satellites, the number of possible unordered baselines imposes a useful combinatorial upper bound.",
+      "constraints": "Bounded initial states and simulation-dependent satellite/observation validity; score uses worst observation. Enforced through bounds, encoding, or fitness; no separately returned residual.",
       "objectives": 1,
       "dimensions": 30,
       "source": "https://api.optimize.esa.int/media/problems/spoc-3-interferometric-mission-tiny-observatory-in-dro-1711466574922.py",
@@ -228,10 +267,14 @@
       "comparison": "tie",
       "local_numeric": "-0.14285714285714285",
       "public_numeric": "-0.14285714285714285",
-      "difference": "0E-17"
+      "difference": "0E-17",
+      "equalities": 0,
+      "inequalities": 0,
+      "encoding": "30 continuous initial position/velocity offsets (six per satellite).",
+      "objective_description": "Negative worst-epoch interferometric coverage score."
     },
     {
-      "label": "Interferometric Mission — Large DRO",
+      "label": "Interferometric Mission — Large distant retrograde orbit (DRO)",
       "report": "results-chatgpt/08 Interferometric Mission/Interferometric-Mission.md",
       "local": "−1.9851279000594886",
       "public": "−1.9232599643069601",
@@ -241,8 +284,8 @@
       "folder": "08 Interferometric Mission",
       "year": 2024,
       "type": "Continuous constellation design",
-      "description": "Same interferometric design task using forty satellites in a distant retrograde orbit.",
-      "constraints": "Bounded initial states and simulation-dependent satellite/observation validity; score uses worst observation.",
+      "description": "The large distant retrograde orbit observatory scales the same interferometric design task from five to forty satellites. Each satellite contributes six initial-state variables, and its states at multiple epochs are coupled by orbital propagation. The coverage reward depends on pairwise separations projected into discrete grids, so nearby continuous designs can score identically and crossing a cell boundary can produce a discontinuous change. Maximizing the worst epoch rather than a single image prevents a highly concentrated solution that performs well on only one occasion. There are no separately returned residuals beyond the encoding, bounds and evaluator's coverage treatment.",
+      "constraints": "Bounded initial states and simulation-dependent satellite/observation validity; score uses worst observation. Enforced through bounds, encoding, or fitness; no separately returned residual.",
       "objectives": 1,
       "dimensions": 240,
       "source": "https://api.optimize.esa.int/media/problems/spoc-3-interferometric-mission-large-observatory-in-dro-1711466585914.py",
@@ -251,10 +294,14 @@
       "comparison": "better",
       "local_numeric": "-1.9851279000594886",
       "public_numeric": "-1.9232599643069601",
-      "difference": "-0.0618679357525285"
+      "difference": "-0.0618679357525285",
+      "equalities": 0,
+      "inequalities": 0,
+      "encoding": "240 continuous initial position/velocity offsets (six per satellite).",
+      "objective_description": "Negative worst-epoch interferometric coverage score."
     },
     {
-      "label": "Interferometric Mission — Large HALO",
+      "label": "Interferometric Mission — Large Halo",
       "report": "results-chatgpt/08 Interferometric Mission/Interferometric-Mission.md",
       "local": "−1.7209994051160025",
       "public": "−1.5960737656157051",
@@ -264,8 +311,8 @@
       "folder": "08 Interferometric Mission",
       "year": 2024,
       "type": "Continuous constellation design",
-      "description": "Same interferometric design task using forty satellites in a halo orbit.",
-      "constraints": "Bounded initial states and simulation-dependent satellite/observation validity; score uses worst observation.",
+      "description": "The halo-orbit variant has forty satellites and the same baseline-coverage criterion as the large distant retrograde orbit problem. Changing the reference orbit alters how relative initial states map into the projected cells at the observation epochs, which changes the geometric correlations the search must exploit. The goal is to maintain an informative set of baselines at all required observations, with the poorest epoch determining the score. A satellite outside the useful observation grid does not provide the same coverage contribution. The decision remains continuous, but the useful objective landscape is shaped by discrete cell occupancies.",
+      "constraints": "Bounded initial states and simulation-dependent satellite/observation validity; score uses worst observation. Enforced through bounds, encoding, or fitness; no separately returned residual.",
       "objectives": 1,
       "dimensions": 240,
       "source": "https://api.optimize.esa.int/media/problems/spoc-3-interferometric-mission-large-observatory-in-halo-1711466594360.py",
@@ -274,7 +321,11 @@
       "comparison": "better",
       "local_numeric": "-1.7209994051160025",
       "public_numeric": "-1.5960737656157051",
-      "difference": "-0.1249256395002974"
+      "difference": "-0.1249256395002974",
+      "equalities": 0,
+      "inequalities": 0,
+      "encoding": "240 continuous initial position/velocity offsets (six per satellite).",
+      "objective_description": "Negative worst-epoch interferometric coverage score."
     },
     {
       "label": "Torso Decompositions — Small",
@@ -287,8 +338,8 @@
       "folder": "09 Torso Decompositions",
       "year": 2024,
       "type": "Discrete graph decomposition",
-      "description": "Choose a vertex ordering and cutoff to trade off the cutoff size and the maximum elimination degree after that cutoff.",
-      "constraints": "Permutation validity, integer cutoff bounds, and a maximum elimination degree check. Set limit 20.",
+      "description": "Torso Decompositions asks for a vertex elimination order together with a cutoff. Each removed vertex makes its remaining neighbors adjacent, producing fill edges that alter future elimination degrees. The cutoff divides the order into an initial elimination phase and a remaining torso. The evaluator uses the maximum elimination degree after the cutoff as the first objective and the number of initially eliminated vertices as the second. Minimizing both makes narrow but large remaining structures desirable and produces a trade-off front. The small graph contains attached square-grid structures that offer a useful opportunity for structural reasoning. The scorer penalizes invalid permutations and excessive elimination degree without returning separate residuals.",
+      "constraints": "Permutation validity, integer cutoff bounds, and a maximum elimination degree check. Set limit 20. Enforced through bounds, encoding, or fitness; no separately returned residual.",
       "objectives": 2,
       "dimensions": 1358,
       "source": "https://api.optimize.esa.int/media/problems/spoc-3-torso-decompositions-small-graph-1711380312223.py",
@@ -297,7 +348,12 @@
       "comparison": "better",
       "local_numeric": "-1829923",
       "public_numeric": "-1829919",
-      "difference": "-4"
+      "difference": "-4",
+      "equalities": 0,
+      "inequalities": 0,
+      "encoding": "1,358 integers: a permutation of 1,357 vertices and one cutoff.",
+      "objective_description": "Maximum elimination degree after cutoff and cutoff index, both minimized.",
+      "set_limit": 20
     },
     {
       "label": "Torso Decompositions — Medium",
@@ -310,8 +366,8 @@
       "folder": "09 Torso Decompositions",
       "year": 2024,
       "type": "Discrete graph decomposition",
-      "description": "Same graph decomposition task using the medium graph.",
-      "constraints": "Permutation validity, integer cutoff bounds, and a maximum elimination degree check. Set limit 20.",
+      "description": "The medium graph retains the same elimination-and-cutoff objective pair, but its dense 370-vertex region is connected to the rest through a small interface. This makes the initial elimination order consequential: fill introduced by a poor sequence can connect many vertices and increase the subsequent width. A good decomposition balances the number of vertices removed before the cutoff against the maximum degree later in the elimination. The legal encoding is a full vertex permutation and a cutoff. Width above the evaluator's prescribed cap receives a penalty. A submission is evaluated as a set of up to twenty nondominated orders.",
+      "constraints": "Permutation validity, integer cutoff bounds, and a maximum elimination degree check. Set limit 20. Enforced through bounds, encoding, or fitness; no separately returned residual.",
       "objectives": 2,
       "dimensions": 1400,
       "source": "https://api.optimize.esa.int/media/problems/spoc-3-torso-decompositions-medium-graph-1711380328535.py",
@@ -320,7 +376,12 @@
       "comparison": "better",
       "local_numeric": "-1755492",
       "public_numeric": "-1745122",
-      "difference": "-10370"
+      "difference": "-10370",
+      "equalities": 0,
+      "inequalities": 0,
+      "encoding": "1,400 integers: a permutation of 1,399 vertices and one cutoff.",
+      "objective_description": "Maximum elimination degree after cutoff and cutoff index, both minimized.",
+      "set_limit": 20
     },
     {
       "label": "Torso Decompositions — Large",
@@ -333,8 +394,8 @@
       "folder": "09 Torso Decompositions",
       "year": 2024,
       "type": "Discrete graph decomposition",
-      "description": "Same graph decomposition task using the large graph.",
-      "constraints": "Permutation validity, integer cutoff bounds, and a maximum elimination degree check. Set limit 20.",
+      "description": "The largest torso instance combines several substantial clique structures and other vertices, which leads to a different trade-off between removing vertices early and controlling fill in the remaining graph. A clique is already fully connected, so eliminating its vertices is costly in degree unless neighboring structure can be dealt with strategically. The search must produce an order and cutoff maximizing the size of the useful remaining torso while reducing its elimination width, subject to the evaluator's penalty for degrees beyond its cap. The leaderboard aggregates a set of up to twenty feasible objective pairs by hypervolume.",
+      "constraints": "Permutation validity, integer cutoff bounds, and a maximum elimination degree check. Set limit 20. Enforced through bounds, encoding, or fitness; no separately returned residual.",
       "objectives": 2,
       "dimensions": 2427,
       "source": "https://api.optimize.esa.int/media/problems/spoc-3-torso-decompositions-large-graph-1711380341869.py",
@@ -343,10 +404,15 @@
       "comparison": "better",
       "local_numeric": "-5503437",
       "public_numeric": "-5493062",
-      "difference": "-10375"
+      "difference": "-10375",
+      "equalities": 0,
+      "inequalities": 0,
+      "encoding": "2,427 integers: a permutation of 2,426 vertices and one cutoff.",
+      "objective_description": "Maximum elimination degree after cutoff and cutoff index, both minimized.",
+      "set_limit": 20
     },
     {
-      "label": "Keplerian Tomato TSP — Small",
+      "label": "Keplerian Tomato Traveling Salesperson — Small",
       "report": "results-chatgpt/10 Keplerian Tomato Traveling Salesperson/Results.md",
       "local": "111.756014773 days",
       "public": "101.209 days",
@@ -356,7 +422,7 @@
       "folder": "10 Keplerian Tomato Traveling Salesperson",
       "year": 2026,
       "type": "Mixed-integer orbital routing",
-      "description": "Visit moving tomato targets in lunar orbit and minimize the duration of a rendezvous tour. The chromosome specifies route order and transfer timing.",
+      "description": "The small Keplerian Tomato Traveling Salesperson instance asks a spacecraft to visit 49 orbiting tomato targets, rather than stationary cities. The cost and feasibility of a transfer depend on where both moving targets are at departure and arrival, so the order of visits cannot be optimized independently of the timeline. Each leg has a departure epoch and a flight duration; a permutation specifies the target order. Three equality residuals enforce a permutation, leg velocity-increment feasibility and chronological consistency, and one inequality limits the number of exceptional burns. The objective is the total mission duration, with ordinary and exceptional velocity-increment limits prescribed by the evaluator.",
       "constraints": "3 equality and 1 inequality residual, plus bounds.",
       "objectives": 1,
       "dimensions": 145,
@@ -366,10 +432,14 @@
       "comparison": "below",
       "local_numeric": "111.756014773",
       "public_numeric": "101.209",
-      "difference": "10.547014773"
+      "difference": "10.547014773",
+      "equalities": 3,
+      "inequalities": 1,
+      "encoding": "49 integer route entries and 96 continuous departure/flight times (145 entries).",
+      "objective_description": "Total tour duration (days)."
     },
     {
-      "label": "Keplerian Tomato TSP — Medium",
+      "label": "Keplerian Tomato Traveling Salesperson — Medium",
       "report": "results-chatgpt/10 Keplerian Tomato Traveling Salesperson/Results.md",
       "local": "146.064118716 days",
       "public": "146.402 days",
@@ -379,7 +449,7 @@
       "folder": "10 Keplerian Tomato Traveling Salesperson",
       "year": 2026,
       "type": "Mixed-integer orbital routing",
-      "description": "Same orbital routing task using the medium target instance.",
+      "description": "The medium Keplerian Tomato Traveling Salesperson instance expands the time-dependent routing problem to 181 moving targets. Transfers still depend on orbital geometry and the timing of the earlier legs, with the same four aggregate residuals for order, velocity increments, chronology and the exceptional-burn budget. The larger route contains orbital groups that are comparatively cheap to traverse internally but difficult to enter and leave at favorable phases. The optimization must schedule the route as a whole, not simply choose the nearest neighbor at each step. The objective is to minimize elapsed tour time while visiting every target once.",
       "constraints": "3 equality and 1 inequality residual, plus bounds.",
       "objectives": 1,
       "dimensions": 541,
@@ -389,10 +459,14 @@
       "comparison": "better",
       "local_numeric": "146.064118716",
       "public_numeric": "146.402",
-      "difference": "-0.337881284"
+      "difference": "-0.337881284",
+      "equalities": 3,
+      "inequalities": 1,
+      "encoding": "181 integer route entries and 360 continuous departure/flight times (541 entries).",
+      "objective_description": "Total tour duration (days)."
     },
     {
-      "label": "Keplerian Tomato TSP — Large",
+      "label": "Keplerian Tomato Traveling Salesperson — Large",
       "report": "results-chatgpt/10 Keplerian Tomato Traveling Salesperson/Results.md",
       "local": "240.959267982 days",
       "public": "272.712 days",
@@ -402,7 +476,7 @@
       "folder": "10 Keplerian Tomato Traveling Salesperson",
       "year": 2026,
       "type": "Mixed-integer orbital routing",
-      "description": "Same orbital routing task using the large target instance.",
+      "description": "The largest Keplerian Tomato Traveling Salesperson problem has 1,051 moving targets. The decision vector still contains a permutation and departure/flight times for every leg, but the scale makes unrestricted enumeration of target permutations infeasible. Orbital phase, inclination and altitude determine which transfers can meet the velocity budget and available time windows. The evaluator checks the same three equality and one inequality residuals and reports completion time in days. An effective route must visit densely distributed orbital groups efficiently while reserving the limited exceptional burns for transitions where they most improve the eventual mission duration.",
       "constraints": "3 equality and 1 inequality residual, plus bounds.",
       "objectives": 1,
       "dimensions": 3151,
@@ -412,7 +486,11 @@
       "comparison": "better",
       "local_numeric": "240.959267982",
       "public_numeric": "272.712",
-      "difference": "-31.752732018"
+      "difference": "-31.752732018",
+      "equalities": 3,
+      "inequalities": 1,
+      "encoding": "1,051 integer route entries and 2,100 continuous departure/flight times (3,151 entries).",
+      "objective_description": "Total tour duration (days)."
     },
     {
       "label": "Luna Tomato Advertising",
@@ -425,8 +503,8 @@
       "folder": "11 Luna Tomato Advertising",
       "year": 2026,
       "type": "Mixed discrete/continuous signal design",
-      "description": "Select spacecraft counts and orbital phases so occultations reproduce a target Morse signal. Once mean squared error is at most 0.05, minimize spacecraft count.",
-      "constraints": "Orbital count and phase bounds; the MSE threshold is enforced by tiered objective rather than separate residual.",
+      "description": "Lunar advertising uses spacecraft transits and occultations to reproduce a prescribed sampled Morse-code signal. The candidate selects, for each orbit in the published catalogue, how many spacecraft occupy that orbit and the phase of each selected spacecraft. Their occultation patterns combine to form the signal, making phase optimization continuous and the count choices discrete. A mean squared error (MSE) threshold of 0.05 separates two tiers of the scalar objective: solutions below or at the threshold are ranked by spacecraft count; those above it receive a penalty tied to signal error. This hard target is embedded in the scoring function, not a separately returned constraint residual.",
+      "constraints": "Orbital count and phase bounds; the MSE threshold is enforced by tiered objective rather than separate residual. Enforced through bounds, encoding, or fitness; no separately returned residual.",
       "objectives": 1,
       "dimensions": 4674,
       "source": "https://api.optimize.esa.int/media/problems/spoc-4-luna-tomato-advertising-tie-breaker-1774861966944.py",
@@ -435,7 +513,11 @@
       "comparison": "tie",
       "local_numeric": "28",
       "public_numeric": "28",
-      "difference": "0"
+      "difference": "0",
+      "equalities": 0,
+      "inequalities": 0,
+      "encoding": "779 integer-rounded orbit counts (0–5) and 3,895 continuous orbital phases.",
+      "objective_description": "Spacecraft count once reconstruction error meets the threshold; otherwise a penalty depending on reconstruction error."
     },
     {
       "label": "Luna Tomato Logistics — Matching I",
@@ -448,8 +530,8 @@
       "folder": "12 Luna Tomato Logistics",
       "year": 2026,
       "type": "Binary weighted matching",
-      "description": "Choose compatible Earth–Moon–destination triplets with maximum total weight.",
-      "constraints": "Each Earth orbit, Moon orbit and destination may appear at most once. Invalid matchings receive a penalty.",
+      "description": "Matching I is a weighted three-partite hypergraph matching problem. Each candidate edge connects one Earth orbit, one lunar orbit and one delivery destination, with a precomputed weight representing the benefit of that transfer. The binary decision selects a subset of edges, subject to no vertex appearing in more than one selected triple. Maximizing total weight requires resolving conflicts across all three vertex classes simultaneously, and the advantage of selecting any individual edge depends on alternative edges it blocks. The evaluator returns zero for conflicting matchings and negative total weight for valid ones, so the matching constraints are enforced within the scalar objective.",
+      "constraints": "Each Earth orbit, Moon orbit and destination may appear at most once. Invalid matchings receive a penalty. Enforced through bounds, encoding, or fitness; no separately returned residual.",
       "objectives": 1,
       "dimensions": 25000,
       "source": "https://api.optimize.esa.int/media/problems/spoc-4-luna-tomato-logistics-matching-i-1774534213771.py",
@@ -458,7 +540,11 @@
       "comparison": "tie",
       "local_numeric": "-33567.564",
       "public_numeric": "-33567.564",
-      "difference": "0.000"
+      "difference": "0.000",
+      "equalities": 0,
+      "inequalities": 0,
+      "encoding": "25,000 binary edge-selection variables.",
+      "objective_description": "Negative total weight of selected compatible triples."
     },
     {
       "label": "Luna Tomato Logistics — Matching II",
@@ -471,8 +557,8 @@
       "folder": "12 Luna Tomato Logistics",
       "year": 2026,
       "type": "Binary weighted matching",
-      "description": "Same three-partite matching structure with a larger edge list.",
-      "constraints": "Each Earth orbit, Moon orbit and destination may appear at most once. Invalid matchings receive a penalty.",
+      "description": "Matching II uses the same weighted three-partite hypergraph model as Matching I, but with 92,103 candidate edges. Each edge corresponds to a compatible Earth-orbit, lunar-orbit and destination triple. The task is to choose a high-weight collection with every vertex used at most once in its class, which couples choices across the larger, sparse candidate hypergraph. The weight objective is linear in the chosen binary variables, but conflicts make the optimization combinatorial. The fitness interface embeds these exclusivity constraints in the score and returns zero for invalid matchings.",
+      "constraints": "Each Earth orbit, Moon orbit and destination may appear at most once. Invalid matchings receive a penalty. Enforced through bounds, encoding, or fitness; no separately returned residual.",
       "objectives": 1,
       "dimensions": 92103,
       "source": "https://api.optimize.esa.int/media/problems/spoc-4-luna-tomato-logistics-matching-ii-1774534892574.py",
@@ -481,7 +567,11 @@
       "comparison": "better",
       "local_numeric": "-73815.847",
       "public_numeric": "-73805.590",
-      "difference": "-10.257"
+      "difference": "-10.257",
+      "equalities": 0,
+      "inequalities": 0,
+      "encoding": "92,103 binary edge-selection variables.",
+      "objective_description": "Negative total weight of selected compatible triples."
     },
     {
       "label": "Luna Tomato Logistics — Trajectory Matching",
@@ -494,8 +584,8 @@
       "folder": "12 Luna Tomato Logistics",
       "year": 2026,
       "type": "Mixed discrete/continuous trajectory matching",
-      "description": "Optimize actual Earth-to-Moon transfers and select disjoint Earth–Moon–destination triples to maximize delivered mass. Each transfer record has 21 fields, with space for 400 records.",
-      "constraints": "Matching uniqueness, departure/arrival orbit checks, trajectory propagation with collision rejection and delivery-capacity effects.",
+      "description": "Trajectory Matching replaces the precomputed transfer weights with physical Earth-to-Moon trajectories. Each active record specifies the Earth orbit, lunar orbit, destination, initial time and state, three maneuver vectors and two coast durations. The evaluator integrates the spacecraft's motion, checks that the departure and arrival orbit match, rejects collisions, and verifies that the chosen orbit and destination identifiers form a disjoint matching. Delivered payload depends on propellant expenditure, flight duration and the destination's delivery rate and capacity. The objective maximizes the sum of delivered mass; invalid trajectories or matchings receive a zero score, so no separate residuals are returned.",
+      "constraints": "Matching uniqueness, departure/arrival orbit checks, trajectory propagation with collision rejection and delivery-capacity effects. Enforced through bounds, encoding, or fitness; no separately returned residual.",
       "objectives": 1,
       "dimensions": 8400,
       "source": "https://api.optimize.esa.int/media/problems/spoc-4-luna-tomato-logistics-trajectory-matching-1776442888561.py",
@@ -504,7 +594,11 @@
       "comparison": "better",
       "local_numeric": "-526064.320449",
       "public_numeric": "-522821.534733",
-      "difference": "-3242.785716"
+      "difference": "-3242.785716",
+      "equalities": 0,
+      "inequalities": 0,
+      "encoding": "8,400 entries in up to 400 records: three integer-coded identifiers and 18 continuous trajectory parameters per record.",
+      "objective_description": "Negative total delivered tomato mass (kg)."
     }
   ],
   "combined": [
