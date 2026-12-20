@@ -1,0 +1,78 @@
+{
+  "challenge": "08-interferometric-mission",
+  "problem_id": "halo",
+  "model": "chatgpt",
+  "official_fitness": -1.7209994051160025,
+  "derived_fitness": -1.7209994051160022,
+  "aggregation_matches": true,
+  "in_bounds": true,
+  "feasible": true,
+  "satellites": 40,
+  "decision_dimension": 240,
+  "grid_width": 21,
+  "epochs": [
+    {
+      "epoch": 0,
+      "visible_satellites": 40,
+      "distinct_nonzero_baselines_by_plane": [
+        526,
+        484,
+        465
+      ],
+      "distinct_nonzero_baselines": 1475,
+      "plane_fill_factors": [
+        0.6264128494943486,
+        0.5764425936942296,
+        0.553837001784652
+      ],
+      "sum_fill_factor": 1.7566924449732302
+    },
+    {
+      "epoch": 1,
+      "visible_satellites": 40,
+      "distinct_nonzero_baselines_by_plane": [
+        578,
+        329,
+        538
+      ],
+      "distinct_nonzero_baselines": 1445,
+      "plane_fill_factors": [
+        0.6882807852468769,
+        0.3920285544318858,
+        0.6406900654372397
+      ],
+      "sum_fill_factor": 1.7209994051160025
+    },
+    {
+      "epoch": 2,
+      "visible_satellites": 37,
+      "distinct_nonzero_baselines_by_plane": [
+        523,
+        467,
+        455
+      ],
+      "distinct_nonzero_baselines": 1445,
+      "plane_fill_factors": [
+        0.6228435455086258,
+        0.5562165377751338,
+        0.5419393218322427
+      ],
+      "sum_fill_factor": 1.7209994051160022
+    }
+  ],
+  "bottleneck_epochs": [
+    1,
+    2
+  ],
+  "grid": "QNULJUVVVIBAQQAVVVLOUAPUVVVATGSDSBAFCLMGUJAENNTBUUSIBEPQDRKPPJEDMDQUOUMJTUEUAPURBUULOMMASFCUNFBJDCKTSBUJQULCQFGUQOIUGPBUADBAUOTAPABAUUMTTKSEOBUDNBHTLNOUHAUKDBILALAENAHDMGQNUIRBQEIDADJAUERBRAAMASCSLSCKPAFFFFOBUMJAMBDJUOCTNPSGDQAJHAGUHKBAODTEDNRCCKFUHJGPUSHTASAABAQFOSPEBJAFSBGECQQEAQAOBMSRMCJNDJTTJFMLEUGKQOUNBUIROACOUBMUNTAGDAUCADBSPUGQKAIATHFANBTCPURUDMMEJHQH",
+  "theoretical_pair_bound": null,
+  "pair_bound_attained": null,
+  "archived_official_fitness": -1.7209994051160025,
+  "same_official_fitness": true,
+  "official_fitness_difference": 0.0,
+  "same_grid": true,
+  "same_decision_vector": true,
+  "public_best": -1.5960737656157051,
+  "better_than_public_best": true,
+  "matched_public_best": false
+}

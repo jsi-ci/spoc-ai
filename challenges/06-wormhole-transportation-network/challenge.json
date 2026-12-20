@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "challenge_id": "06-wormhole-transportation-network",
+  "title": "Wormhole Transportation Network",
+  "official_url": "https://optimize.esa.int/challenge/spoc-2-wormhole-transportation-network/About",
+  "prompt": null,
+  "problems": [
+    {
+      "problem_id": "main",
+      "title": "Wormhole Transportation Network",
+      "objective_type": "single_objective",
+      "fitness_direction": "minimize",
+      "status": "partial",
+      "adapter": "wormhole",
+      "models_available": [
+        "chatgpt"
+      ]
+    }
+  ]
+}

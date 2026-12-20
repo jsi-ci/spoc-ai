@@ -1,0 +1,232 @@
+{
+  "id": "spoc-3-programmable-cubes",
+  "name": "SpOC 3: Programmable Cubes",
+  "problems": [
+    {
+      "id": "jwst",
+      "name": "JWST",
+      "difficulty": "A_2",
+      "baseline": null,
+      "solutions": [
+        {
+          "score": -0.9815530444444445,
+          "submittedAt": "2026-10-23T19:03:50.246156+00:00",
+          "participant": 1,
+          "rank": 1
+        },
+        {
+          "score": -0.981476837037037,
+          "submittedAt": "2025-01-20T16:00:52.322846+00:00",
+          "participant": 2,
+          "rank": 2
+        },
+        {
+          "score": -0.9785523777777778,
+          "submittedAt": "2024-06-17T12:40:18.643072+00:00",
+          "participant": 3,
+          "rank": 3
+        },
+        {
+          "score": -0.9536396666666666,
+          "submittedAt": "2024-09-22T11:54:25.817458+00:00",
+          "participant": 4,
+          "rank": 4
+        },
+        {
+          "score": -0.8752056074074075,
+          "submittedAt": "2024-04-23T07:25:53.427032+00:00",
+          "participant": 5,
+          "rank": 5
+        },
+        {
+          "score": -0.8642956222222222,
+          "submittedAt": "2025-02-27T12:10:12.175337+00:00",
+          "participant": 6,
+          "rank": 6
+        },
+        {
+          "score": -0.042584955555555484,
+          "submittedAt": "2025-08-27T17:16:05.510691+00:00",
+          "participant": 7,
+          "rank": 7
+        },
+        {
+          "score": 0.1848888888888889,
+          "submittedAt": "2024-12-17T10:56:04.609832+00:00",
+          "participant": 8,
+          "rank": 8
+        }
+      ],
+      "url": "https://optimize.esa.int/challenge/spoc-3-programmable-cubes/p/jwst",
+      "weight": 1.3333333333333333
+    },
+    {
+      "id": "iss",
+      "name": "ISS",
+      "difficulty": "A_1",
+      "baseline": null,
+      "solutions": [
+        {
+          "score": -0.9911904761904762,
+          "submittedAt": "2024-06-17T12:36:51.372700+00:00",
+          "participant": 3,
+          "rank": 1
+        },
+        {
+          "score": -0.9902986478542035,
+          "submittedAt": "2024-09-25T05:28:15.589134+00:00",
+          "participant": 4,
+          "rank": 2
+        },
+        {
+          "score": -0.9864268077601411,
+          "submittedAt": "2025-01-20T16:00:04.503454+00:00",
+          "participant": 2,
+          "rank": 3
+        },
+        {
+          "score": -0.9808800705467373,
+          "submittedAt": "2025-01-23T11:11:13.090782+00:00",
+          "participant": 6,
+          "rank": 4
+        },
+        {
+          "score": -0.9753985890652557,
+          "submittedAt": "2024-04-09T15:04:07.374801+00:00",
+          "participant": 5,
+          "rank": 5
+        },
+        {
+          "score": -0.8300340975896532,
+          "submittedAt": "2024-06-30T21:19:13.655337+00:00",
+          "participant": 9,
+          "rank": 6
+        },
+        {
+          "score": -0.17932039976484426,
+          "submittedAt": "2025-08-17T18:44:24.324346+00:00",
+          "participant": 7,
+          "rank": 7
+        },
+        {
+          "score": 0.18606701940035278,
+          "submittedAt": "2024-12-17T10:55:54.892961+00:00",
+          "participant": 8,
+          "rank": 8
+        }
+      ],
+      "url": "https://optimize.esa.int/challenge/spoc-3-programmable-cubes/p/iss",
+      "weight": 1
+    },
+    {
+      "id": "enterprise",
+      "name": "Enterprise",
+      "difficulty": "A_3",
+      "baseline": null,
+      "solutions": [
+        {
+          "score": -0.986096338028169,
+          "submittedAt": "2026-10-26T20:26:20.261547+00:00",
+          "participant": 1,
+          "rank": 1
+        },
+        {
+          "score": -0.9848336776212834,
+          "submittedAt": "2025-01-20T16:00:57.276696+00:00",
+          "participant": 2,
+          "rank": 2
+        },
+        {
+          "score": -0.9791808763693272,
+          "submittedAt": "2024-06-17T12:41:12.170968+00:00",
+          "participant": 3,
+          "rank": 3
+        },
+        {
+          "score": -0.9783104851330203,
+          "submittedAt": "2024-09-22T11:55:31.653988+00:00",
+          "participant": 4,
+          "rank": 4
+        },
+        {
+          "score": -0.9023344600938965,
+          "submittedAt": "2024-04-23T07:44:45.478359+00:00",
+          "participant": 5,
+          "rank": 5
+        },
+        {
+          "score": -0.5464500782472614,
+          "submittedAt": "2025-02-28T17:44:06.451826+00:00",
+          "participant": 6,
+          "rank": 6
+        },
+        {
+          "score": -0.009225007824726262,
+          "submittedAt": "2025-08-27T18:19:23.147957+00:00",
+          "participant": 7,
+          "rank": 7
+        },
+        {
+          "score": 0.1994327073552425,
+          "submittedAt": "2024-12-17T10:58:45.105616+00:00",
+          "participant": 8,
+          "rank": 8
+        }
+      ],
+      "url": "https://optimize.esa.int/challenge/spoc-3-programmable-cubes/p/enterprise",
+      "weight": 1.7777777777777777
+    }
+  ],
+  "retrieved_utc": "2026-12-18T19:29:10.760469+00:00",
+  "api": "https://api.optimize.esa.int/graphql/",
+  "url": "https://optimize.esa.int/challenge/spoc-3-programmable-cubes/About",
+  "combined": [
+    {
+      "rank": 1,
+      "participant": 2,
+      "points": 36.0
+    },
+    {
+      "rank": 2,
+      "participant": 3,
+      "points": 34.888888888888886
+    },
+    {
+      "rank": 3,
+      "participant": 1,
+      "points": 31.11111111111111
+    },
+    {
+      "rank": 4,
+      "participant": 4,
+      "points": 30.777777777777775
+    },
+    {
+      "rank": 5,
+      "participant": 5,
+      "points": 24.666666666666664
+    },
+    {
+      "rank": 6,
+      "participant": 6,
+      "points": 22.555555555555557
+    },
+    {
+      "rank": 7,
+      "participant": 7,
+      "points": 16.444444444444443
+    },
+    {
+      "rank": 8,
+      "participant": 8,
+      "points": 12.333333333333332
+    },
+    {
+      "rank": 9,
+      "participant": 9,
+      "points": 5
+    }
+  ],
+  "weight_source": "https://optimize.esa.int/static/js/6.66e39f93.chunk.js",
+  "method": "ESA public score_ASC, firstByUser=true. Participant numbers replace IDs consistently across problems. Combined = sum over top-10 placements of weight \u00d7 (11 \u2212 rank)."
+}

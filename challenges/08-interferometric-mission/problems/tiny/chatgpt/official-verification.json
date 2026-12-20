@@ -1,0 +1,79 @@
+{
+  "challenge": "08-interferometric-mission",
+  "problem_id": "tiny",
+  "model": "chatgpt",
+  "official_fitness": -0.14285714285714285,
+  "derived_fitness": -0.14285714285714285,
+  "aggregation_matches": true,
+  "in_bounds": true,
+  "feasible": true,
+  "satellites": 5,
+  "decision_dimension": 30,
+  "grid_width": 11,
+  "epochs": [
+    {
+      "epoch": 0,
+      "visible_satellites": 5,
+      "distinct_nonzero_baselines_by_plane": [
+        10,
+        10,
+        10
+      ],
+      "distinct_nonzero_baselines": 30,
+      "plane_fill_factors": [
+        0.047619047619047616,
+        0.047619047619047616,
+        0.047619047619047616
+      ],
+      "sum_fill_factor": 0.14285714285714285
+    },
+    {
+      "epoch": 1,
+      "visible_satellites": 5,
+      "distinct_nonzero_baselines_by_plane": [
+        10,
+        10,
+        10
+      ],
+      "distinct_nonzero_baselines": 30,
+      "plane_fill_factors": [
+        0.047619047619047616,
+        0.047619047619047616,
+        0.047619047619047616
+      ],
+      "sum_fill_factor": 0.14285714285714285
+    },
+    {
+      "epoch": 2,
+      "visible_satellites": 5,
+      "distinct_nonzero_baselines_by_plane": [
+        10,
+        10,
+        10
+      ],
+      "distinct_nonzero_baselines": 30,
+      "plane_fill_factors": [
+        0.047619047619047616,
+        0.047619047619047616,
+        0.047619047619047616
+      ],
+      "sum_fill_factor": 0.14285714285714285
+    }
+  ],
+  "bottleneck_epochs": [
+    0,
+    1,
+    2
+  ],
+  "grid": "AECJABBDKCAAHDJDCDBGGIDABCJGBIDGAGHHIGFBDGHFD",
+  "theoretical_pair_bound": -0.14285714285714285,
+  "pair_bound_attained": true,
+  "archived_official_fitness": -0.14285714285714285,
+  "same_official_fitness": true,
+  "official_fitness_difference": 0.0,
+  "same_grid": true,
+  "same_decision_vector": true,
+  "public_best": -0.14285714285714285,
+  "better_than_public_best": false,
+  "matched_public_best": true
+}

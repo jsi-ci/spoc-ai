@@ -1,0 +1,324 @@
+{
+  "schema_version": 1,
+  "challenge_id": "07-programmable-cubes",
+  "problem_id": "enterprise",
+  "model": "chatgpt",
+  "files": [
+    {
+      "repository_path": "chatgpt/algorithm/optimize.py",
+      "source_archive_member": "07 Programmable Cubes/optimize.py",
+      "sha256": "be0a76363def1b6773d9875c9fdc12fe5b5416572eff77514d597323126080ef",
+      "bytes": 6679,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/gather.py",
+      "source_archive_member": "07 Programmable Cubes/gather.py",
+      "sha256": "2507831938f7653b1835a6a146c2967cce657c948a3e389650adf0f3803a4f36",
+      "bytes": 3316,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/consolidate.py",
+      "source_archive_member": "07 Programmable Cubes/consolidate.py",
+      "sha256": "03301a4ccd1f823af563ddc7923604c9e08b7b53b041b8431e1b2370b87fd69b",
+      "bytes": 4238,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/fetchboards.py",
+      "source_archive_member": "07 Programmable Cubes/fetchboards.py",
+      "sha256": "d2495b22beb160fa0afd1c4efcab891812ed3e2135fe1011dff3bd00ed9ffb25",
+      "bytes": 2409,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/check_moves.py",
+      "source_archive_member": "07 Programmable Cubes/check_moves.py",
+      "sha256": "dd10699cb87804c56740881cf60d2dfe889879609d77f29c450076318f7dda5e",
+      "bytes": 863,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/requirements.txt",
+      "source_archive_member": "07 Programmable Cubes/requirements.txt",
+      "sha256": "18c889ae4db2c496aa88b3a77d14860e8b491f6e91c37a1a3ea2a8a4904e865f",
+      "bytes": 77,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/replay.py",
+      "source_archive_member": "07 Programmable Cubes/replay.py",
+      "sha256": "d3ce05760750cb50dd6cf9f668c089466bfa1feabf101d39a056a052a919bcec",
+      "bytes": 2031,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/verify.py",
+      "source_archive_member": "07 Programmable Cubes/verify.py",
+      "sha256": "1077c593029ef30aa73742c2773db41f83f1a92af92fc6bfcce6faa31476959a",
+      "bytes": 1658,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/native/timeline.cpp",
+      "source_archive_member": "07 Programmable Cubes/native/timeline.cpp",
+      "sha256": "9299054b82e6c8fabd8459be7d30fda1e3d8df0f2270a96732565fb73419ef4f",
+      "bytes": 6260,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/native/grid.h",
+      "source_archive_member": "07 Programmable Cubes/native/grid.h",
+      "sha256": "e20611705e881a82cde3b489df9b9848674d8a461fb2c87672e9a799e3f7b186",
+      "bytes": 2773,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/native/construct.cpp",
+      "source_archive_member": "07 Programmable Cubes/native/construct.cpp",
+      "sha256": "6033914671341280dd0a5c8eb5a460e88eb5d629427afcbc8f175a86ffcdc01e",
+      "bytes": 17239,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/native/beam.cpp",
+      "source_archive_member": "07 Programmable Cubes/native/beam.cpp",
+      "sha256": "48ae5b5d0f177047696abd424b81568855faf27c9338952284fe68720fdb5ea1",
+      "bytes": 8686,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/meet/run.py",
+      "source_archive_member": "07 Programmable Cubes/meet/run.py",
+      "sha256": "7f7375c9e93232d5016705d64cee08bace2533fb20accc0e0faffd683e519872",
+      "bytes": 2595,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/meet/core.cpp",
+      "source_archive_member": "07 Programmable Cubes/meet/core.cpp",
+      "sha256": "dd5062f7052428b9e2d1c562e62356f54775935b1c3ab50ac5628c3e3069b0c6",
+      "bytes": 8138,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/meet/dual.cpp",
+      "source_archive_member": "07 Programmable Cubes/meet/dual.cpp",
+      "sha256": "ca1cf20364b4e1ea9173536528014390d1d09807d7da256c5fc08f15f7eb1c3f",
+      "bytes": 6961,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/meet/build.sh",
+      "source_archive_member": "07 Programmable Cubes/meet/build.sh",
+      "sha256": "37c296619bb6e8ea5903d68de815c6717b0094a8a120de0e08f7abb7396ab8cd",
+      "bytes": 130,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/meet/dual.sh",
+      "source_archive_member": "07 Programmable Cubes/meet/dual.sh",
+      "sha256": "a2fc6740b39e112bc4eb36d89cad2ac670f5b0e6c76d3b0f0ab0434fde3da8f8",
+      "bytes": 124,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/reverse/v1.cpp",
+      "source_archive_member": "07 Programmable Cubes/reverse/v1.cpp",
+      "sha256": "e395f2c638436cb3d435f7127cdb090144c037ba81e55dcceb91574b33451c36",
+      "bytes": 19290,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/reverse/base.cpp",
+      "source_archive_member": "07 Programmable Cubes/reverse/base.cpp",
+      "sha256": "7e12ffc0c807de43e2c575841e634231e795b57830169b1bbd774c6fbf12ef02",
+      "bytes": 14080,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/reverse/route.cpp",
+      "source_archive_member": "07 Programmable Cubes/reverse/route.cpp",
+      "sha256": "4edac88f5558ffc4a46d6eb4ff825353f40f56b4b6bdf1a40af0649bc4f0fbb7",
+      "bytes": 25552,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/reverse/solve.py",
+      "source_archive_member": "07 Programmable Cubes/reverse/solve.py",
+      "sha256": "b9851e6faf02da1d0d40cf5c8101197c8b1d8e2b4116d08374b12562126c7c73",
+      "bytes": 5574,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/iss_search/optimize_iss.py",
+      "source_archive_member": "07 Programmable Cubes/iss_search/optimize_iss.py",
+      "sha256": "1d04a105889d01aacd8c2a78254202e19ed1978585446c810cf47111c07fb323",
+      "bytes": 5089,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/iss_search/iss.cpp",
+      "source_archive_member": "07 Programmable Cubes/iss_search/iss.cpp",
+      "sha256": "a5f98ba68fd03a01abe0c3a5139934b3ddb1701432f31ed7e996e9039fc12aba",
+      "bytes": 20671,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/polish/run.py",
+      "source_archive_member": "07 Programmable Cubes/polish/run.py",
+      "sha256": "948fc7d4ae71429667660adb68d5bbe61777d57cf22669f949f4e08db7f32a33",
+      "bytes": 2360,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/polish/polish.cpp",
+      "source_archive_member": "07 Programmable Cubes/polish/polish.cpp",
+      "sha256": "ab7f19fb7ac35252a1e9e4bd3eb24013760932473d9b100e9cdd4d0a1ea17ee0",
+      "bytes": 6451,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/polish/original.cpp",
+      "source_archive_member": "07 Programmable Cubes/polish/original.cpp",
+      "sha256": "ecaaf21a81070a042e627a615c29d2e7a2c220e4397b01bc6e520ea84ab79565",
+      "bytes": 5870,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/polish/build.sh",
+      "source_archive_member": "07 Programmable Cubes/polish/build.sh",
+      "sha256": "145dcd4406482f902421bb72f6eadbdceba15ab275be41118abaed347b986947",
+      "bytes": 132,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/polish/board.h",
+      "source_archive_member": "07 Programmable Cubes/polish/board.h",
+      "sha256": "e20611705e881a82cde3b489df9b9848674d8a461fb2c87672e9a799e3f7b186",
+      "bytes": 2773,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "official/LICENSE",
+      "source_archive_member": "07 Programmable Cubes/official/LICENSE",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "bytes": 35149,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "official/SOURCES.md",
+      "source_archive_member": "07 Programmable Cubes/official/SOURCES.md",
+      "sha256": "d0f5ea080ddbfad09577ddf1f713f322dacaa5571a11c9cf7ce6112e23f7dde5",
+      "bytes": 4364,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "official/enterprise.py",
+      "source_archive_member": "07 Programmable Cubes/official/enterprise.py",
+      "sha256": "60c23a561542704566611eedb575556d018f567eac1ae445ad34ce257ffee07e",
+      "bytes": 26153,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "official/CubeMoveset.py",
+      "source_archive_member": "07 Programmable Cubes/official/CubeMoveset.py",
+      "sha256": "05779da9789dec9ee480976a1ab16024f227d9a01916c85b2376ea874db06e3e",
+      "bytes": 4414,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "official/data/spoc3/cubes/problems/Enterprise.json",
+      "source_archive_member": "07 Programmable Cubes/official/data/spoc3/cubes/problems/Enterprise.json",
+      "sha256": "be4e3127d0c6cfea0a37c43a321c05cabda3abf2c67c3bf2c8e65fddda5e9e5f",
+      "bytes": 394,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "official/data/spoc3/cubes/data/Enterprise/Target_Cube_Types.npy",
+      "source_archive_member": "07 Programmable Cubes/official/data/spoc3/cubes/data/Enterprise/Target_Cube_Types.npy",
+      "sha256": "7689c24b968d863e70456ae52f633cc7b42c5edcd0b32d79613cde58d2060bd9",
+      "bytes": 11904,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "official/data/spoc3/cubes/data/Enterprise/Target_Config.npy",
+      "source_archive_member": "07 Programmable Cubes/official/data/spoc3/cubes/data/Enterprise/Target_Config.npy",
+      "sha256": "81df6c336d8bafe7232a897dd87d9e0ee94fd25b39281cea7852f2729a2c2fec",
+      "bytes": 35456,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "official/data/spoc3/cubes/data/Enterprise/Initial_Config.npy",
+      "source_archive_member": "07 Programmable Cubes/official/data/spoc3/cubes/data/Enterprise/Initial_Config.npy",
+      "sha256": "d5a675e05d5419a2e4874c9a5d13de8943842229c007a7b1b29e7066aff638bf",
+      "bytes": 35456,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "official/data/spoc3/cubes/data/Enterprise/Initial_Cube_Types.npy",
+      "source_archive_member": "07 Programmable Cubes/official/data/spoc3/cubes/data/Enterprise/Initial_Cube_Types.npy",
+      "sha256": "b2410a9c54fabca799549a2658ecc5922fd6db45c01f74958d0a1b1b7cf388b9",
+      "bytes": 11904,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/solution.json",
+      "source_archive_member": "07 Programmable Cubes/results/Enterprise.json",
+      "sha256": "c04de5c6a893bfcb8fc44513db0ba3dc832897a71b48b144a1fb8162e81cc066",
+      "bytes": 504924,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/original-compact.json",
+      "source_archive_member": "07 Programmable Cubes/results/Enterprise_compact.json",
+      "sha256": "c08e2f17e00ecd29fe6664c8abe970352309d81cb495c449acaa3eba41783a70",
+      "bytes": 24454,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/evidence/final-stage-seed.json",
+      "source_archive_member": "07 Programmable Cubes/seeds/Enterprise.json",
+      "sha256": "7b18b352c71059eea64d5f1eb68bc3f1e1c6d48c9e1ec07cd5fa9fe3e874a6ce",
+      "bytes": 32958,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/original-approach.md",
+      "source_archive_member": "07 Programmable Cubes/Approach.md",
+      "sha256": "149984d9d831a1dcdae803b26e776247cbe8309d45f61712304b25c43e4327c8",
+      "bytes": 3554,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/evidence/boards.json",
+      "source_archive_member": "07 Programmable Cubes/boards.json",
+      "sha256": "92c4a0c17a7efa45bd4d2f7c117b4f49817eb7d87b61e0be6e92b4ef5df058ae",
+      "bytes": 6180,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/evidence/scores.json",
+      "source_archive_member": "07 Programmable Cubes/results/scores.json",
+      "sha256": "b1181a4747172786d7a35ed6ebd7e694ec16db0a8ce10611b70d351ff8656c8e",
+      "bytes": 2190,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/original-readme.md",
+      "source_archive_member": "07 Programmable Cubes/README.md",
+      "sha256": "58bca5f137b6a707eafeb75e65bf83f59159d9d475c285d143035f67ff866c8e",
+      "bytes": 6056,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/explanations.md",
+      "source_archive_member": "07 Programmable Cubes/explanations.md",
+      "sha256": "69daa63c3792625e92b20dbeddd4eedd998b260b0502f4f13f8c597606ddbd58",
+      "bytes": 17872,
+      "origin": "original_archive"
+    }
+  ],
+  "external_official_inputs": []
+}

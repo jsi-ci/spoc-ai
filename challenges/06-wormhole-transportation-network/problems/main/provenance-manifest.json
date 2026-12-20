@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "challenge_id": "06-wormhole-transportation-network",
+  "problem_id": "main",
+  "model": "chatgpt",
+  "files": [
+    {
+      "repository_path": "chatgpt/algorithm/optimize.py",
+      "source_archive_member": "06 Wormhole Transportation Network/optimize.py",
+      "sha256": "e93dac6b79a6079ba3a5351502613f0b924ca9fce3eebb87504165f0a9de057d",
+      "bytes": 4797,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/requirements.txt",
+      "source_archive_member": "06 Wormhole Transportation Network/requirements.txt",
+      "sha256": "6c7cb6974f725612d924ff238ceb745078959775a20b70455329adf8fa1d0db8",
+      "bytes": 121,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/fill.py",
+      "source_archive_member": "06 Wormhole Transportation Network/fill.py",
+      "sha256": "83a50a9c522bca43b81a426a8e40e6f3a8fc82ee3f9bead013dd189425d6142f",
+      "bytes": 3739,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/reduce.py",
+      "source_archive_member": "06 Wormhole Transportation Network/reduce.py",
+      "sha256": "9d7360bd9ab16af75cc2ebdd66f96efe748070a8eb928ee6e7b9bca2cda20f38",
+      "bytes": 13435,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/pathlp.py",
+      "source_archive_member": "06 Wormhole Transportation Network/pathlp.py",
+      "sha256": "ce3b0cfbd8ace8da62101ea614f154ca54d9972e08d0863074e1fe44c25f92c9",
+      "bytes": 7590,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/network.py",
+      "source_archive_member": "06 Wormhole Transportation Network/network.py",
+      "sha256": "3355db1d529f1103f336d9e818c8e0911385b61853605335d53251afda01875a",
+      "bytes": 515,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/search.py",
+      "source_archive_member": "06 Wormhole Transportation Network/search.py",
+      "sha256": "df6d8ff01f57f2a5079a1a1b4b8a6857ae230bc1a27e867b256731b925585395",
+      "bytes": 3950,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/evaluate.py",
+      "source_archive_member": "06 Wormhole Transportation Network/evaluate.py",
+      "sha256": "02dd3313c70e860b95d2c1271f166ed9f6e746ce88848c14b908c16c69f2a1d9",
+      "bytes": 2370,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/prepare.py",
+      "source_archive_member": "06 Wormhole Transportation Network/prepare.py",
+      "sha256": "73b334d43c58c111153b431b85c8b72107759b06a9feec5f109c42ab144e8cc4",
+      "bytes": 2182,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "official/official.py",
+      "source_archive_member": null,
+      "sha256": "2fbe1dd506a3d5989c97c05bc8533f5390b356820d158ce69927412d94ead098",
+      "bytes": 28300,
+      "origin": "official_resource_download"
+    },
+    {
+      "repository_path": "chatgpt/original-best.json",
+      "source_archive_member": "06 Wormhole Transportation Network/best.json",
+      "sha256": "836f8b8bc0a985e60126bee0de3f72d8e6f0a1a6ff8e593b5556d116c628fc70",
+      "bytes": 15965,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/original-approach.md",
+      "source_archive_member": "06 Wormhole Transportation Network/approach.md",
+      "sha256": "d12732438f1fba71b66355ce1656e4b6d3b020021bb7963539d343e1ce0d78a2",
+      "bytes": 3141,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/original-readme.md",
+      "source_archive_member": "06 Wormhole Transportation Network/README.md",
+      "sha256": "1ad9add3afe37f41fea939a46a5a0840372966d790a2be8372d8111e4aa41cab",
+      "bytes": 4756,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/explanations.md",
+      "source_archive_member": "06 Wormhole Transportation Network/explanations.md",
+      "sha256": "f2a6cdf1b55ff111c6bbb2bdab23860aea728d12a41ffc07c2683f21a23669fc",
+      "bytes": 17496,
+      "origin": "original_archive"
+    }
+  ],
+  "external_official_inputs": [
+    {
+      "repository_path": "data/06-wormhole-transportation-network/main/official/data/spoc2/wormholes/database.npz",
+      "sha256": "e256666a761b0f76234d43170196ab32901083382dbacdb4f8ea82b8e875f900",
+      "bytes": 34250775,
+      "url": "https://api.optimize.esa.int/data/spoc2/wormholes/database.npz"
+    }
+  ]
+}

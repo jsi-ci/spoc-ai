@@ -1,0 +1,95 @@
+{
+  "challenge": "06-wormhole-transportation-network",
+  "problem_id": "main",
+  "model": "chatgpt",
+  "official_fitness": 273.2498964815022,
+  "constraint_residuals": [
+    0.0,
+    0.0,
+    -1.9073486328125e-05
+  ],
+  "in_bounds": true,
+  "zero_padding_valid": true,
+  "feasible": true,
+  "arrival_spread": 0.9999809265136719,
+  "total_jumps": 1286,
+  "distinct_departure_nodes": 1286,
+  "bottleneck_ship": 0,
+  "ships": [
+    {
+      "ship": 0,
+      "jumps": 346,
+      "arrival": -0.5038655996322632,
+      "scaled_variance": 273.2498964815022
+    },
+    {
+      "ship": 1,
+      "jumps": 202,
+      "arrival": -0.49779385328292847,
+      "scaled_variance": 192.9769418802607
+    },
+    {
+      "ship": 2,
+      "jumps": 78,
+      "arrival": -0.4996614456176758,
+      "scaled_variance": 86.98890649611712
+    },
+    {
+      "ship": 3,
+      "jumps": 2,
+      "arrival": -0.4144352972507477,
+      "scaled_variance": 17.13154138997197
+    },
+    {
+      "ship": 4,
+      "jumps": 2,
+      "arrival": -0.2864345908164978,
+      "scaled_variance": 17.862634849734604
+    },
+    {
+      "ship": 5,
+      "jumps": 2,
+      "arrival": -0.09844224154949188,
+      "scaled_variance": 17.699423478916287
+    },
+    {
+      "ship": 6,
+      "jumps": 1,
+      "arrival": 0.11047472804784775,
+      "scaled_variance": 16.518788179382682
+    },
+    {
+      "ship": 7,
+      "jumps": 1,
+      "arrival": 0.22905279695987701,
+      "scaled_variance": 17.89613626897335
+    },
+    {
+      "ship": 8,
+      "jumps": 2,
+      "arrival": 0.48115408420562744,
+      "scaled_variance": 17.90544716641307
+    },
+    {
+      "ship": 9,
+      "jumps": 98,
+      "arrival": 0.4907008111476898,
+      "scaled_variance": 106.40794049777469
+    },
+    {
+      "ship": 10,
+      "jumps": 226,
+      "arrival": 0.48889145255088806,
+      "scaled_variance": 213.93157637703553
+    },
+    {
+      "ship": 11,
+      "jumps": 326,
+      "arrival": 0.4961153268814087,
+      "scaled_variance": 273.0870594132284
+    }
+  ],
+  "archived_official_fitness": 273.2498964815022,
+  "same_official_fitness": true,
+  "official_fitness_difference": 0.0
+}

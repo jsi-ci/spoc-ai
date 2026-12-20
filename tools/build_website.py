@@ -32,7 +32,7 @@ def catalog(manifests,root):
     for c in manifests:
         cid=c['challenge_id'];n=len(c['problems']);audited=sum(p['status']=='audited' for p in c['problems'])
         desc= '1 optimization problem' if n==1 else f'{n} optimization problems'
-        status='Report available' if audited==n else f'{audited} of {n} audited'
+        status='Report available' if audited==n else ('ChatGPT report available · Claude pending' if all(p['status']=='partial' for p in c['problems']) else f'{audited} of {n} audited')
         cards.append(f'<article class="card catalog-card"><div class="muted">{desc} · {status}</div><h3>{esc(c["title"])}</h3><a class="button" href="{root}challenges/{esc(cid)}/index.html">Read challenge report →</a></article>')
     return '<div class="grid">'+''.join(cards)+'</div>'
 
@@ -333,20 +333,27 @@ def morphing_problem(c,p,root):
     nav='<nav class="section-nav" aria-label="Page contents">'+''.join(f'<a href="#{i}">{t}</a>' for i,t in [('problem','Problem'),('results','Results'),('methods','Methods'),('convergence','Convergence'),('execution','Execution'),('reproduced-results','Reproducibility'),('materials','Materials')])+'</nav>'
     return page(p['title'],root,hero(p['title'],'Design a shape-changing rover and a shared controller to retrieve samples across challenging terrain.',f'<a href="{root}challenges/index.html">Challenges</a> / Morphing Rovers'),body,nav,active='challenges')
 
-RENDERERS={'delivery_scheduling':delivery_problem,'trappist_tour':trappist_problem,'mine_the_belt':mining_problem,'quantum_constellations':quantum_problem,'morphing_rovers':morphing_problem}
+from wormhole_website import render as wormhole_problem
+from cubes_website import render as cubes_problem, hub as cubes_hub
+from interferometric_website import render as interferometric_problem, hub as interferometric_hub
+RENDERERS={'interferometric':interferometric_problem,'programmable_cubes':cubes_problem,'wormhole':wormhole_problem,'delivery_scheduling':delivery_problem,'trappist_tour':trappist_problem,'mine_the_belt':mining_problem,'quantum_constellations':quantum_problem,'morphing_rovers':morphing_problem}
 def build_challenge(c):
     cid=c['challenge_id'];target=DOCS/'challenges'/cid
     problems=c['problems']
-    if len(problems)==1 and problems[0]['adapter'] in RENDERERS and problems[0]['status']=='audited':
+    if len(problems)==1 and problems[0]['adapter'] in RENDERERS and problems[0]['status'] in ('audited','partial'):
         p=problems[0];write(target/'index.html',RENDERERS[p['adapter']](c,p,'../../'));return
     tiles=[]
     for p in problems:
         pid=p['problem_id']
-        if p['adapter'] in RENDERERS and p['status']=='audited':
+        if p['adapter'] in RENDERERS and p['status'] in ('audited','partial'):
             write(target/'problems'/pid/'index.html',RENDERERS[p['adapter']](c,p,'../../../../'))
             link=f'<a class="button" href="problems/{esc(pid)}/index.html">Read problem report →</a>'
         else:link='<p class="muted">Report in preparation.</p>'
         tiles.append(f'<article class="card"><h3>{esc(p["title"])}</h3>{link}</article>')
+    if cid=='08-interferometric-mission':
+        write(target/'index.html',interferometric_hub(c,'../../'));return
+    if cid=='07-programmable-cubes':
+        write(target/'index.html',cubes_hub(c,'../../'));return
     intro=f'{len(problems)} individual optimization problems. Choose a problem to explore its formulation, algorithms, results and execution instructions.'
     write(target/'index.html',page(c['title'],'../../',hero(c['title'],intro),sect('Problems','<div class="grid">'+''.join(tiles)+'</div>','problems'),active='challenges'))
 def main():

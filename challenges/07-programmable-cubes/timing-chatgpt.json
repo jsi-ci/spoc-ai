@@ -1,0 +1,11 @@
+{
+  "model": "chatgpt",
+  "challenge_id": "07-programmable-cubes",
+  "timing_scope": "challenge session, shared across ISS, JWST and Enterprise",
+  "total_elapsed_seconds": 824.602,
+  "research_seconds": 164.928,
+  "initial_implementation_seconds": 95.375,
+  "optimization_seconds": 439.776,
+  "verification_packaging_delivery_seconds": 124.523,
+  "source": "Original explanations.md, section 7; research and search boundaries in results/scores.json. Overlapping problem runs counted once."
+}

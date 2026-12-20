@@ -1,0 +1,47 @@
+[
+  {
+    "stage": "halo_7",
+    "search_records": 9576,
+    "original_search_content_sha256": "3ab5e66371d556e1f58cd436698f5b126a2a64750890bbfbc26969a98b793f04",
+    "original_model_repeat_content_sha256": "3ab5e66371d556e1f58cd436698f5b126a2a64750890bbfbc26969a98b793f04",
+    "new_search_content_sha256": "3ab5e66371d556e1f58cd436698f5b126a2a64750890bbfbc26969a98b793f04",
+    "original_search_records_match": true,
+    "original_model_repeat_records_match": true
+  },
+  {
+    "stage": "halo_20",
+    "search_records": 1458,
+    "original_search_content_sha256": "bcdcd44fda88f4baad37928fa83319cb30e61260abe324c7b1259854f927e779",
+    "original_model_repeat_content_sha256": "bcdcd44fda88f4baad37928fa83319cb30e61260abe324c7b1259854f927e779",
+    "new_search_content_sha256": "bcdcd44fda88f4baad37928fa83319cb30e61260abe324c7b1259854f927e779",
+    "original_search_records_match": true,
+    "original_model_repeat_records_match": true
+  },
+  {
+    "stage": "halo_29",
+    "search_records": 7966,
+    "original_search_content_sha256": "5ef163ed1f3b0bfb4a24fe589b13950e727773eabb2db0cdc22d209d78a9cca6",
+    "original_model_repeat_content_sha256": "5ef163ed1f3b0bfb4a24fe589b13950e727773eabb2db0cdc22d209d78a9cca6",
+    "new_search_content_sha256": "5ef163ed1f3b0bfb4a24fe589b13950e727773eabb2db0cdc22d209d78a9cca6",
+    "original_search_records_match": true,
+    "original_model_repeat_records_match": true
+  },
+  {
+    "stage": "halo_34",
+    "search_records": 9951,
+    "original_search_content_sha256": "59ebc697bfea6cf3058431aba0d4de852653aa58630feeb87ece39e49d96a498",
+    "original_model_repeat_content_sha256": "59ebc697bfea6cf3058431aba0d4de852653aa58630feeb87ece39e49d96a498",
+    "new_search_content_sha256": "59ebc697bfea6cf3058431aba0d4de852653aa58630feeb87ece39e49d96a498",
+    "original_search_records_match": true,
+    "original_model_repeat_records_match": true
+  },
+  {
+    "stage": "halo_37",
+    "search_records": 8682,
+    "original_search_content_sha256": "1af089de537c1509ed8bfe4399d7caec57ea3587c3732b79fada20363122e5ea",
+    "original_model_repeat_content_sha256": "1af089de537c1509ed8bfe4399d7caec57ea3587c3732b79fada20363122e5ea",
+    "new_search_content_sha256": "1af089de537c1509ed8bfe4399d7caec57ea3587c3732b79fada20363122e5ea",
+    "original_search_records_match": true,
+    "original_model_repeat_records_match": true
+  }
+]

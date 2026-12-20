@@ -1,0 +1,109 @@
+{
+  "model": "chatgpt",
+  "challenge_id": "07-programmable-cubes",
+  "problem_id": "enterprise",
+  "objective_type": "single_objective",
+  "result": {
+    "official_fitness": -0.994376338028169,
+    "verification_status": "independently_verified_official_evaluator",
+    "derived_fitness": -0.994376338028169,
+    "aggregation_matches": true,
+    "in_bounds": true,
+    "valid_terminator": true,
+    "feasible": true,
+    "decision_dimension": 200001,
+    "cube_count": 1472,
+    "typed_matches": 1472,
+    "complete_typed_match": true,
+    "commands": 3906,
+    "command_limit": 100000,
+    "legal_commands": 3906,
+    "illegal_command_indices": []
+  },
+  "leaderboard": {
+    "best_official_fitness": -0.986096338028169,
+    "checked_on": "2026-12-18",
+    "estimated_rank": 1,
+    "submitted": false,
+    "entries": 8
+  },
+  "timing": {
+    "challenge_timing_path": "challenges/07-programmable-cubes/timing-chatgpt.json",
+    "timing_scope": "problem search timestamps; overall timing recorded at challenge level",
+    "best_logged_elapsed_seconds": 410.534553,
+    "best_timestamp_semantics": "Search completion time; ESA replay score paired to fast search timestamp when applicable.",
+    "first_search_below_public_best_seconds": 81.990898
+  },
+  "evaluation_log": {
+    "rows": 177,
+    "record_types": {
+      "search": 65,
+      "verification": 2,
+      "udp-replay": 65,
+      "official": 45
+    },
+    "official_best": -0.994376338028169,
+    "best_logged_elapsed_seconds": 410.534553,
+    "replay_disagreements": 0,
+    "source_log": "data/07-programmable-cubes/original-chatgpt/results/Enterprise_evaluations.csv",
+    "source_log_sha256": "3ea3808332b1e320de9c96717a9f46caedd5a61da54b14c14d912449b126bba2",
+    "search_evaluations": 110,
+    "official_calls": 112,
+    "distinct_command_sequences": 102,
+    "fast_replay_pairs": 65,
+    "maximum_replay_fitness_difference": 0.0,
+    "best_search_row": 176,
+    "archived_sequence_first_best_row": 176,
+    "first_search_below_public_best_seconds": 81.990898,
+    "timestamp_semantics": "Search completion time; fast search candidates use their stored matching official replay fitness. Milestone checks and replay events are not counted as new search candidates."
+  },
+  "reproducibility": {
+    "delivered_program": "optimize.py Enterprise <new output stem> --seed 1 --rounds 20",
+    "fresh_data_entrypoint": true,
+    "historical_full_execution": "not_established",
+    "complete_delivered_execution": "completed_valid_different_sequence",
+    "website_status": "Fresh execution completed; archived winner not recovered",
+    "reason": "The winning final run started from an optimized intermediate sequence. The integrated fresh-data driver uses seed 1 and 20 refinement rounds. The historical development sequence, budgets and selection decisions were not assembled into a single fresh-data pipeline.",
+    "fresh_result": {
+      "official_fitness": -0.9940336776212834,
+      "commands": 4144,
+      "typed_matches": 1472,
+      "same_command_sequence": false,
+      "same_official_fitness": false,
+      "driver_wall_seconds": 102.95649814400167,
+      "logged_evaluations": 21,
+      "report": "results/reproductions/07-programmable-cubes/enterprise/chatgpt/full-run-report.zip",
+      "historical_search_inputs_used": false
+    },
+    "decisive_result": {
+      "official_fitness": -0.994376338028169,
+      "commands": 3906,
+      "typed_matches": 1472,
+      "same_command_sequence": true,
+      "same_official_fitness": true,
+      "driver_wall_seconds": 99.82791767199888,
+      "logged_evaluations": 29,
+      "report": "results/reproductions/07-programmable-cubes/enterprise/chatgpt/decisive-run-report.zip",
+      "historical_search_inputs_used": true
+    },
+    "local_validation": "The unchanged documented fresh program produced 4144 legal commands, score -0.9940336776212834, from official data only. It beat the public best but did not recover the archived winning sequence. The separate conditional final-stage run used an archived intermediate path and reproduced the original 3906 commands exactly."
+  },
+  "original_reported_search": {
+    "typed": 1472,
+    "commands": 3906,
+    "score": -0.994376338028169,
+    "leader": -0.986096338028169,
+    "rank": 1,
+    "leader_equivalent": 9657,
+    "events": 177,
+    "udp_calls": 112,
+    "first_start_utc": "2026-12-18T19:23:14.006526Z",
+    "last_search_utc": "2026-12-18T19:30:04.541079Z",
+    "best_elapsed_s": 410.53455328941345,
+    "best_evaluation": 176,
+    "first_beat_leader_s": 81.99089789390564,
+    "url": "https://optimize.esa.int/challenge/spoc-3-programmable-cubes/p/enterprise",
+    "entries": 8
+  },
+  "schema_version": 1
+}

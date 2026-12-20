@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "challenge_id": "08-interferometric-mission",
+  "title": "Interferometric Mission",
+  "official_url": "https://optimize.esa.int/challenge/spoc-3-interferometric-mission/About",
+  "prompt": null,
+  "problems": [
+    {
+      "problem_id": "tiny",
+      "title": "Tiny observatory in DRO",
+      "objective_type": "single_objective",
+      "fitness_direction": "minimize",
+      "status": "partial",
+      "adapter": "interferometric",
+      "models_available": [
+        "chatgpt"
+      ]
+    },
+    {
+      "problem_id": "dro",
+      "title": "Large observatory in DRO",
+      "objective_type": "single_objective",
+      "fitness_direction": "minimize",
+      "status": "partial",
+      "adapter": "interferometric",
+      "models_available": [
+        "chatgpt"
+      ]
+    },
+    {
+      "problem_id": "halo",
+      "title": "Large observatory in HALO",
+      "objective_type": "single_objective",
+      "fitness_direction": "minimize",
+      "status": "partial",
+      "adapter": "interferometric",
+      "models_available": [
+        "chatgpt"
+      ]
+    }
+  ]
+}

@@ -4,7 +4,7 @@ A **challenge** is the unit of independent prompting. A **problem** is an optimi
 
 Canonical storage is `challenges/<challenge>/problems/<problem>/`. The two model directories and shared official instance files live inside each problem directory. The challenge-level prompt and any shared timings, code or evidence belong at challenge level, with explicit references from the applicable problems. Where timings apply to the entire challenge, report them once at challenge level rather than counting them for every problem. Use problem IDs in result tables, plots, data and run reports. Model IDs are `chatgpt` and `claude`; full model labels are recorded as given by the experimenter.
 
-A challenge report on the website links to individual problem reports when there is more than one problem; a single-problem report is shown directly on its challenge page. Adapters define problem-specific decision representations and evaluation. Delivery Scheduling, Trappist Tour, Mine the Belt and Quantum Communications Constellations have separate adapters.
+A challenge report on the website links to individual problem reports when there is more than one problem; a single-problem report is shown directly on its challenge page. Adapters define problem-specific decision representations and evaluation. Each audited challenge has its own evaluator/execution adapter. A problem with partial model availability has status `partial` and lists the available model IDs.
 
 ## Files
 
@@ -13,7 +13,7 @@ A challenge report on the website links to individual problem reports when there
 - `explanations.md`: original retrospective from the model, with its uncertainty labels; subsequent audit corrections appear in challenge documentation, not edits to that report.
 - `provenance-manifest.json`: source archive hashes and file mapping. Delivered algorithm files are byte-identical: original paths are retained inside `algorithm/`; the shared official evaluator and data are deduplicated and restored to the expected paths in a new run directory. For Delivery Scheduling, Claude's delivered wrapper is normalized to the exact decision-vector sequence. For Trappist Tour both original submission wrappers are retained. Mine the Belt preserves the compact ChatGPT itinerary and the original Claude submission wrapper; the canonical solution is the exact padded 30,000-entry decision vector.
 - `data-manifest.json`: expected bytes/hashes of full logs and the recovered pool ZIP; pool entry digests and winning pattern. The source archives remain immutable.
-- `results/summary.csv`: one row per model and problem (challenge ID and problem ID). Separate measured official fitness from exact physical value, and recorded elapsed time from total elapsed time.
+- `results/summary.csv`: one row per model and problem (challenge ID and problem ID). Separate measured official fitness from exact physical value, and recorded elapsed time from total elapsed time. For multi-problem challenges the per-problem total is blank; use the challenge-level timing record and `results/challenge-timing.csv` (one row per challenge and model) to avoid double counting.
 
 ## Normalized complete-schedule logs
 

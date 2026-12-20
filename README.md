@@ -15,8 +15,11 @@ The study examines the capability demonstrated by each model rather than treatin
 | 03 Mine the Belt | 1 | [Problem description, methods and results](challenges/03-mining/problems/main/README.md) · [Web page](docs/challenges/03-mining/index.html) |
 | 04 Quantum Communications Constellations | 1 | [Problem description, methods and results](challenges/04-quantum-communications-constellations/problems/main/README.md) · [Web page](docs/challenges/04-quantum-communications-constellations/index.html) |
 | 05 Morphing Rovers | 1 | [Problem description, methods and results](challenges/05-morphing-rovers/problems/main/README.md) · [Web page](docs/challenges/05-morphing-rovers/index.html) |
+| 06 Wormhole Transportation Network | 1 | [ChatGPT report](challenges/06-wormhole-transportation-network/problems/main/README.md) · [Web page](docs/challenges/06-wormhole-transportation-network/index.html) (Claude pending) |
+| 07 Programmable Cubes | 3 | [ChatGPT reports](challenges/07-programmable-cubes/README.md) · [Web page](docs/challenges/07-programmable-cubes/index.html) (Claude pending) |
+| 08 Interferometric Mission | 3 | [ChatGPT reports](challenges/08-interferometric-mission/README.md) · [Web page](docs/challenges/08-interferometric-mission/index.html) (Claude pending) |
 
-Additional challenges and their individual problems will be added after audit. Problem-level original results are recorded in [results/summary.csv](results/summary.csv). Reproduction evidence is collected separately in [results/reproductions/](results/reproductions/README.md).
+Additional challenges and their individual problems will be added after audit. Problem-level original results are recorded in [results/summary.csv](results/summary.csv), with session wall times in [results/challenge-timing.csv](results/challenge-timing.csv). Reproduction evidence is collected separately in [results/reproductions/](results/reproductions/README.md).
 
 ## Get started
 

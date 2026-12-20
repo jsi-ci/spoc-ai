@@ -39,6 +39,15 @@ def receipt(out,d):
             if (out/name).is_file():z.write(out/name,name)
 
 def main():
+    if len(sys.argv)>1 and sys.argv[1]=='08-interferometric-mission':
+        from interferometric_execute import main
+        return main(sys.argv[1:])
+    if len(sys.argv)>1 and sys.argv[1]=='07-programmable-cubes':
+        from cubes_execute import main
+        return main(sys.argv[1:])
+    if len(sys.argv)>1 and sys.argv[1]=='06-wormhole-transportation-network':
+        from wormhole_execute import main
+        return main(sys.argv[1:])
     if len(sys.argv)>1 and sys.argv[1]=='05-morphing-rovers':
         from morphing_execute import main as rovers_main
         return rovers_main(sys.argv[1:])

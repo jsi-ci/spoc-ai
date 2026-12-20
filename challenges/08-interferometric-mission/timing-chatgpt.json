@@ -1,0 +1,12 @@
+{
+  "model": "chatgpt",
+  "challenge_id": "08-interferometric-mission",
+  "timing_scope": "challenge session, shared across Tiny DRO, Large DRO and Large HALO",
+  "total_elapsed_seconds": 920.479,
+  "research_seconds": 148.389,
+  "implementation_and_analysis_seconds": 407.798,
+  "optimization_seconds": 106.159,
+  "verification_packaging_seconds": 234.673,
+  "final_transfer_and_metadata_seconds": 23.46,
+  "source": "Original Timing.md and explanations.md section 7. Optimization is the union of active search intervals; search phases overlap. The original ZIP check completed at 897.019 s; final transfer/metadata checks ended at 920.479 s."
+}

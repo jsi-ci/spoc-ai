@@ -1,0 +1,14 @@
+challenge,model,total_elapsed_seconds,source
+01-delivery-scheduling,chatgpt,1335.88,problem metadata (single-problem challenge)
+01-delivery-scheduling,claude,22928.800883824,problem metadata (single-problem challenge)
+02-trappist-tour,chatgpt,1016.666,problem metadata (single-problem challenge)
+02-trappist-tour,claude,15045.095426038,problem metadata (single-problem challenge)
+03-mining,chatgpt,1137.586,problem metadata (single-problem challenge)
+03-mining,claude,15202,problem metadata (single-problem challenge)
+04-quantum-communications-constellations,chatgpt,1078.557,problem metadata (single-problem challenge)
+04-quantum-communications-constellations,claude,9815,problem metadata (single-problem challenge)
+05-morphing-rovers,chatgpt,1139.673,problem metadata (single-problem challenge)
+05-morphing-rovers,claude,22883,problem metadata (single-problem challenge)
+06-wormhole-transportation-network,chatgpt,852.07,problem metadata (single-problem challenge)
+07-programmable-cubes,chatgpt,824.602,challenges/07-programmable-cubes/timing-chatgpt.json
+08-interferometric-mission,chatgpt,920.479,challenges/08-interferometric-mission/timing-chatgpt.json

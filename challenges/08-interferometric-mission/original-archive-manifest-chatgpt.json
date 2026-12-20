@@ -1,0 +1,660 @@
+{
+  "archive": "chatgpt 08 Interferometric Mission.zip",
+  "sha256": "34ea2fd8cc42a56ffa40a67b4150ea5739ed168b3d7cd29a89b6388628934939",
+  "files": [
+    {
+      "archive_member": "08 Interferometric Mission/tiny.py",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/tiny.py",
+      "sha256": "6807aafaf0cd6827c8dff6bbb933b598019a22324714406e43bc50fce27c224c",
+      "bytes": 1424
+    },
+    {
+      "archive_member": "08 Interferometric Mission/run.py",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/run.py",
+      "sha256": "64eb0d2d66c2b5edc83ff81303a7b160a752f7ffc1477bf831f5d9cfa389a286",
+      "bytes": 4854
+    },
+    {
+      "archive_member": "08 Interferometric Mission/kernel.cpp",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/kernel.cpp",
+      "sha256": "99583f95e2f653c4abd414d4e3206e0eceaca0dc624965217d800ff666cf1d40",
+      "bytes": 7449
+    },
+    {
+      "archive_member": "08 Interferometric Mission/audit.py",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/audit.py",
+      "sha256": "878ce6c7db58323ecd25b8bf2b9c1c9af6211c1c12f6c34820b4c533171a62e9",
+      "bytes": 7116
+    },
+    {
+      "archive_member": "08 Interferometric Mission/Timing.md",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/Timing.md",
+      "sha256": "8f26c1b54741a742774caf763a311f3d5ce990c4a4d4c57a3e8cd063d97f98b7",
+      "bytes": 2333
+    },
+    {
+      "archive_member": "08 Interferometric Mission/dro.npz",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/dro.npz",
+      "sha256": "56ccaae4293e781658acb0e0c242c15ac291ec30cf7c1b0b30f5da4949a37707",
+      "bytes": 9592
+    },
+    {
+      "archive_member": "08 Interferometric Mission/refine.py",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/refine.py",
+      "sha256": "2760e5e812d8cb7182740e13279ea7e07efdb8144afed856d98388089a2fc89a",
+      "bytes": 2101
+    },
+    {
+      "archive_member": "08 Interferometric Mission/halo.npz",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/halo.npz",
+      "sha256": "df8ac0bc86af401294a4213b0973e14df03d928d55adec5f4df2dd491a7cce24",
+      "bytes": 6808
+    },
+    {
+      "archive_member": "08 Interferometric Mission/README.md",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/README.md",
+      "sha256": "cf0febd97ba4c87d0b8657a4bf61f2ef7229bbfcb81ff82493c25650dad8fe02",
+      "bytes": 5962
+    },
+    {
+      "archive_member": "08 Interferometric Mission/Interferometric-Mission.md",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/Interferometric-Mission.md",
+      "sha256": "7195061855bd13f9069a26d9eb47527c6ae60eae22505afe3887ba858fb9d1f0",
+      "bytes": 4235
+    },
+    {
+      "archive_member": "08 Interferometric Mission/problem.py",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/problem.py",
+      "sha256": "f9efa8e4fb3be57d67999d17a659da31ef1a7421ed0cbeebe3a01fa58f90474b",
+      "bytes": 2913
+    },
+    {
+      "archive_member": "08 Interferometric Mission/search.py",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/search.py",
+      "sha256": "7656b9c77e6fec2454e77ef4c602f781ccbcdc13272b847d9e35c75bfd9339fc",
+      "bytes": 6060
+    },
+    {
+      "archive_member": "08 Interferometric Mission/verify.py",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/verify.py",
+      "sha256": "51940964a9a7f44f5de9dc91964c4500110c137dca0dcc26c7cce1e176b25e96",
+      "bytes": 1409
+    },
+    {
+      "archive_member": "08 Interferometric Mission/facets.py",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/facets.py",
+      "sha256": "d0d93ef307b06c04f8072895082407156a6a74e7136bae97096dea20b99a165a",
+      "bytes": 3107
+    },
+    {
+      "archive_member": "08 Interferometric Mission/SHA256SUMS.txt",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/SHA256SUMS.txt",
+      "sha256": "2542aca455662ad5540c43b80bcfa974da3a7ccf5ae742f00c1e9288eb7bdb6c",
+      "bytes": 5589
+    },
+    {
+      "archive_member": "08 Interferometric Mission/runs.json",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/runs.json",
+      "sha256": "8d7f5cd95e95711cf6ee6ccd1fe26944fb7523f37c47ce9b7581c78377037048",
+      "bytes": 65580
+    },
+    {
+      "archive_member": "08 Interferometric Mission/explanations.md",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/explanations.md",
+      "sha256": "ebfa977ba613abc4c3ccc6990ee5216887d6e6ecde599525d6dffa50ecabdea6",
+      "bytes": 21256
+    },
+    {
+      "archive_member": "08 Interferometric Mission/results/tiny.json",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/results/tiny.json",
+      "sha256": "2009cbaf8c29286654958e3c73d08c945fce0aa19eaafb97a27a0e7ff6307456",
+      "bytes": 994
+    },
+    {
+      "archive_member": "08 Interferometric Mission/results/dro.json",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/results/dro.json",
+      "sha256": "a2679ddb1bf7b4fb8934e17be3ea736f2371f5c34ea7f38a579bdf482dc98540",
+      "bytes": 6594
+    },
+    {
+      "archive_member": "08 Interferometric Mission/results/halo.json",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/results/halo.json",
+      "sha256": "9bb7478d56dd62b42d38bde1d11fe6be7cc2afb7cddbbfe91fa93619bae2fdf8",
+      "bytes": 6644
+    },
+    {
+      "archive_member": "08 Interferometric Mission/official/large-observatory-in-dro.py",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/official/large-observatory-in-dro.py",
+      "sha256": "0c40b8c3d5af0b7df001c102862715f661785a3bbdece2abaf8c8849190bc133",
+      "bytes": 23967
+    },
+    {
+      "archive_member": "08 Interferometric Mission/official/large-observatory-in-halo.py",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/official/large-observatory-in-halo.py",
+      "sha256": "07e8028080676757de3dd18c837efe07f6e0ae4c140808eb78ab147bfddfe8ec",
+      "bytes": 24020
+    },
+    {
+      "archive_member": "08 Interferometric Mission/official/tiny-observatory-in-dro.py",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/official/tiny-observatory-in-dro.py",
+      "sha256": "c502b24d92b1b6dc12424cca8e28bd20704fed4f192b30e773af034df52ded7a",
+      "bytes": 23965
+    },
+    {
+      "archive_member": "08 Interferometric Mission/official/SHA256SUMS",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/official/SHA256SUMS",
+      "sha256": "1c420415f372f84142e23cadd29ce389b6c2aad8e52acf97b5a5ea69a3d9b15b",
+      "bytes": 309
+    },
+    {
+      "archive_member": "08 Interferometric Mission/logs/validation.csv",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/logs/validation.csv",
+      "sha256": "6872235fb6e75b3c5bea47e042b976545345efe0d8b83c3414ae40c0c06083d5",
+      "bytes": 25637
+    },
+    {
+      "archive_member": "08 Interferometric Mission/logs/dro.csv",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/logs/dro.csv",
+      "sha256": "7ef3eb9c47a59034f096f5162c553d1145cfb0c93a78b6f2a0f573ecf0fe0505",
+      "bytes": 111946399
+    },
+    {
+      "archive_member": "08 Interferometric Mission/logs/halo.csv",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/logs/halo.csv",
+      "sha256": "736e4e2377d1f8c7be2ff97967698b864d377982a936092c18f7828ccc2be195",
+      "bytes": 108930095
+    },
+    {
+      "archive_member": "08 Interferometric Mission/logs/audit3.log",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/logs/audit3.log",
+      "sha256": "8203c697b80ed7eff1bcb7bc433ba7435fed61efe88d1b0575b1439fc7249dc4",
+      "bytes": 838
+    },
+    {
+      "archive_member": "08 Interferometric Mission/logs/audit2.log",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/logs/audit2.log",
+      "sha256": "b7c9fd2e8c4f4b8a0da746b8eff422532a3f4f54e1f72282f6eb0a6287b9f776",
+      "bytes": 599
+    },
+    {
+      "archive_member": "08 Interferometric Mission/logs/tiny.csv",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/logs/tiny.csv",
+      "sha256": "e43e9ee3c2bf169f14177bfcb7e0721aed07b7bdb28661cbf5c96caddc94e211",
+      "bytes": 4719
+    },
+    {
+      "archive_member": "08 Interferometric Mission/logs/audit1.log",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/logs/audit1.log",
+      "sha256": "65c80143a90a51855e10f4ae1d4a8947f1c73b5bc15babb20e619a12cff5f66f",
+      "bytes": 2589
+    },
+    {
+      "archive_member": "08 Interferometric Mission/repro/requirements.txt",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/repro/requirements.txt",
+      "sha256": "3aa1515fa4b1844457889b864700174403f065a012ffaa81bfb884099bb15c85",
+      "bytes": 261
+    },
+    {
+      "archive_member": "08 Interferometric Mission/repro/install.sh",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/repro/install.sh",
+      "sha256": "aaa624d3d1d46a1843bc9f02a585108119c5fd3ba10296a25b39ca05d96e7c2c",
+      "bytes": 1851
+    },
+    {
+      "archive_member": "08 Interferometric Mission/repro/conda-sha256.txt",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/repro/conda-sha256.txt",
+      "sha256": "dd673db1fdc58ca03d7d5663ce97afacb654033b8644ad4ef3f755b43e2993f4",
+      "bytes": 883
+    },
+    {
+      "archive_member": "08 Interferometric Mission/repro/README.md",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/repro/README.md",
+      "sha256": "28b48dad640629266764b1e45b0280f2ef49a734aabdb54167088694f701f0fc",
+      "bytes": 1498
+    },
+    {
+      "archive_member": "08 Interferometric Mission/boards/scores.json",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/boards/scores.json",
+      "sha256": "d97c8002d2247be44e5840ebf3252a9e1c9bb70207b526102d2d8dc73ce26584",
+      "bytes": 4410
+    },
+    {
+      "archive_member": "08 Interferometric Mission/boards/SOURCES.md",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/boards/SOURCES.md",
+      "sha256": "4060360ee45338b7ae9ddda0f0a7ba8812f91070d6fd6a8dfd6b939e9e14f45a",
+      "bytes": 2055
+    },
+    {
+      "archive_member": "08 Interferometric Mission/boards/estimate.py",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/boards/estimate.py",
+      "sha256": "0ebf61353d64dd1611197df20296fd8ab9f98c928d8296028d5a4a905919f80c",
+      "bytes": 2047
+    },
+    {
+      "archive_member": "08 Interferometric Mission/boards/retrieve.py",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/boards/retrieve.py",
+      "sha256": "ea837dcd5fc62e4bdc87953e5e146a9a4c3c1fe798d75259179d77af3be0905d",
+      "bytes": 1814
+    },
+    {
+      "archive_member": "08 Interferometric Mission/archives/v1/kernel.cpp",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/archives/v1/kernel.cpp",
+      "sha256": "e2abae876f06aa157ed8fc899e8acbbf03081de94b141f3d608bdc873acb1e72",
+      "bytes": 5509
+    },
+    {
+      "archive_member": "08 Interferometric Mission/archives/v1/search.py",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/archives/v1/search.py",
+      "sha256": "ee7801f213b2324046edf4b6eecbb0ff2975267dc637f923b572086dc5cdb719",
+      "bytes": 5373
+    },
+    {
+      "archive_member": "08 Interferometric Mission/archives/v2/kernel.cpp",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/archives/v2/kernel.cpp",
+      "sha256": "a856f508a6015d32fc36968f09c5d499a4bd93a3ad2006631be966750bdde552",
+      "bytes": 6252
+    },
+    {
+      "archive_member": "08 Interferometric Mission/archives/v2/search.py",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/archives/v2/search.py",
+      "sha256": "db986b30ab8c53a60b3b3745e2fa867fafd1c4eb320a6b5135aadd3e470e7795",
+      "bytes": 5958
+    },
+    {
+      "archive_member": "08 Interferometric Mission/logs/verification/checks.csv",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/logs/verification/checks.csv",
+      "sha256": "caf305de7819d619e16017a61c16f65a9c5a978e20a21da1487be511f8b69ea5",
+      "bytes": 10944
+    },
+    {
+      "archive_member": "08 Interferometric Mission/logs/reproduction/dro_1.csv",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/logs/reproduction/dro_1.csv",
+      "sha256": "4a539afab4f2a0ef772beccc844212e5f0098e4a6cf3c3483e6c69e2e1385f88",
+      "bytes": 4067276
+    },
+    {
+      "archive_member": "08 Interferometric Mission/logs/reproduction/halo_7.meta",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/logs/reproduction/halo_7.meta",
+      "sha256": "9776d3b25b4296af7eea3c4b359d9a6934f8b908c2b823af98528e746a3a195d",
+      "bytes": 289
+    },
+    {
+      "archive_member": "08 Interferometric Mission/logs/reproduction/halo_29.meta",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/logs/reproduction/halo_29.meta",
+      "sha256": "d17683b5edf277416e24eeb683b0f979e0cdeb9836e9802ebc3a265945ace16c",
+      "bytes": 666
+    },
+    {
+      "archive_member": "08 Interferometric Mission/logs/reproduction/dro_5.csv",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/logs/reproduction/dro_5.csv",
+      "sha256": "a6247427fd58a24e5e3b87c346334f57397890b23e105331645898f2a67666dd",
+      "bytes": 5989351
+    },
+    {
+      "archive_member": "08 Interferometric Mission/logs/reproduction/dro_5.meta",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/logs/reproduction/dro_5.meta",
+      "sha256": "b6cd27c47a6364261576d49acfee6b2982bd7c5b20abf02bc99f13a3c5d299ae",
+      "bytes": 668
+    },
+    {
+      "archive_member": "08 Interferometric Mission/logs/reproduction/dro_19.csv",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/logs/reproduction/dro_19.csv",
+      "sha256": "95cc9f28aef556071fc9f7e4eb867b42816c3f890ed16939b4aeda7fe888ee0c",
+      "bytes": 5782133
+    },
+    {
+      "archive_member": "08 Interferometric Mission/logs/reproduction/dro_19.meta",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/logs/reproduction/dro_19.meta",
+      "sha256": "de9b9cde08cab919716bbfce09e91cfe0f31f5e511c9859f34e2c21da330bfbd",
+      "bytes": 669
+    },
+    {
+      "archive_member": "08 Interferometric Mission/logs/reproduction/halo_34.meta",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/logs/reproduction/halo_34.meta",
+      "sha256": "65c45d01529fcf50fb89c04fde42e178933df4c0c76344e2d28c20c4b00d7da0",
+      "bytes": 682
+    },
+    {
+      "archive_member": "08 Interferometric Mission/logs/reproduction/halo_29.csv",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/logs/reproduction/halo_29.csv",
+      "sha256": "cc111534347a839fb3afb41ff5e4fc344c1704f078e1b99d27ee5294a1caef0a",
+      "bytes": 3287138
+    },
+    {
+      "archive_member": "08 Interferometric Mission/logs/reproduction/tiny.json",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/logs/reproduction/tiny.json",
+      "sha256": "82757ca2aa6a76c5271684209d627e1d6b3ac62606a2f162796624c05deccc67",
+      "bytes": 984
+    },
+    {
+      "archive_member": "08 Interferometric Mission/logs/reproduction/halo_37.csv",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/logs/reproduction/halo_37.csv",
+      "sha256": "fbec6a61fc3dad3795e86e169a5b674997c77e54b4aa538155326c7489cc3fac",
+      "bytes": 3583184
+    },
+    {
+      "archive_member": "08 Interferometric Mission/logs/reproduction/dro.json",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/logs/reproduction/dro.json",
+      "sha256": "aa9942a44498c2071f06d2d4d64313568d7e1d6f663db683e05a41aae043be8d",
+      "bytes": 6454
+    },
+    {
+      "archive_member": "08 Interferometric Mission/logs/reproduction/dro.csv",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/logs/reproduction/dro.csv",
+      "sha256": "3931af57645be738f94af81a80eac975d04498d177e2d6db994f65eb776da2b1",
+      "bytes": 5137
+    },
+    {
+      "archive_member": "08 Interferometric Mission/logs/reproduction/halo_34.csv",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/logs/reproduction/halo_34.csv",
+      "sha256": "d250e81415e426cb631a3ff652f34a4a527fe9b73f39bc4c2e10191ba9ce1549",
+      "bytes": 4106539
+    },
+    {
+      "archive_member": "08 Interferometric Mission/logs/reproduction/halo_20.meta",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/logs/reproduction/halo_20.meta",
+      "sha256": "7bfd4227b6b9d649af4de766d26a87bba6286a22b99c7e4595fbc3cabba41b3e",
+      "bytes": 676
+    },
+    {
+      "archive_member": "08 Interferometric Mission/logs/reproduction/halo_20.csv",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/logs/reproduction/halo_20.csv",
+      "sha256": "df7f4da409f4a9dc725a971b8e5dc79b26672810f9abfdde6fb83984eee949e2",
+      "bytes": 600176
+    },
+    {
+      "archive_member": "08 Interferometric Mission/logs/reproduction/halo_37.meta",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/logs/reproduction/halo_37.meta",
+      "sha256": "7da900c3b71b983a3b6b4100aba9ce515d3144286195849ffddf34daf66c0721",
+      "bytes": 614
+    },
+    {
+      "archive_member": "08 Interferometric Mission/logs/reproduction/dro_1.meta",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/logs/reproduction/dro_1.meta",
+      "sha256": "1ecdc40005df666d6c381a330e6575a1d08d3de7e6b56ecc6b4e0c7d43362c9e",
+      "bytes": 290
+    },
+    {
+      "archive_member": "08 Interferometric Mission/logs/reproduction/halo_7.csv",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/logs/reproduction/halo_7.csv",
+      "sha256": "268ce2d1b067e662b2574bb8f07bbe40a052dca04624cbee1bea8f0820eaa598",
+      "bytes": 3951951
+    },
+    {
+      "archive_member": "08 Interferometric Mission/logs/reproduction/halo.csv",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/logs/reproduction/halo.csv",
+      "sha256": "c2a5e28b760e64a6330d78c07cc90f8f29df38961486ea7944bfbe4b7a4e4c23",
+      "bytes": 5188
+    },
+    {
+      "archive_member": "08 Interferometric Mission/logs/reproduction/tiny.csv",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/logs/reproduction/tiny.csv",
+      "sha256": "956fe58c167ed5ea5e5eaf15d0c927b5ea4088ab7c2e28e1481586bfe2efc139",
+      "bytes": 4719
+    },
+    {
+      "archive_member": "08 Interferometric Mission/logs/reproduction/halo.json",
+      "repository_path": "data/08-interferometric-mission/original-chatgpt/logs/reproduction/halo.json",
+      "sha256": "50f24a05a6df89ae1d84e711573e6a496bd8dce1324564934871438730e320af",
+      "bytes": 6507
+    }
+  ],
+  "original_checksums": [
+    {
+      "path": "Interferometric-Mission.md",
+      "match": true
+    },
+    {
+      "path": "README.md",
+      "match": true
+    },
+    {
+      "path": "Timing.md",
+      "match": true
+    },
+    {
+      "path": "archives/v1/kernel.cpp",
+      "match": true
+    },
+    {
+      "path": "archives/v1/search.py",
+      "match": true
+    },
+    {
+      "path": "archives/v2/kernel.cpp",
+      "match": true
+    },
+    {
+      "path": "archives/v2/search.py",
+      "match": true
+    },
+    {
+      "path": "audit.py",
+      "match": true
+    },
+    {
+      "path": "boards/SOURCES.md",
+      "match": true
+    },
+    {
+      "path": "boards/estimate.py",
+      "match": true
+    },
+    {
+      "path": "boards/retrieve.py",
+      "match": true
+    },
+    {
+      "path": "boards/scores.json",
+      "match": true
+    },
+    {
+      "path": "dro.npz",
+      "match": true
+    },
+    {
+      "path": "facets.py",
+      "match": true
+    },
+    {
+      "path": "halo.npz",
+      "match": true
+    },
+    {
+      "path": "kernel.cpp",
+      "match": true
+    },
+    {
+      "path": "logs/audit1.log",
+      "match": true
+    },
+    {
+      "path": "logs/audit2.log",
+      "match": true
+    },
+    {
+      "path": "logs/audit3.log",
+      "match": true
+    },
+    {
+      "path": "logs/dro.csv",
+      "match": true
+    },
+    {
+      "path": "logs/halo.csv",
+      "match": true
+    },
+    {
+      "path": "logs/reproduction/dro.csv",
+      "match": true
+    },
+    {
+      "path": "logs/reproduction/dro.json",
+      "match": true
+    },
+    {
+      "path": "logs/reproduction/dro_1.csv",
+      "match": true
+    },
+    {
+      "path": "logs/reproduction/dro_1.meta",
+      "match": true
+    },
+    {
+      "path": "logs/reproduction/dro_19.csv",
+      "match": true
+    },
+    {
+      "path": "logs/reproduction/dro_19.meta",
+      "match": true
+    },
+    {
+      "path": "logs/reproduction/dro_5.csv",
+      "match": true
+    },
+    {
+      "path": "logs/reproduction/dro_5.meta",
+      "match": true
+    },
+    {
+      "path": "logs/reproduction/halo.csv",
+      "match": true
+    },
+    {
+      "path": "logs/reproduction/halo.json",
+      "match": true
+    },
+    {
+      "path": "logs/reproduction/halo_20.csv",
+      "match": true
+    },
+    {
+      "path": "logs/reproduction/halo_20.meta",
+      "match": true
+    },
+    {
+      "path": "logs/reproduction/halo_29.csv",
+      "match": true
+    },
+    {
+      "path": "logs/reproduction/halo_29.meta",
+      "match": true
+    },
+    {
+      "path": "logs/reproduction/halo_34.csv",
+      "match": true
+    },
+    {
+      "path": "logs/reproduction/halo_34.meta",
+      "match": true
+    },
+    {
+      "path": "logs/reproduction/halo_37.csv",
+      "match": true
+    },
+    {
+      "path": "logs/reproduction/halo_37.meta",
+      "match": true
+    },
+    {
+      "path": "logs/reproduction/halo_7.csv",
+      "match": true
+    },
+    {
+      "path": "logs/reproduction/halo_7.meta",
+      "match": true
+    },
+    {
+      "path": "logs/reproduction/tiny.csv",
+      "match": true
+    },
+    {
+      "path": "logs/reproduction/tiny.json",
+      "match": true
+    },
+    {
+      "path": "logs/tiny.csv",
+      "match": true
+    },
+    {
+      "path": "logs/validation.csv",
+      "match": true
+    },
+    {
+      "path": "logs/verification/checks.csv",
+      "match": true
+    },
+    {
+      "path": "official/SHA256SUMS",
+      "match": true
+    },
+    {
+      "path": "official/large-observatory-in-dro.py",
+      "match": true
+    },
+    {
+      "path": "official/large-observatory-in-halo.py",
+      "match": true
+    },
+    {
+      "path": "official/tiny-observatory-in-dro.py",
+      "match": true
+    },
+    {
+      "path": "problem.py",
+      "match": true
+    },
+    {
+      "path": "refine.py",
+      "match": true
+    },
+    {
+      "path": "repro/README.md",
+      "match": true
+    },
+    {
+      "path": "repro/conda-sha256.txt",
+      "match": true
+    },
+    {
+      "path": "repro/install.sh",
+      "match": true
+    },
+    {
+      "path": "repro/requirements.txt",
+      "match": true
+    },
+    {
+      "path": "results/dro.json",
+      "match": true
+    },
+    {
+      "path": "results/halo.json",
+      "match": true
+    },
+    {
+      "path": "results/tiny.json",
+      "match": true
+    },
+    {
+      "path": "run.py",
+      "match": true
+    },
+    {
+      "path": "runs.json",
+      "match": true
+    },
+    {
+      "path": "search.py",
+      "match": true
+    },
+    {
+      "path": "tiny.py",
+      "match": true
+    },
+    {
+      "path": "verify.py",
+      "match": true
+    }
+  ]
+}

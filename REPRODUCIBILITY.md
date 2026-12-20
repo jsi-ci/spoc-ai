@@ -157,3 +157,15 @@ Follow the [challenge-specific Conda and execution instructions](challenges/04-q
 ## Morphing Rovers (05)
 
 See the [challenge execution instructions](challenges/05-morphing-rovers/problems/main/README.md) for Conda setup, independent verification, complete original search and log/trajectory plots. Linux x86-64 (or Windows WSL 2) is required for the native code. Both original vectors reproduce their official scores. ChatGPT's complete original fresh-data search reproduced the original vector byte for byte. Claude's original build and terrain preparation passed; the full timed pipeline remains pending. The archived compact policy rebuild is a separate check, not a search.
+
+## Wormhole Transportation Network (06)
+
+See the [challenge commands and verified full execution](docs/challenges/06-wormhole-transportation-network/index.html#execution). Use the dedicated Conda environment. The database is fetched by SHA-256 pin; the original default entry point starts without optimized data.
+
+## Programmable Cubes (07)
+
+See the [challenge overview](challenges/07-programmable-cubes/README.md) and [individual web reports](docs/challenges/07-programmable-cubes/index.html#problems) for the Conda environment, official verification and execution commands. GNU C++ with C++20 is required for optimization; Linux x86-64 is the reference platform (Windows: WSL 2). All three original vectors independently reproduce their scores and pass every command legality check. The documented from-data entry point completed on each problem, but did not recover the archived winners. The original final refinement recovered all three command sequences exactly conditional on the original optimized intermediate paths. The original winning development sequence is not established as one complete fresh-data procedure.
+
+## Interferometric Mission (08)
+
+See the [challenge overview](challenges/08-interferometric-mission/README.md) and [individual web reports](docs/challenges/08-interferometric-mission/index.html#problems) for the Conda-bootstrapped original SHA-pinned Linux x86-64 environment (Windows: WSL 2). All three original state vectors were independently verified. Tiny DRO attains a mathematical pair-count bound. The original selected-chain driver regenerated the exact final vector and fitness for all three problems, using regenerated official propagation arrays rather than the archived caches. All 75,994 selected search records matched the original search records, excluding elapsed wall times. The independent repetition does not recreate the full exploratory campaign.

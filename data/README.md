@@ -82,3 +82,39 @@ python tools/plot_morphing_paths.py
 ```
 
 Only the convergence plot requires the large logs. The trajectory plot is generated from official evaluation of the archived vectors. All-mission official and accelerated records are plotted separately; mixed-scope rows are not counted as complete evaluations.
+
+## Wormhole Transportation Network
+
+The [original archive manifest](../challenges/06-wormhole-transportation-network/original-archive-manifest-chatgpt.json) records the source files and their SHA-256 hashes. The 25 full-fleet evaluation records are kept in the separate research-data archive. To recreate the plot from the original ZIP:
+
+```sh
+python tools/prepare_original_data.py 06-wormhole-transportation-network chatgpt "path/to/chatgpt 06 Wormhole Transportation Network.zip"
+python tools/plot_wormhole.py
+python tools/build_website.py
+```
+
+The official network is obtained independently with `python tools/prepare_wormhole_data.py`.
+
+## Programmable Cubes
+
+The [original archive manifest](../challenges/07-programmable-cubes/original-archive-manifest-chatgpt.json) records every retained archived file, including the consolidated per-problem CSVs and raw search and replay records. The official arrays and evaluator files needed to check the winners and run the original programs are bundled. From the repository root, in the challenge Conda environment:
+
+```sh
+python tools/prepare_original_data.py 07-programmable-cubes chatgpt "path/to/chatgpt 07 Programmable Cubes.zip"
+python tools/plot_cubes.py
+python tools/build_website.py
+```
+
+The faster simulator's search evaluations are matched to official replays by source file and row. Curves use the replay score at the original search completion time and exclude duplicate replay or milestone events. The layout figures use the official integer voxel arrays. All full logs remain in the separate ignored data directory.
+
+## Interferometric Mission
+
+The [original archive manifest](../challenges/08-interferometric-mission/original-archive-manifest-chatgpt.json) records every archived file, including the consolidated Tiny, DRO and HALO CSVs and replay records. The official evaluators, selected-chain source and final vectors are included in the repository. The large raw histories remain separate. From the repository root, in the challenge reference environment:
+
+```sh
+python tools/prepare_original_data.py 08-interferometric-mission chatgpt "path/to/chatgpt 08 Interferometric Mission.zip"
+python tools/plot_interferometric.py
+python tools/build_website.py
+```
+
+Tiny scores use direct official calls, and large-instance search rows carry the original matching ESA replay values. The reported coverage maps are calculated from the independently evaluated final grids; color indicates the presence of a signed baseline in each autocorrelation cell. Convergence uses the original search clock and official fitness convention. The complete historical logs and the original model's separate rerun remain available through the data archive.

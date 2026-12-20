@@ -1,0 +1,56 @@
+{
+  "rows": 228092,
+  "record_types": {
+    "accelerated_search_with_matched_ESA_replay": 228092
+  },
+  "official_best": -1.9851279000594886,
+  "best_logged_elapsed_seconds": 285.49292993,
+  "replay_disagreements": 0,
+  "source_log": "data/08-interferometric-mission/original-chatgpt/logs/dro.csv",
+  "source_log_sha256": "7ef3eb9c47a59034f096f5162c553d1145cfb0c93a78b6f2a0f573ecf0fe0505",
+  "search_evaluations": 228092,
+  "official_replay_records": 228092,
+  "direct_ESA_search_records": 0,
+  "original_runs": 19,
+  "run_counts": {
+    "dro_1": 9854,
+    "dro_3": 9764,
+    "dro_2": 9674,
+    "dro_6": 14405,
+    "dro_8": 14437,
+    "dro_7": 14373,
+    "dro_5": 14499,
+    "dro_9": 14323,
+    "dro_4": 14422,
+    "dro_10": 10999,
+    "dro_12": 10907,
+    "dro_13": 10997,
+    "dro_11": 11000,
+    "dro_15": 8817,
+    "dro_16": 8883,
+    "dro_14": 8754,
+    "dro_18": 13993,
+    "dro_19": 14001,
+    "dro_17": 13990
+  },
+  "first_best": {
+    "evaluation": 192232,
+    "elapsed_seconds": 285.49292993,
+    "stage": "dro_19",
+    "stage_evaluation": 2997,
+    "grid": "ARUUAKADAOSUFDAMNLETCQCUDBEAOCUETBBGAUFTTRCJEFDLPGAGPUCTDSAIBGQKLEHUPMEIQBJARQSACEULRJADUUUABAGTSOFMGOGACMAPSACAUUTIFGASPALFTAHAAKTJLATHIIMSUJQAKSIJTTLSAJUAMDJHUTBNSSHACAOBFAUPUCTHRDPAOOSCBTAEAKMSGMCLBQSGFDUTBKASATLTUUUBABPUKULQADPQRAAEHUBSBCDPIUEUIOUDLQAJDHJIUCJURUBETKADQSNODEAATTUOABLMSSBANHRAUEAGOIUGBADPUTBCBSJRUIBSEPPSNBAHAOLUNTNFALERKSKEPINAMGRUCNAQRSUA"
+  },
+  "first_search_below_public_best_seconds": 0.282952616,
+  "maximum_recorded_replay_score_difference": 0.0,
+  "maximum_displacement_formula_difference": 4.440892098500626e-16,
+  "selected_stage_content_sha256": {
+    "dro_1": "2ca51e72c370eb019532367333dbe34b4ba82f892e53b178ca1c9772fe6c4ce9",
+    "dro_5": "ed722b6505466b9b6a5c88b35a92a62d3f6946c2dd27fe114a302e7eccd476f2",
+    "dro_19": "291fb65ff14a2507aadf157563edc28e6b6d1e60d465127ff519864456627cdd"
+  },
+  "timestamp_semantics": "Search completion time; large formations have their matching ESA replay fitness on the original search clock; the replay is not a new candidate.",
+  "additional_original_direct_validation_calls": 2,
+  "original_final_vector_verification_calls": 1,
+  "original_model_reproduction_direct_calls": 1,
+  "original_model_reproduction_accelerated_scores": 38354
+}

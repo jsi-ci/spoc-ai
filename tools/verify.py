@@ -6,8 +6,44 @@ from common import CHALLENGE, MODELS, challenge_path, load_json
 from delivery_scheduling import audit_vector
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__); p.add_argument('challenge',nargs='?',choices=[CHALLENGE,'02-trappist-tour','03-mining','04-quantum-communications-constellations','05-morphing-rovers'],default=CHALLENGE);p.add_argument('--problem',choices=['main'],default='main');p.add_argument('--model',choices=(*MODELS,'both'),default='both');p.add_argument('--vector',type=Path,help='Optional replacement vector (requires --model chatgpt or claude)');a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__); p.add_argument('challenge',nargs='?',choices=[CHALLENGE,'02-trappist-tour','03-mining','04-quantum-communications-constellations','05-morphing-rovers','06-wormhole-transportation-network','07-programmable-cubes','08-interferometric-mission'],default=CHALLENGE);p.add_argument('--problem',default=None,help='Problem ID (all available problems if omitted)');p.add_argument('--model',choices=(*MODELS,'both'),default='both');p.add_argument('--vector',type=Path,help='Optional replacement vector (requires --model chatgpt or claude)');a=p.parse_args()
     if a.vector and a.model=='both':p.error('--vector requires a single model')
+    if a.challenge=='08-interferometric-mission':
+        from interferometric import IDS,audit_vector,comparison
+        from common import problem_path
+        if a.model=='claude':p.error('Claude results are pending')
+        if a.problem is not None and a.problem not in IDS:p.error('Choose tiny, dro or halo.')
+        if a.vector and a.problem is None:p.error('--vector requires --problem')
+        ok=True
+        for pid in (a.problem,) if a.problem else IDS:
+            c=problem_path(a.challenge,pid);x=load_json(a.vector or c/'chatgpt/solution.json');r=audit_vector(c,x)
+            if not a.vector:r.update(comparison(c,r,x))
+            print(json.dumps(dict(challenge=a.challenge,problem_id=pid,model='chatgpt',**r),indent=2))
+            ok &= r['feasible'] and r['aggregation_matches'] and (a.vector is not None or (r['same_official_fitness'] and r['same_grid']))
+        return 0 if ok else 1
+    if a.challenge=='07-programmable-cubes':
+        from programmable_cubes import NAMES,audit_vector,comparison
+        from common import problem_path
+        if a.model=='claude':p.error('Claude results are pending')
+        if a.problem is not None and a.problem not in NAMES:p.error('Choose iss, jwst or enterprise.')
+        if a.vector and a.problem is None:p.error('--vector requires --problem')
+        ok=True
+        for pid in (a.problem,) if a.problem else NAMES:
+            c=problem_path(a.challenge,pid);r=audit_vector(c,load_json(a.vector or c/'chatgpt/solution.json'))
+            if not a.vector:r.update(comparison(c,r))
+            print(json.dumps(dict(challenge=a.challenge,problem_id=pid,model='chatgpt',**r),indent=2))
+            ok &= r['feasible'] and r['aggregation_matches'] and (a.vector is not None or r['same_official_fitness'])
+        return 0 if ok else 1
+    a.problem=a.problem or 'main'
+    if a.problem!='main':p.error('Choose main for this challenge.')
+    if a.challenge=='06-wormhole-transportation-network':
+        from wormhole import audit_vector
+        from wormhole_execute import comparison
+        from common import problem_path
+        if a.model=='claude':p.error('Claude results are pending')
+        c=problem_path(a.challenge,a.problem);r=audit_vector(c,load_json(a.vector or c/'chatgpt/solution.json'))
+        if not a.vector:r.update(comparison(c,r))
+        print(json.dumps(dict(challenge=a.challenge,problem_id=a.problem,model='chatgpt',**r),indent=2));return 0 if r['feasible'] and (a.vector or r['same_official_fitness']) else 1
     if a.challenge=='05-morphing-rovers':
         from common import problem_path
         from morphing_rovers import audit_vector,summary,comparison

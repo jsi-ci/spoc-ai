@@ -1,0 +1,23 @@
+{
+  "rows": 177,
+  "record_types": {
+    "search": 65,
+    "verification": 2,
+    "udp-replay": 65,
+    "official": 45
+  },
+  "official_best": -0.994376338028169,
+  "best_logged_elapsed_seconds": 410.534553,
+  "replay_disagreements": 0,
+  "source_log": "data/07-programmable-cubes/original-chatgpt/results/Enterprise_evaluations.csv",
+  "source_log_sha256": "3ea3808332b1e320de9c96717a9f46caedd5a61da54b14c14d912449b126bba2",
+  "search_evaluations": 110,
+  "official_calls": 112,
+  "distinct_command_sequences": 102,
+  "fast_replay_pairs": 65,
+  "maximum_replay_fitness_difference": 0.0,
+  "best_search_row": 176,
+  "archived_sequence_first_best_row": 176,
+  "first_search_below_public_best_seconds": 81.990898,
+  "timestamp_semantics": "Search completion time; fast search candidates use their stored matching official replay fitness. Milestone checks and replay events are not counted as new search candidates."
+}
