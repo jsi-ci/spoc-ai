@@ -11,7 +11,12 @@
       "objective_type": "single_objective",
       "fitness_direction": "minimize",
       "status": "audited",
-      "adapter": "delivery_scheduling"
+      "adapter": "delivery_scheduling",
+      "specification": {
+        "decision_variables": 1044,
+        "explicit_equalities": 2,
+        "explicit_inequalities": 2
+      }
     }
   ]
 }

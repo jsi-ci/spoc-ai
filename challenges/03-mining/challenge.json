@@ -11,7 +11,12 @@
       "objective_type": "single_objective",
       "fitness_direction": "minimize",
       "status": "audited",
-      "adapter": "mine_the_belt"
+      "adapter": "mine_the_belt",
+      "specification": {
+        "decision_variables": 30000,
+        "explicit_equalities": 1,
+        "explicit_inequalities": 9999
+      }
     }
   ]
 }

@@ -11,7 +11,12 @@
       "objective_type": "single_objective",
       "fitness_direction": "minimize",
       "status": "audited",
-      "adapter": "morphing_rovers"
+      "adapter": "morphing_rovers",
+      "specification": {
+        "decision_variables": 19133,
+        "explicit_equalities": 0,
+        "explicit_inequalities": 0
+      }
     }
   ]
 }

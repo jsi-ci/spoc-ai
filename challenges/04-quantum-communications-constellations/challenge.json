@@ -11,7 +11,12 @@
       "objective_type": "multi_objective",
       "fitness_direction": "minimize",
       "status": "audited",
-      "adapter": "quantum_constellations"
+      "adapter": "quantum_constellations",
+      "specification": {
+        "decision_variables": 20,
+        "explicit_equalities": 0,
+        "explicit_inequalities": 2
+      }
     }
   ]
 }

@@ -15,7 +15,12 @@
       "models_available": [
         "chatgpt",
         "claude"
-      ]
+      ],
+      "specification": {
+        "decision_variables": 6000,
+        "explicit_equalities": 2,
+        "explicit_inequalities": 1
+      }
     }
   ]
 }
