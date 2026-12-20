@@ -1,7 +1,7 @@
 """Launch original quantum constellation programs with fresh inputs (or conditional archived geometry)."""
 import argparse,ast,importlib.metadata,json,os,platform,shutil,subprocess,sys,time,zipfile
 from pathlib import Path
-from common import MODELS,problem_path,load_json,write_json,sha256,check_sha,unique_run,execution_run_label
+from common import MODELS,problem_path,load_json,write_json,sha256,check_sha,unique_run,execution_run_label,print_run_report
 from quantum_constellations import CHALLENGE,EVAL_SHA,DATA_SHA,audit_set,comparison
 from delivered_execution import compiler_environment
 def stage(c,m,out,archived_seeds=False):
@@ -80,6 +80,6 @@ def main(argv=None):
         with zipfile.ZipFile(out/'run-report.zip','w',zipfile.ZIP_DEFLATED) as z:
             for n in ('run.json','solution.json','diagnostics.txt'):
                 if (out/n).is_file():z.write(out/n,n)
-        print('Run report:',out/'run-report.zip',flush=True)
+        print_run_report(out)
     return code
 if __name__=='__main__':sys.exit(main())

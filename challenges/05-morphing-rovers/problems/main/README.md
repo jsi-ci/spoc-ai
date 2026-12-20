@@ -71,12 +71,11 @@ The shortened original pipeline was reported to take 19 min and yield 1.542124; 
 
 ### Check the run report
 
-After running the chosen optimization command, use the actual report path from:
+After the chosen optimization finishes, activate the verification environment and copy the complete verification command printed by the optimizer. To find commands for earlier runs, use:
 
 ```sh
 conda activate spoc-ai-rovers-verify
 python tools/list_runs.py
-python tools/verify_run.py "/path/to/generated/run-report.zip"
 ```
 
 A completed run report includes the generated decision vector and new score; preflight or preparation alone does not produce a solution.

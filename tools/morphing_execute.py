@@ -1,7 +1,7 @@
 """Execute the original Morphing Rovers search from fresh official data, without changing its algorithms."""
 import argparse, importlib.metadata, os, platform, shutil, subprocess, sys,time,zipfile
 from pathlib import Path
-from common import MODELS,problem_path,load_json,write_json,sha256,check_sha,unique_run,execution_run_label
+from common import MODELS,problem_path,load_json,write_json,sha256,check_sha,unique_run,execution_run_label,print_run_report
 from morphing_rovers import CHALLENGE,audit_vector,comparison,input_hashes
 SOURCE_EXT={'.py','.cpp','.c','.h','.hpp','.sh'}
 def stage(c,m,out):
@@ -74,6 +74,6 @@ def main(argv=None):
         with zipfile.ZipFile(out/'run-report.zip','w',zipfile.ZIP_DEFLATED) as z:
             for n in ('run.json','solution.json','diagnostics.txt'):
                 if (out/n).is_file():z.write(out/n,n)
-        print('Run report:',out/'run-report.zip',flush=True)
+        print_run_report(out)
     return code
 if __name__=='__main__':sys.exit(main())

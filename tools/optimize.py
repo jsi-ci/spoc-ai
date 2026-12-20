@@ -6,7 +6,7 @@ This runs the delivered program, not a reconstruction of undocumented historical
 import argparse,csv,importlib.metadata,importlib.util,json,os,platform,subprocess,sys,time,zipfile
 from pathlib import Path
 from decimal import Decimal
-from common import CHALLENGE,MODELS,challenge_path,load_json,write_json,sha256,unique_run,execution_run_label
+from common import CHALLENGE,MODELS,challenge_path,load_json,write_json,sha256,unique_run,execution_run_label,print_run_report
 from delivery_scheduling import audit_vector,EVAL_SHA,DATA_SHA
 from delivered_execution import clean_stage,compiler_environment
 
@@ -104,7 +104,7 @@ def main():
         print(f'Execution stopped: {e}',file=sys.stderr)
     finally:
         d['elapsed_wall_seconds']=time.time()-t0;receipt(out,d)
-        print('Run report:',out/'run-report.zip',flush=True)
+        print_run_report(out)
     return code
 
 if __name__=='__main__':sys.exit(main())

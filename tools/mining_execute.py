@@ -1,7 +1,7 @@
 """Fresh-data launcher for the original Mine the Belt programs; no search redesign."""
 import argparse,importlib.metadata,os,platform,shutil,subprocess,sys,time,zipfile
 from pathlib import Path
-from common import MODELS,problem_path,load_json,write_json,sha256,check_sha,unique_run,execution_run_label
+from common import MODELS,problem_path,load_json,write_json,sha256,check_sha,unique_run,execution_run_label,print_run_report
 from mine_the_belt import CHALLENGE,EVAL_SHA,DATA_SHA,load_official,full_vector,audit_vector,summary,comparison
 def stage(c,m,out):
     work=out/'algorithm';work.mkdir();prefix=m+'/algorithm/';staged=[]
@@ -64,6 +64,6 @@ def main(argv=None):
         with zipfile.ZipFile(out/'run-report.zip','w',zipfile.ZIP_DEFLATED) as z:
             for n in ('run.json','solution.json','diagnostics.txt'):
                 if (out/n).is_file():z.write(out/n,n)
-        print('Run report:',out/'run-report.zip',flush=True)
+        print_run_report(out)
     return code
 if __name__=='__main__':sys.exit(main())

@@ -1,6 +1,6 @@
 """Shared repository paths, integrity checks and non-destructive output helpers."""
 from pathlib import Path
-import hashlib, json, os, time
+import hashlib, json, os, shlex, time
 ROOT = Path(__file__).resolve().parents[1]
 CHALLENGE = '01-delivery-scheduling'
 MODELS = ('chatgpt','claude')
@@ -56,3 +56,27 @@ def unique_run(challenge,model,out=None,problem=DEFAULT_PROBLEM):
     path=Path(out).expanduser().resolve() if out else ROOT/'runs'/challenge/problem/model/str(time.time_ns())
     path.mkdir(parents=True,exist_ok=False)
     return path
+
+
+def verification_command(report):
+    """Return a paste-ready verification command for the current terminal."""
+    script=ROOT/'tools/verify_run.py'
+    # Keep the familiar command from the repo root, but use an absolute
+    # script path if an entry point or list_runs was invoked elsewhere.
+    if Path.cwd().resolve()==ROOT:
+        script=script.relative_to(ROOT)
+    report=Path(report).expanduser().resolve()
+    if os.name=='nt':
+        # Native Windows Anaconda Prompt or PowerShell, including path spaces.
+        return f'python "{script}" "{report}"'
+    return shlex.join(['python',str(script),str(report)])
+
+def print_run_report(out):
+    """Print the report path and the exact command, with the command last."""
+    out=Path(out)
+    report=out/'run-report.zip'
+    print('Run report:',report,flush=True)
+    if not (out/'solution.json').is_file():
+        print('No returned solution in this report; verification will report its status or diagnostic error.',flush=True)
+    print('Verify this report (copy and paste):',flush=True)
+    print(verification_command(report),flush=True)

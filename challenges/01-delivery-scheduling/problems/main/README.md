@@ -76,7 +76,7 @@ python tools/optimize.py 01-delivery-scheduling claude
 
 ChatGPT's full invocation is the delivered `solve.py fresh` with its original defaults (12 rounds, 3 orders, seed 1100, 8-second MILP limits and 250 milliday flexible boundaries). Its reduced-budget smoke test uses the same program and explicit smaller original command options. Claude's full invocation is the original `run.py --procs 2` (two workers as in the original environment); quick mode delegates to the delivered `--quick` flag. These programs are genuine delivered fresh-data algorithms, but their use cannot establish reconstruction of the original winning runs.
 
-After an execution finishes, use `python tools/list_runs.py` to locate the report and pass its path to `tools/verify_run.py`. The current independently checked results and limitations are summarized in the [validation record](../../../../results/01-delivery-scheduling-full-execution-validation.md).
+After an execution finishes, copy and paste the complete verification command printed on the final line. Use `python tools/list_runs.py` to locate the corresponding commands for earlier runs. The current independently checked results and limitations are summarized in the [validation record](../../../../results/01-delivery-scheduling-full-execution-validation.md).
 
 ### Conditional stage replay
 

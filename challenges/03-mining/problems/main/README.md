@@ -91,9 +91,10 @@ The wrapper uses the original `solve.py --nproc 2` and confines cache and output
 
 ### 4. Check a completed report
 
+Copy and paste the final verification command printed by the optimizer. To retrieve commands for earlier runs:
+
 ```sh
 python tools/list_runs.py
-python tools/verify_run.py "/path/to/generated/run-report.zip"
 ```
 
 The original program creates its own raw outputs and logs. A separate compact report includes the normalized solution, source hashes and independent verification. Run the verification command from a Conda environment with PyKEP.

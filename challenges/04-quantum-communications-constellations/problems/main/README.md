@@ -98,12 +98,13 @@ The optional quick run uses the originally documented two-minute test configurat
 
 ### 4. Verify the generated execution report
 
+Copy and paste the final verification command printed by the optimizer. To retrieve commands for earlier runs:
+
 ```sh
 python tools/list_runs.py
-python tools/verify_run.py "/path/to/generated/run-report.zip"
 ```
 
-Replace the placeholder with the actual reported path. The compact reports are distinct from the original experiment. Use the model or verification Conda environment. Actual local validation used compatible Linux dependencies, not an independent solve of all Conda environment specifications. No algorithm search logic or original stage parameters were changed. See the [validation record](../../../../results/04-quantum-communications-constellations-validation.md).
+The compact reports are distinct from the original experiment. Use the model or verification Conda environment. Actual local validation used compatible Linux dependencies, not an independent solve of all Conda environment specifications. No algorithm search logic or original stage parameters were changed. See the [validation record](../../../../results/04-quantum-communications-constellations-validation.md).
 
 ## Large evaluation logs
 

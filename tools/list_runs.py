@@ -2,7 +2,7 @@
 """Locate optimization run reports, including reports from earlier directory conventions."""
 import argparse,json,sys
 from pathlib import Path
-from common import ROOT
+from common import ROOT,verification_command
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
@@ -24,6 +24,8 @@ def main():
                 try:display=report.resolve().relative_to(ROOT)
                 except ValueError:display=report.resolve()
                 print(f'  {display}')
+                print(f'  Verify:')
+                print(f'  {verification_command(report)}')
             else:print(f'  Report not found: {report}')
             count+=1
         except (OSError,ValueError) as e:

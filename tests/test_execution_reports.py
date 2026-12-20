@@ -1,11 +1,11 @@
 """Regression tests for the audited report and run-directory naming."""
-import json,sys,tempfile,unittest,zipfile,io
+import json,sys,tempfile,unittest,zipfile,io,os,shlex
 from pathlib import Path
 from unittest.mock import patch
 from contextlib import redirect_stdout
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'tools'))
-from common import execution_run_label
+from common import execution_run_label, verification_command, print_run_report
 from verify_run import verify_report
 import list_runs
 REPORT=ROOT/'results/exploratory-reconstruction/01-delivery-scheduling/main/chatgpt/full-01/run-report.zip'
@@ -52,4 +52,33 @@ class ExecutionReportTests(unittest.TestCase):
    with patch.object(sys,'argv',['list_runs.py','--root',td]),redirect_stdout(buf):self.assertEqual(list_runs.main(),0)
    self.assertIn('quick | full | completed_full',buf.getvalue())
    self.assertIn('chatgpt-full/123/run-report.zip',buf.getvalue().replace('\\','/'))
+  self.assertIn('Verify:',buf.getvalue())
+  self.assertIn(verification_command(path/'run-report.zip'),buf.getvalue())
+
+ def test_paste_ready_verification_command(self):
+  with tempfile.TemporaryDirectory(prefix='test path with spaces ',dir=ROOT) as td:
+   out=Path(td);report=out/'run-report.zip'
+   report.touch();(out/'solution.json').write_text('[]')
+   buf=io.StringIO()
+   with patch('common.Path.cwd',return_value=ROOT),redirect_stdout(buf):
+    print_run_report(out)
+   cmd=buf.getvalue().splitlines()[-1]
+   self.assertIn(str(report.resolve()),cmd)
+   self.assertIn('Verify this report (copy and paste):',buf.getvalue())
+   if os.name=='nt':
+    self.assertEqual(cmd,f'python "{Path("tools/verify_run.py")}" "{report.resolve()}"')
+   else:
+    self.assertEqual(shlex.split(cmd),['python','tools/verify_run.py',str(report.resolve())])
+   with patch('common.Path.cwd',return_value=out):
+    cmd=verification_command(report)
+   if os.name!='nt':
+    self.assertEqual(shlex.split(cmd),['python',str(ROOT/'tools/verify_run.py'),str(report.resolve())])
+
+ def test_report_command_without_solution(self):
+  with tempfile.TemporaryDirectory(dir=ROOT) as td:
+   out=Path(td);(out/'run-report.zip').touch();buf=io.StringIO()
+   with redirect_stdout(buf):print_run_report(out)
+   self.assertIn('No returned solution',buf.getvalue())
+   self.assertEqual(buf.getvalue().splitlines()[-1],verification_command(out/'run-report.zip'))
+
 if __name__=='__main__':unittest.main()

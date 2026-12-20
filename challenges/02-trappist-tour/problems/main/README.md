@@ -69,9 +69,10 @@ python tools/optimize.py 02-trappist-tour claude
 
 The wrappers stage only original source and official evaluator in fresh work directories and launch the original `optimize.py` (8 workers) and `run.py` (2 workers), respectively. No historical solutions or optimized intermediate files enter the search. Use `--procs N` to change worker limits deliberately; the original quick settings are preserved. Claude's original quick flag is `--smoke`. On Linux, ensure g++ is installed for ChatGPT; on macOS, the compiler adapter changes only platform flags. The run log, raw program artifacts and evaluation CSV remain inside the new run directory. To validate a run after completion:
 
+Copy and paste the final verification command printed by the optimizer. To retrieve commands for earlier runs:
+
 ```sh
 python tools/list_runs.py
-python tools/verify_run.py "/path/to/generated/run-report.zip"
 ```
 
 The report comparison uses an absolute fitness tolerance of 0.001 to accommodate small floating-point differences.

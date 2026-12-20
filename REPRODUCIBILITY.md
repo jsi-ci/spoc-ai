@@ -83,13 +83,13 @@ The wrapper stages the original code and official instance, launches the origina
 
 Each run creates a unique directory under `runs/<challenge>/<problem>/<model>-quick/<run-id>/` (quick) or `runs/<challenge>/<problem>/<model>-full/<run-id>/` (full), with settings, elapsed times, generated intermediates, logs and a compact `run-report.zip`.
 
-**3. Verify the generated execution report.** After a run has finished, locate its report using the following command on any platform:
+**3. Verify the generated execution report.** The optimizer prints the full verification command as its final line. Copy and paste that command in the appropriate Conda environment. To find the commands for earlier runs, use:
 
 ```sh
 python tools/list_runs.py
 ```
 
-The command prints the model, budget, status and actual report path. Use that path in the verification command (the path below is illustrative).
+This lists the model, budget, status, actual report path and the complete verification command for each run. The commands below illustrate the platform-specific syntax; use the actual command printed for your run.
 
 macOS/Linux/WSL:
 
