@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "challenge": "05-morphing-rovers",
+  "problem_id": "main",
+  "model": "chatgpt",
+  "model_label": "ChatGPT 6.3 Astra Pro",
+  "fitness_direction": "minimize",
+  "objective_type": "single_objective",
+  "result": {
+    "official_fitness": 1.364320993423462,
+    "independent_mean_fitness": 1.3643207947413127,
+    "aggregation_matches": true,
+    "in_bounds": true,
+    "integer_parameters_valid": true,
+    "feasible": true,
+    "decision_variables": 19133,
+    "samples_reached": 30,
+    "longest_mission_moves": 464,
+    "verification_status": "independently_verified_official_evaluator",
+    "logged_evaluations": 1000002,
+    "improvement_over_public_best_percent": 26.50488574812089
+  },
+  "verification_environment": {
+    "python": "3.12",
+    "torch": "2.6.0+cpu",
+    "torchvision": "0.21.0+cpu",
+    "numpy": "1.26.4",
+    "imageio": "2.38.2",
+    "pillow": "13.0.0",
+    "matplotlib": "3.10.8"
+  },
+  "leaderboard": {
+    "best_official_fitness": 1.8563424348831177,
+    "checked_on": "2026-12-18",
+    "estimated_rank": 1,
+    "entries": 19,
+    "submitted": false
+  },
+  "timing": {
+    "total_elapsed_seconds": 1139.673,
+    "research_seconds": 144.719,
+    "implementation_seconds": 42.092,
+    "optimization_seconds": 634.946,
+    "verification_packaging_seconds": 317.916,
+    "source": "Original retrospective; ChatGPT development overlapped optimization. Claude total reported before last package check/delivery, optimization is union of logged active intervals and the phase sum differs by one second.",
+    "best_logged_elapsed_seconds": 634.946155257,
+    "best_timestamp_semantics": "First best logged official full-mission evaluation; original optimization clock, not task start."
+  },
+  "reproducibility": {
+    "delivered_program": "run.py search --threads 7",
+    "fresh_data_entrypoint": true,
+    "historical_full_execution": "not_established",
+    "reason": "The driver was assembled after the staged development; floating point and compilation may affect routes.",
+    "complete_delivered_execution": "exact_solution_and_fitness_reproduced",
+    "local_validation": "We executed the complete delivered search with seven threads from only original source and official data. The resulting 19,133-value file was byte-identical to the delivered vector and independently reproduced the official score, 1.364320993. The original driver clock measured 277.522 s to the new solution file. Separately, the archived compact policy rebuilt the same vector exactly.",
+    "archived_checkpoint_matches_final_vector": true,
+    "website_status": "Exact reproduction",
+    "report": "results/reproductions/05-morphing-rovers/main/chatgpt/full-run-report.zip",
+    "new_best_sha256": "09d8a71dac1afa231611a9b809ab5135c0bc80d7cd7d9f97a1da218ad8ca3f25",
+    "driver_elapsed_seconds": 277.52233794
+  },
+  "evaluation_log": {
+    "rows": 1000002,
+    "record_types": {
+      "ESA.udp.fitness": 10,
+      "fast-mean": 2304,
+      "fast-route": 117000,
+      "beam-route": 880548,
+      "beam-mean": 125,
+      "combined-mean": 6,
+      "ESA.run_single_scenario": 9
+    },
+    "stage_counts": {
+      "base": 1,
+      "form": 2304,
+      "route": 117000,
+      "routecheck": 1,
+      "beam": 95523,
+      "beamcheck": 1,
+      "screen": 295400,
+      "deep": 75380,
+      "deepcheck": 1,
+      "refine": 102586,
+      "refinecheck": 1,
+      "polish": 248612,
+      "polishcheck": 1,
+      "launch": 63178,
+      "transfer": 9,
+      "transfercheck": 1,
+      "cpu_avx2": 1,
+      "repeat": 1,
+      "verification": 1
+    },
+    "scope_counts": {
+      "official": 10,
+      "accelerated": 2435,
+      "other": 997557
+    },
+    "first_benchmark_crossing_seconds": {
+      "official": 118.142186237,
+      "accelerated": 214.238390135
+    },
+    "minima": {
+      "official": 1.364320993423462,
+      "accelerated": 1.3684024810791016
+    },
+    "last_elapsed_seconds": 751.992636341,
+    "sequence_or_nonfinite_anomalies": 0,
+    "official_best_record": {
+      "evaluation": "999999",
+      "elapsed_s": "634.946155257",
+      "stage": "transfercheck",
+      "method": "ESA.udp.fitness",
+      "scenario": "all",
+      "configuration": "",
+      "parameters": "archive/transfercheck.json",
+      "score": "1.364320993423462"
+    },
+    "all_mission_subset_matches": true
+  },
+  "data_provenance": "The evaluator and official maps/coordinates are from the ChatGPT archive, with all 78 listed original SHA-256 digests matching. Claude reported a matching ESA evaluator and coordinates and map file sizes, but did not supply its original data bytes."
+}

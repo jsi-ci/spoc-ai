@@ -69,3 +69,16 @@ python tools/plot_quantum.py
 ```
 
 Alternatively use the ZIP options directly with `tools/plot_quantum.py`. The curve uses capped (100-design) hypervolume from logged objective records. ChatGPT's log records accelerated complete-design and official calls; Claude's log records archive-accepted designs, including incomplete rover representations, and final official calls. The small batch and official logs are also preserved under evidence. Do not equate these record counts with complete or comparable evaluation counts. Official final sets can be verified without the large logs.
+
+
+## Morphing Rovers
+
+The [data manifest](../challenges/05-morphing-rovers/problems/main/data-manifest.json) records the two original large CSVs, exact archive members, sizes and SHA-256 digests.
+
+```sh
+python tools/prepare_morphing_data.py --chatgpt-zip "path/to/chatgpt 05 Morphing Rovers .zip" --claude-zip "path/to/claude 05 Morphing Rovers .zip"
+python tools/plot_morphing.py
+python tools/plot_morphing_paths.py
+```
+
+Only the convergence plot requires the large logs. The trajectory plot is generated from official evaluation of the archived vectors. All-mission official and accelerated records are plotted separately; mixed-scope rows are not counted as complete evaluations.

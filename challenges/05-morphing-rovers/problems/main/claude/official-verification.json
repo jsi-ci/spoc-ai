@@ -1,0 +1,283 @@
+{
+  "official_fitness": 1.2557348012924194,
+  "independent_mean_fitness": 1.2557347257932028,
+  "aggregation_matches": true,
+  "in_bounds": true,
+  "integer_parameters_valid": true,
+  "feasible": true,
+  "decision_variables": 19133,
+  "samples_reached": 30,
+  "longest_mission_moves": 404,
+  "scenarios": [
+    {
+      "map": 1,
+      "scenario": 1,
+      "fitness": 1.274437427520752,
+      "reached": true,
+      "moves": 178,
+      "remaining_distance": 4.664188721960031,
+      "morphs": 12
+    },
+    {
+      "map": 1,
+      "scenario": 2,
+      "fitness": 1.2774180173873901,
+      "reached": true,
+      "moves": 216,
+      "remaining_distance": 1.4330221031675345,
+      "morphs": 12
+    },
+    {
+      "map": 1,
+      "scenario": 3,
+      "fitness": 1.178044319152832,
+      "reached": true,
+      "moves": 217,
+      "remaining_distance": 3.719244315548289,
+      "morphs": 2
+    },
+    {
+      "map": 1,
+      "scenario": 4,
+      "fitness": 1.2026582956314087,
+      "reached": true,
+      "moves": 277,
+      "remaining_distance": 3.117527219037738,
+      "morphs": 7
+    },
+    {
+      "map": 1,
+      "scenario": 5,
+      "fitness": 1.1388978958129883,
+      "reached": true,
+      "moves": 226,
+      "remaining_distance": 4.882163569243943,
+      "morphs": 2
+    },
+    {
+      "map": 2,
+      "scenario": 1,
+      "fitness": 1.2760788202285767,
+      "reached": true,
+      "moves": 404,
+      "remaining_distance": 2.7984574427511757,
+      "morphs": 9
+    },
+    {
+      "map": 2,
+      "scenario": 2,
+      "fitness": 1.2756564617156982,
+      "reached": true,
+      "moves": 163,
+      "remaining_distance": 3.873246696115216,
+      "morphs": 7
+    },
+    {
+      "map": 2,
+      "scenario": 3,
+      "fitness": 1.2109161615371704,
+      "reached": true,
+      "moves": 219,
+      "remaining_distance": 3.3208129169122893,
+      "morphs": 3
+    },
+    {
+      "map": 2,
+      "scenario": 4,
+      "fitness": 1.3353112936019897,
+      "reached": true,
+      "moves": 252,
+      "remaining_distance": 5.912798604433764,
+      "morphs": 7
+    },
+    {
+      "map": 2,
+      "scenario": 5,
+      "fitness": 1.363568902015686,
+      "reached": true,
+      "moves": 115,
+      "remaining_distance": 4.509990443676299,
+      "morphs": 5
+    },
+    {
+      "map": 3,
+      "scenario": 1,
+      "fitness": 1.1920057535171509,
+      "reached": true,
+      "moves": 190,
+      "remaining_distance": 5.764884824008094,
+      "morphs": 2
+    },
+    {
+      "map": 3,
+      "scenario": 2,
+      "fitness": 1.4901841878890991,
+      "reached": true,
+      "moves": 105,
+      "remaining_distance": 5.743199021911338,
+      "morphs": 6
+    },
+    {
+      "map": 3,
+      "scenario": 3,
+      "fitness": 1.2416212558746338,
+      "reached": true,
+      "moves": 394,
+      "remaining_distance": 5.156949221639554,
+      "morphs": 13
+    },
+    {
+      "map": 3,
+      "scenario": 4,
+      "fitness": 1.1229575872421265,
+      "reached": true,
+      "moves": 161,
+      "remaining_distance": 3.8842982480729216,
+      "morphs": 0
+    },
+    {
+      "map": 3,
+      "scenario": 5,
+      "fitness": 1.4787288904190063,
+      "reached": true,
+      "moves": 77,
+      "remaining_distance": 5.992618674589961,
+      "morphs": 6
+    },
+    {
+      "map": 4,
+      "scenario": 1,
+      "fitness": 1.0926975011825562,
+      "reached": true,
+      "moves": 131,
+      "remaining_distance": 4.28856936817922,
+      "morphs": 4
+    },
+    {
+      "map": 4,
+      "scenario": 2,
+      "fitness": 1.9311479330062866,
+      "reached": true,
+      "moves": 44,
+      "remaining_distance": 4.233529419946116,
+      "morphs": 4
+    },
+    {
+      "map": 4,
+      "scenario": 3,
+      "fitness": 1.1230154037475586,
+      "reached": true,
+      "moves": 155,
+      "remaining_distance": 4.798234673874336,
+      "morphs": 1
+    },
+    {
+      "map": 4,
+      "scenario": 4,
+      "fitness": 1.3456131219863892,
+      "reached": true,
+      "moves": 88,
+      "remaining_distance": 4.355655033250518,
+      "morphs": 3
+    },
+    {
+      "map": 4,
+      "scenario": 5,
+      "fitness": 1.019959807395935,
+      "reached": true,
+      "moves": 24,
+      "remaining_distance": 4.141054715944613,
+      "morphs": 0
+    },
+    {
+      "map": 5,
+      "scenario": 1,
+      "fitness": 1.3229780197143555,
+      "reached": true,
+      "moves": 216,
+      "remaining_distance": 5.942033442411811,
+      "morphs": 7
+    },
+    {
+      "map": 5,
+      "scenario": 2,
+      "fitness": 1.275552749633789,
+      "reached": true,
+      "moves": 133,
+      "remaining_distance": 4.663846552464614,
+      "morphs": 4
+    },
+    {
+      "map": 5,
+      "scenario": 3,
+      "fitness": 1.1605558395385742,
+      "reached": true,
+      "moves": 144,
+      "remaining_distance": 4.5247714068073535,
+      "morphs": 3
+    },
+    {
+      "map": 5,
+      "scenario": 4,
+      "fitness": 1.2721490859985352,
+      "reached": true,
+      "moves": 178,
+      "remaining_distance": 5.525299648643,
+      "morphs": 10
+    },
+    {
+      "map": 5,
+      "scenario": 5,
+      "fitness": 1.3368717432022095,
+      "reached": true,
+      "moves": 264,
+      "remaining_distance": 5.602914968789015,
+      "morphs": 11
+    },
+    {
+      "map": 6,
+      "scenario": 1,
+      "fitness": 1.2480030059814453,
+      "reached": true,
+      "moves": 233,
+      "remaining_distance": 5.437963340258856,
+      "morphs": 5
+    },
+    {
+      "map": 6,
+      "scenario": 2,
+      "fitness": 1.1466047763824463,
+      "reached": true,
+      "moves": 113,
+      "remaining_distance": 3.143555903367859,
+      "morphs": 0
+    },
+    {
+      "map": 6,
+      "scenario": 3,
+      "fitness": 1.0750046968460083,
+      "reached": true,
+      "moves": 206,
+      "remaining_distance": 3.63793032917486,
+      "morphs": 0
+    },
+    {
+      "map": 6,
+      "scenario": 4,
+      "fitness": 1.0225356817245483,
+      "reached": true,
+      "moves": 175,
+      "remaining_distance": 4.006781806180365,
+      "morphs": 0
+    },
+    {
+      "map": 6,
+      "scenario": 5,
+      "fitness": 1.2408671379089355,
+      "reached": true,
+      "moves": 265,
+      "remaining_distance": 4.004876958363256,
+      "morphs": 0
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+name: spoc-ai-rovers-claude
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - gxx_linux-64
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cpu
+      - torch==2.0.1+cpu
+      - torchvision==0.15.2+cpu
+      - numpy==1.24.4
+      - imageio==2.25.1
+      - matplotlib==3.7.1
+      - pillow==10.4.0

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "challenge_id": "05-morphing-rovers",
+  "title": "Morphing Rovers",
+  "official_url": "https://optimize.esa.int/challenge/spoc-2-morphing-rovers/About",
+  "prompt": null,
+  "problems": [
+    {
+      "problem_id": "main",
+      "title": "Morphing Rovers",
+      "objective_type": "single_objective",
+      "fitness_direction": "minimize",
+      "status": "audited",
+      "adapter": "morphing_rovers"
+    }
+  ]
+}

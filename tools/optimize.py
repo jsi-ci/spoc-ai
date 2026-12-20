@@ -39,6 +39,9 @@ def receipt(out,d):
             if (out/name).is_file():z.write(out/name,name)
 
 def main():
+    if len(sys.argv)>1 and sys.argv[1]=='05-morphing-rovers':
+        from morphing_execute import main as rovers_main
+        return rovers_main(sys.argv[1:])
     if len(sys.argv)>1 and sys.argv[1]=='04-quantum-communications-constellations':
         from quantum_execute import main as qcc_main
         return qcc_main(sys.argv[1:])

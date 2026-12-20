@@ -1,0 +1,15 @@
+name: spoc-ai-rovers-chatgpt
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - gxx_linux-64
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cpu
+      - torch==2.6.0+cpu
+      - torchvision==0.21.0+cpu
+      - numpy==1.26.4
+      - imageio==2.38.2
+      - matplotlib==3.10.8
+      - pillow==13.0.0

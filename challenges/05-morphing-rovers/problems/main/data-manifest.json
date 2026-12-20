@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /evaluations.csv",
+      "repository_path": "data/05-morphing-rovers/main/chatgpt/evaluations.csv",
+      "sha256": "55a75be4ca152720fc74fcba05430aef84010fca4d0d9ea6190c59186ea712b9",
+      "bytes": 170479825
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /evaluation_log.csv",
+      "repository_path": "data/05-morphing-rovers/main/claude/evaluation_log.csv",
+      "sha256": "07eb0d1bc0e1f88f33cf5d6832290eb85c9f507580765c4d0370b0baff1a23c6",
+      "bytes": 54277075
+    }
+  ]
+}

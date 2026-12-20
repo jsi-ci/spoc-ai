@@ -152,3 +152,8 @@ Use the separate [challenge-specific Conda environments and commands](challenges
 ## Quantum Communications Constellations (04)
 
 Follow the [challenge-specific Conda and execution instructions](challenges/04-quantum-communications-constellations/problems/main/README.md). Linux x86-64 is the reference platform; Windows use WSL 2 for compiled solvers. Both original approximation sets independently verified. ChatGPT's original separate outer-geometry seed generator and full delivered search ran with fresh official inputs, reproducing all 21 seed parameter tuples, all 100 final vectors, the byte-identical result table and exact original official fitness. Its optional archived-seed configuration is a conditional execution, not a fresh run. The two-minute original Claude configuration also completed with a feasible 100-design set exceeding the public benchmark. Claude's complete delivered 70-minute execution remains pending and uses time-based budgets and asynchronous archive exchange. [Validation](results/04-quantum-communications-constellations-validation.md).
+
+
+## Morphing Rovers (05)
+
+See the [challenge execution instructions](challenges/05-morphing-rovers/problems/main/README.md) for Conda setup, independent verification, complete original search and log/trajectory plots. Linux x86-64 (or Windows WSL 2) is required for the native code. Both original vectors reproduce their official scores. ChatGPT's complete original fresh-data search reproduced the original vector byte for byte. Claude's original build and terrain preparation passed; the full timed pipeline remains pending. The archived compact policy rebuild is a separate check, not a search.

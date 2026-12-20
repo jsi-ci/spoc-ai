@@ -1,0 +1,1060 @@
+{
+  "schema_version": 1,
+  "archives": {
+    "chatgpt": {
+      "filename": "chatgpt 05 Morphing Rovers .zip",
+      "sha256": "1a672ff17b8a634a75bc2978762ff1944a060fe47864c2c53cd5474cd53025ba",
+      "bytes": 18635431
+    },
+    "claude": {
+      "filename": "claude 05 Morphing Rovers .zip",
+      "sha256": "b028587885864698673fcb6dc385e9ef8d7eb851e0ce04186ad5ae79b4827ff7",
+      "bytes": 11701972
+    }
+  },
+  "files": [
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /screen.py",
+      "repository_path": "chatgpt/algorithm/screen.py",
+      "sha256": "5ca415840cad5e261726aa84c8b0a5cdac8ec644ed5bcfabbec583ef832590b5",
+      "bytes": 2692
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /run.py",
+      "repository_path": "chatgpt/algorithm/run.py",
+      "sha256": "647b8551a938dd04fe72cc501dec23bbe269bd45f2611c89bc6d89d03ec0e0fc",
+      "bytes": 3021
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /collate.py",
+      "repository_path": "chatgpt/algorithm/collate.py",
+      "sha256": "5d90be840c3abab5a0d019e794629edb354517a7bb81d5097bde2c5e2a898c14",
+      "bytes": 2936
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /audit.py",
+      "repository_path": "chatgpt/algorithm/audit.py",
+      "sha256": "8f6713404ce2c04d6533ca694628f3dbf3beb9452ad4c4ef82be89effef2425c",
+      "bytes": 2623
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /requirements.txt",
+      "repository_path": "chatgpt/algorithm/requirements.txt",
+      "sha256": "53ede3ae69681265b77f714285f48c49df99cc2a11a79843222903766c9e31c4",
+      "bytes": 160
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /baseline.py",
+      "repository_path": "chatgpt/algorithm/baseline.py",
+      "sha256": "3e54ed2c6e5825e433c1b3eb7492d1b1a335eed3e91483c11463e8cb8716ffc0",
+      "bytes": 243
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /best.json",
+      "repository_path": "chatgpt/solution.json",
+      "sha256": "09d8a71dac1afa231611a9b809ab5135c0bc80d7cd7d9f97a1da218ad8ca3f25",
+      "bytes": 98284
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /refine.py",
+      "repository_path": "chatgpt/algorithm/refine.py",
+      "sha256": "9ef6c43c01d6fdf4c4cbf25ba2b350488619c5b3dee9b76a5a2511936f223a16",
+      "bytes": 2753
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /scenarios.csv",
+      "repository_path": "chatgpt/evidence/scenarios.csv",
+      "sha256": "bbe14878d840cd7a3c94572cdf21bc883f9707c956690cb6978a49f8ebf1a33f",
+      "bytes": 1058
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /model.py",
+      "repository_path": "chatgpt/algorithm/model.py",
+      "sha256": "78802929dd4b6b1a750945e16eba3f6383035497238453697d859fd79d5efdbd",
+      "bytes": 2971
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /README.md",
+      "repository_path": "chatgpt/original-readme.md",
+      "sha256": "1c3e5561635c82548f214139e0b26b1b28748b4b04f690b97c48e142be09600d",
+      "bytes": 7322
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /forms.py",
+      "repository_path": "chatgpt/algorithm/forms.py",
+      "sha256": "5a0551e98aae90eb2dedd8d31840ad75460a967a1a34ac7c518f94a1db0d88b5",
+      "bytes": 2296
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /transfer.py",
+      "repository_path": "chatgpt/algorithm/transfer.py",
+      "sha256": "deb6d0540f243cadd4e73b3f5a88eac14bbd40dc07319fa9bcefecc180553208",
+      "bytes": 3297
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /engine.py",
+      "repository_path": "chatgpt/algorithm/engine.py",
+      "sha256": "e9b226187aa35eb77b9d51e2eaf73f13609fd97e0c6b818b53590347d7d5147c",
+      "bytes": 2428
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /launch.py",
+      "repository_path": "chatgpt/algorithm/launch.py",
+      "sha256": "86b1b0b027c17a94fbf9d83de93d056b70edae6b54a7924b3deed863cdafbd2f",
+      "bytes": 1826
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /sim.cpp",
+      "repository_path": "chatgpt/algorithm/sim.cpp",
+      "sha256": "053d07dabc0ae59f441ffeb13aca5ecb4b3bb40bb7605691251f4932234ae9ef",
+      "bytes": 15463
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /multiplex.py",
+      "repository_path": "chatgpt/algorithm/multiplex.py",
+      "sha256": "a862ae154e7a6c89a258636e47fb1f1b8e64049005e704deb364843c72f63015",
+      "bytes": 3442
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /record.py",
+      "repository_path": "chatgpt/algorithm/record.py",
+      "sha256": "2388bbf8db2bf0bead258fa2e3ed50a1bc581feb036d9f32797bdd9844521bd3",
+      "bytes": 1072
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /official.py",
+      "repository_path": "problem/official.py",
+      "sha256": "f90dbd353ba9b9b9e00afd562a6ee69d809a834e90fbd617ed714aed985ed9d5",
+      "bytes": 42997
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /verify.py",
+      "repository_path": "chatgpt/algorithm/verify.py",
+      "sha256": "271db219be8bc4e0f814877cb3f003d54a456e31c0460a6f03d540682de7c189",
+      "bytes": 1765
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /beam.py",
+      "repository_path": "chatgpt/algorithm/beam.py",
+      "sha256": "5274289b2a7b40878726c24b1207ad8fd8fbab90e518d9026c6978fb3314e0b9",
+      "bytes": 2530
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /full_evaluations.csv",
+      "repository_path": "chatgpt/evidence/full_evaluations.csv",
+      "sha256": "5fcf258b73bbbd229c5d5b139a05a0e8a97e059cd60be499bb902dad8d96015c",
+      "bytes": 481217
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /approach.md",
+      "repository_path": "chatgpt/evidence/approach.md",
+      "sha256": "f9aa2aefe41701ac69a7b254ebbfaf3e8378f38be7a2025e8d07131b9832b82d",
+      "bytes": 2522
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /decode.py",
+      "repository_path": "chatgpt/algorithm/decode.py",
+      "sha256": "134efb749bf0136b2ee14d9d9b8156c1cf5503610c691a62d8a4724736f634d9",
+      "bytes": 3269
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /SHA256SUMS.txt",
+      "repository_path": "chatgpt/evidence/SHA256SUMS.txt",
+      "sha256": "a956218f4a6975ce90d5f18d8225b770764ecda481584f2978ef4d0c97b89f79",
+      "bytes": 6644
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /polish.py",
+      "repository_path": "chatgpt/algorithm/polish.py",
+      "sha256": "5cf39f8b18568c338a1de2913226e3c5b248a3e1452a34a259ecc4f325a2d376",
+      "bytes": 2115
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /deep.py",
+      "repository_path": "chatgpt/algorithm/deep.py",
+      "sha256": "1663e867dca8490bd4736e73ced64d1f4c783fd6a703d7e81e0f36d5f97bc5b4",
+      "bytes": 1184
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /explanations.md",
+      "repository_path": "chatgpt/explanations.md",
+      "sha256": "cc4360e2dcecba51cc4c1e5206841aa376b78c64db87f354e7c97a6a16b086d0",
+      "bytes": 19353
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /leaderboard.csv",
+      "repository_path": "chatgpt/evidence/leaderboard.csv",
+      "sha256": "22055ea8a87a9de2af0be4b28acadc90a4435a61ed80762ee3ffdc165c922c4e",
+      "bytes": 2942
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /routes.py",
+      "repository_path": "chatgpt/algorithm/routes.py",
+      "sha256": "9f796486d94f8fa1e20bedcbdc28790be4add23b3ed5314515651bbfdfd53737",
+      "bytes": 3104
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /archive/transfercheck.details",
+      "repository_path": "chatgpt/evidence/archive/transfercheck.details",
+      "sha256": "bbe14878d840cd7a3c94572cdf21bc883f9707c956690cb6978a49f8ebf1a33f",
+      "bytes": 1058
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /archive/routecheck.details",
+      "repository_path": "chatgpt/evidence/archive/routecheck.details",
+      "sha256": "a69a339a544327771352e4b7f86250796b1ea2e09dcb6b9c8e084623c0eca711",
+      "bytes": 1061
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /archive/routecheck.json",
+      "repository_path": "chatgpt/evidence/archive/routecheck.json",
+      "sha256": "8b0464ee441995ff75f507894673950375ee600e3d18cc53a406a3f38cf6ea52",
+      "bytes": 88049
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /archive/refinecheck.json",
+      "repository_path": "chatgpt/evidence/archive/refinecheck.json",
+      "sha256": "ba64ce6def77c94997f8f99d16e55cb20656ba2705a9202e082ebc87807f0336",
+      "bytes": 97974
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /archive/deepcheck.details",
+      "repository_path": "chatgpt/evidence/archive/deepcheck.details",
+      "sha256": "18ac269998c568f29c6ad5519c3e639aa2aacd31c54a4198a9eef2d520fbed70",
+      "bytes": 1063
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /archive/screen.config",
+      "repository_path": "chatgpt/evidence/archive/screen.config",
+      "sha256": "09536adc6bcd4c35ae2b599f95a0dfb962db171f7b9062b47d9eca401e08d300",
+      "bytes": 7320
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /archive/repeat.details",
+      "repository_path": "chatgpt/evidence/archive/repeat.details",
+      "sha256": "bbe14878d840cd7a3c94572cdf21bc883f9707c956690cb6978a49f8ebf1a33f",
+      "bytes": 1058
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /archive/beam.config",
+      "repository_path": "chatgpt/evidence/archive/beam.config",
+      "sha256": "9a8bc70e999c51be12d1d20f8c08dacf63ab3ab32db0ed5e16b8c3502b7a3bd7",
+      "bytes": 240
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /archive/deep.config",
+      "repository_path": "chatgpt/evidence/archive/deep.config",
+      "sha256": "a337d1b2413e958061b5a8c064f884a563e152bdb0f22e985ff0fa404d45c61d",
+      "bytes": 253
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /archive/form.npy",
+      "repository_path": "chatgpt/evidence/archive/form.npy",
+      "sha256": "94f26ab1411f7221a3e99b6685d0756fe73c78d5df0d3e9392c5a8db1bc96063",
+      "bytes": 2688
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /archive/cpu_avx2.json",
+      "repository_path": "chatgpt/evidence/archive/cpu_avx2.json",
+      "sha256": "09d8a71dac1afa231611a9b809ab5135c0bc80d7cd7d9f97a1da218ad8ca3f25",
+      "bytes": 98284
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /archive/start",
+      "repository_path": "chatgpt/evidence/archive/start",
+      "sha256": "e1e7ef8184c7247ac8338c9efb7554598ecfdc264f004a052a9cb6dff4385c18",
+      "bytes": 19
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /archive/refine.npz",
+      "repository_path": "chatgpt/evidence/archive/refine.npz",
+      "sha256": "d9577896a5309aa1748ba1ccd5eda5f33567558d7ec166b02fd4e35516247590",
+      "bytes": 37890
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /archive/transfer.npz",
+      "repository_path": "chatgpt/evidence/archive/transfer.npz",
+      "sha256": "4159b6072af5f48f1619407b135f16310fb95355928c9c279c0ec03e7d972387",
+      "bytes": 4964
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /archive/polishcheck.json",
+      "repository_path": "chatgpt/evidence/archive/polishcheck.json",
+      "sha256": "c9fecf9634548615642b57cc28a043b5cd8a7cebc165b634e00c59944f419927",
+      "bytes": 98161
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /archive/screen.npz",
+      "repository_path": "chatgpt/evidence/archive/screen.npz",
+      "sha256": "fbbddacbc6158a21e5e95f888515fc492281f9fc50c186b92cc6adbd9780c56f",
+      "bytes": 85348
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /archive/transfercheck.json",
+      "repository_path": "chatgpt/evidence/archive/transfercheck.json",
+      "sha256": "09d8a71dac1afa231611a9b809ab5135c0bc80d7cd7d9f97a1da218ad8ca3f25",
+      "bytes": 98284
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /archive/deep.npy",
+      "repository_path": "chatgpt/evidence/archive/deep.npy",
+      "sha256": "cf1b448cb1c3134dc693e9b9cc66a416e09540f8be6ec9ba0622be15f9e0b68b",
+      "bytes": 4088
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /archive/route.npz",
+      "repository_path": "chatgpt/evidence/archive/route.npz",
+      "sha256": "4992acbfca2db53a1a797d06032deb0ae7624ce4c63e7ba93947836891568606",
+      "bytes": 39642
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /archive/polish.config",
+      "repository_path": "chatgpt/evidence/archive/polish.config",
+      "sha256": "acf13f562404d808a92a9b9dffc4bccbcd69cbc7f4f8fd46fab98fd2396f590c",
+      "bytes": 1446
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /archive/beam.npy",
+      "repository_path": "chatgpt/evidence/archive/beam.npy",
+      "sha256": "77d73dbf3d21f5b89525c86627978c712cf8089f1569547589f9ba5119fd44bc",
+      "bytes": 1688
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /archive/repeat.json",
+      "repository_path": "chatgpt/evidence/archive/repeat.json",
+      "sha256": "09d8a71dac1afa231611a9b809ab5135c0bc80d7cd7d9f97a1da218ad8ca3f25",
+      "bytes": 98284
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /archive/cpu_avx2.details",
+      "repository_path": "chatgpt/evidence/archive/cpu_avx2.details",
+      "sha256": "bbe14878d840cd7a3c94572cdf21bc883f9707c956690cb6978a49f8ebf1a33f",
+      "bytes": 1058
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /archive/beamcheck.details",
+      "repository_path": "chatgpt/evidence/archive/beamcheck.details",
+      "sha256": "57701b81ecb7e38fd68f01d2aa8be1055192b0774c3b23a5d7bd7fe401a9424e",
+      "bytes": 1062
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /archive/beamcheck.json",
+      "repository_path": "chatgpt/evidence/archive/beamcheck.json",
+      "sha256": "516ab0265c28502ce493e23f793b5fd4881dd661aeb2d9ddfd90220833a2367b",
+      "bytes": 88019
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /archive/polish.npz",
+      "repository_path": "chatgpt/evidence/archive/polish.npz",
+      "sha256": "128a408aa939df96ded01afa25cc27800d3e23f8affb8f13d5a9a760735f244a",
+      "bytes": 4840
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /archive/route.config",
+      "repository_path": "chatgpt/evidence/archive/route.config",
+      "sha256": "7ff31001caf264205e3ac86a67ddaff553d5ae6f8a2f50cbff1a88b4245d7d80",
+      "bytes": 212
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /archive/verification.details",
+      "repository_path": "chatgpt/evidence/archive/verification.details",
+      "sha256": "bbe14878d840cd7a3c94572cdf21bc883f9707c956690cb6978a49f8ebf1a33f",
+      "bytes": 1058
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /archive/polish-2.npy",
+      "repository_path": "chatgpt/evidence/archive/polish-2.npy",
+      "sha256": "5825ba1404bc8f15b44f4077e3849a1d05ffcc13b64bef75e72f51f2a8f7e4a1",
+      "bytes": 4088
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /archive/base.json",
+      "repository_path": "chatgpt/evidence/archive/base.json",
+      "sha256": "ea14837725fa5a230a2a62b80cc82a2d14953437eeccf87c9bfe9333f4cd8be5",
+      "bytes": 82594
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /archive/verification.json",
+      "repository_path": "chatgpt/evidence/archive/verification.json",
+      "sha256": "09d8a71dac1afa231611a9b809ab5135c0bc80d7cd7d9f97a1da218ad8ca3f25",
+      "bytes": 98284
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /archive/refinecheck.details",
+      "repository_path": "chatgpt/evidence/archive/refinecheck.details",
+      "sha256": "c151d6327b41ce5eadcd53aed87042302cb3bc0b14039996357510c163b48f17",
+      "bytes": 1059
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /archive/polish-3.npy",
+      "repository_path": "chatgpt/evidence/archive/polish-3.npy",
+      "sha256": "f8552d64741ae300dddaf6c1c469a99779836de956361c2d361b20179a622a5c",
+      "bytes": 4088
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /archive/polish-1.npy",
+      "repository_path": "chatgpt/evidence/archive/polish-1.npy",
+      "sha256": "0efd34d7ea4d5d6fe7691fdd44255db6a6f68d892da5c19a1e060ed986c50622",
+      "bytes": 4088
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /archive/base.details",
+      "repository_path": "chatgpt/evidence/archive/base.details",
+      "sha256": "32dc0a4da7183701616b9468834f476eec921980a480cd97735c7c57b9e5b365",
+      "bytes": 1064
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /archive/refine.config",
+      "repository_path": "chatgpt/evidence/archive/refine.config",
+      "sha256": "6e48029091fbeb467b8a1808ddac13ee25370f3a39bdf984f7879c6195cf1147",
+      "bytes": 16470
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /archive/polish-0.npy",
+      "repository_path": "chatgpt/evidence/archive/polish-0.npy",
+      "sha256": "56ee605073ef711dc94dabd96d49f743effba0adb71d2e4beb814e1115497290",
+      "bytes": 4088
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /archive/polish-4.npy",
+      "repository_path": "chatgpt/evidence/archive/polish-4.npy",
+      "sha256": "041c2f4e77652f75104081e3098238c27657d62ed2f29c1d5851547a4e8761b6",
+      "bytes": 4088
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /archive/polish-5.npy",
+      "repository_path": "chatgpt/evidence/archive/polish-5.npy",
+      "sha256": "233368bceb8cca72c3170af6f7e2493365f88da247025e0b7bd3c65588ed52ec",
+      "bytes": 4088
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /archive/polishcheck.details",
+      "repository_path": "chatgpt/evidence/archive/polishcheck.details",
+      "sha256": "83120dd2e147eb8629b5db613d27497e07a7d69ebfc92e10b7d10418c9943663",
+      "bytes": 1058
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /archive/deepcheck.json",
+      "repository_path": "chatgpt/evidence/archive/deepcheck.json",
+      "sha256": "518f208f4d708d4f5731e70bc0639d0b38d68ef88995eaf57cb9fcf735fd962c",
+      "bytes": 98101
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /archive/launch.config",
+      "repository_path": "chatgpt/evidence/archive/launch.config",
+      "sha256": "05090af10d41f16d48ae8541fd39dcd3b09a29cf85b31cde0b6ae53093e8ea96",
+      "bytes": 4600
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /data/spoc2/morphing/coordinates.txt",
+      "repository_path": "problem/data/spoc2/morphing/coordinates.txt",
+      "sha256": "fd1128040cc63380ae754cbf803074eb437fa5de606d9c4dd2c5815d73f29564",
+      "bytes": 865
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /data/spoc2/morphing/Maps/Map6.jpg",
+      "repository_path": "problem/data/spoc2/morphing/Maps/Map6.jpg",
+      "sha256": "7e2a8246f2f622a46622b5822e19afee5eaceb2614253a03c575bacadbae99a1",
+      "bytes": 193776
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /data/spoc2/morphing/Maps/Map5.JPG",
+      "repository_path": "problem/data/spoc2/morphing/Maps/Map5.JPG",
+      "sha256": "82931bb9e222de36ffaf9319f66228a5828bed7bc5556485d46ee103e8cd78c0",
+      "bytes": 921398
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /data/spoc2/morphing/Maps/Map4.JPG",
+      "repository_path": "problem/data/spoc2/morphing/Maps/Map4.JPG",
+      "sha256": "c2c62be8c963d9015ba46b097a677739c69ffeb756043ab002488e07839a3b64",
+      "bytes": 866543
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /data/spoc2/morphing/Maps/Map1.jpg",
+      "repository_path": "problem/data/spoc2/morphing/Maps/Map1.jpg",
+      "sha256": "c490b8e556fbe01eb6e039ffce08005dbf03a0a16ff1a40d3a5bf1b37cbf6f68",
+      "bytes": 663379
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /data/spoc2/morphing/Maps/Map3.JPG",
+      "repository_path": "problem/data/spoc2/morphing/Maps/Map3.JPG",
+      "sha256": "21def7e07c5c981bd21ebbdb258e637d25ae836475efb83ae567fb3f1f6d7d39",
+      "bytes": 848992
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "05 Morphing Rovers /data/spoc2/morphing/Maps/Map2.JPG",
+      "repository_path": "problem/data/spoc2/morphing/Maps/Map2.JPG",
+      "sha256": "346244258b6f87a71470a8fd465be95a92784ff7ee39a78ee79fb1d9a9de1014",
+      "bytes": 1055303
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /requirements.txt",
+      "repository_path": "claude/algorithm/requirements.txt",
+      "sha256": "12f99f6fbf1ed94a85518e857733a2ae88654955e9cb7399f6bf6ab5a4436e1c",
+      "bytes": 96
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /best_chromosome.npy",
+      "repository_path": "claude/evidence/best_chromosome.npy",
+      "sha256": "8ceef037737cd99d6eaab1f5cd55f1a7c301560f0751d1e597e7ddafcbbaa76b",
+      "bytes": 153192
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /prep_maps.py",
+      "repository_path": "claude/algorithm/prep_maps.py",
+      "sha256": "b498d02f7b36ccfa1a7aa04555245b11929e73dae35fcca63bb45b8439471f7a",
+      "bytes": 1299
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /README.md",
+      "repository_path": "claude/original-readme.md",
+      "sha256": "907de57f6831489a3ad7caa310c0061c96848205a9c7688368155d4d885fa037",
+      "bytes": 5854
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /reproduce.sh",
+      "repository_path": "claude/algorithm/reproduce.sh",
+      "sha256": "3d68ccd6c520e4237d846f8fe56ff5dd8259b7a5cf32b03016761ee6e648ea23",
+      "bytes": 2305
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /get_data.sh",
+      "repository_path": "claude/algorithm/get_data.sh",
+      "sha256": "f0be88cd7d990ade9c71a0db0916c7e72bfe34791b8557ea78129f467f8c9ec6",
+      "bytes": 768
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /explanations.md",
+      "repository_path": "claude/explanations.md",
+      "sha256": "b2e1868eab772c87850adda394e20be0bab430861b7704f20831eacefd22bcee",
+      "bytes": 23718
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /experiments/t_abl.py",
+      "repository_path": "claude/evidence/experiments/t_abl.py",
+      "sha256": "76fe0b0492b3714f44991cac1c647afc7e134154455260d87d956bf243ba215b",
+      "bytes": 774
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /experiments/run_k1.py",
+      "repository_path": "claude/evidence/experiments/run_k1.py",
+      "sha256": "f2363b1d54d22baf78dcc830df4ecdaedd6ef22a1fbc6b8cf5c3efc482fedd6f",
+      "bytes": 636
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /experiments/t_lab3.py",
+      "repository_path": "claude/evidence/experiments/t_lab3.py",
+      "sha256": "72e57c169a7e559dc4912804d4632975ea239de33ea2c20d5979281af78cbaf4",
+      "bytes": 1824
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /experiments/t_lab2.py",
+      "repository_path": "claude/evidence/experiments/t_lab2.py",
+      "sha256": "0dd15d4c79f7a8553c7c45ebae95ddc70bf33d79bf14831a3069093e14406e36",
+      "bytes": 1863
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /experiments/t_plan2.py",
+      "repository_path": "claude/evidence/experiments/t_plan2.py",
+      "sha256": "07a4da0481ed346bbafaeae9c99f7ceb67d9324c1913ca64e05ddde04f3ae551",
+      "bytes": 829
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /experiments/t_expert2.py",
+      "repository_path": "claude/evidence/experiments/t_expert2.py",
+      "sha256": "e7588388f1356aa0f14b7ecbc70f5bdfaf11eeda8e2f0763388b08ded092a037",
+      "bytes": 547
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /experiments/t_expert.py",
+      "repository_path": "claude/evidence/experiments/t_expert.py",
+      "sha256": "7d7ad20b9b39da340d0137573606630bd04001333d1dc1b04d7dc7e55cb2375b",
+      "bytes": 767
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /experiments/run_s3.py",
+      "repository_path": "claude/evidence/experiments/run_s3.py",
+      "sha256": "6017a8481d76cd4c9301b052bafba6776aa6b44e00b7d3b43f11ffceaca220b2",
+      "bytes": 647
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /experiments/dbg.py",
+      "repository_path": "claude/evidence/experiments/dbg.py",
+      "sha256": "d29a17fa830df20a30fc3d2fdcb8c7560c2ef2bcf9656a83e97ab3edf316e8c6",
+      "bytes": 1606
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /experiments/masks5.py",
+      "repository_path": "claude/evidence/experiments/masks5.py",
+      "sha256": "7d92f277a66404617f99c19c3332a9c4b352cf476493882010831157d6cccff3",
+      "bytes": 2014
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /experiments/t_tube.py",
+      "repository_path": "claude/evidence/experiments/t_tube.py",
+      "sha256": "64d550897e50af3afd1e1e44a91d366f96fddbb4b3af4c92be2e91090097b805",
+      "bytes": 912
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /experiments/t_lab.py",
+      "repository_path": "claude/evidence/experiments/t_lab.py",
+      "sha256": "4858d8ff1e5b64217306b1bf4d3b9e3e2d41ab36490c082a527880a68d12193a",
+      "bytes": 996
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /experiments/gcheck.py",
+      "repository_path": "claude/evidence/experiments/gcheck.py",
+      "sha256": "821a2fedd81ac76d2666efa5c1fd6e6fc9c946902f1119f2241a3c92a4ab48ae",
+      "bytes": 1266
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /experiments/t_tube2.py",
+      "repository_path": "claude/evidence/experiments/t_tube2.py",
+      "sha256": "63e22d5d981ab9074ae9c5755fd09ead139d6e9367dbfb323f2e38e1e7e91565",
+      "bytes": 920
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /experiments/t_speed.py",
+      "repository_path": "claude/evidence/experiments/t_speed.py",
+      "sha256": "63aa5833ff91b28f70baecc39209f38e67c1890ca1a24e14f7eb29c1f72486f9",
+      "bytes": 1084
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /experiments/t_abl2.py",
+      "repository_path": "claude/evidence/experiments/t_abl2.py",
+      "sha256": "dd6352c7c1b0b5aa2d23efe5da1bb2c5c44e147b0c6d00fadf17afe39b1064a4",
+      "bytes": 1174
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /experiments/t_abl3.py",
+      "repository_path": "claude/evidence/experiments/t_abl3.py",
+      "sha256": "405315ae0039cc4ca78a8e469742c1d87988fd47a44cd9396f45763b454760dd",
+      "bytes": 831
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /experiments/oracle.py",
+      "repository_path": "claude/evidence/experiments/oracle.py",
+      "sha256": "ad01b4b05d31fe6f5eeb7d2fa0246ba63ba8cb6d4939b9768ee825fcba9e94e6",
+      "bytes": 801
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /experiments/t_beam.py",
+      "repository_path": "claude/evidence/experiments/t_beam.py",
+      "sha256": "0e1f396c6e5ed251b7e4bc535a3515c0899739c898ed610f07eb2e8b29a56f44",
+      "bytes": 561
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /experiments/k1.py",
+      "repository_path": "claude/evidence/experiments/k1.py",
+      "sha256": "4d0e7abaf4b88c4520ecd1acf38936d4db8e748f479613631dbb9284dd97049b",
+      "bytes": 909
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /experiments/gcheck2.py",
+      "repository_path": "claude/evidence/experiments/gcheck2.py",
+      "sha256": "2f87f3ddd02ed0247eebb169cddcdc9f726ee4a0785fc00ffce1958b09987f7c",
+      "bytes": 962
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /checkpoints/FINAL.npz",
+      "repository_path": "claude/evidence/checkpoints/FINAL.npz",
+      "sha256": "e99008a350e8efe3af9ae65b7f6a13fdf6e880bfacbfba512d3f9e4889c4b1a8",
+      "bytes": 77298
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /checkpoints/best_fin1.npz",
+      "repository_path": "claude/evidence/checkpoints/best_fin1.npz",
+      "sha256": "8caacaca0e8a88f867e9cea22b620c1d7d3117086bf5b7b6757bec84ecb79074",
+      "bytes": 77298
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /checkpoints/best_fin2.npz",
+      "repository_path": "claude/evidence/checkpoints/best_fin2.npz",
+      "sha256": "3e42401afff3eff62d2fb25dc8cf019e6234e5e4c6e90dd3207255d066a104a2",
+      "bytes": 77298
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /checkpoints/masks2_A.npz",
+      "repository_path": "claude/evidence/checkpoints/masks2_A.npz",
+      "sha256": "53c8612dc18a216897947140d03d10954cf7becdef862e3348b5c17c542e249c",
+      "bytes": 2434
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /checkpoints/best_d1.npz",
+      "repository_path": "claude/evidence/checkpoints/best_d1.npz",
+      "sha256": "71224b4a2695147bb2e01c5e98b247e9df6f8377c5959f4c170c302e636c956a",
+      "bytes": 154042
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /checkpoints/masks4_masks3_ref.npz",
+      "repository_path": "claude/evidence/checkpoints/masks4_masks3_ref.npz",
+      "sha256": "2ecc3bfd7067429cd366d3619a19bbf30be2f5a2359d2b6a4f1afa437bfe2939",
+      "bytes": 2434
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /checkpoints/masks_seed1.npz",
+      "repository_path": "claude/evidence/checkpoints/masks_seed1.npz",
+      "sha256": "4273c3119abac0ac379acaefc3f128b46f826131340b136068005afb4b471948",
+      "bytes": 2434
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /checkpoints/best_s2_0.006.npz",
+      "repository_path": "claude/evidence/checkpoints/best_s2_0.006.npz",
+      "sha256": "a7094d17532fc179d5fdcc5fac03bc9dba02d319283f1f9b4ea98d4788c7a58f",
+      "bytes": 154042
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /checkpoints/best_s6.npz",
+      "repository_path": "claude/evidence/checkpoints/best_s6.npz",
+      "sha256": "990bafdb598d24f21bd44c11f3afe9489a6135d81409ccf0d77f1dfc35ec0144",
+      "bytes": 230784
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /checkpoints/best_pol1.npz",
+      "repository_path": "claude/evidence/checkpoints/best_pol1.npz",
+      "sha256": "df82f4805bcfda1dc7de34e8ea8926cdc943e205213653fe6bc4a00c2f9a0000",
+      "bytes": 77298
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /checkpoints/best_s4.npz",
+      "repository_path": "claude/evidence/checkpoints/best_s4.npz",
+      "sha256": "0e73fb7413a026b6a8c44ea4006b4e259ec75208c3ea25088ca784bf3b0051ec",
+      "bytes": 154042
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /checkpoints/masks3_ref.npz",
+      "repository_path": "claude/evidence/checkpoints/masks3_ref.npz",
+      "sha256": "cf83ef15e2ec82a8123d12f41b7d2be9f9796646484788219597fe4f03c14189",
+      "bytes": 2434
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /src/run_s2.py",
+      "repository_path": "claude/algorithm/src/run_s2.py",
+      "sha256": "f582101ac42e3c29bcacb5c3a5e3c8eaf1aedd5f81d0f0db69eef19f8a8c7e45",
+      "bytes": 448
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /src/shared.h",
+      "repository_path": "claude/algorithm/src/shared.h",
+      "sha256": "9a2415e8458e54745ccf79a241854aae71e567b353a19dec9d37f20a64aa210b",
+      "bytes": 1061
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /src/check.py",
+      "repository_path": "claude/algorithm/src/check.py",
+      "sha256": "9d2ba84dd2db5bd0cbaa2f569c08129c0e09f92eba1eb45d586713b35dc589ec",
+      "bytes": 941
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /src/dagger2.py",
+      "repository_path": "claude/algorithm/src/dagger2.py",
+      "sha256": "4e5dd8f8455d823a66dd607aa057ad25c88a8dc805e963c19a76f729339e5006",
+      "bytes": 3859
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /src/tube.py",
+      "repository_path": "claude/algorithm/src/tube.py",
+      "sha256": "793fd4c034ce8627a5f13a07336293190042f911204c7c5364c39ac59264d58d",
+      "bytes": 804
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /src/dagger.py",
+      "repository_path": "claude/algorithm/src/dagger.py",
+      "sha256": "f8d75573480639de00be5347899602b6af53420e3783af1b9dce08b5b9f079b4",
+      "bytes": 2929
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /src/soap.py",
+      "repository_path": "claude/algorithm/src/soap.py",
+      "sha256": "4906b63e46eaeea746c4970188f0d90e88ff2075f14f69542abcc1f3ce69ea8c",
+      "bytes": 1602
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /src/tube.cpp",
+      "repository_path": "claude/algorithm/src/tube.cpp",
+      "sha256": "a40f169f1bde5d8f5865ffd561952398bbfd66b027ba59c696f24b8833aeaff2",
+      "bytes": 5007
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /src/edit.py",
+      "repository_path": "claude/algorithm/src/edit.py",
+      "sha256": "6b6c2e93cfb758073f6639e189e74fb23def94c4fb1f5a2b00153c92e044b856",
+      "bytes": 6059
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /src/finalize.py",
+      "repository_path": "claude/algorithm/src/finalize.py",
+      "sha256": "afb1efb8030f1717f1daaffefa9d9d95763480b51ea517ba45c7efa2783c1d6c",
+      "bytes": 1775
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /src/view.cpp",
+      "repository_path": "claude/algorithm/src/view.cpp",
+      "sha256": "cb9c6c9ec08584341282f1a4751609ae5ecbac258eadaec678afb50f66fb49cd",
+      "bytes": 1732
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /src/planner.cpp",
+      "repository_path": "claude/algorithm/src/planner.cpp",
+      "sha256": "516d6dda8128bb7e61da567dc9750bff715ccbd18eaeaaab6f06ca896df90f76",
+      "bytes": 9758
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /src/masks4.py",
+      "repository_path": "claude/algorithm/src/masks4.py",
+      "sha256": "5113ebfb5a19116e3cff301e285a39b16c9075a3ca38c2cff6175d53996035c9",
+      "bytes": 1909
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /src/masks3.py",
+      "repository_path": "claude/algorithm/src/masks3.py",
+      "sha256": "cd301a0cd73a9cc302fa2af9f83e5a21e963d9e4549874c904b273ddf08a4abd",
+      "bytes": 1772
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /src/official_rank.py",
+      "repository_path": "claude/algorithm/src/official_rank.py",
+      "sha256": "12fd0d76eb8a552cba1e876183d1a23dfd0b1ebd788508104cf3c1a4b3553946",
+      "bytes": 1348
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /src/build.sh",
+      "repository_path": "claude/algorithm/src/build.sh",
+      "sha256": "c1f4f1cc9fbc7783ed8321b11730ece58dc974af98d6e7ab03541ff873a88a19",
+      "bytes": 686
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /src/rv.py",
+      "repository_path": "claude/algorithm/src/rv.py",
+      "sha256": "3c53cd49251c19b855045fe274f0b4c5ec9d4366871a452fc96ad5f78a53e007",
+      "bytes": 2717
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /src/common.py",
+      "repository_path": "claude/algorithm/src/common.py",
+      "sha256": "8845667ebd17ae3dc41e6019f1f100566e5762652549756ff6a74ea864d9be0b",
+      "bytes": 2526
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /src/rover.cpp",
+      "repository_path": "claude/algorithm/src/rover.cpp",
+      "sha256": "29c0ea628dd0bb3e63d3e926bba336a1a3ce0152363514bb7bd2f1d6dfcca1dc",
+      "bytes": 31666
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /src/train.py",
+      "repository_path": "claude/algorithm/src/train.py",
+      "sha256": "1244890cd836abe74d1e213397983c3e3bdd3575222c679e20ba7403784c4658",
+      "bytes": 2754
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /src/masks.py",
+      "repository_path": "claude/algorithm/src/masks.py",
+      "sha256": "a05c6c0822c3fb7b3ea5292918e4e8852af5f0415e4baa1717cedd5428039207",
+      "bytes": 4041
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /src/polish2.py",
+      "repository_path": "claude/algorithm/src/polish2.py",
+      "sha256": "1b6b4c59241e81761f4c605b44b0ae1f5e5bd313de0838a69ce29038c68038ed",
+      "bytes": 3968
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /src/masks2.py",
+      "repository_path": "claude/algorithm/src/masks2.py",
+      "sha256": "4343d43883c69c4e97faaea008f67023f0ccdeb3b6c8dbb4fa02d1d52c32ee9a",
+      "bytes": 1320
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /src/verify.py",
+      "repository_path": "claude/algorithm/src/verify.py",
+      "sha256": "97b24f28c6da2bf1ba4f8fb2a313d298a751c6e758d30cd8d41754f130a78627",
+      "bytes": 761
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /src/run_s4.py",
+      "repository_path": "claude/algorithm/src/run_s4.py",
+      "sha256": "aadb7924a8838141340f0b69e540b59f8edceed4e38cd33a436142c8d8ed350b",
+      "bytes": 1092
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /src/evlog.py",
+      "repository_path": "claude/algorithm/src/evlog.py",
+      "sha256": "d02779136de3f649f8e755ad85f9646b7ace5a7e7aa2d6c3ebff12e39e47f09e",
+      "bytes": 1009
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /src/plan2.py",
+      "repository_path": "claude/algorithm/src/plan2.py",
+      "sha256": "b7585172bcc5c08c6ddde305696108c290de18aab980f8fd57d9861340b8c9ad",
+      "bytes": 1880
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /src/plan2.cpp",
+      "repository_path": "claude/algorithm/src/plan2.cpp",
+      "sha256": "cf9df3d38a47eeba861e8f765828e2739e1d1e9d1edc04db3aaf02b47336ae65",
+      "bytes": 8458
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /src/polish.py",
+      "repository_path": "claude/algorithm/src/polish.py",
+      "sha256": "742e157934de6d4dc7a4f2f74ad225fa9852c0c787b6c7ee82d3fea6ac6d689c",
+      "bytes": 2250
+    },
+    {
+      "model": "claude",
+      "archive_member": "05 Morphing Rovers /src/run_s5.py",
+      "repository_path": "claude/algorithm/src/run_s5.py",
+      "sha256": "30507da56afd907c31db51bfa206729a7922a61edfe66c19e3ccb977262f8728",
+      "bytes": 1248
+    }
+  ]
+}
