@@ -40,6 +40,8 @@ def verify_report(path):
         if len(set(names))!=len(names) or 'run.json' not in names:
             raise ValueError('Missing run.json or duplicate archive members')
         info=json.loads(z.read('run.json'));m=info['model']
+        if info['challenge']=='03-mining':
+            return verify_mining_report(z,path,info)
         if info['challenge']=='02-trappist-tour':
             return verify_trappist_report(z,path,info)
         c=challenge_path(info['challenge'],info.get('problem_id','main'))
@@ -90,6 +92,20 @@ def verify_trappist_report(z,path,info):
     sources_ok,n=inspect_sources(c,info);input_ok=info.get('input_sha256')=={'evaluator':EVAL_SHA}
     result.update(solution_hash_matches=hash_ok,reported_objective_matches=objective_ok,reported_algorithm_source_hashes_match=sources_ok,reported_algorithm_source_count=n,reported_official_input_hashes_match=input_ok,recomputed_result={k:v for k,v in r.items() if k!='members'},comparison=historical_comparison(r,load_json(c/m/'metadata.json')),note='Independent score and feasibility check; a report alone cannot establish historical execution provenance.')
     return result,hash_ok and objective_ok and r['feasible'] and r['aggregation_matches'] and input_ok and sources_ok is True
+
+def verify_mining_report(z,path,info):
+    from mine_the_belt import audit_vector,summary,comparison,EVAL_SHA,DATA_SHA
+    from common import problem_path
+    m=info['model'];c=problem_path(info['challenge'],info.get('problem_id','main'))
+    if m not in MODELS:raise ValueError('Unknown model')
+    result=dict(model=m,challenge=info['challenge'],problem_id=info.get('problem_id','main'),reported_status=info.get('status'),reported_quick=info.get('quick'),reported_through=info.get('through'))
+    if 'solution.json' not in z.namelist():return dict(**result,reported_error=info.get('error'),verification='No solution present'),False
+    b=z.read('solution.json');v=json.loads(b);r=audit_vector(c,v);claimed=info.get('result',{})
+    hash_ok=hashlib.sha256(b).hexdigest()==info.get('solution_sha256')
+    objective_ok=math.isclose(r['official_fitness'],claimed.get('official_fitness',math.inf),rel_tol=0,abs_tol=1e-7)
+    sources_ok,n=inspect_sources(c,info);input_ok=info.get('input_sha256')=={'evaluator':EVAL_SHA,'candidate_database':DATA_SHA}
+    result.update(solution_hash_matches=hash_ok,reported_objective_matches=objective_ok,reported_algorithm_source_hashes_match=sources_ok,reported_algorithm_source_count=n,reported_official_input_hashes_match=input_ok,recomputed_result=summary(r),comparison=comparison(r,load_json(c/m/'metadata.json'),v,load_json(c/m/'solution.json')),note='Independent score and full route check; a report alone cannot establish historical execution provenance.')
+    return result,hash_ok and objective_ok and r['feasible'] and input_ok and sources_ok is True
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)

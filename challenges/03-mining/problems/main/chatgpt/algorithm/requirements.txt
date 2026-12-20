@@ -1,0 +1,5 @@
+# Optional pip prerequisites for the Linux bootstrap_pykep.py route.
+# For the full environment including PyKEP use environment.yml.
+numpy==2.3.5
+scipy==1.17.0
+matplotlib==3.10.8

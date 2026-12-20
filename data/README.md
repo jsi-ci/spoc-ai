@@ -45,3 +45,15 @@ python tools/plot_trappist.py
 ```
 
 Alternatively run `tools/plot_trappist.py` with the same two ZIP arguments without extracting. This reconstructs sampled, capped (100-tour) negative-hypervolume convergence from the complete official-call logs and the Pareto-front figure. The full log archives are not needed to verify the delivered solution set.
+
+
+## Mine the Belt
+
+Original logs are expected at the exact paths in the [data manifest](../challenges/03-mining/problems/main/data-manifest.json). Extract the required archive members, checking their digests, and regenerate both convergence and route figures:
+
+```sh
+python tools/prepare_mining_data.py --chatgpt-zip "path/to/chatgpt 03 Mining.zip" --claude-zip "path/to/claude 03 Mining.zip"
+python tools/plot_mining.py
+```
+
+Alternatively use the same ZIP options directly with `tools/plot_mining.py`. ChatGPT's log stores complete schedules and fitness from official evaluator calls; Claude's stores route order and rounded simulator scores, interspersed with seven official checks. The logs are not interchangeable and neither contains every internal search operation. They are unnecessary for independent solution verification or full delivered-optimizer execution, which consume only the bundled official evaluator, catalogue and code.

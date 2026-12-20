@@ -142,3 +142,8 @@ The original Delivery Scheduling solutions are independently verified. ChatGPT's
 ## Trappist Tour (02)
 
 This challenge has a separate Conda environment because the official evaluator uses PyKEP 2.6.4. See the [challenge report](challenges/02-trappist-tour/problems/main/README.md) for all commands, including WSL and macOS notes. The original Linux x86-64 PyKEP binary was used in our independent verification. Both original delivered-program quick modes completed successfully. Full executions remain to be tested locally; they begin from official data, not saved solution sets or historical pools.
+
+
+## Mine the Belt (03)
+
+Use the separate [challenge-specific Conda environments and commands](challenges/03-mining/problems/main/README.md). Linux x86-64 is the reference platform; Windows users can run the Linux commands in WSL 2. Both preserved original vectors have been independently evaluated with PyKEP 2.6.4 and every leg checked. ChatGPT's original full driver regenerated both transfer graphs from official instance data and reproduced the exact historical active schedule and fitness. Claude's original quick run independently completed with a feasible score of -10.86286346586409. The delivered driver generates its own inputs and can be executed in full, but it does not reconstruct the two historical populations and their merge; the earlier source revisions and intermediate pools are missing. See the [validation record](results/03-mining-validation.md).

@@ -1,0 +1,86 @@
+model,evaluation,elapsed_seconds,best_logged_fitness,stage,score_source
+chatgpt,1,2.926628096,-9.439820317927264,initial/graph,official evaluator
+chatgpt,2,2.934630616,-9.475256297218358,initial/polish,official evaluator
+chatgpt,7,2.955586103,-9.827726811624698,initial/graph,official evaluator
+chatgpt,8,2.963226557,-9.933128868321509,initial/polish,official evaluator
+chatgpt,17,24.683469342,-9.958251701404219,sweep/0/10/0/grid,official evaluator
+chatgpt,18,24.693297955,-10.01481186266926,sweep/0/10/0/polish,official evaluator
+chatgpt,48,24.91789181,-10.018370465328072,sweep/0/13/0/polish,official evaluator
+chatgpt,72,25.203619092,-10.090158019850357,sweep/0/13/2/polish,official evaluator
+chatgpt,128,27.517452147,-10.093177343340072,sweep/0/20/0/polish,official evaluator
+chatgpt,138,28.535417073,-10.109885360152473,sweep/0/22/0/polish,official evaluator
+chatgpt,312,34.916979827,-10.146328813357048,sweep/0/40/2/polish,official evaluator
+chatgpt,348,36.512054166,-10.215870159816507,sweep/0/43/0/polish,official evaluator
+chatgpt,530,86.303614297,-10.242624062098606,sweep/0/103/0/polish,official evaluator
+chatgpt,579,90.363610705,-10.278610363761866,sweep/0/110/1/polish,official evaluator
+chatgpt,626,94.455093137,-10.362747236034192,sweep/0/117/0/polish,official evaluator
+chatgpt,780,107.521283242,-10.425923485136014,sweep/0/135/1/polish,official evaluator
+chatgpt,782,107.567276143,-10.432317800414193,sweep/0/135/2/polish,official evaluator
+chatgpt,1563,225.623629077,-10.61474116120109,sweep/0/308/5/polish,official evaluator
+chatgpt,2121,267.233232707,-10.690988414357868,reroute/1563/1563/0/1/b32-34,official evaluator
+chatgpt,2123,267.276390324,-10.716734494405038,reroute/1563/1563/0/3/b31-33,official evaluator
+chatgpt,2126,267.332832785,-10.7685521511792,reroute/1563/1563/0/6/f25-27,official evaluator
+chatgpt,2187,269.935704822,-10.772950196264528,reroute/1563/2126/1/3/b1-3,official evaluator
+chatgpt,2204,270.220862631,-10.779257349680032,reroute/1563/2126/1/20/f20-22,official evaluator
+chatgpt,2562,284.130246919,-10.842633403478013,reroute/1606/2558/1/2/b7-9,official evaluator
+chatgpt,2651,285.978794578,-10.85106344288591,reroute/1606/2562/2/27/b17-19,official evaluator
+chatgpt,2778,289.496782024,-10.867050745231927,reroute/1606/2651/4/26/f4-8,official evaluator
+chatgpt,5710,367.388151622,-10.89021567494509,paired/2204/5678/3/7/24-26/53-55,official evaluator
+chatgpt,5730,367.63949926,-10.900809957062325,paired/2204/5678/3/22/9-11/53-55,official evaluator
+chatgpt,6261,388.965017747,-10.92288607541081,reroute/5730/5730/0/2/f55-57,official evaluator
+chatgpt,7529,413.175869071,-10.937707191656612,reroute/6080/7445/1/33/b33-37,official evaluator
+chatgpt,7598,414.884956696,-10.938678307593285,reroute/6080/7529/2/7/f47-49,official evaluator
+chatgpt,8837,440.910153769,-10.940236542173235,paired/6261/8695/2/16/0-1/16-18,official evaluator
+chatgpt,8847,441.061012632,-10.941261832320373,paired/6261/8695/2/26/16-18/22-25,official evaluator
+chatgpt,9388,453.198970002,-10.979651501077976,paired/7598/7598/0/6/34-37/40-44,official evaluator
+chatgpt,9390,453.221655906,-11.002039991092479,paired/7598/7598/0/8/34-37/40-44,official evaluator
+chatgpt,9431,453.813093021,-11.018020609223207,paired/7598/7598/0/50/34-37/39-44,official evaluator
+chatgpt,9523,456.116790893,-11.046300325581022,paired/7598/9431/1/1/24-26/46-49,official evaluator
+chatgpt,12169,537.878770802,-11.046300325581022,last recorded row,official evaluator
+claude,1,61.815,-1.782424,init,internal route simulator (rounded to six decimals)
+claude,6,61.845,-2.710229,init,internal route simulator (rounded to six decimals)
+claude,52,62.123,-3.479687,init,internal route simulator (rounded to six decimals)
+claude,180,62.892,-3.558268,init,internal route simulator (rounded to six decimals)
+claude,193,62.97,-3.572268,init,internal route simulator (rounded to six decimals)
+claude,343,63.884,-3.63401,init,internal route simulator (rounded to six decimals)
+claude,391,64.174,-3.790816,init,internal route simulator (rounded to six decimals)
+claude,401,67.424,-10.557804,init,internal route simulator (rounded to six decimals)
+claude,458,67.522,-10.560087,init,internal route simulator (rounded to six decimals)
+claude,1079,82.443,-10.6987,init,internal route simulator (rounded to six decimals)
+claude,3613,318.17,-10.70513,debug,internal route simulator (rounded to six decimals)
+claude,6927,379.422,-10.772304,lnst0,internal route simulator (rounded to six decimals)
+claude,10605,422.214,-10.792504,lnst0,internal route simulator (rounded to six decimals)
+claude,14534,465.324,-10.926482,lnst1,internal route simulator (rounded to six decimals)
+claude,14717,467.745,-10.938308,lnst1,internal route simulator (rounded to six decimals)
+claude,28038,797.796,-10.970885,beamsa,internal route simulator (rounded to six decimals)
+claude,28062,797.831,-11.016952,beamsa,internal route simulator (rounded to six decimals)
+claude,34592,1101.73,-11.034327,lnsu0,internal route simulator (rounded to six decimals)
+claude,34601,1101.742,-11.038033,lnsu0,internal route simulator (rounded to six decimals)
+claude,34738,1103.071,-11.047862,lnsu0,internal route simulator (rounded to six decimals)
+claude,54358,1328.686,-11.055648,lnsu0,internal route simulator (rounded to six decimals)
+claude,62637,1430.854,-11.09277,lnsu1,internal route simulator (rounded to six decimals)
+claude,62662,1430.997,-11.096593,lnsu1,internal route simulator (rounded to six decimals)
+claude,84362,1681.565,-11.097967,lnsv0,internal route simulator (rounded to six decimals)
+claude,114165,1941.001,-11.136161,lnsv0,internal route simulator (rounded to six decimals)
+claude,114346,1942.734,-11.136502,lnsv0,internal route simulator (rounded to six decimals)
+claude,114369,1942.8,-11.156576,lnsv0,internal route simulator (rounded to six decimals)
+claude,115140,1949.275,-11.17618,lnsv0,internal route simulator (rounded to six decimals)
+claude,115146,1949.283,-11.176752,lnsv0,internal route simulator (rounded to six decimals)
+claude,115249,1949.932,-11.193831,lnsv0,internal route simulator (rounded to six decimals)
+claude,115250,1949.933,-11.214515,lnsv0,internal route simulator (rounded to six decimals)
+claude,117465,1968.647,-11.215065,lnsv0,internal route simulator (rounded to six decimals)
+claude,130604,2110.413,-11.215066,debug,internal route simulator (rounded to six decimals)
+claude,252326,3736.252,-11.220579,A2,internal route simulator (rounded to six decimals)
+claude,253043,3741.979,-11.235665,A2,internal route simulator (rounded to six decimals)
+claude,313557,4276.573,-11.248589,mem1,internal route simulator (rounded to six decimals)
+claude,314333,4283.173,-11.276332,mem1,internal route simulator (rounded to six decimals)
+claude,314381,4283.418,-11.286016,mem1,internal route simulator (rounded to six decimals)
+claude,893873,8276.439,-11.287735,mem1,internal route simulator (rounded to six decimals)
+claude,893911,8276.515,-11.314336,mem1,internal route simulator (rounded to six decimals)
+claude,893926,8276.535,-11.316059,mem1,internal route simulator (rounded to six decimals)
+claude,1126842,9870.099,-11.333697,mem1,internal route simulator (rounded to six decimals)
+claude,1173754,10227.894,-11.335174,mem1,internal route simulator (rounded to six decimals)
+claude,1175453,10238.795,-11.386921,mem1,internal route simulator (rounded to six decimals)
+claude,1468937,12487.033,-11.396733,final,internal route simulator (rounded to six decimals)
+claude,1475879,12580.325,-11.396779,C0,internal route simulator (rounded to six decimals)
+claude,1520238,12951.796,-11.396779,last recorded row,internal route simulator (rounded to six decimals)

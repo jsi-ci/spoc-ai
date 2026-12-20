@@ -1,0 +1,638 @@
+{
+  "schema_version": 1,
+  "archives": {
+    "chatgpt": {
+      "filename": "chatgpt 03 Mining.zip",
+      "sha256": "5365611f1235267f1e39ad655a766af037491b92e396eba211826c3f91e51c34"
+    },
+    "claude": {
+      "filename": "claude 03 Mining.zip",
+      "sha256": "dcea76b1a43340698517283a6b734509fbadfa7be8ea35253f88ecbcecf00604"
+    }
+  },
+  "files": [
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/dense.cpp",
+      "repository_path": "chatgpt/algorithm/dense.cpp",
+      "sha256": "27d56bf3e61db72ac69fcc380a63ad7c12294c5a5793acfba5aa3aa1679fd710",
+      "bytes": 5303
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/physics.cpp",
+      "repository_path": "chatgpt/algorithm/physics.cpp",
+      "sha256": "f7e0fffabe2df731207365500735413aea1aa08b7849b6e20748e1923d3d78e5",
+      "bytes": 1048
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/verify.py",
+      "repository_path": "chatgpt/algorithm/verify.py",
+      "sha256": "6afa63bc18a70a6879d5f47980246a7f08ad48763c077364a9c4948d8eb8f3c2",
+      "bytes": 3959
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/join.py",
+      "repository_path": "chatgpt/algorithm/join.py",
+      "sha256": "4fcbeb3c5b78d445f2a033cf9ac62fd3a2ac1840e4ad8b7a0c02588a4b078f07",
+      "bytes": 3496
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/fastshrink.cpp",
+      "repository_path": "chatgpt/algorithm/fastshrink.cpp",
+      "sha256": "3f4fa5cc9cca3b59bbbf429268520296e57dd5ce57af27df49fcd460eed7cfc4",
+      "bytes": 2058
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/dp.py",
+      "repository_path": "chatgpt/algorithm/dp.py",
+      "sha256": "a954ec7ad882c66bde38c3df39f94a7c14e2ed6682af8fc92952834a0fb07577",
+      "bytes": 2046
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/reroute.cpp",
+      "repository_path": "chatgpt/algorithm/reroute.cpp",
+      "sha256": "455f7ed829d4ac9528720bf3be9baa8fda908b9c66069ba52d6f712ddb52aa73",
+      "bytes": 9246
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/initial.py",
+      "repository_path": "chatgpt/algorithm/initial.py",
+      "sha256": "b54f436da6d5d0e40f6578f0a1b3dc402517d4de2e299457b7f3967af613f5dd",
+      "bytes": 773
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/paired.py",
+      "repository_path": "chatgpt/algorithm/paired.py",
+      "sha256": "41a9fbceedbec2d56ea59e2c0362b6dd4b89b85a4321013953ceb61d8da2e1ec",
+      "bytes": 5469
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/shrink.py",
+      "repository_path": "chatgpt/algorithm/shrink.py",
+      "sha256": "5ea17fc4a999cb72a7b0a8b7e08a9cacb3f7030a05e6243893e029a29815cb65",
+      "bytes": 1980
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/environment.yml",
+      "repository_path": "chatgpt/algorithm/environment.yml",
+      "sha256": "2f72b8d5faa7c4a7cf376236b8e97b74a7a4a2780e6384a9a9313be69137ceda",
+      "bytes": 177
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/evaluate.py",
+      "repository_path": "chatgpt/algorithm/evaluate.py",
+      "sha256": "6429d733a65f91e0081cf0b249449a4d46b06650333cc9af6b3874e30ed127f5",
+      "bytes": 3223
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/solve.py",
+      "repository_path": "chatgpt/algorithm/solve.py",
+      "sha256": "f52682257dd6d2a8cfbb3bdc626586afe582b577efe696dba24630f77b819278",
+      "bytes": 4118
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/physics.h",
+      "repository_path": "chatgpt/algorithm/physics.h",
+      "sha256": "988b7bedb6cde7df72d3207177c01b02311bb9031510b3370c92fe7e9a2ebdaf",
+      "bytes": 5840
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/reduce_arcs.py",
+      "repository_path": "chatgpt/algorithm/reduce_arcs.py",
+      "sha256": "59ded62f95ddbf767a4e55e623e4bc0032a3e000f83a30384013af031625e620",
+      "bytes": 813
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/bootstrap_pykep.py",
+      "repository_path": "chatgpt/algorithm/bootstrap_pykep.py",
+      "sha256": "2fcf187eee7b9701c6b3fbaaadc9a6961d5578c9db55213468befcc33b7197b8",
+      "bytes": 2939
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/edges.py",
+      "repository_path": "chatgpt/algorithm/edges.py",
+      "sha256": "9b33eabeb01fdf4d7277898361b19b9ed62148492592724dc317913016f244f9",
+      "bytes": 1743
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/polish.py",
+      "repository_path": "chatgpt/algorithm/polish.py",
+      "sha256": "0aa5ff548bb6df7ab11322eb08ade6f5e8e98bd20bd74ab11361faf5a4afa815",
+      "bytes": 10897
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/reverse.py",
+      "repository_path": "chatgpt/algorithm/reverse.py",
+      "sha256": "53113b086c9056e5d9876b047aae8f4f5157d31794fa710e54acb6d93ac27eed",
+      "bytes": 523
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/requirements.txt",
+      "repository_path": "chatgpt/algorithm/requirements.txt",
+      "sha256": "e0a4dd8b755fe721f50af21fd2059cf9633a6577ce7b21613bf3e9ef91765536",
+      "bytes": 179
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/join.cpp",
+      "repository_path": "chatgpt/algorithm/join.cpp",
+      "sha256": "8fbb3c0cd43808beea36c7f7ec63bd52c2668b8f0f8c976ab1050fbb16bae000",
+      "bytes": 8744
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/sweep.py",
+      "repository_path": "chatgpt/algorithm/sweep.py",
+      "sha256": "7513f791c0a0be4fee414dd623878f5ac23aa5287a7c2ee2eb85ea94b1a1f439",
+      "bytes": 2235
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/check_log.py",
+      "repository_path": "chatgpt/algorithm/check_log.py",
+      "sha256": "da6e83c82e04363467d4ac172d5b5a64f287a6662c30804f63b42d8e506f5bcf",
+      "bytes": 1806
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/reroute.py",
+      "repository_path": "chatgpt/algorithm/reroute.py",
+      "sha256": "795f8ba0c3ff6a7acecfa368f7b8590eed3796133911067073f5b3d06c9f0d37",
+      "bytes": 7476
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/edges.cpp",
+      "repository_path": "chatgpt/algorithm/edges.cpp",
+      "sha256": "eee6274201eb55fe04001eb3f48d4037b245da3b6962869deb6528c355820c30",
+      "bytes": 4768
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/dense.py",
+      "repository_path": "chatgpt/algorithm/dense.py",
+      "sha256": "e77546c1a954df478d262a093efe56e87d55bd12e53533990312f5e561fb4daa",
+      "bytes": 1274
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/dp.cpp",
+      "repository_path": "chatgpt/algorithm/dp.cpp",
+      "sha256": "d6543067663d6e5a833f4c1d35b4ae507d816495c6df10be21c2d9438988739a",
+      "bytes": 6452
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/physics.py",
+      "repository_path": "chatgpt/algorithm/physics.py",
+      "sha256": "c82878ff46bc73e48dbaf3a769d6c31302bc6534bece6bb36dbd3f742d77041a",
+      "bytes": 2464
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/README.md",
+      "repository_path": "chatgpt/original-readme.md",
+      "sha256": "9a1ac978143f014a7c73e3245e6e6518f5f9644bfa0a57c33fa594332ce59048",
+      "bytes": 4124
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/explanations.md",
+      "repository_path": "chatgpt/explanations.md",
+      "sha256": "792f83dbd149733689fee03c7ab545edc86ab99b713d42319b5c87b15c21f7ba",
+      "bytes": 20284
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/chromosome.json",
+      "repository_path": "chatgpt/solution.json",
+      "sha256": "b9501ee3b08e8f3380c5763ec07f0d94753612cd6747f993852dba4a297dbef9",
+      "bytes": 150628
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/best.json",
+      "repository_path": "chatgpt/best-original.json",
+      "sha256": "c36be0ab8b2e7c650733b6f7e9d1a6d39c233ad6fd337a845a9bcb705616eb0f",
+      "bytes": 2515
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/approach.md",
+      "repository_path": "chatgpt/evidence/approach.md",
+      "sha256": "a76aa3a255425da4cfca865a0bb59d0b6ebb6498a8d64721160c194cb97573fc",
+      "bytes": 3923
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/verification.json",
+      "repository_path": "chatgpt/evidence/verification.json",
+      "sha256": "03d3c85f7339395f39c106c84d22d39e6d9db4e7d021e750f930804ba35f1632",
+      "bytes": 563
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/route.csv",
+      "repository_path": "chatgpt/evidence/route.csv",
+      "sha256": "c23b798d2f356501fa7ae146146bf5b00622b88a3ae48982062180a851b3e8d3",
+      "bytes": 11286
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/SHA256SUMS",
+      "repository_path": "chatgpt/evidence/SHA256SUMS",
+      "sha256": "2bd878d80a96fbf1419b247bcb30d5ab4e14a95025f75df8f9f3f96bfc92c6d2",
+      "bytes": 5123
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/records/dense.log",
+      "repository_path": "chatgpt/evidence/records/dense.log",
+      "sha256": "de3d5b1724c1ffe60a0e18056101f665c4f3bbaf588cbd3a34106b9a63b94299",
+      "bytes": 445
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/records/dense_sweep.log",
+      "repository_path": "chatgpt/evidence/records/dense_sweep.log",
+      "sha256": "ac9741f035e58ed2b376b376863d953aa4a1d23389a93004fae29042aa664571",
+      "bytes": 4758
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/records/end_pair.log",
+      "repository_path": "chatgpt/evidence/records/end_pair.log",
+      "sha256": "17f144591537649043f5df2ecb99cded51c8c472681f204876c3a83468a28321",
+      "bytes": 228
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/records/end_rr.log",
+      "repository_path": "chatgpt/evidence/records/end_rr.log",
+      "sha256": "715c124d4405ab83c96c876e453a6bd75a90a522314a821c3998ed3f8a9ca527",
+      "bytes": 383
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/records/experiments.md",
+      "repository_path": "chatgpt/evidence/records/experiments.md",
+      "sha256": "b47c2d12ac5edae3f20a6512c86ce31c2a966b386f9636efa5528a4296f6161f",
+      "bytes": 3189
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/records/full_replay.log",
+      "repository_path": "chatgpt/evidence/records/full_replay.log",
+      "sha256": "cd471452cffcc9dd3168138ade6388a7f9f79af05f29773532926ec51ae3dc5a",
+      "bytes": 2621
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/records/join.log",
+      "repository_path": "chatgpt/evidence/records/join.log",
+      "sha256": "124eb126bbfece794a4855d51c8ab6bf4d1648352fd30c8bd3354be8812588c9",
+      "bytes": 3669
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/records/large.log",
+      "repository_path": "chatgpt/evidence/records/large.log",
+      "sha256": "d0a3b90d2b55f1b9a4c1c58a65b97ee45e42df03451030144123edc977d265d2",
+      "bytes": 450
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/records/largerr.log",
+      "repository_path": "chatgpt/evidence/records/largerr.log",
+      "sha256": "bf2f9974b1577428b221f400db3d389ac0942c22e11a4ff682d45aad12bde45e",
+      "bytes": 1710
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/records/leaderboard.json",
+      "repository_path": "chatgpt/evidence/records/leaderboard.json",
+      "sha256": "dadb7e49cdb59fb5fd46779f96bf7d1a8d54282d4a45b89ec63f8e6a60137d78",
+      "bytes": 3038
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/records/leaderboard_utc.txt",
+      "repository_path": "chatgpt/evidence/records/leaderboard_utc.txt",
+      "sha256": "5576a65a12fa3c8a81786d0d61e785ddc7444cd95c18304afc38873f980c409a",
+      "bytes": 31
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/records/log_check.json",
+      "repository_path": "chatgpt/evidence/records/log_check.json",
+      "sha256": "a7fd3f5c7fed05b066ed4e7f7bd07c51bee234bf748ba009082542828e80c315",
+      "bytes": 346
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/records/pairlarge.log",
+      "repository_path": "chatgpt/evidence/records/pairlarge.log",
+      "sha256": "7f685d37f7a04809fa1e81a7c9db07576fc4429a14dfc781e8e538ac7296e0fe",
+      "bytes": 1238
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/records/pairs1.txt",
+      "repository_path": "chatgpt/evidence/records/pairs1.txt",
+      "sha256": "b26d431f64960c282485564e1d35cac2cafe2fe968ac6752fbae15aefb3c4666",
+      "bytes": 1001
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/records/pairs2.txt",
+      "repository_path": "chatgpt/evidence/records/pairs2.txt",
+      "sha256": "7a4f415104e9ed04f771dd23783365469b33b6b8b03868862ca3c04dda081e00",
+      "bytes": 463
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/records/phases.json",
+      "repository_path": "chatgpt/evidence/records/phases.json",
+      "sha256": "236ea8095d7f1d8abd18199fe91c2732692bd34486bbc5a651659e739640af33",
+      "bytes": 207
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/records/query.graphql",
+      "repository_path": "chatgpt/evidence/records/query.graphql",
+      "sha256": "acf3733f23f608c798a7d40a94835ea5a240249dff0e8e36437eb2ff79ec992d",
+      "bytes": 247
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/records/reproduce.log",
+      "repository_path": "chatgpt/evidence/records/reproduce.log",
+      "sha256": "278b4c278b5c0914e09ee5f7d2d2fa540694d2c117fb27a9ed79654253eebaa3",
+      "bytes": 1137
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/records/rev.log",
+      "repository_path": "chatgpt/evidence/records/rev.log",
+      "sha256": "4fb1ed9130e350b4cd318f4d2d931595558a758f72e11199ad07e4cf3f0be81c",
+      "bytes": 5658
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/records/rr1.txt",
+      "repository_path": "chatgpt/evidence/records/rr1.txt",
+      "sha256": "206aa6f2dc7caa2de0b6cad2eb9305fdc3a121db894a7ea1a3ac45c98b9af2fe",
+      "bytes": 1150
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/records/rr2.txt",
+      "repository_path": "chatgpt/evidence/records/rr2.txt",
+      "sha256": "af2e4d113ca274fd45b216687c2dc4cafce2594f8f99308014cf222a8ccef880",
+      "bytes": 4042
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/records/rr3.txt",
+      "repository_path": "chatgpt/evidence/records/rr3.txt",
+      "sha256": "7297058c1b324ed76e19be72979f6d59e04c8a69351c15d128b9eae71f79780f",
+      "bytes": 3269
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/records/rr4.txt",
+      "repository_path": "chatgpt/evidence/records/rr4.txt",
+      "sha256": "e9eeabb7c95d50f1f6a11b726c59f4c698904cf2176a1ce5ad6c8bf8202c933f",
+      "bytes": 464
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/records/start.json",
+      "repository_path": "chatgpt/evidence/records/start.json",
+      "sha256": "c72934c4d43530d86371523a5123357de3c5d170a4fd9652f192e8c6aa3602bd",
+      "bytes": 63
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/records/sweep.log",
+      "repository_path": "chatgpt/evidence/records/sweep.log",
+      "sha256": "a0b21ab32181a5ffac89d3cbe6d447e3f8790bbf962e545692c1069d62df8e6a",
+      "bytes": 5356
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/records/wide.log",
+      "repository_path": "chatgpt/evidence/records/wide.log",
+      "sha256": "9bc5d2c65cc2a3ace343bf65995ffa1700f955babf27fa185ba93ac37dbec633",
+      "bytes": 7359
+    },
+    {
+      "model": "claude",
+      "archive_path": "03 Mining/nlp.py",
+      "repository_path": "claude/algorithm/nlp.py",
+      "sha256": "cb6781e3442a733e4f8cbea7f970fb77333628213296ec4dc73269154223001f",
+      "bytes": 14573
+    },
+    {
+      "model": "claude",
+      "archive_path": "03 Mining/verify.py",
+      "repository_path": "claude/algorithm/verify.py",
+      "sha256": "7e0b633dc5610697705b115a3decfcdc4b096427d5ad9d0f45d0ed4d2e3dc7d3",
+      "bytes": 2091
+    },
+    {
+      "model": "claude",
+      "archive_path": "03 Mining/table.py",
+      "repository_path": "claude/algorithm/table.py",
+      "sha256": "b77151806786c93e0fe4da6b3ba58f118e90a5d7c757f83d804ddf528717b9dc",
+      "bytes": 9171
+    },
+    {
+      "model": "claude",
+      "archive_path": "03 Mining/package.py",
+      "repository_path": "claude/algorithm/package.py",
+      "sha256": "c9ddc53327d37cdde1806a3d6b1aa338b6b7ad6a7888a6eef850c6c519336995",
+      "bytes": 2621
+    },
+    {
+      "model": "claude",
+      "archive_path": "03 Mining/astro.py",
+      "repository_path": "claude/algorithm/astro.py",
+      "sha256": "a40b7ba670ed3caf870bc33218b4db0d9cd1b37366e0fb8f69c6d874b516e161",
+      "bytes": 9187
+    },
+    {
+      "model": "claude",
+      "archive_path": "03 Mining/init_routes.py",
+      "repository_path": "claude/algorithm/init_routes.py",
+      "sha256": "6d0ab1b94dd3375bed759644e8f465b7b85dd0934100e26a2a25a8870a914d95",
+      "bytes": 4281
+    },
+    {
+      "model": "claude",
+      "archive_path": "03 Mining/finish.py",
+      "repository_path": "claude/algorithm/finish.py",
+      "sha256": "e9fe7c0060bf22b1a96c81ad9f6c2be467e17e3e35933e093cdf3157163afd0a",
+      "bytes": 1545
+    },
+    {
+      "model": "claude",
+      "archive_path": "03 Mining/environment.yml",
+      "repository_path": "claude/algorithm/environment.yml",
+      "sha256": "eb6ed7f8f8dcb570c7498da05b72bac61da70558b7a144c78bdc95af996c892e",
+      "bytes": 128
+    },
+    {
+      "model": "claude",
+      "archive_path": "03 Mining/memetic.py",
+      "repository_path": "claude/algorithm/memetic.py",
+      "sha256": "d9bca089b05e972eca0ba363103a72865ec6bf2baac95a96c5b697c377cd1148",
+      "bytes": 9033
+    },
+    {
+      "model": "claude",
+      "archive_path": "03 Mining/explore_beams.py",
+      "repository_path": "claude/algorithm/explore_beams.py",
+      "sha256": "8cdaba42c4ef579b32238a6847f0bb5489d45e644e270613af3e2811dc5f5585",
+      "bytes": 1718
+    },
+    {
+      "model": "claude",
+      "archive_path": "03 Mining/solve.py",
+      "repository_path": "claude/algorithm/solve.py",
+      "sha256": "74e1f60b9866378843e34fcf21488a3cf03b51c7130666b2f06382acf8dfb5f8",
+      "bytes": 2315
+    },
+    {
+      "model": "claude",
+      "archive_path": "03 Mining/lns.py",
+      "repository_path": "claude/algorithm/lns.py",
+      "sha256": "b304113e62fd6b4774afedf0fe954e095b1cb5f6b66e9f261739642f0c09480f",
+      "bytes": 10307
+    },
+    {
+      "model": "claude",
+      "archive_path": "03 Mining/search.py",
+      "repository_path": "claude/algorithm/search.py",
+      "sha256": "c24914b5aefe7d6f7f4b81645649293a0960801ea0f73a97eea6838964e8f630",
+      "bytes": 15971
+    },
+    {
+      "model": "claude",
+      "archive_path": "03 Mining/campaign.py",
+      "repository_path": "claude/algorithm/campaign.py",
+      "sha256": "3ebc1f0b34a9278cde115fd35ab3190e39bae45147b9cb4f4088f5948c4c52a3",
+      "bytes": 3743
+    },
+    {
+      "model": "claude",
+      "archive_path": "03 Mining/evlog.py",
+      "repository_path": "claude/algorithm/evlog.py",
+      "sha256": "969236cffbcc4d736a822c14d32955736fc3a1cac104ca12d69b152576e62dd0",
+      "bytes": 1102
+    },
+    {
+      "model": "claude",
+      "archive_path": "03 Mining/final_polish.py",
+      "repository_path": "claude/algorithm/final_polish.py",
+      "sha256": "196cf18e9da561831e4f1e2b0492ac10e894166bc0518333c767bcedd5058839",
+      "bytes": 1325
+    },
+    {
+      "model": "claude",
+      "archive_path": "03 Mining/test_astro.py",
+      "repository_path": "claude/algorithm/test_astro.py",
+      "sha256": "0bdf5b95e228a5df0afffd55fea07eec4de1b35464aab8be1abf58a1c8f6d23a",
+      "bytes": 1370
+    },
+    {
+      "model": "claude",
+      "archive_path": "03 Mining/README.md",
+      "repository_path": "claude/original-readme.md",
+      "sha256": "c7196740a026049a344af62ee17821490fc704a90280394eb6b97d7aa7b711ec",
+      "bytes": 4520
+    },
+    {
+      "model": "claude",
+      "archive_path": "03 Mining/explanations.md",
+      "repository_path": "claude/explanations.md",
+      "sha256": "6d9381e6a27f6ae62636c794583c79e0aea68f7a71033176bf8da71358885d66",
+      "bytes": 23762
+    },
+    {
+      "model": "claude",
+      "archive_path": "03 Mining/best_solution_submission_format.json",
+      "repository_path": "claude/submission-original.json",
+      "sha256": "c2ec5492ec0fd0c8ed5efda194790d2eeda9c6fb7e0d2d8c263826f235679a06",
+      "bytes": 180559
+    },
+    {
+      "model": "claude",
+      "archive_path": "03 Mining/best_schedule.csv",
+      "repository_path": "claude/evidence/best_schedule.csv",
+      "sha256": "21b29182f13bb3a593f1b0ea99efbe88dc6b24087d80d267a8c7db3e7703e127",
+      "bytes": 3561
+    },
+    {
+      "model": "claude",
+      "source_kind": "normalized_original_submission",
+      "archive_path": "03 Mining/best_solution_submission_format.json",
+      "repository_path": "claude/solution.json",
+      "sha256": "2ba82ce0d1f52562a8d3386554ab4f9a08fede1cebfc14e16d78ce6adbd8d9c7",
+      "bytes": 150452,
+      "normalization": "Extract the single exact decisionVector array without reordering or rounding"
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/official.py",
+      "repository_path": "problem/mine_the_belt_official.py",
+      "sha256": "51cc148f83585066d2202d4fc18e44484013076acac24931aff53176ca26c892",
+      "bytes": 11159
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "03 Mining/data/spoc/mining/candidates.txt",
+      "repository_path": "problem/data/spoc/mining/candidates.txt",
+      "sha256": "3f11d48047989efc28d1a7a3faa900a6706ee860e4aa9fd515974f05da784df3",
+      "bytes": 2250000
+    },
+    {
+      "model": "claude",
+      "archive_path": "03 Mining/mine_the_belt_official.py",
+      "repository_path": "problem/mine_the_belt_official.py",
+      "sha256": "51cc148f83585066d2202d4fc18e44484013076acac24931aff53176ca26c892",
+      "bytes": 11159
+    },
+    {
+      "model": "claude",
+      "archive_path": "03 Mining/data/spoc/mining/candidates.txt",
+      "repository_path": "problem/data/spoc/mining/candidates.txt",
+      "sha256": "3f11d48047989efc28d1a7a3faa900a6706ee860e4aa9fd515974f05da784df3",
+      "bytes": 2250000
+    }
+  ],
+  "notes": [
+    "Both supplied evaluator and catalogue files are byte-identical.",
+    "Claude decisionVector extracted from original submission wrapper; original wrapper retained.",
+    "All staged algorithm sources preserved byte for byte."
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "official_score": -11.046300325581022,
+  "minimum_yield": 11.046300325581022,
+  "material_totals": [
+    11.046300329205401,
+    11.046300326003403,
+    11.046300325581022
+  ],
+  "stops": 60,
+  "legs": 59,
+  "harvest_counts": [
+    15,
+    15,
+    14,
+    15
+  ],
+  "start_stay_days": 1.0138388684609209e-07,
+  "last_arrival_day": 1826.9999994764241,
+  "last_stay_days": 25.79497218972723,
+  "smallest_arrival_reserve_m_s": 0.019409538318526653,
+  "total_delta_v_m_s": 120764.46143225886,
+  "shortest_flight_days": 3.5497962486924735,
+  "evaluation": 12169
+}

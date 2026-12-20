@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "challenge": "03-mining",
+  "problem_id": "main",
+  "model": "chatgpt",
+  "model_label": "ChatGPT 6.3 Astra Pro",
+  "fitness_direction": "minimize",
+  "objective_type": "single_objective",
+  "result": {
+    "official_fitness": -11.046300325581022,
+    "independent_full_route_fitness": -11.046300325581022,
+    "feasible": true,
+    "checks": {
+      "start_day_zero": true,
+      "counted_stays_at_least_one_day": true,
+      "stays_in_bounds": true,
+      "arrivals_by_deadline": true,
+      "minimum_flight_time": true,
+      "all_ids_unique": true,
+      "full_chromosome_permutation": true,
+      "full_chromosome_bounds": true,
+      "all_transfers_fuel_feasible": true,
+      "official_constraints_feasible": true,
+      "official_full_route_agrees": true
+    },
+    "constraint_equality": 0.0,
+    "max_inequality": 0.0,
+    "stops_including_start": 60,
+    "counted_visits": 59,
+    "harvest_counts": [
+      15,
+      15,
+      14,
+      15
+    ],
+    "material_totals": [
+      11.046300329205401,
+      11.046300326003403,
+      11.046300325581022
+    ],
+    "material_totals_by_day_1827": [
+      10.186467940333689,
+      11.046300326003403,
+      11.046300325581022
+    ],
+    "fitness_if_harvest_truncated_at_day_1827": -10.186467940333689,
+    "start_asteroid": 9443,
+    "start_stay_days": 1.0138388684609209e-07,
+    "last_asteroid": 422,
+    "last_material_type": 0,
+    "last_arrival_day": 1826.9999994764241,
+    "last_stay_days": 25.79497218972723,
+    "last_departure_day": 1852.7949716661515,
+    "min_arrival_fuel_reserve_m_s": 0.019409538318526653,
+    "final_tank_fraction": 1.9553336522981635e-06,
+    "total_delta_v_m_s": 120764.46143225886,
+    "minimum_flight_days": 3.5497962486924735,
+    "recorded_score": -11.046300325581022,
+    "logged_evaluations": 12169,
+    "verification_status": "independently_verified_official_evaluator"
+  },
+  "verification_environment": {
+    "pykep": "2.6.4 (same pinned Linux x86-64 build as Trappist audit)",
+    "numpy": "2.3.5",
+    "python": "3.12.16"
+  },
+  "leaderboard": {
+    "best_official_fitness": -10.82479917043413,
+    "checked_on": "2026-12-18",
+    "estimated_rank": 1,
+    "submitted": false
+  },
+  "timing": {
+    "total_elapsed_seconds": 1137.586,
+    "research_seconds": 112.926,
+    "initial_implementation_seconds": 255.719,
+    "optimization_seconds": 538.071,
+    "verification_packaging_seconds": 230.87,
+    "source": "Original retrospective; phases.json ends at verification, delivery endpoint from retrospective.",
+    "best_logged_elapsed_seconds_from_optimization_start": 456.116790893,
+    "best_timestamp_semantics": "First full-precision best official evaluation"
+  },
+  "evaluation_log": {
+    "rows": 12169,
+    "last_elapsed_seconds": 537.878770802,
+    "stage_counts": {
+      "initial": 16,
+      "sweep": 1912,
+      "reroute": 5618,
+      "join": 620,
+      "paired": 3998,
+      "select": 4,
+      "verification": 1
+    },
+    "distinct_logged_representations": 10576,
+    "repeated_representation_rows": 1593,
+    "representation": "IDs, arrival days and stay days",
+    "zero_score_rows": 0,
+    "malformed_representation_lengths": 0,
+    "reported_constraint_failures": 0,
+    "running_best_mismatches": null,
+    "first_leaderboard_crossing": {
+      "evaluation": 2562,
+      "elapsed_seconds": 284.130246919,
+      "score": -10.842633403478013
+    },
+    "best_logged_fitness": -11.046300325581022,
+    "best_logged_rows": [
+      9523,
+      11270,
+      12169
+    ],
+    "first_best_elapsed_seconds": 456.116790893,
+    "final_representation_occurrences": 3,
+    "final_representation_first_occurrence": {
+      "evaluation": 9523,
+      "elapsed_seconds": 456.116790893,
+      "score": -11.046300325581022,
+      "stage": "paired/7598/9431/1/1/24-26/46-49"
+    },
+    "final_representation_best_logged": {
+      "evaluation": 9523,
+      "elapsed_seconds": 456.116790893,
+      "score": -11.046300325581022,
+      "stage": "paired/7598/9431/1/1/24-26/46-49"
+    },
+    "final_representation_last_occurrence": {
+      "evaluation": 12169,
+      "elapsed_seconds": 537.878770802,
+      "score": -11.046300325581022,
+      "stage": "verification/official"
+    },
+    "distinct_asteroid_orders": 8656
+  },
+  "reproducibility": {
+    "delivered_program": "solve.py",
+    "fresh_data_entrypoint": true,
+    "historical_full_execution": "not_established",
+    "reason": "Historical winning selected branch was replayed using previously built graphs; delivered driver rebuilds both graphs from official catalogue and uses the selected seeds and stage budgets. Exploratory parameter sweeps are excluded.",
+    "explanation_status": "original retrospective received and inspected",
+    "complete_delivered_execution": "exact_active_schedule_and_fitness_reproduced",
+    "local_validation": "Full selected-branch execution from official catalogue completed in 138.652 s on Linux x86-64, building both graphs from scratch. Exact active schedule and official fitness match; all 26 staged source hashes and both official input hashes match.",
+    "report": "results/reproductions/03-mining/main/chatgpt/full-run-report.zip"
+  }
+}

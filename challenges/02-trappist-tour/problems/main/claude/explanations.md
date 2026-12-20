@@ -6,6 +6,8 @@
 
 ## 0. Scope, evidence and method
 
+This report covers the "Trappist Tour" experiment only. A later experiment in the same conversation is separate and is not described here.
+
 The report was written by the same AI assistant (Claude) that ran the experiment, so it is a self-report. No optimisation was run and no objective function was called for it, including the hypervolume function. Existing files were read, and the logs and archives were parsed with separate read-only scripts. SHA-256 checksums of all 611 files in the experiment folder were taken before and after this work and are identical.
 
 Each statement carries one of these labels, where the source is not obvious:

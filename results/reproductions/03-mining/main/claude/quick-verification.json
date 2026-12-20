@@ -1,0 +1,72 @@
+{
+  "model": "claude",
+  "challenge": "03-mining",
+  "problem_id": "main",
+  "reported_status": "completed_full",
+  "reported_quick": true,
+  "reported_through": "full",
+  "solution_hash_matches": true,
+  "reported_objective_matches": true,
+  "reported_algorithm_source_hashes_match": true,
+  "reported_algorithm_source_count": 16,
+  "reported_official_input_hashes_match": true,
+  "recomputed_result": {
+    "official_fitness": -10.86286346586409,
+    "independent_full_route_fitness": -10.86286346586409,
+    "feasible": true,
+    "checks": {
+      "start_day_zero": true,
+      "counted_stays_at_least_one_day": true,
+      "stays_in_bounds": true,
+      "arrivals_by_deadline": true,
+      "minimum_flight_time": true,
+      "all_ids_unique": true,
+      "full_chromosome_permutation": true,
+      "full_chromosome_bounds": true,
+      "all_transfers_fuel_feasible": true,
+      "official_constraints_feasible": true,
+      "official_full_route_agrees": true
+    },
+    "constraint_equality": 0.0,
+    "max_inequality": 0.0,
+    "stops_including_start": 50,
+    "counted_visits": 49,
+    "harvest_counts": [
+      13,
+      12,
+      12,
+      12
+    ],
+    "material_totals": [
+      10.877480403775108,
+      10.86286346586409,
+      10.87595520644121
+    ],
+    "material_totals_by_day_1827": [
+      10.877480403775108,
+      10.86286346586409,
+      9.946143583039518
+    ],
+    "fitness_if_harvest_truncated_at_day_1827": -9.946143583039518,
+    "start_asteroid": 4457,
+    "start_stay_days": 0.14365106890631132,
+    "last_asteroid": 2675,
+    "last_material_type": 2,
+    "last_arrival_day": 1826.6214467871634,
+    "last_stay_days": 28.272901915887292,
+    "last_departure_day": 1854.8943487030508,
+    "min_arrival_fuel_reserve_m_s": 3.3204405787091993,
+    "final_tank_fraction": 0.06001658035892951,
+    "total_delta_v_m_s": 104856.04387032976,
+    "minimum_flight_days": 3.744142885116844
+  },
+  "comparison": {
+    "archived_official_fitness": -11.396779161129944,
+    "official_fitness_difference": 0.5339156952658541,
+    "same_official_fitness": false,
+    "fitness_match_absolute_tolerance": 1e-07,
+    "same_asteroid_order": false,
+    "same_active_schedule": false
+  },
+  "note": "Independent score and full route check; a report alone cannot establish historical execution provenance."
+}

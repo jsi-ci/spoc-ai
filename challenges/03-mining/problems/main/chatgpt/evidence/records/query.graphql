@@ -1,0 +1,1 @@
+{ challenge(id:"spoc-mining") { id name draft problem(id:"mine-the-belt") { id name draft createdAt objectives decisionDimension maxSolutions baseline udpFile difficulty solutions(orderBy: score_ASC, firstByUser: true) { score submittedAt } } } }

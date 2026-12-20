@@ -6,8 +6,20 @@ from common import CHALLENGE, MODELS, challenge_path, load_json
 from delivery_scheduling import audit_vector
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__); p.add_argument('challenge',nargs='?',choices=[CHALLENGE,'02-trappist-tour'],default=CHALLENGE);p.add_argument('--problem',choices=['main'],default='main');p.add_argument('--model',choices=(*MODELS,'both'),default='both');p.add_argument('--vector',type=Path,help='Optional replacement vector (requires --model chatgpt or claude)');a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__); p.add_argument('challenge',nargs='?',choices=[CHALLENGE,'02-trappist-tour','03-mining'],default=CHALLENGE);p.add_argument('--problem',choices=['main'],default='main');p.add_argument('--model',choices=(*MODELS,'both'),default='both');p.add_argument('--vector',type=Path,help='Optional replacement vector (requires --model chatgpt or claude)');a=p.parse_args()
     if a.vector and a.model=='both':p.error('--vector requires a single model')
+    if a.challenge=='03-mining':
+        from common import problem_path
+        from mine_the_belt import audit_vector as mining_audit,summary,comparison
+        c=problem_path(a.challenge,a.problem);ok=True
+        for model in MODELS if a.model=='both' else (a.model,):
+            try:r=mining_audit(c,load_json(a.vector or c/model/'solution.json'))
+            except ImportError as e:p.exit(2,str(e)+'\n')
+            brief=summary(r)
+            if not a.vector:brief.update(comparison(r,load_json(c/model/'metadata.json')))
+            ok &= r['feasible'] and (a.vector is not None or brief['same_official_fitness'])
+            print(json.dumps({'challenge':a.challenge,'problem_id':a.problem,'model':model,**brief},indent=2))
+        return 0 if ok else 1
     if a.challenge=='02-trappist-tour':
         from common import problem_path
         from trappist_tour import audit_set,historical_comparison

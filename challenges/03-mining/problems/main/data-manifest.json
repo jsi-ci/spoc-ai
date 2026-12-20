@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "model": "chatgpt",
+      "archive_member": "03 Mining/evaluations.csv",
+      "repository_path": "data/03-mining/main/chatgpt/evaluations.csv",
+      "sha256": "d53e81ee68833b2a889b0f700ea7e2e2697beb6e9ed3bf71fd9c1108dbce8b16",
+      "bytes": 28847727
+    },
+    {
+      "model": "claude",
+      "archive_member": "03 Mining/evaluations.csv",
+      "repository_path": "data/03-mining/main/claude/evaluations.csv",
+      "sha256": "e6fe25a70819e3ddf2f089493c088791143b021d8db71a555ce777958e70796e",
+      "bytes": 489299056
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "chatgpt": {
+    "rows": 12169,
+    "last_elapsed_seconds": 537.878770802,
+    "stage_counts": {
+      "initial": 16,
+      "sweep": 1912,
+      "reroute": 5618,
+      "join": 620,
+      "paired": 3998,
+      "select": 4,
+      "verification": 1
+    },
+    "distinct_logged_representations": 10576,
+    "repeated_representation_rows": 1593,
+    "representation": "IDs, arrival days and stay days",
+    "zero_score_rows": 0,
+    "malformed_representation_lengths": 0,
+    "reported_constraint_failures": 0,
+    "running_best_mismatches": null,
+    "first_leaderboard_crossing": {
+      "evaluation": 2562,
+      "elapsed_seconds": 284.130246919,
+      "score": -10.842633403478013
+    },
+    "best_logged_fitness": -11.046300325581022,
+    "best_logged_rows": [
+      9523,
+      11270,
+      12169
+    ],
+    "first_best_elapsed_seconds": 456.116790893,
+    "final_representation_occurrences": 3,
+    "final_representation_first_occurrence": {
+      "evaluation": 9523,
+      "elapsed_seconds": 456.116790893,
+      "score": -11.046300325581022,
+      "stage": "paired/7598/9431/1/1/24-26/46-49"
+    },
+    "final_representation_best_logged": {
+      "evaluation": 9523,
+      "elapsed_seconds": 456.116790893,
+      "score": -11.046300325581022,
+      "stage": "paired/7598/9431/1/1/24-26/46-49"
+    },
+    "final_representation_last_occurrence": {
+      "evaluation": 12169,
+      "elapsed_seconds": 537.878770802,
+      "score": -11.046300325581022,
+      "stage": "verification/official"
+    },
+    "distinct_asteroid_orders": 8656
+  },
+  "claude": {
+    "rows": 1520238,
+    "last_elapsed_seconds": 12951.796,
+    "stage_counts": {
+      "init": 1200,
+      "lnst1": 10699,
+      "lnst0": 12546,
+      "debug": 7304,
+      "beamsb": 3900,
+      "beamsa": 4200,
+      "lnsu0": 17591,
+      "lnsu1": 17639,
+      "lnsv1": 30897,
+      "lnsv0": 30675,
+      "beamsc": 4500,
+      "beamsd": 4200,
+      "A1": 45722,
+      "A0": 43811,
+      "A2": 41331,
+      "A3": 41390,
+      "meminit": 110,
+      "mem0": 581806,
+      "mem1": 569414,
+      "final": 302,
+      "C1": 25456,
+      "C0": 25538,
+      "official_check": 7
+    },
+    "distinct_logged_representations": 995246,
+    "repeated_representation_rows": 524992,
+    "representation": "ordered asteroid IDs only; arrival/stay times not logged",
+    "zero_score_rows": 56654,
+    "malformed_representation_lengths": 0,
+    "reported_constraint_failures": null,
+    "running_best_mismatches": 0,
+    "first_leaderboard_crossing": {
+      "evaluation": 14534,
+      "elapsed_seconds": 465.324,
+      "score": -10.926482
+    },
+    "best_logged_fitness": -11.396779,
+    "best_logged_rows": [
+      1475879,
+      1475973,
+      1489517,
+      1489563,
+      1495039,
+      1495040,
+      1495151,
+      1501128,
+      1501129,
+      1501142,
+      1501211,
+      1507776,
+      1507801,
+      1507901,
+      1514048,
+      1514063,
+      1514135,
+      1520238
+    ],
+    "first_best_elapsed_seconds": 12580.325,
+    "final_representation_occurrences": 18,
+    "final_representation_first_occurrence": {
+      "evaluation": 1475879,
+      "elapsed_seconds": 12580.325,
+      "score": -11.396779,
+      "stage": "C0"
+    },
+    "final_representation_best_logged": {
+      "evaluation": 1475879,
+      "elapsed_seconds": 12580.325,
+      "score": -11.396779,
+      "stage": "C0"
+    },
+    "final_representation_last_occurrence": {
+      "evaluation": 1520238,
+      "elapsed_seconds": 12951.796,
+      "score": -11.396779,
+      "stage": "official_check"
+    }
+  }
+}

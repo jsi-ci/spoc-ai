@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "challenge_id": "03-mining",
+  "title": "Mine the Belt",
+  "official_url": "https://optimize.esa.int/challenge/spoc-mining/About",
+  "prompt": null,
+  "problems": [
+    {
+      "problem_id": "main",
+      "title": "Mine the Belt",
+      "objective_type": "single_objective",
+      "fitness_direction": "minimize",
+      "status": "audited",
+      "adapter": "mine_the_belt"
+    }
+  ]
+}
