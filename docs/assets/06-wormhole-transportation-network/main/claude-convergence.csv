@@ -1,0 +1,9 @@
+elapsed_seconds,official_fitness,stage
+33.657,286.0167756671217,"DP heuristic, split 0.5"
+59.002,285.3539320494747,"DP heuristic, split 0.51"
+324.496,274.8409250853001,exact repair of ship 0
+414.691,273.9873931204784,exact repair of ship 0
+509.695,273.91308363803546,exact polishing
+569.009,273.8049561730804,exact polishing
+617.26,273.3348211950215,exact polishing
+954.709,273.3218664798187,exact polishing

@@ -239,17 +239,22 @@ def verify_cubes_report(z,path,info):
 
 def verify_wormhole_report(z,path,info):
     from wormhole import audit_vector,input_hashes
-    from wormhole_execute import comparison
+    from wormhole_execute import comparison,pool_hash
     from common import problem_path
-    c=problem_path(info['challenge'],info['problem_id'])
-    base=dict(challenge=info['challenge'],problem_id=info['problem_id'],model=info['model'],reported_status=info['status'],reported_quick=info.get('quick'),reported_through=info['through'])
-    if info['model']!='chatgpt':raise ValueError('Unknown model')
+    c=problem_path(info['challenge'],info['problem_id']);model=info['model']
+    base=dict(challenge=info['challenge'],problem_id=info['problem_id'],model=model,reported_status=info['status'],reported_quick=info.get('quick'),reported_through=info['through'])
+    if model not in MODELS:raise ValueError('Unknown model')
     if 'solution.json' not in z.namelist():return dict(**base,reported_error=info.get('error'),verification='No solution present'),False
     b=z.read('solution.json');x=json.loads(b);r=audit_vector(c,x)
     hashes=hashlib.sha256(b).hexdigest()==info.get('solution_sha256')
     obj=r['official_fitness']==info.get('result',{}).get('official_fitness')
     sources,n=inspect_sources(c,info);inputs=info.get('input_sha256')==input_hashes()
-    return dict(**base,solution_hash_matches=hashes,reported_objective_matches=obj,reported_algorithm_source_hashes_match=sources,reported_algorithm_source_count=n,reported_official_input_hashes_match=inputs,recomputed_result=r,comparison=comparison(c,r),same_decision_vector=x==load_json(c/'chatgpt/solution.json'),note='The score and feasibility are independently evaluated; a receipt alone cannot establish the provenance of the execution.'),bool(hashes and obj and sources and inputs and r['feasible'])
+    conditional=info['through']=='conditional'
+    if conditional:
+        provenance_ok=(model=='claude' and info.get('historical_search_inputs_used') is True and info.get('historical_cut_pool_sha256')==pool_hash(c))
+    else:
+        provenance_ok=(info.get('historical_search_inputs_used') is False and not info.get('historical_cut_pool_sha256'))
+    return dict(**base,solution_hash_matches=hashes,reported_objective_matches=obj,reported_algorithm_source_hashes_match=sources,reported_algorithm_source_count=n,reported_official_input_hashes_match=inputs,reported_search_input_provenance_matches=provenance_ok,recomputed_result=r,comparison=comparison(c,r,model),same_decision_vector=x==load_json(c/model/'solution.json'),note='The score and feasibility are independently evaluated; a receipt alone cannot establish the provenance of the execution.'),bool(hashes and obj and sources and inputs and provenance_ok and r['feasible'])
 
 def verify_trappist_report(z,path,info):
     from trappist_tour import audit_set,historical_comparison,EVAL_SHA

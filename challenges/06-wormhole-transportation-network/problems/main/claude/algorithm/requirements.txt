@@ -1,0 +1,9 @@
+# tested with Python 3.13.18
+numpy==2.5.3
+scipy==1.18.1
+highspy==1.16.1
+numba==0.68.1
+# needed by the official evaluation code (official/udp_wormhole.py)
+networkx==3.7
+matplotlib==3.11.2
+loguru==0.8.0

@@ -160,7 +160,7 @@ See the [challenge execution instructions](challenges/05-morphing-rovers/problem
 
 ## Wormhole Transportation Network (06)
 
-See the [challenge commands and verified full execution](docs/challenges/06-wormhole-transportation-network/index.html#execution). Use the dedicated Conda environment. The database is fetched by SHA-256 pin; the original default entry point starts without optimized data.
+See the [challenge commands and reproducibility assessment](docs/challenges/06-wormhole-transportation-network/index.html#execution). Separate Conda environments preserve each model’s package requirements. Both saved fleets independently reproduce their official scores. ChatGPT’s unchanged default program starts from SHA-pinned official data and recovers the identical winning vector. Claude’s original one-hour driver has a fresh-data mode and a separately labeled conditional mode using the 1,210 development-generated subtour cuts. The historical cut-generation sequence cannot be reconstructed exactly; neither Claude full execution has been completed independently.
 
 ## Programmable Cubes (07)
 

@@ -10,10 +10,11 @@
       "title": "Wormhole Transportation Network",
       "objective_type": "single_objective",
       "fitness_direction": "minimize",
-      "status": "partial",
+      "status": "audited",
       "adapter": "wormhole",
       "models_available": [
-        "chatgpt"
+        "chatgpt",
+        "claude"
       ]
     }
   ]

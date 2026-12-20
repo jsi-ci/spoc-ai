@@ -10,6 +10,7 @@ challenge,model,total_elapsed_seconds,source
 05-morphing-rovers,chatgpt,1139.673,problem metadata (single-problem challenge)
 05-morphing-rovers,claude,22883,problem metadata (single-problem challenge)
 06-wormhole-transportation-network,chatgpt,852.07,problem metadata (single-problem challenge)
+06-wormhole-transportation-network,claude,19855,problem metadata (single-problem challenge)
 07-programmable-cubes,chatgpt,824.602,challenges/07-programmable-cubes/timing-chatgpt.json
 08-interferometric-mission,chatgpt,920.479,challenges/08-interferometric-mission/timing-chatgpt.json
 09-torso-decompositions,chatgpt,1089.3,challenges/09-torso-decompositions/timing-chatgpt.json

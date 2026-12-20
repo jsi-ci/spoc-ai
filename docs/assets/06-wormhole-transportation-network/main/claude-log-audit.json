@@ -1,0 +1,28 @@
+{
+  "rows": 28,
+  "final_feasible_rows": 28,
+  "merged_rows": 61,
+  "merged_run_counts": {
+    "development run dev1": 1,
+    "development run dev2": 20,
+    "final-solver aborted attempt 1": 2,
+    "final-solver aborted attempt 2": 2,
+    "final-solver aborted attempt 3": 2,
+    "final-solver aborted attempt 4": 4,
+    "smoke test": 2,
+    "FINAL RUN": 28
+  },
+  "merged_official_replay_exact_matches": 61,
+  "merged_official_replay_disagreements": [],
+  "final_duplicate_csv_identical": true,
+  "official_best": 273.3218664798187,
+  "best_logged_elapsed_seconds": 954.709,
+  "best_evaluation": 16,
+  "best_vector_in_merged_log": true,
+  "source_log": "data/06-wormhole-transportation-network/original-claude/results/evaluations.csv",
+  "source_log_sha256": "9be5e1a62b015bcf5dd766374191e8b7f2c210e77d13e8bee0da623ed699c57f",
+  "merged_log": "data/06-wormhole-transportation-network/original-claude/all_evaluations.csv",
+  "merged_log_sha256": "1f7a8c3590e3b8d81cfd81b14ae17b4bab345b11953967eeefccc04027d0cfdd",
+  "coverage": "61 retained logged official calls across eight runs; retrospective identifies two missing smoke-test calls and additional repeated verification calls. Internal DP, LP and MIP surrogate evaluations not logged. The 28 final-run rows exclude the final repeated winner check.",
+  "final_rows_exactly_match_merged_final_subset": true
+}

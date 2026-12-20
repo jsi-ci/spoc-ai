@@ -1,0 +1,153 @@
+{
+  "model": "claude",
+  "challenge_id": "06-wormhole-transportation-network",
+  "problem_id": "main",
+  "objective_type": "single_objective",
+  "result": {
+    "official_fitness": 273.3218664798187,
+    "constraint_residuals": [
+      0.0,
+      0.0,
+      -1.5497207641601562e-06
+    ],
+    "in_bounds": true,
+    "zero_padding_valid": true,
+    "feasible": true,
+    "arrival_spread": 0.9999984502792358,
+    "total_jumps": 1289,
+    "distinct_departure_nodes": 1289,
+    "bottleneck_ship": 0,
+    "ships": [
+      {
+        "ship": 0,
+        "jumps": 339,
+        "arrival": -0.5051828622817993,
+        "scaled_variance": 273.3218664798187
+      },
+      {
+        "ship": 1,
+        "jumps": 200,
+        "arrival": -0.5032697319984436,
+        "scaled_variance": 191.27896489408158
+      },
+      {
+        "ship": 2,
+        "jumps": 87,
+        "arrival": -0.504403293132782,
+        "scaled_variance": 88.96441939214128
+      },
+      {
+        "ship": 3,
+        "jumps": 2,
+        "arrival": -0.4144352972507477,
+        "scaled_variance": 17.13154138997197
+      },
+      {
+        "ship": 4,
+        "jumps": 2,
+        "arrival": -0.28837212920188904,
+        "scaled_variance": 18.171267001889646
+      },
+      {
+        "ship": 5,
+        "jumps": 2,
+        "arrival": -0.09844224154949188,
+        "scaled_variance": 17.699423478916287
+      },
+      {
+        "ship": 6,
+        "jumps": 1,
+        "arrival": 0.11047472804784775,
+        "scaled_variance": 16.518788179382682
+      },
+      {
+        "ship": 7,
+        "jumps": 1,
+        "arrival": 0.22905279695987701,
+        "scaled_variance": 17.89613626897335
+      },
+      {
+        "ship": 8,
+        "jumps": 2,
+        "arrival": 0.48115408420562744,
+        "scaled_variance": 17.90544716641307
+      },
+      {
+        "ship": 9,
+        "jumps": 102,
+        "arrival": 0.49057239294052124,
+        "scaled_variance": 111.42619111069507
+      },
+      {
+        "ship": 10,
+        "jumps": 224,
+        "arrival": 0.492823988199234,
+        "scaled_variance": 217.65296128251066
+      },
+      {
+        "ship": 11,
+        "jumps": 327,
+        "arrival": 0.4948155879974365,
+        "scaled_variance": 273.31837629390066
+      }
+    ],
+    "verification_status": "independently_verified_official_evaluator"
+  },
+  "leaderboard": {
+    "best_official_fitness": 273.335,
+    "checked_on": "2026-12-18",
+    "estimated_rank": "1",
+    "submitted": false,
+    "archived_claude_full_precision_best": 273.3348211950215
+  },
+  "timing": {
+    "total_elapsed_seconds": 19855,
+    "research_seconds": 954,
+    "implementation_and_development_seconds": 15211,
+    "final_optimization_seconds": 3606,
+    "packaging_seconds": 84,
+    "driver_elapsed_seconds": 3600.0823740959167,
+    "best_logged_elapsed_seconds": 954.709,
+    "best_timestamp_semantics": "First appearance of the winning fleet on the original final-run clock; excludes earlier development and aborted runs."
+  },
+  "evaluation_log": {
+    "rows": 28,
+    "final_feasible_rows": 28,
+    "merged_rows": 61,
+    "merged_run_counts": {
+      "development run dev1": 1,
+      "development run dev2": 20,
+      "final-solver aborted attempt 1": 2,
+      "final-solver aborted attempt 2": 2,
+      "final-solver aborted attempt 3": 2,
+      "final-solver aborted attempt 4": 4,
+      "smoke test": 2,
+      "FINAL RUN": 28
+    },
+    "merged_official_replay_exact_matches": 61,
+    "merged_official_replay_disagreements": [],
+    "final_duplicate_csv_identical": true,
+    "official_best": 273.3218664798187,
+    "best_logged_elapsed_seconds": 954.709,
+    "best_evaluation": 16,
+    "best_vector_in_merged_log": true,
+    "source_log": "data/06-wormhole-transportation-network/original-claude/results/evaluations.csv",
+    "source_log_sha256": "9be5e1a62b015bcf5dd766374191e8b7f2c210e77d13e8bee0da623ed699c57f",
+    "merged_log": "data/06-wormhole-transportation-network/original-claude/all_evaluations.csv",
+    "merged_log_sha256": "1f7a8c3590e3b8d81cfd81b14ae17b4bab345b11953967eeefccc04027d0cfdd",
+    "coverage": "61 retained logged official calls across eight runs; retrospective identifies two missing smoke-test calls and additional repeated verification calls. Internal DP, LP and MIP surrogate evaluations not logged. The 28 final-run rows exclude the final repeated winner check.",
+    "final_rows_exactly_match_merged_final_subset": true
+  },
+  "reproducibility": {
+    "delivered_program": "wormhole_solver.py --out <new directory> --time 3600 --cut-pool subtour_cut_pool_from_development.pkl",
+    "fresh_data_entrypoint": true,
+    "historical_full_execution": "not_reconstructable",
+    "complete_delivered_execution": "pending",
+    "local_validation": "Original winning configuration uses 1,210 development-generated subtour cuts. No archived incumbent is supplied. The cut pool cannot be regenerated exactly from the retained development history. A fresh run omits the pool; the historical final driver can be repeated conditionally with the archived pool. Both variants staged successfully. A 110-second bounded cold preflight exactly matched both baseline fleets and their scores and reached root subtour cuts; the full one-hour runs remain pending.",
+    "website_status": "Full execution pending",
+    "historical_cut_pool_sha256": "42bd8aff6ec6a0b124ba60b0bad8134b2aa92ac4406b0070a56aefc14cb62754",
+    "historical_cut_count": 1210,
+    "reported_root_lower_bound": 272.53622718239825,
+    "preflight_report": "results/reproductions/06-wormhole-transportation-network/main/claude/bounded-fresh-preflight.json"
+  }
+}

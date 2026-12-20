@@ -1,0 +1,121 @@
+{
+  "status": "bounded_fresh_preflight_only",
+  "external_time_limit_seconds": 110,
+  "original_solver_budget_seconds": 3600,
+  "observed_stages": [
+    "two DP baselines",
+    "four LP pricing rounds",
+    "three root cut rounds"
+  ],
+  "historical_search_inputs_used": false,
+  "original_solution_used_as_search_input": false,
+  "fresh_preparation": {
+    "schema_version": 1,
+    "challenge": "06-wormhole-transportation-network",
+    "problem_id": "main",
+    "model": "claude",
+    "status": "prepared",
+    "quick": false,
+    "through": "prepare",
+    "execution_kind": "delivered_entrypoint",
+    "historical_winning_run_reconstruction": "not_established",
+    "historical_search_inputs_used": false,
+    "original_solution_used_as_search_input": false,
+    "input_sha256": {
+      "evaluator": "2fbe1dd506a3d5989c97c05bc8533f5390b356820d158ce69927412d94ead098",
+      "database": "e256666a761b0f76234d43170196ab32901083382dbacdb4f8ea82b8e875f900"
+    },
+    "environment": {
+      "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+    },
+    "settings": {
+      "entrypoint": "wormhole_solver.py",
+      "seed": 1,
+      "time_seconds": 3600,
+      "gap": 1.0,
+      "workers": 2,
+      "development_cuts": false
+    },
+    "staged_algorithm_sources": [
+      {
+        "path": "wormhole_solver.py",
+        "sha256": "337d1c3280655907b079801fc3e1cf8edbf13ccf66d440f52371e85f28c52ab2"
+      },
+      {
+        "path": "official/udp_wormhole.py",
+        "sha256": "2fbe1dd506a3d5989c97c05bc8533f5390b356820d158ce69927412d94ead098"
+      }
+    ],
+    "elapsed_wall_seconds": 0.10175261799940927
+  },
+  "conditional_preparation": {
+    "schema_version": 1,
+    "challenge": "06-wormhole-transportation-network",
+    "problem_id": "main",
+    "model": "claude",
+    "status": "prepared",
+    "quick": false,
+    "through": "prepare",
+    "execution_kind": "conditional_delivered_entrypoint",
+    "historical_winning_run_reconstruction": "not_established",
+    "historical_search_inputs_used": true,
+    "original_solution_used_as_search_input": false,
+    "input_sha256": {
+      "evaluator": "2fbe1dd506a3d5989c97c05bc8533f5390b356820d158ce69927412d94ead098",
+      "database": "e256666a761b0f76234d43170196ab32901083382dbacdb4f8ea82b8e875f900"
+    },
+    "environment": {
+      "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+    },
+    "settings": {
+      "entrypoint": "wormhole_solver.py",
+      "seed": 1,
+      "time_seconds": 3600,
+      "gap": 1.0,
+      "workers": 2,
+      "development_cuts": true
+    },
+    "staged_algorithm_sources": [
+      {
+        "path": "wormhole_solver.py",
+        "sha256": "337d1c3280655907b079801fc3e1cf8edbf13ccf66d440f52371e85f28c52ab2"
+      },
+      {
+        "path": "official/udp_wormhole.py",
+        "sha256": "2fbe1dd506a3d5989c97c05bc8533f5390b356820d158ce69927412d94ead098"
+      }
+    ],
+    "historical_cut_pool_sha256": "42bd8aff6ec6a0b124ba60b0bad8134b2aa92ac4406b0070a56aefc14cb62754",
+    "elapsed_wall_seconds": 0.11606821899931674
+  },
+  "evaluations": [
+    {
+      "evaluation": 1,
+      "official_fitness": 286.0167756671217,
+      "elapsed_seconds": 44.091,
+      "all_non_time_fields_exact_match": true,
+      "reproduced_content_sha256": "3d34b2dab8be385a9ab5a69cd856872824df3a46db59d0222b30b76d070fefe8",
+      "original_content_sha256": "3d34b2dab8be385a9ab5a69cd856872824df3a46db59d0222b30b76d070fefe8"
+    },
+    {
+      "evaluation": 2,
+      "official_fitness": 285.3539320494747,
+      "elapsed_seconds": 76.849,
+      "all_non_time_fields_exact_match": true,
+      "reproduced_content_sha256": "295e699e0dc76c33f8e70f2af03ab2ae74cca25ac457b48bc2e274d3d1c6ea7f",
+      "original_content_sha256": "295e699e0dc76c33f8e70f2af03ab2ae74cca25ac457b48bc2e274d3d1c6ea7f"
+    }
+  ],
+  "tested_packages": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "numba": "0.68.1",
+    "highspy": "1.16.1",
+    "networkx": "3.7",
+    "loguru": "0.8.0",
+    "matplotlib": "3.10.8"
+  },
+  "note": "Externally stopped during the root stage. This is not a full execution, and the original source was not modified. Python 3.12 environment differed from Claude\u2019s original Python 3.13 environment."
+}

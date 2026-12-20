@@ -85,15 +85,16 @@ Only the convergence plot requires the large logs. The trajectory plot is genera
 
 ## Wormhole Transportation Network
 
-The [original archive manifest](../challenges/06-wormhole-transportation-network/original-archive-manifest-chatgpt.json) records the source files and their SHA-256 hashes. The 25 full-fleet evaluation records are kept in the separate research-data archive. To recreate the plot from the original ZIP:
+The original archive manifests ([ChatGPT](../challenges/06-wormhole-transportation-network/original-archive-manifest-chatgpt.json), [Claude](../challenges/06-wormhole-transportation-network/original-archive-manifest-claude.json)) record the original files and SHA-256 hashes. The 25 ChatGPT calls, 28 Claude final-run calls and 61 Claude merged-history calls (including final-run records) are kept outside Git. The cut pool used by Claude's conditional run is bundled separately from the logs.
 
 ```sh
 python tools/prepare_original_data.py 06-wormhole-transportation-network chatgpt "path/to/chatgpt 06 Wormhole Transportation Network.zip"
+python tools/prepare_original_data.py 06-wormhole-transportation-network claude "path/to/claude 06 Wormhole Transportation Network.zip"
 python tools/plot_wormhole.py
 python tools/build_website.py
 ```
 
-The official network is obtained independently with `python tools/prepare_wormhole_data.py`.
+The official network is obtained independently with `python tools/prepare_wormhole_data.py`. With the original Claude archive extracted, `python tools/audit_wormhole_logs.py` independently replays the merged log. Use `python tools/plot_wormhole.py --compact-only` to redraw the bundled improvement curves without downloading the raw logs.
 
 ## Programmable Cubes
 

@@ -1,0 +1,192 @@
+{
+  "archive": "claude 06 Wormhole Transportation Network.zip",
+  "sha256": "eaf820eb8fa390d7c265e84ce581c32837336b7dd98ff931e0b791763c2b98eb",
+  "files": [
+    {
+      "archive_member": "06 Wormhole Transportation Network/wormhole_solver.py",
+      "repository_path": "data/06-wormhole-transportation-network/original-claude/wormhole_solver.py",
+      "sha256": "337d1c3280655907b079801fc3e1cf8edbf13ccf66d440f52371e85f28c52ab2",
+      "bytes": 37591
+    },
+    {
+      "archive_member": "06 Wormhole Transportation Network/progress.png",
+      "repository_path": "data/06-wormhole-transportation-network/original-claude/progress.png",
+      "sha256": "07812a6c9097a637d905673bc1e43742f76b7edb8319de3489034e8a08a523d6",
+      "bytes": 58186
+    },
+    {
+      "archive_member": "06 Wormhole Transportation Network/requirements.txt",
+      "repository_path": "data/06-wormhole-transportation-network/original-claude/requirements.txt",
+      "sha256": "a34ec36cc813733cd1ff07c7f14ffb70c2a46e0f854e0cabcdadd65b02d27621",
+      "bytes": 201
+    },
+    {
+      "archive_member": "06 Wormhole Transportation Network/subtour_cut_pool_from_development.pkl",
+      "repository_path": "data/06-wormhole-transportation-network/original-claude/subtour_cut_pool_from_development.pkl",
+      "sha256": "42bd8aff6ec6a0b124ba60b0bad8134b2aa92ac4406b0070a56aefc14cb62754",
+      "bytes": 674537
+    },
+    {
+      "archive_member": "06 Wormhole Transportation Network/plot_progress.py",
+      "repository_path": "data/06-wormhole-transportation-network/original-claude/plot_progress.py",
+      "sha256": "2efe45c28de74b291d9ed8664caf548544be5d43919ee5430bc72ec73bafd23d",
+      "bytes": 1190
+    },
+    {
+      "archive_member": "06 Wormhole Transportation Network/final_run_evaluations.csv",
+      "repository_path": "data/06-wormhole-transportation-network/original-claude/final_run_evaluations.csv",
+      "sha256": "9be5e1a62b015bcf5dd766374191e8b7f2c210e77d13e8bee0da623ed699c57f",
+      "bytes": 183102
+    },
+    {
+      "archive_member": "06 Wormhole Transportation Network/README.md",
+      "repository_path": "data/06-wormhole-transportation-network/original-claude/README.md",
+      "sha256": "48139c237ab132ea46030045c727be74b50dfc6c8b575de1b117865d6d6d58dc",
+      "bytes": 7078
+    },
+    {
+      "archive_member": "06 Wormhole Transportation Network/verify_solution.py",
+      "repository_path": "data/06-wormhole-transportation-network/original-claude/verify_solution.py",
+      "sha256": "5ca46ccf2490de57ffa1af107738349ecfb5090bab3b7470d17e55c1742b75ad",
+      "bytes": 679
+    },
+    {
+      "archive_member": "06 Wormhole Transportation Network/collect_logs.py",
+      "repository_path": "data/06-wormhole-transportation-network/original-claude/collect_logs.py",
+      "sha256": "acb800d6dea7db28a857b532f141785dac7339b71015adadeaa548bc8f26ca65",
+      "bytes": 801
+    },
+    {
+      "archive_member": "06 Wormhole Transportation Network/all_evaluations.csv",
+      "repository_path": "data/06-wormhole-transportation-network/original-claude/all_evaluations.csv",
+      "sha256": "1f7a8c3590e3b8d81cfd81b14ae17b4bab345b11953967eeefccc04027d0cfdd",
+      "bytes": 383222
+    },
+    {
+      "archive_member": "06 Wormhole Transportation Network/explanations.md",
+      "repository_path": "data/06-wormhole-transportation-network/original-claude/explanations.md",
+      "sha256": "13afa33beaa6cb0e7ed9a70a03f5135ebd5899f7f5bca8b950a4c7d83bfef610",
+      "bytes": 39302
+    },
+    {
+      "archive_member": "06 Wormhole Transportation Network/development_scripts.zip",
+      "repository_path": "data/06-wormhole-transportation-network/original-claude/development_scripts.zip",
+      "sha256": "454ddb236b937fb858b0aef9f6da62503d43f1a1de19de37707657df38ea5cb0",
+      "bytes": 63925
+    },
+    {
+      "archive_member": "06 Wormhole Transportation Network/results_aborted_attempt1/evaluations.csv",
+      "repository_path": "data/06-wormhole-transportation-network/original-claude/results_aborted_attempt1/evaluations.csv",
+      "sha256": "3299e7370113e2947d1ec111b300ec6254d0e09f689162d6d38a2ee50ce14b6c",
+      "bytes": 13125
+    },
+    {
+      "archive_member": "06 Wormhole Transportation Network/results_aborted_attempt1/run.log",
+      "repository_path": "data/06-wormhole-transportation-network/original-claude/results_aborted_attempt1/run.log",
+      "sha256": "d23f1a63f8b1e1df6d9b9b0b334d75be3d857262051c82b7262988e02e0652c5",
+      "bytes": 3980
+    },
+    {
+      "archive_member": "06 Wormhole Transportation Network/results_aborted_attempt1/best_chromosome.npy",
+      "repository_path": "data/06-wormhole-transportation-network/original-claude/results_aborted_attempt1/best_chromosome.npy",
+      "sha256": "848c7215154471ac512b5321ac65e03f4ccce590aa73f7c2a1db35dc3b9d9c6f",
+      "bytes": 24128
+    },
+    {
+      "archive_member": "06 Wormhole Transportation Network/results_aborted_attempt2/evaluations.csv",
+      "repository_path": "data/06-wormhole-transportation-network/original-claude/results_aborted_attempt2/evaluations.csv",
+      "sha256": "2f39281cafed17a672c1c7d3ded9cd917a7dceea9863ca515eaa3f633d504ba4",
+      "bytes": 13125
+    },
+    {
+      "archive_member": "06 Wormhole Transportation Network/results_aborted_attempt2/run.log",
+      "repository_path": "data/06-wormhole-transportation-network/original-claude/results_aborted_attempt2/run.log",
+      "sha256": "99ccac10a5af2fcb1e93db97df4d46af6c59c207cc65ac482498ccfadc29c570",
+      "bytes": 3140
+    },
+    {
+      "archive_member": "06 Wormhole Transportation Network/results_aborted_attempt2/best_chromosome.npy",
+      "repository_path": "data/06-wormhole-transportation-network/original-claude/results_aborted_attempt2/best_chromosome.npy",
+      "sha256": "848c7215154471ac512b5321ac65e03f4ccce590aa73f7c2a1db35dc3b9d9c6f",
+      "bytes": 24128
+    },
+    {
+      "archive_member": "06 Wormhole Transportation Network/results/summary.json",
+      "repository_path": "data/06-wormhole-transportation-network/original-claude/results/summary.json",
+      "sha256": "284012b6faaa4e205ae4e4aa6a2eb40e01d43863a82eb7d06255ef6608a67c00",
+      "bytes": 895
+    },
+    {
+      "archive_member": "06 Wormhole Transportation Network/results/progress.png",
+      "repository_path": "data/06-wormhole-transportation-network/original-claude/results/progress.png",
+      "sha256": "c1cbb090a05af76ab42decf24144381b3343daaedcc43937d4db019750d48e5c",
+      "bytes": 52416
+    },
+    {
+      "archive_member": "06 Wormhole Transportation Network/results/evaluations.csv",
+      "repository_path": "data/06-wormhole-transportation-network/original-claude/results/evaluations.csv",
+      "sha256": "9be5e1a62b015bcf5dd766374191e8b7f2c210e77d13e8bee0da623ed699c57f",
+      "bytes": 183102
+    },
+    {
+      "archive_member": "06 Wormhole Transportation Network/results/run.log",
+      "repository_path": "data/06-wormhole-transportation-network/original-claude/results/run.log",
+      "sha256": "3a19882b48cd5cf6dc1e520699c52cf606a9ffeb957bfd6d7a5e1b9cf320313f",
+      "bytes": 8906
+    },
+    {
+      "archive_member": "06 Wormhole Transportation Network/results/best_chromosome.npy",
+      "repository_path": "data/06-wormhole-transportation-network/original-claude/results/best_chromosome.npy",
+      "sha256": "350c60165181ebe56e86b72599290b0fcc88aefffa7e5dca0ccb7b46d2692f5f",
+      "bytes": 24128
+    },
+    {
+      "archive_member": "06 Wormhole Transportation Network/results/best_solution.json",
+      "repository_path": "data/06-wormhole-transportation-network/original-claude/results/best_solution.json",
+      "sha256": "21c1b7d443dcfc9233ca3a117e0e13252abc90d245abd343ff9b1246b4b50179",
+      "bytes": 22007
+    },
+    {
+      "archive_member": "06 Wormhole Transportation Network/official/udp_wormhole.py",
+      "repository_path": "data/06-wormhole-transportation-network/original-claude/official/udp_wormhole.py",
+      "sha256": "2fbe1dd506a3d5989c97c05bc8533f5390b356820d158ce69927412d94ead098",
+      "bytes": 28300
+    },
+    {
+      "archive_member": "06 Wormhole Transportation Network/results_aborted_attempt4/evaluations.csv",
+      "repository_path": "data/06-wormhole-transportation-network/original-claude/results_aborted_attempt4/evaluations.csv",
+      "sha256": "56fb7a34af71f881fc4590b9863c00f85feea11dd6bf4bc5f6d0fa57960b226a",
+      "bytes": 26170
+    },
+    {
+      "archive_member": "06 Wormhole Transportation Network/results_aborted_attempt4/run.log",
+      "repository_path": "data/06-wormhole-transportation-network/original-claude/results_aborted_attempt4/run.log",
+      "sha256": "b57fa2c76aeffd41da2fdd877b43b60aa1d0938295dd101b22e1b85007a28d9c",
+      "bytes": 3739
+    },
+    {
+      "archive_member": "06 Wormhole Transportation Network/results_aborted_attempt4/best_chromosome.npy",
+      "repository_path": "data/06-wormhole-transportation-network/original-claude/results_aborted_attempt4/best_chromosome.npy",
+      "sha256": "a1966439618a943364949c4dfdc811bc7c8ad88b5318b6f536baf2d3499fc760",
+      "bytes": 24128
+    },
+    {
+      "archive_member": "06 Wormhole Transportation Network/results_aborted_attempt3/evaluations.csv",
+      "repository_path": "data/06-wormhole-transportation-network/original-claude/results_aborted_attempt3/evaluations.csv",
+      "sha256": "d5a65de9f5b7b13669eda68dfeb5c121cc6efb23b707c038280acb856e904332",
+      "bytes": 13125
+    },
+    {
+      "archive_member": "06 Wormhole Transportation Network/results_aborted_attempt3/run.log",
+      "repository_path": "data/06-wormhole-transportation-network/original-claude/results_aborted_attempt3/run.log",
+      "sha256": "79b7cfbe11e6b693d78ca7c3fb983276674748d964f52fad0e373c99b7d421d6",
+      "bytes": 2447
+    },
+    {
+      "archive_member": "06 Wormhole Transportation Network/results_aborted_attempt3/best_chromosome.npy",
+      "repository_path": "data/06-wormhole-transportation-network/original-claude/results_aborted_attempt3/best_chromosome.npy",
+      "sha256": "848c7215154471ac512b5321ac65e03f4ccce590aa73f7c2a1db35dc3b9d9c6f",
+      "bytes": 24128
+    }
+  ]
+}
