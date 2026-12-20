@@ -6,8 +6,57 @@ from common import CHALLENGE, MODELS, challenge_path, load_json
 from delivery_scheduling import audit_vector
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__); p.add_argument('challenge',nargs='?',choices=[CHALLENGE,'02-trappist-tour','03-mining','04-quantum-communications-constellations','05-morphing-rovers','06-wormhole-transportation-network','07-programmable-cubes','08-interferometric-mission'],default=CHALLENGE);p.add_argument('--problem',default=None,help='Problem ID (all available problems if omitted)');p.add_argument('--model',choices=(*MODELS,'both'),default='both');p.add_argument('--vector',type=Path,help='Optional replacement vector (requires --model chatgpt or claude)');a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__); p.add_argument('challenge',nargs='?',choices=[CHALLENGE,'02-trappist-tour','03-mining','04-quantum-communications-constellations','05-morphing-rovers','06-wormhole-transportation-network','07-programmable-cubes','08-interferometric-mission','09-torso-decompositions','10-keplerian-tomato-traveling-salesperson','11-luna-tomato-advertising','12-luna-tomato-logistics'],default=CHALLENGE);p.add_argument('--problem',default=None,help='Problem ID (all available problems if omitted)');p.add_argument('--model',choices=(*MODELS,'both'),default='both');p.add_argument('--vector',type=Path,help='Optional replacement vector (requires --model chatgpt or claude)');a=p.parse_args()
     if a.vector and a.model=='both':p.error('--vector requires a single model')
+    if a.challenge=='12-luna-tomato-logistics':
+        from logistics import IDS,audit_vector,summary,comparison
+        from common import problem_path
+        if a.model=='claude':p.error('Claude results are pending')
+        if a.problem is not None and a.problem not in IDS:p.error('Choose one of: '+', '.join(IDS))
+        if a.vector and a.problem is None:p.error('--vector requires --problem')
+        results=[];ok=True
+        for pid in (IDS if a.problem is None else (a.problem,)):
+            c=problem_path(a.challenge,pid);x=load_json(a.vector or c/'chatgpt/solution.json');r=summary(audit_vector(c,pid,x))
+            if not a.vector:r.update(comparison(c,pid,r,x))
+            ok=ok and r['feasible'] and r['arithmetic_agrees'] and (a.vector is not None or r['fitness_within_1e_8'])
+            results.append(dict(challenge=a.challenge,problem_id=pid,model='chatgpt',**r))
+        print(json.dumps(results[0] if len(results)==1 else results,indent=2))
+        return 0 if ok else 1
+    if a.challenge=='11-luna-tomato-advertising':
+        from advertising import audit_vector,summary,comparison
+        from common import problem_path
+        if a.model=='claude':p.error('Claude results are pending')
+        if a.problem not in (None,'main'):p.error('Choose main.')
+        c=problem_path(a.challenge,'main');x=load_json(a.vector or c/'chatgpt/solution.json');r=summary(audit_vector(c,x))
+        if not a.vector:r.update(comparison(c,r,x))
+        print(json.dumps(dict(challenge=a.challenge,problem_id='main',model='chatgpt',**r),indent=2))
+        return 0 if r['feasible'] and r['score_agrees'] and r['mse_agrees'] and r['fleet_count_matches'] and (a.vector is not None or (r['same_official_fitness'] and r['same_mse'])) else 1
+    if a.challenge=='10-keplerian-tomato-traveling-salesperson':
+        from kttsp import IDS,audit_vector,summary,comparison
+        from common import problem_path
+        if a.model=='claude':p.error('Claude results are pending')
+        if a.problem is not None and a.problem not in IDS:p.error('Choose small, medium or large.')
+        if a.vector and a.problem is None:p.error('--vector requires --problem')
+        ok=True
+        for pid in (a.problem,) if a.problem else IDS:
+            c=problem_path(a.challenge,pid);x=load_json(a.vector or c/'chatgpt/solution.json');r=summary(audit_vector(c,x))
+            if not a.vector:r.update(comparison(c,r,x))
+            print(json.dumps(dict(challenge=a.challenge,problem_id=pid,model='chatgpt',**r),indent=2))
+            ok &= r['feasible'] and (a.vector is not None or r['same_official_fitness'])
+        return 0 if ok else 1
+    if a.challenge=='09-torso-decompositions':
+        from torso import IDS,audit_set,comparison
+        from common import problem_path
+        if a.model=='claude':p.error('Claude results are pending')
+        if a.problem is not None and a.problem not in IDS:p.error('Choose small, medium or large.')
+        if a.vector and a.problem is None:p.error('--vector requires --problem')
+        ok=True
+        for pid in (a.problem,) if a.problem else IDS:
+            c=problem_path(a.challenge,pid);x=load_json(a.vector or c/'chatgpt/solutions.json');r=audit_set(c,x)
+            if not a.vector:r.update(comparison(c,r,x))
+            print(json.dumps(dict(challenge=a.challenge,problem_id=pid,model='chatgpt',**r),indent=2))
+            ok &= r['feasible'] and r['aggregation_matches'] and (a.vector is not None or (r['same_official_fitness'] and r['same_ordered_fitness_pairs']))
+        return 0 if ok else 1
     if a.challenge=='08-interferometric-mission':
         from interferometric import IDS,audit_vector,comparison
         from common import problem_path

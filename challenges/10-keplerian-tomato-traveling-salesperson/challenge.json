@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "challenge_id": "10-keplerian-tomato-traveling-salesperson",
+  "title": "Keplerian Tomato Traveling Salesperson",
+  "official_url": "https://optimize.esa.int/challenge/spoc-4-keplerian-tomato-traveling-salesperson/About",
+  "prompt": null,
+  "problems": [
+    {
+      "problem_id": "small",
+      "title": "Small instance",
+      "objective_type": "single_objective",
+      "fitness_direction": "minimize",
+      "status": "partial",
+      "adapter": "kttsp",
+      "models_available": [
+        "chatgpt"
+      ]
+    },
+    {
+      "problem_id": "medium",
+      "title": "Medium instance",
+      "objective_type": "single_objective",
+      "fitness_direction": "minimize",
+      "status": "partial",
+      "adapter": "kttsp",
+      "models_available": [
+        "chatgpt"
+      ]
+    },
+    {
+      "problem_id": "large",
+      "title": "Large instance",
+      "objective_type": "single_objective",
+      "fitness_direction": "minimize",
+      "status": "partial",
+      "adapter": "kttsp",
+      "models_available": [
+        "chatgpt"
+      ]
+    }
+  ]
+}

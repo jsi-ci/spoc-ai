@@ -1,0 +1,323 @@
+{
+  "schema_version": 1,
+  "challenge_id": "12-luna-tomato-logistics",
+  "problem_id": "trajectory-matching",
+  "model": "chatgpt",
+  "files": [
+    {
+      "repository_path": "chatgpt/algorithm/trajectory/__init__.py",
+      "source_archive_member": "12 Luna Tomato Logistics/trajectory/__init__.py",
+      "sha256": "2531673891f594c6b224188e1ab49b0f1ebaf40221276e9e7a59f01b1553a8a9",
+      "bytes": 65,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/trajectory/audit.py",
+      "source_archive_member": "12 Luna Tomato Logistics/trajectory/audit.py",
+      "sha256": "9b4bbb35a6dcf8af74c61f0d6a9c243619f644f5cb9df9770ab62b010e53240a",
+      "bytes": 1687,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/trajectory/bridge.py",
+      "source_archive_member": "12 Luna Tomato Logistics/trajectory/bridge.py",
+      "sha256": "9b01571f2567d01cd669c621536b67aa9a1e670726f23087a38713c487e8e1ea",
+      "bytes": 6168,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/trajectory/combine.py",
+      "source_archive_member": "12 Luna Tomato Logistics/trajectory/combine.py",
+      "sha256": "77e33e8c4e6241f11a74b667e82bc05171af26697ff187f1aba782673b651e68",
+      "bytes": 2771,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/trajectory/follow.py",
+      "source_archive_member": "12 Luna Tomato Logistics/trajectory/follow.py",
+      "sha256": "34c96f229b1d5cf8e34e2c7059bc24de51ff1886b5ff60b7b8461bdf061dc321",
+      "bytes": 3410,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/trajectory/load.py",
+      "source_archive_member": "12 Luna Tomato Logistics/trajectory/load.py",
+      "sha256": "3668257db18c3084ba6bfd394da61aab6336be9feb80af22885c56b30ded8a0a",
+      "bytes": 563,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/trajectory/pairs.py",
+      "source_archive_member": "12 Luna Tomato Logistics/trajectory/pairs.py",
+      "sha256": "e2212dadeedaa26061d88123367bbadafbf114243833bc414e2b0d9719795972",
+      "bytes": 940,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/trajectory/partition.py",
+      "source_archive_member": "12 Luna Tomato Logistics/trajectory/partition.py",
+      "sha256": "86d8d1c6d22a787499cfd462722890b3554156b4428ad4098835276cff6aac1c",
+      "bytes": 2615,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/trajectory/polish.py",
+      "source_archive_member": "12 Luna Tomato Logistics/trajectory/polish.py",
+      "sha256": "00a570a6e0987a9b25fb58764c76bceed7909d724ecb9577403a5c5b4285de92",
+      "bytes": 3815,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/trajectory/rescore.py",
+      "source_archive_member": "12 Luna Tomato Logistics/trajectory/rescore.py",
+      "sha256": "cde3fae05cf0166a58a04bce9d5ae8b57c93bcd6166ffff555560d61cd841506",
+      "bytes": 1399,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/trajectory/run.py",
+      "source_archive_member": "12 Luna Tomato Logistics/trajectory/run.py",
+      "sha256": "cf80edcf993c21cb3ee40da1bf17b91fa6c7c36bed96b1fce31053758806f35b",
+      "bytes": 4558,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/trajectory/score.py",
+      "source_archive_member": "12 Luna Tomato Logistics/trajectory/score.py",
+      "sha256": "57a4c4b232d2a0fca4428ab35aa6ef6cbe17989de62cf88ca0ec3609d9fca6d5",
+      "bytes": 2669,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/trajectory/screen.py",
+      "source_archive_member": "12 Luna Tomato Logistics/trajectory/screen.py",
+      "sha256": "2b31c7c3654135c29e08c37f8494a0c74bac619e9a7dbdf815d72d3cbc401223",
+      "bytes": 1495,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/trajectory/search.py",
+      "source_archive_member": "12 Luna Tomato Logistics/trajectory/search.py",
+      "sha256": "8ddb9960d302c6e12762d6a363a604d9e52e7aec892e1ba39300bf60b1b17c49",
+      "bytes": 5423,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/trajectory/seeds.py",
+      "source_archive_member": "12 Luna Tomato Logistics/trajectory/seeds.py",
+      "sha256": "45c0e7e27b7cad85559681f5121b59995cd4ac46d3dcc31eb08ce5f8ef1ebc3c",
+      "bytes": 2750,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/direct/__init__.py",
+      "source_archive_member": "12 Luna Tomato Logistics/direct/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/direct/fast.py",
+      "source_archive_member": "12 Luna Tomato Logistics/direct/fast.py",
+      "sha256": "ca6b575d3f2dc91ec7eef10d8c0ec6f894e3caba18d3dcb6bec561f909fa8ff4",
+      "bytes": 6633,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/direct/solve.py",
+      "source_archive_member": "12 Luna Tomato Logistics/direct/solve.py",
+      "sha256": "a2fa92992832d7446baaaaf676463d5613043d44c6b81cc1751b443c189c3ff8",
+      "bytes": 7752,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/requirements.txt",
+      "source_archive_member": "12 Luna Tomato Logistics/requirements.txt",
+      "sha256": "c9c1f3dc05625939a0bc6ad4d1e13ee096d1c6542ac8b1d2c809fd65be2dac72",
+      "bytes": 165,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/pk2.py",
+      "source_archive_member": "12 Luna Tomato Logistics/pk2.py",
+      "sha256": "a5c881141d8949be6db31d85f862a053855b85dd04663752fce28c01c6fda35f",
+      "bytes": 1840,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/algorithm/pk2.env",
+      "source_archive_member": "12 Luna Tomato Logistics/pk2.env",
+      "sha256": "373adf9be1203a79e080ed563fca2608ecc7cacc547e50753a1afd9d14a765ea",
+      "bytes": 220,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "official/__init__.py",
+      "source_archive_member": "12 Luna Tomato Logistics/official/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "official/Earth_orbits.txt",
+      "source_archive_member": "12 Luna Tomato Logistics/official/Earth_orbits.txt",
+      "sha256": "6c048d808bfca820d3742a1077993568faa3fbfb42a954cdb41f5d0952b49e53",
+      "bytes": 29120,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "official/Moon_orbits.txt",
+      "source_archive_member": "12 Luna Tomato Logistics/official/Moon_orbits.txt",
+      "sha256": "03a75b4911945288690eee021b02b87ffffb6ab1c2810e6bd438beb5ce8efad0",
+      "bytes": 29120,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "official/LTL.txt",
+      "source_archive_member": "12 Luna Tomato Logistics/official/LTL.txt",
+      "sha256": "c30bd4caed25e841bdc54d4a703f58de905403a98dd529c9755117eafd2a9108",
+      "bytes": 2195366,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "official/trajectory_matching.py",
+      "source_archive_member": "12 Luna Tomato Logistics/official/trajectory_matching.py",
+      "sha256": "6cdbec006a2bed47056de1fbe3f8677c3ce2e8df04bf4f00cbd2e76192bc0b01",
+      "bytes": 8178,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "official/sha256.txt",
+      "source_archive_member": "12 Luna Tomato Logistics/official/sha256.txt",
+      "sha256": "f0751a1344579fcf6e495e3d7ea6dc5077c82506c608f6d8a67bbb9b914defa6",
+      "bytes": 753,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "official/urls.json",
+      "source_archive_member": "12 Luna Tomato Logistics/official/urls.json",
+      "sha256": "5a2dfb33b25e1c2d084a49d62a571dbbf8675bd7468fb2722fec780b164fe60c",
+      "bytes": 913,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "official/submission_helper.py",
+      "source_archive_member": "12 Luna Tomato Logistics/official/submission_helper.py",
+      "sha256": "50893af5c8da9014059b99243a7893054599c4c728c93803195e1a9b7e004a82",
+      "bytes": 1504,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/evidence/historical/trajectory/pairs.txt",
+      "source_archive_member": "12 Luna Tomato Logistics/trajectory/pairs.txt",
+      "sha256": "f2f7ee103c4d55b33e6602c6a5f3cb7cc08b56a10399232895f7ca16ecadef64",
+      "bytes": 2980,
+      "origin": "original_generated_pairing"
+    },
+    {
+      "repository_path": "chatgpt/evidence/historical/trajectory/warm/q2.npz",
+      "source_archive_member": "12 Luna Tomato Logistics/trajectory/warm/q2.npz",
+      "sha256": "025c997a5af13c22756b3768b5ca7c518d062c064e99e7030d03b7aa5ceefbdd",
+      "bytes": 22946,
+      "origin": "original_optimized_intermediate"
+    },
+    {
+      "repository_path": "chatgpt/evidence/historical/trajectory/warm/rush.txt",
+      "source_archive_member": "12 Luna Tomato Logistics/trajectory/warm/rush.txt",
+      "sha256": "c10a4423fa2df6460a4ad2f16baf8f18cb9fa0e3fa280783e6d420141575f49a",
+      "bytes": 11288,
+      "origin": "original_optimized_intermediate"
+    },
+    {
+      "repository_path": "chatgpt/evidence/historical/trajectory/warm/q3.npz",
+      "source_archive_member": "12 Luna Tomato Logistics/trajectory/warm/q3.npz",
+      "sha256": "dee1dfd5facb6a201229b2f79636a96eaf1c45b5fe2c749aec3f2990101cb1c2",
+      "bytes": 20985,
+      "origin": "original_optimized_intermediate"
+    },
+    {
+      "repository_path": "chatgpt/evidence/historical/trajectory/warm/mshort.txt",
+      "source_archive_member": "12 Luna Tomato Logistics/trajectory/warm/mshort.txt",
+      "sha256": "9561a0e8c0eae4e9c31eaa2eb0492f306966f39c00f299ce5b84000264a74194",
+      "bytes": 1832,
+      "origin": "original_optimized_intermediate"
+    },
+    {
+      "repository_path": "chatgpt/evidence/historical/trajectory/warm/fill.npz",
+      "source_archive_member": "12 Luna Tomato Logistics/trajectory/warm/fill.npz",
+      "sha256": "6e37aae7e835d195c80d86141ae4c1de75f8e989c1bfdd8eb62d38f8b1b1a006",
+      "bytes": 1276,
+      "origin": "original_optimized_intermediate"
+    },
+    {
+      "repository_path": "chatgpt/evidence/historical/trajectory/warm/q0.npz",
+      "source_archive_member": "12 Luna Tomato Logistics/trajectory/warm/q0.npz",
+      "sha256": "ad1d3addf07beb80f312ce588403f0c00117bc4256ba7d88581813e2aacfbc3e",
+      "bytes": 22422,
+      "origin": "original_optimized_intermediate"
+    },
+    {
+      "repository_path": "chatgpt/evidence/historical/trajectory/warm/q1.npz",
+      "source_archive_member": "12 Luna Tomato Logistics/trajectory/warm/q1.npz",
+      "sha256": "5a2cd9a772127d5cbcb9022ddf54671a3244ec1a62d0efb0718566ea597933e9",
+      "bytes": 22542,
+      "origin": "original_optimized_intermediate"
+    },
+    {
+      "repository_path": "chatgpt/evidence/historical/trajectory/warm/add.npz",
+      "source_archive_member": "12 Luna Tomato Logistics/trajectory/warm/add.npz",
+      "sha256": "a948622d7ef089d4521ccb0ca228d39de9fb3f586534bf6cce9dccecc41e27ec",
+      "bytes": 995,
+      "origin": "original_optimized_intermediate"
+    },
+    {
+      "repository_path": "chatgpt/evidence/historical/trajectory/warm/short.txt",
+      "source_archive_member": "12 Luna Tomato Logistics/trajectory/warm/short.txt",
+      "sha256": "5bf847998cab9f4e8c3bc6f4be30b769098d7173f3aa8b6775f8d00bb6ec2442",
+      "bytes": 22299,
+      "origin": "original_optimized_intermediate"
+    },
+    {
+      "repository_path": "chatgpt/original-readme.md",
+      "source_archive_member": "12 Luna Tomato Logistics/trajectory/README.md",
+      "sha256": "0c20317ab07bc6abd664928303402831db84f56cd247611423993cc3a46d0059",
+      "bytes": 5553,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/original-direct-readme.md",
+      "source_archive_member": "12 Luna Tomato Logistics/direct/README.md",
+      "sha256": "80442b61037c879ecfe4fa82b8ef7ea0909075e0f9e1a71aa37144a90426d359",
+      "bytes": 3496,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/original-best.json",
+      "source_archive_member": "12 Luna Tomato Logistics/results/trajectory/006_optimized.json",
+      "sha256": "966a9ad88f57a46af34656824f3e71c34f9447caf2b8a2060bae4b67b4e08792",
+      "bytes": 128196,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/evidence/arithmetic_checks.csv",
+      "source_archive_member": "12 Luna Tomato Logistics/results/trajectory/arithmetic_checks.csv",
+      "sha256": "8c33e95ec2562efbfbd5fe2ca4c618f5252ee6dfec0e2ef60c734b42441215df",
+      "bytes": 533,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/evidence/interrupted.csv",
+      "source_archive_member": "12 Luna Tomato Logistics/results/trajectory/interrupted.csv",
+      "sha256": "2e6f9a9a75fd511a01a4236b69af27cbb23cac42c8ab4c398824169d58665d66",
+      "bytes": 282,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "chatgpt/explanations.md",
+      "source_archive_member": "12 Luna Tomato Logistics/explanations.md",
+      "sha256": "676d46576d1487d1412d101713f56e63e7ce2d075195bf83d757ff0f1f3267a1",
+      "bytes": 29211,
+      "origin": "original_archive"
+    }
+  ]
+}

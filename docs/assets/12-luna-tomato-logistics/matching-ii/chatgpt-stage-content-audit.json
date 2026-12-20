@@ -1,0 +1,10 @@
+{
+  "fresh_recipe_calls": 110,
+  "original_recipe_calls": 110,
+  "exact_matching_vector_rows": 110,
+  "exact_matching_score_rows": 110,
+  "original_recipe_label": "recipe",
+  "first_original_recipe_evaluation": 523,
+  "last_original_recipe_evaluation": 632,
+  "scope": "All 110 selected recipe evaluations matched by order; timestamps and run-label strings excluded."
+}

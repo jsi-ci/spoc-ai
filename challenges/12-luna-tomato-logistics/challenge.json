@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "challenge_id": "12-luna-tomato-logistics",
+  "title": "Luna Tomato Logistics",
+  "official_url": "https://optimize.esa.int/challenge/spoc-4-luna-tomato-logistics/About",
+  "prompt": null,
+  "problems": [
+    {
+      "problem_id": "matching-i",
+      "title": "Matching I",
+      "official_problem_id": "matching-i",
+      "objective_type": "single_objective",
+      "fitness_direction": "minimize",
+      "status": "partial",
+      "adapter": "logistics",
+      "models_available": [
+        "chatgpt"
+      ]
+    },
+    {
+      "problem_id": "matching-ii",
+      "title": "Matching II",
+      "official_problem_id": "matching-ii",
+      "objective_type": "single_objective",
+      "fitness_direction": "minimize",
+      "status": "partial",
+      "adapter": "logistics",
+      "models_available": [
+        "chatgpt"
+      ]
+    },
+    {
+      "problem_id": "trajectory-matching",
+      "title": "Trajectory Matching",
+      "official_problem_id": "trajectory-matching",
+      "objective_type": "single_objective",
+      "fitness_direction": "minimize",
+      "status": "partial",
+      "adapter": "logistics",
+      "models_available": [
+        "chatgpt"
+      ]
+    }
+  ]
+}

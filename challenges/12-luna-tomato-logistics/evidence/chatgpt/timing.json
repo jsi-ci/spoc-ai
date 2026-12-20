@@ -1,0 +1,47 @@
+{
+  "start_utc": "2026-12-18T21:41:35.172000+00:00",
+  "all_inputs_utc": "2026-12-18T21:42:43.648879+00:00",
+  "first_run_utc": "2026-12-18T21:44:09.585196+00:00",
+  "last_evaluation_utc": "2026-12-18T22:04:57.238469+00:00",
+  "research_s": 68.47687911987305,
+  "setup_and_initial_implementation_s": 85.9363169670105,
+  "optimization_and_verification_s": 1247.6532728672028,
+  "through_final_evaluation_s": 1402.0664689540863,
+  "problems": {
+    "matching-i": {
+      "problem": "matching-i",
+      "start_utc": "2026-12-18T21:44:09.585196+00:00",
+      "last_utc": "2026-12-18T22:04:57.238469+00:00",
+      "elapsed_seconds": 1247.653273,
+      "evaluations": 7155,
+      "best_evaluation": 5895,
+      "best_score": -33567.56399999998,
+      "selected": 4483,
+      "best_utc": "2026-12-18T22:03:56.196934+00:00",
+      "best_run": "div2",
+      "best_run_evaluation": 109
+    },
+    "matching-ii": {
+      "problem": "matching-ii",
+      "start_utc": "2026-12-18T21:44:11.741517+00:00",
+      "last_utc": "2026-12-18T21:55:54.384679+00:00",
+      "elapsed_seconds": 702.643162,
+      "evaluations": 633,
+      "best_evaluation": 522,
+      "best_score": -73815.84700000014,
+      "selected": 9184,
+      "best_utc": "2026-12-18T21:50:35.032021+00:00",
+      "best_run": "final",
+      "best_run_evaluation": 59
+    },
+    "trajectory-matching": {
+      "best_score": -526064.3204493131,
+      "start_utc": "2026-12-18T21:45:04.702200+00:00",
+      "last_utc": "2026-12-18T22:02:15.562941+00:00",
+      "elapsed_seconds": 1030.860740661621,
+      "best_evaluation": 6,
+      "evaluations": 6,
+      "selected": 400
+    }
+  }
+}

@@ -1,0 +1,396 @@
+{
+  "archive": "chatgpt 10 Keplerian Tomato Traveling Salesperson.zip",
+  "sha256": "e54240c2fec764cfac6ea63f4c5c752672d978c4c8afea3f51d5c4eba33db873",
+  "files": [
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/source-hashes.sha256",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/source-hashes.sha256",
+      "sha256": "fd6676fa5bfc8192ea3d82e165905931eb84228371de83535d8e999b0312a92e",
+      "bytes": 989
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/dense.cpp",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/dense.cpp",
+      "sha256": "c4b307312a1ded84438ee323a43b9ec31531a37f84298250642df5ce86498071",
+      "bytes": 8580
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/timing.hpp",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/timing.hpp",
+      "sha256": "4e9a44362662f9ee9a274c61d17b9b8d2dc17f78b2bc2c096e1a0d3b8b4b1e6f",
+      "bytes": 5206
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/beam.hpp",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/beam.hpp",
+      "sha256": "ec4a4fc688ce8cf486d9c0783ca4d6c12f082e9d773e941c4bf1a51c5eb4031a",
+      "bytes": 9671
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/kernel.cpp",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/kernel.cpp",
+      "sha256": "cf5bda971719a28cdf3a567c21e767353dd06209670a8c3746b0d0832d209fb4",
+      "bytes": 275
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/environment.yml",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/environment.yml",
+      "sha256": "29da543f695029819b65fc5ea4c9661d750484bd891e56bba12d2ab375d02161",
+      "bytes": 170
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/limits.py",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/limits.py",
+      "sha256": "86e44bedd1983c417ec7167d5164a963696d0628bc9fed2277be70e19a314710",
+      "bytes": 1176
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/Sources.md",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/Sources.md",
+      "sha256": "9767d0328d05d176200e9be0d1b2fd882fb48ab47e97d00de343956eee9c793a",
+      "bytes": 3114
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/dense.py",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/dense.py",
+      "sha256": "55735deb5fe41463b4f7b89a4198c81c55884c4316c537b4b22d99541e963e16",
+      "bytes": 1517
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/Makefile",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/Makefile",
+      "sha256": "0752d3b1e891a62f7a71d7452256a0ef287ed6a6132f6d89e383025dc57e83af",
+      "bytes": 688
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/hybrid.py",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/hybrid.py",
+      "sha256": "5ce054d67518e84fdeb4cf3ca8fb7169f618c3d4b3879449e2d014c666a9a73a",
+      "bytes": 3977
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/leaderboards.csv",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/leaderboards.csv",
+      "sha256": "7e0ab184428220370ada5950931c6d81f5a28e126216b733833d54c610c6b229",
+      "bytes": 2266
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/fast_test.py",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/fast_test.py",
+      "sha256": "a7382d981b777f7491398908bb7a31f1ac79d734302ac50e078cccd5fd41b484",
+      "bytes": 2103
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/sm_polish.py",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/sm_polish.py",
+      "sha256": "ba8f7adb4a168eaf958ff8bdd7a2cf705ae8e7eea017e3b485e560f836923fec",
+      "bytes": 2083
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/README.md",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/README.md",
+      "sha256": "096bc10fbc305df3293f0b03fcef8cf97e377d3d4ff72b115d23dcb344efc483",
+      "bytes": 5777
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/stages.py",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/stages.py",
+      "sha256": "3a87c08d40b308b0c9e45e3a6e536504b06f9d2ecbaa04a58259b9f8807fecfb",
+      "bytes": 5164
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/condition.py",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/condition.py",
+      "sha256": "ea419df5bf0683545d52d0af9dcbfdde0090e3586766450782d23970c38ac3c7",
+      "bytes": 1511
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/experiments.py",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/experiments.py",
+      "sha256": "8aa97f72f3b63442d0bf0a348735d329e0bfc4f5997e05891d8f839134a0b8c9",
+      "bytes": 2988
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/timing.py",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/timing.py",
+      "sha256": "3246e3e6969d14bca506d1c6ae70b44ef6cf830e144e7b925a446b82b6d12f14",
+      "bytes": 3792
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/Results.md",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/Results.md",
+      "sha256": "d9dd5099dbf1618bf12a6651a3270fa3d6aaad0fb27ac4eea689dec976296e19",
+      "bytes": 5029
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/cross.hpp",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/cross.hpp",
+      "sha256": "4ff925d760c36c594693699fb045ef69756116f07312208b878ea5342654624b",
+      "bytes": 8938
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/search.py",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/search.py",
+      "sha256": "2884dc6a012b502f25945890bffd6e73d289c4c9d3d940e84fffdc97ef15121b",
+      "bytes": 5743
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/mid.py",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/mid.py",
+      "sha256": "5d38c57124eaec7249300e5b1b2fc4b4cd9bb9a9672a1fbba9d44286303ce492",
+      "bytes": 2369
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/solve.py",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/solve.py",
+      "sha256": "2a4fb6dab19214d28d05889fd154ee05db3be6bf5e43b95ec4ae303e32887872",
+      "bytes": 2054
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/verify.py",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/verify.py",
+      "sha256": "233e8788eac20714b4987fdba71917c79fa0bcb148969abc92e0abfa3037d266",
+      "bytes": 3863
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/accurate.py",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/accurate.py",
+      "sha256": "f2abb0bf2f57ba77b2e60dbd012e539a321d503e6618b56ff1a3cc917e229d85",
+      "bytes": 2003
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/fast_test.cpp",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/fast_test.cpp",
+      "sha256": "17ba25368ae5e4a98fcb061574c1ab9509b83febe99d71e9e1dadbf6ac9ec007",
+      "bytes": 435
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/retime.py",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/retime.py",
+      "sha256": "6b7f6f937099c4704d19c2dbcdb62549674757a57a5d429bc7678eab879d0208",
+      "bytes": 577
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/sm_dp.py",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/sm_dp.py",
+      "sha256": "9da92527075682ecb43f34ded7f272ffd279b3cee81d1dcac487acc96fb329b8",
+      "bytes": 8664
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/rank.py",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/rank.py",
+      "sha256": "96af2811b6208aebb79b2e50ad410f8001d250638ce18da136987371a539ccae",
+      "bytes": 1623
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/explanations.md",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/explanations.md",
+      "sha256": "16181e729143f951780c5c848cfcfc771883a7f51c6970078f18a3b1e8489be5",
+      "bytes": 23698
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/fast.hpp",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/fast.hpp",
+      "sha256": "0dd25c9bb84108922e34c9c9ff65b6076794be7fe1838c35cb63f5a7c6fd3b92",
+      "bytes": 13382
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/esa_sources/LICENSE",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/esa_sources/LICENSE",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "bytes": 35149
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/esa_sources/setup_pk.py",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/esa_sources/setup_pk.py",
+      "sha256": "0000348256cf4a215b5adf4d0a7772bfb329ae55f6ecda691ed5d74a0841662c",
+      "bytes": 2576
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/esa_sources/medium.py",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/esa_sources/medium.py",
+      "sha256": "a795c00ccc3457e42c6d8157b683577b59dc053e667cbcb134c1f6adc295c1c3",
+      "bytes": 11285
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/esa_sources/small.py",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/esa_sources/small.py",
+      "sha256": "53c5f87c7ce246fc145ad273c58f32924610d2e795fdd0b4d18c0c5bc6a74865",
+      "bytes": 11281
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/esa_sources/large.py",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/esa_sources/large.py",
+      "sha256": "b89fb126c3987659a7bf4b3c3e9c55266e752018b920ffe333a4c5cba128e535",
+      "bytes": 11281
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/small_experiments/smdirect.cpp",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/small_experiments/smdirect.cpp",
+      "sha256": "c111a376e4eaeacbd3bd5ab6bf90746ef741b44dce2df7157b01e73c0bb5cee2",
+      "bytes": 2851
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/small_experiments/reverse.py",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/small_experiments/reverse.py",
+      "sha256": "b407f01e8a85864fff3b25b388b7c8abca89603cfee5c1a8a825d266afe3739b",
+      "bytes": 2230
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/small_experiments/README.md",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/small_experiments/README.md",
+      "sha256": "f2bb4c18647df8319da61ecf11beee90db2411c18ee17f0c2235aac9d993b79d",
+      "bytes": 3216
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/small_experiments/direct.py",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/small_experiments/direct.py",
+      "sha256": "b56cf1e6a6cde58534959e971d47d46b0211886a37c4542235afd4f484a98ff8",
+      "bytes": 1462
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/small_experiments/long_wait.py",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/small_experiments/long_wait.py",
+      "sha256": "d6e66ec7915187b7f0f7303dd2857cd2408358efe346dc31ffbdbac6f7175f96",
+      "bytes": 723
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/small_experiments/smlong.cpp",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/small_experiments/smlong.cpp",
+      "sha256": "d3c0a7d0471af1723ae7f3160d5ea528b73abad4288df6dfbf1370d1273012bf",
+      "bytes": 3280
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/results/large.json",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/results/large.json",
+      "sha256": "648f74ffd80d7fd683470dd8220c51c3bb47bd926b99b95e7fc563c8bf4b0f44",
+      "bytes": 47901
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/results/large.csv",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/results/large.csv",
+      "sha256": "430cdec85d7ec9dc8dd82ec89a0e2f7cae7cf0f7a7dcfb4a4ed4253399c79533",
+      "bytes": 3931246
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/results/audit.json",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/results/audit.json",
+      "sha256": "d7337e5767ed7eb0ef81e371b9695c8d70a2eac247fe1c6990d90a954a2b5d48",
+      "bytes": 867
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/results/timing.json",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/results/timing.json",
+      "sha256": "059e1548e2f343597cb2909d39eda19b202185cf601c2054d44bc59a67ab5afb",
+      "bytes": 613
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/results/medium-transfers.csv",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/results/medium-transfers.csv",
+      "sha256": "cbe196faad3204ac586820a7dd01606ba617d7fc1bbd38654567b428e4ac39c4",
+      "bytes": 17117
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/results/large-transfers.csv",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/results/large-transfers.csv",
+      "sha256": "c19956c0cc7479a2f616ee812677a041ba8f5283a5fd4665324b6eaf3845a839",
+      "bytes": 99359
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/results/small.csv",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/results/small.csv",
+      "sha256": "997a7cf7caf6e8fb1e01c1187bd49cf2f68331bcd8cfcf8b9936d01f57197d01",
+      "bytes": 233638
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/results/small.json",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/results/small.json",
+      "sha256": "c1d140e5f7419fcb7b0958b5f6a24748e17480febb380879e4e7fff19c2e7418",
+      "bytes": 2197
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/results/ranking.txt",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/results/ranking.txt",
+      "sha256": "7c02cd694fec5e4788bc8cfc19fa3a7b6e29139dca11b37ab0f303ec8be44bcf",
+      "bytes": 823
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/results/medium.json",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/results/medium.json",
+      "sha256": "c31895384ee5fa2067ae42f495cacdebeac7e3b21d9f99155ccedcebbae71748",
+      "bytes": 7996
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/results/medium.sol",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/results/medium.sol",
+      "sha256": "9369299ab8c90419e1cb0674afd47f020e517004d25a3574091e94f7ff1027bb",
+      "bytes": 7334
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/results/small-transfers.csv",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/results/small-transfers.csv",
+      "sha256": "37ddcca79cb3ecdf59ceae1909b2a994bc2b0361555c7737f6159a949b848fe3",
+      "bytes": 4897
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/results/medium.csv",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/results/medium.csv",
+      "sha256": "9d39096b9ac00f6ebc9f52c20536e3c6ce0c338f81ecaf634c03ab4a57adc08d",
+      "bytes": 699007
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/results/small.sol",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/results/small.sol",
+      "sha256": "45e3402833df685387b066b6811c1df716b08706fe8d828764f1c9357aaeab76",
+      "bytes": 1918
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/results/large.sol",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/results/large.sol",
+      "sha256": "57d78c4ef970f8f1a93724bc5f397f74688d4a4c2f8d16f49c42f93f351f4fdf",
+      "bytes": 44629
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/results/clock",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/results/clock",
+      "sha256": "a4f33c0ed02d8b2aaec84d2a246407f7e2b557caa6b1e493b772f79f24003c6c",
+      "bytes": 19
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/esa_sources/github/hard.kttsp",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/esa_sources/github/hard.kttsp",
+      "sha256": "aa0954f33a1adf6cf0c3a3e5e27d96ef92ff0e6d8b027efd2dadcde0c4437d54",
+      "bytes": 101330
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/esa_sources/github/easy.kttsp",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/esa_sources/github/easy.kttsp",
+      "sha256": "175256ac98ba2f557bcf889c0462a1ddf2316cb7452a6673e2313444dab55d53",
+      "bytes": 4969
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/esa_sources/github/medium.kttsp",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/esa_sources/github/medium.kttsp",
+      "sha256": "8601c11daaff300c91a1345c2aae6a9140ec034a9812439576ce17406f91ddec",
+      "bytes": 17662
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/esa_sources/data/spoc4/kttsp/problems/hard.kttsp",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/esa_sources/data/spoc4/kttsp/problems/hard.kttsp",
+      "sha256": "fa2c4a782e184b32b6c5520897b99473c6b46d8e661ed1761e01beee3ae9f9e7",
+      "bytes": 102369
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/esa_sources/data/spoc4/kttsp/problems/easy.kttsp",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/esa_sources/data/spoc4/kttsp/problems/easy.kttsp",
+      "sha256": "aadb9099d9904c832f6d41ef803d34cdec73d83f9ee3fc3c54188e3bee0e2ef6",
+      "bytes": 5022
+    },
+    {
+      "archive_member": "10 Keplerian Tomato Traveling Salesperson/esa_sources/data/spoc4/kttsp/problems/medium.kttsp",
+      "repository_path": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/esa_sources/data/spoc4/kttsp/problems/medium.kttsp",
+      "sha256": "95f1bb24764c511b03a3aadbf1a5b96db010b2fd16420f7fdfc0453b73347850",
+      "bytes": 17848
+    }
+  ]
+}

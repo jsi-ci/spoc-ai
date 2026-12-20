@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "challenge_id": "09-torso-decompositions",
+  "title": "Torso Decompositions",
+  "official_url": "https://optimize.esa.int/challenge/spoc-3-torso-decompositions/About",
+  "prompt": null,
+  "problems": [
+    {
+      "problem_id": "small",
+      "title": "Small graph",
+      "objective_type": "multi_objective",
+      "fitness_direction": "minimize",
+      "status": "partial",
+      "adapter": "torso",
+      "models_available": [
+        "chatgpt"
+      ]
+    },
+    {
+      "problem_id": "medium",
+      "title": "Medium graph",
+      "objective_type": "multi_objective",
+      "fitness_direction": "minimize",
+      "status": "partial",
+      "adapter": "torso",
+      "models_available": [
+        "chatgpt"
+      ]
+    },
+    {
+      "problem_id": "large",
+      "title": "Large graph",
+      "objective_type": "multi_objective",
+      "fitness_direction": "minimize",
+      "status": "partial",
+      "adapter": "torso",
+      "models_available": [
+        "chatgpt"
+      ]
+    }
+  ]
+}

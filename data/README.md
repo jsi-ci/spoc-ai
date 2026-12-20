@@ -118,3 +118,53 @@ python tools/build_website.py
 ```
 
 Tiny scores use direct official calls, and large-instance search rows carry the original matching ESA replay values. The reported coverage maps are calculated from the independently evaluated final grids; color indicates the presence of a signed baseline in each autocorrelation cell. Convergence uses the original search clock and official fitness convention. The complete historical logs and the original model's separate rerun remain available through the data archive.
+
+
+## Torso Decompositions
+
+The [original archive manifest](../challenges/09-torso-decompositions/original-archive-manifest-chatgpt.json) records the three primary and replay histories as well as other archived materials. The official graph data and original solver source are bundled. From the repository root in the challenge Conda environment:
+
+```sh
+python tools/prepare_original_data.py 09-torso-decompositions chatgpt "path/to/chatgpt 09 Torso Decompositions.zip"
+python tools/plot_torso.py
+python tools/build_website.py
+```
+
+Plots compare population negative hypervolume, rather than individual vector rectangle scores. The original shared search clock is preserved; official confirmations are marked separately. The Pareto approximation plot uses the final independently verified objective pairs. Raw historical logs and the original model replay remain outside Git.
+
+
+## Keplerian Tomato Traveling Salesperson
+
+The [original archive manifest](../challenges/10-keplerian-tomato-traveling-salesperson/original-archive-manifest-chatgpt.json) includes the complete archived CSVs. The two official input copies, evaluators and original algorithm sources are bundled. From the repository root in the challenge Conda environment:
+
+```sh
+python tools/prepare_original_data.py 10-keplerian-tomato-traveling-salesperson chatgpt "path/to/chatgpt 10 Keplerian Tomato Traveling Salesperson.zip"
+python tools/plot_kttsp.py
+python tools/build_website.py
+```
+
+Convergence plots use complete original search and retiming evaluations on the shared original optimization clock; subsequent verification and packaged search tests are retained in the raw logs but not plotted. Route-structure plots use the independently verified final visits. Connecting lines represent the visit sequence, not a physical-space plot of the orbit.
+
+## Luna Tomato Advertising
+
+The [original archive manifest](../challenges/11-luna-tomato-advertising/original-archive-manifest-chatgpt.json) records the historical files and their hashes. The reference evaluator and orbit tables, unchanged original source, compact conditional-stage inputs and derived figures are bundled. From the repository root in the challenge Conda environment:
+
+```sh
+python tools/prepare_original_data.py 11-luna-tomato-advertising chatgpt "path/to/chatgpt 11 Luna Tomato Advertising.zip"
+python tools/plot_advertising.py
+python tools/build_website.py
+```
+
+Plot generation checks the original log SHA-256 and derives best official fitness and best MSE at each fixed fleet size. The consolidated historical clock includes the original rerun and verification calls (which do not improve the incumbent). The waveform plot uses the independently verified final fleet. Raw official-call logs remain outside Git.
+
+## Luna Tomato Logistics
+
+The [original archive manifest](../challenges/12-luna-tomato-logistics/original-archive-manifest-chatgpt.json) records the historical files and hashes. The matching journals are gzip CSVs with full packed binary vectors; Matching I contains two concatenated gzip members. The trajectory journal references six saved full-fleet JSONs. From the repository root in the appropriate Conda environment:
+
+```sh
+python tools/prepare_original_data.py 12-luna-tomato-logistics chatgpt "path/to/chatgpt 12 Luna Tomato Logistics.zip"
+python tools/plot_logistics.py
+python tools/build_website.py
+```
+
+Plots preserve official negative delivered weight and each problem's original elapsed clock. Trajectory points show completed official calls; the flight diagnostic uses the independently verified winning vector. The optional Matching I conditional replay takes only the pre-diversification prefix of the verified external log. No full historical log is required for normal fresh executions or archived-solution verification.

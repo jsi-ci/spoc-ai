@@ -1,0 +1,140 @@
+{
+  "problems": {
+    "trajectory-matching": {
+      "score": -526064.3204493131,
+      "estimated_rank": 1,
+      "rank_by_score": 1,
+      "equal_public_scores": 0,
+      "current_best": -522821.53473330825,
+      "current_entries": 12,
+      "points": 17.77777777777778
+    },
+    "matching-i": {
+      "score": -33567.56399999998,
+      "estimated_rank": 2,
+      "rank_by_score": 1,
+      "equal_public_scores": 1,
+      "current_best": -33567.56399999998,
+      "current_entries": 18,
+      "points": 9
+    },
+    "matching-ii": {
+      "score": -73815.84700000014,
+      "estimated_rank": 1,
+      "rank_by_score": 1,
+      "equal_public_scores": 0,
+      "current_best": -73805.5900000003,
+      "current_entries": 16,
+      "points": 10
+    }
+  },
+  "combined_current": [
+    {
+      "place": 1,
+      "entrant": 2,
+      "points": 36.0
+    },
+    {
+      "place": 2,
+      "entrant": 1,
+      "points": 31.77777777777778
+    },
+    {
+      "place": 3,
+      "entrant": 4,
+      "points": 27.444444444444443
+    },
+    {
+      "place": 4,
+      "entrant": 6,
+      "points": 23.88888888888889
+    },
+    {
+      "place": 5,
+      "entrant": 3,
+      "points": 19.22222222222222
+    },
+    {
+      "place": 6,
+      "entrant": 8,
+      "points": 17.333333333333332
+    },
+    {
+      "place": 7,
+      "entrant": 5,
+      "points": 16.666666666666664
+    },
+    {
+      "place": 8,
+      "entrant": 7,
+      "points": 13.11111111111111
+    },
+    {
+      "place": 9,
+      "entrant": 13,
+      "points": 9
+    },
+    {
+      "place": 10,
+      "entrant": 14,
+      "points": 7
+    }
+  ],
+  "combined_estimate": {
+    "place": 1,
+    "entrant": "local",
+    "points": 36.77777777777778
+  },
+  "combined_with_local": [
+    {
+      "place": 1,
+      "entrant": "local",
+      "points": 36.77777777777778
+    },
+    {
+      "place": 2,
+      "entrant": 2,
+      "points": 33.22222222222222
+    },
+    {
+      "place": 3,
+      "entrant": 1,
+      "points": 28.0
+    },
+    {
+      "place": 4,
+      "entrant": 4,
+      "points": 23.666666666666664
+    },
+    {
+      "place": 5,
+      "entrant": 6,
+      "points": 20.11111111111111
+    },
+    {
+      "place": 6,
+      "entrant": 3,
+      "points": 15.444444444444443
+    },
+    {
+      "place": 7,
+      "entrant": 8,
+      "points": 13.555555555555555
+    },
+    {
+      "place": 8,
+      "entrant": 5,
+      "points": 12.88888888888889
+    },
+    {
+      "place": 9,
+      "entrant": 7,
+      "points": 9.333333333333332
+    },
+    {
+      "place": 10,
+      "entrant": 13,
+      "points": 8
+    }
+  ]
+}

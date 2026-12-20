@@ -1,0 +1,4 @@
+phase,start_utc,end_utc,elapsed_wall_seconds
+Research and input checks,2026-12-18T21:14:12.228+00:00,2026-12-18T21:16:45.901+00:00,153.673315
+Initial implementation and LP preprocessing,2026-12-18T21:16:45.901+00:00,2026-12-18T21:20:25.458+00:00,219.557423
+"Fleet search, refinements and verification",2026-12-18T21:20:25.458+00:00,2026-12-18T21:35:27.106+00:00,901.647997

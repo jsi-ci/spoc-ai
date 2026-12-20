@@ -1,0 +1,24 @@
+{
+  "official_fitness": -73815.84700000014,
+  "feasible": true,
+  "in_bounds": true,
+  "decision_dimension": 92103,
+  "selected": 9184,
+  "unique_ids": [
+    9184,
+    9184,
+    9184
+  ],
+  "exact_weight_thousandths": 73815847,
+  "exact_delivered_weight": 73815.847,
+  "arithmetic_agrees": true,
+  "archived_official_fitness": -73815.84700000014,
+  "public_best": -73805.5900000003,
+  "same_official_fitness": true,
+  "fitness_within_1e_8": true,
+  "official_fitness_difference": 0.0,
+  "same_decision_vector": true,
+  "better_than_public_best": true,
+  "matched_public_best": false,
+  "different_bits": 0
+}

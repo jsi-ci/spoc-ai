@@ -1,0 +1,182 @@
+{
+  "model": "chatgpt",
+  "challenge_id": "10-keplerian-tomato-traveling-salesperson",
+  "problem_id": "small",
+  "objective_type": "single_objective",
+  "result": {
+    "official_fitness": 111.75601477258442,
+    "github_data_fitness": 111.75601477258442,
+    "derived_fitness": 111.75601477258442,
+    "fitness_platform": [
+      111.75601477258442,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "fitness_github": [
+      111.75601477258442,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "feasible": true,
+    "checks": {
+      "both_official_bounds": true,
+      "permutation_valid": true,
+      "both_official_constraints": true,
+      "both_official_scores_agree": true,
+      "minimum_flight_respected": true,
+      "strict_chronology": true,
+      "within_mission_deadline": true,
+      "exception_budget": true,
+      "every_transfer_below_exception_limit": true
+    },
+    "targets": 49,
+    "decision_dimension": 145,
+    "solution_count": 1,
+    "minimum_flight_days": 0.025743480178621332,
+    "minimum_flight_limit_days": 0.001,
+    "minimum_wait_days": 0.0,
+    "total_wait_days": 6.553258787759916,
+    "total_flight_days": 105.2027559848245,
+    "total_delta_v_m_s": 7299.995923139717,
+    "exception_count": 5,
+    "max_regular_delta_v_m_s": 99.99999980003298,
+    "max_delta_v_m_s": 599.9999499999801,
+    "exception_legs": [
+      3,
+      19,
+      27,
+      30,
+      46
+    ],
+    "start_target": 18,
+    "end_target": 16,
+    "verification_status": "independently_verified_official_evaluator"
+  },
+  "leaderboard": {
+    "best_official_fitness": 101.209,
+    "checked_on": "2026-12-18",
+    "estimated_rank": "6–10",
+    "entries": 16,
+    "submitted": false
+  },
+  "timing": {
+    "challenge_timing_path": "challenges/10-keplerian-tomato-traveling-salesperson/timing-chatgpt.json",
+    "best_logged_elapsed_seconds": 452.472974427,
+    "best_timestamp_semantics": "Completion of winning original complete mission evaluation on the shared campaign clock."
+  },
+  "evaluation_log": {
+    "total_rows": 118,
+    "original_search_rows": 105,
+    "first_verification_rows": 2,
+    "packaged_search_test_rows": 9,
+    "final_verification_rows": 2,
+    "distinct_vectors": 112,
+    "distinct_orders": 74,
+    "all_rows_marked_valid": true,
+    "logged_vector_structure_and_stored_residuals_valid": true,
+    "selected_row_matches_original_json_and_sol": true,
+    "selected_evaluation": 99,
+    "first_matching_order_evaluation": 64,
+    "best_logged_elapsed_seconds": 452.472974427,
+    "convergence": [
+      [
+        1,
+        37.819731279,
+        122.96023851142456,
+        "subset-dp-1"
+      ],
+      [
+        2,
+        37.823621626,
+        122.8777847209922,
+        "subset-dp-1"
+      ],
+      [
+        3,
+        37.827889913,
+        121.4705387122506,
+        "subset-dp-1"
+      ],
+      [
+        8,
+        37.848668192,
+        120.9793567856762,
+        "subset-dp-1"
+      ],
+      [
+        9,
+        37.852260169,
+        118.12523915181131,
+        "subset-dp-1"
+      ],
+      [
+        14,
+        37.872341306,
+        117.72527208577682,
+        "subset-dp-1"
+      ],
+      [
+        59,
+        38.073878628,
+        111.88533639806057,
+        "subset-dp-1"
+      ],
+      [
+        64,
+        38.09381713,
+        111.75601492925493,
+        "subset-dp-1"
+      ],
+      [
+        82,
+        148.196764504,
+        111.7560149273495,
+        "subset-dp-2"
+      ],
+      [
+        99,
+        452.472974427,
+        111.75601477258442,
+        "small-final-two-burns"
+      ]
+    ],
+    "source_log": "data/10-keplerian-tomato-traveling-salesperson/original-chatgpt/results/small.csv",
+    "source_log_sha256": "997a7cf7caf6e8fb1e01c1187bd49cf2f68331bcd8cfcf8b9936d01f57197d01",
+    "scope": "Original campaign, packaged search tests and official replay calls; only original campaign used for convergence; no trace of every internal transfer calculation.",
+    "original_search_end_seconds": 722.129631396
+  },
+  "reproducibility": {
+    "status": "completed",
+    "reports": [
+      {
+        "path": "results/reproductions/10-keplerian-tomato-traveling-salesperson/small/chatgpt/full-run-report.zip",
+        "name": "full-run-report.zip",
+        "label": "Full execution report"
+      }
+    ],
+    "comparison": {
+      "archived_official_fitness": 111.75601477258442,
+      "official_fitness_difference": -4.263256414560601e-14,
+      "same_official_fitness": false,
+      "fitness_within_1e_8_days": true,
+      "same_visit_order": true,
+      "same_decision_vector": false,
+      "public_best": 101.209,
+      "better_than_public_best": false
+    },
+    "logged_evaluations": {
+      "total": 9,
+      "valid": 9,
+      "best": 111.75601477258438
+    },
+    "elapsed_seconds": 27.737410776000047,
+    "heading": "ChatGPT · Same order and numerically identical fitness",
+    "description": "The unchanged tuned launcher returned the exact archived target order and a feasible score of 111.75601477258438 days, differing from the original by 4.26e-14 days. Individual departure and flight times differ (maximum departure difference 75.6 seconds). The delivered launcher starts with a coarser subset search than the original winning branch; exact timing-vector reproduction is not established. The fresh search recorded 9 complete mission evaluations.",
+    "max_departure_difference_days": 0.0008754222504734344,
+    "max_flight_difference_days": 0.000872308709798153
+  }
+}

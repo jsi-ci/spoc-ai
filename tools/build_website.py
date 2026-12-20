@@ -336,7 +336,11 @@ def morphing_problem(c,p,root):
 from wormhole_website import render as wormhole_problem
 from cubes_website import render as cubes_problem, hub as cubes_hub
 from interferometric_website import render as interferometric_problem, hub as interferometric_hub
-RENDERERS={'interferometric':interferometric_problem,'programmable_cubes':cubes_problem,'wormhole':wormhole_problem,'delivery_scheduling':delivery_problem,'trappist_tour':trappist_problem,'mine_the_belt':mining_problem,'quantum_constellations':quantum_problem,'morphing_rovers':morphing_problem}
+from torso_website import render as torso_problem, hub as torso_hub
+from kttsp_website import render as kttsp_problem, hub as kttsp_hub
+from advertising_website import render as advertising_problem
+from logistics_website import render as logistics_problem, hub as logistics_hub
+RENDERERS={'logistics':logistics_problem,'advertising':advertising_problem,'kttsp':kttsp_problem,'torso':torso_problem,'interferometric':interferometric_problem,'programmable_cubes':cubes_problem,'wormhole':wormhole_problem,'delivery_scheduling':delivery_problem,'trappist_tour':trappist_problem,'mine_the_belt':mining_problem,'quantum_constellations':quantum_problem,'morphing_rovers':morphing_problem}
 def build_challenge(c):
     cid=c['challenge_id'];target=DOCS/'challenges'/cid
     problems=c['problems']
@@ -350,6 +354,12 @@ def build_challenge(c):
             link=f'<a class="button" href="problems/{esc(pid)}/index.html">Read problem report →</a>'
         else:link='<p class="muted">Report in preparation.</p>'
         tiles.append(f'<article class="card"><h3>{esc(p["title"])}</h3>{link}</article>')
+    if cid=='12-luna-tomato-logistics':
+        write(target/'index.html',logistics_hub(c,'../../'));return
+    if cid=='10-keplerian-tomato-traveling-salesperson':
+        write(target/'index.html',kttsp_hub(c,'../../'));return
+    if cid=='09-torso-decompositions':
+        write(target/'index.html',torso_hub(c,'../../'));return
     if cid=='08-interferometric-mission':
         write(target/'index.html',interferometric_hub(c,'../../'));return
     if cid=='07-programmable-cubes':

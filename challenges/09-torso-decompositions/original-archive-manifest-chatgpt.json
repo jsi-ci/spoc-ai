@@ -1,0 +1,972 @@
+{
+  "archive": "chatgpt 09 Torso Decompositions.zip",
+  "sha256": "6501c682af4749b6b366a6f4d9ebb61e1d1b10342a3468d7f96033d5d3bf47ae",
+  "files": [
+    {
+      "archive_member": "09 Torso Decompositions/optimize.py",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/optimize.py",
+      "sha256": "2801dd24eea52d6e4916716112df173715f7167104e498ac1fecf5f02208f83a",
+      "bytes": 1165
+    },
+    {
+      "archive_member": "09 Torso Decompositions/medium_core.py",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/medium_core.py",
+      "sha256": "d812d04f37b4c12adc8108999d18e3292f138d7eade54ea4e75b26a4eebb7fba",
+      "bytes": 5679
+    },
+    {
+      "archive_member": "09 Torso Decompositions/boundary.py",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/boundary.py",
+      "sha256": "2dacf41abfa4cbcab2ce12415b66d976f5266a55727bf578063882fbe727d351",
+      "bytes": 4337
+    },
+    {
+      "archive_member": "09 Torso Decompositions/large_alt.py",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/large_alt.py",
+      "sha256": "e257debb052ec0e769603b37a3abad1a94230bfd44c1a5ecad9e29abd0ebdb3f",
+      "bytes": 5495
+    },
+    {
+      "archive_member": "09 Torso Decompositions/audit.py",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/audit.py",
+      "sha256": "023747b1b3682df8ed42c586078cef505ab6865a8bc51e418cd42bcec1a52343",
+      "bytes": 3961
+    },
+    {
+      "archive_member": "09 Torso Decompositions/requirements.txt",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/requirements.txt",
+      "sha256": "e0976e5014de6f6df64c81cee54a016fb43320b16960f5390a1bdc3aa4f7bea0",
+      "bytes": 233
+    },
+    {
+      "archive_member": "09 Torso Decompositions/small_notes.md",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/small_notes.md",
+      "sha256": "267fbdc30e70bf00f96b1c07d850d7b913f9009d2bb2e24b6d93f232fdc95d7e",
+      "bytes": 1668
+    },
+    {
+      "archive_member": "09 Torso Decompositions/separator.cpp",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/separator.cpp",
+      "sha256": "90d6ba57afd33a5aba273aacd96051b2e2fb7911b8ee693d40135be7e75356a6",
+      "bytes": 1851
+    },
+    {
+      "archive_member": "09 Torso Decompositions/refine.py",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/refine.py",
+      "sha256": "c2555bf95fdccb531090bb61df4dedff0038f4241e0524402878204f3c5da40f",
+      "bytes": 1330
+    },
+    {
+      "archive_member": "09 Torso Decompositions/README.md",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/README.md",
+      "sha256": "75a13ad08c2f073da4746813fca593fc68a9b84f34cf25f0a51c8fa948f0d282",
+      "bytes": 5860
+    },
+    {
+      "archive_member": "09 Torso Decompositions/large_sat.py",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/large_sat.py",
+      "sha256": "d780a80ecd994907fb60aa47c033393636320c63b4831d9ddafbb0e58b2d4e6a",
+      "bytes": 4717
+    },
+    {
+      "archive_member": "09 Torso Decompositions/large_solver.py",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/large_solver.py",
+      "sha256": "c73c76b79ec770a9a34db0cfa95022533cc558b40808469a69184f212808d12d",
+      "bytes": 4198
+    },
+    {
+      "archive_member": "09 Torso Decompositions/cutsearch.py",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/cutsearch.py",
+      "sha256": "5250936e220e0c65643aced3ec8c9a58ef6b5c378f7a519c909ed3aab00811df",
+      "bytes": 1277
+    },
+    {
+      "archive_member": "09 Torso Decompositions/dense_search.cpp",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/dense_search.cpp",
+      "sha256": "9fb34750b32303a922970356ed9ca9280b655a0b65e201b70bc102513d8672a4",
+      "bytes": 7979
+    },
+    {
+      "archive_member": "09 Torso Decompositions/engine.py",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/engine.py",
+      "sha256": "5e759593b62acdeeea91d5f2d5a0803969091f722cf4ae0c7190a9f658f8fffa",
+      "bytes": 7708
+    },
+    {
+      "archive_member": "09 Torso Decompositions/logs.py",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/logs.py",
+      "sha256": "b07bc605339473753128b5df937733a625d10a5b57fcc68c87df14bf4e2bf1df",
+      "bytes": 2141
+    },
+    {
+      "archive_member": "09 Torso Decompositions/dense_plans.txt",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/dense_plans.txt",
+      "sha256": "ca75e6f93d71ef920de1489dcb83a7b71001ebce88a6635b870e20a7293a9814",
+      "bytes": 9924
+    },
+    {
+      "archive_member": "09 Torso Decompositions/relax.py",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/relax.py",
+      "sha256": "e8d259722e46a6fd88e3ceb722d10f78e304edadb023843ad079d552d57deb91",
+      "bytes": 2280
+    },
+    {
+      "archive_member": "09 Torso Decompositions/check_solution.py",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/check_solution.py",
+      "sha256": "887776d1cc5ad10677fd617a9dd51538c98f306f88281c91fddb125b864c81d2",
+      "bytes": 1323
+    },
+    {
+      "archive_member": "09 Torso Decompositions/large_bridge.py",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/large_bridge.py",
+      "sha256": "56bb6e323227637c74885967f7acef93c00705ec45efe234d7994979b99d8196",
+      "bytes": 4128
+    },
+    {
+      "archive_member": "09 Torso Decompositions/Approach.md",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/Approach.md",
+      "sha256": "48eba425c2eae9d62523e07c86613f3c7e9beb410f749c4f01920ff2ff93245f",
+      "bytes": 6018
+    },
+    {
+      "archive_member": "09 Torso Decompositions/medium_solver.py",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/medium_solver.py",
+      "sha256": "3990e16b1ce67beb163414f996adb81ffdf07ccc0a8a225f6767e001541a5956",
+      "bytes": 3090
+    },
+    {
+      "archive_member": "09 Torso Decompositions/SHA256SUMS",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/SHA256SUMS",
+      "sha256": "f601718c602e1e771b9e7937f688ef6110b0afb21433be2bdded87ad21d28a23",
+      "bytes": 13981
+    },
+    {
+      "archive_member": "09 Torso Decompositions/order.cpp",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/order.cpp",
+      "sha256": "f9eec6b175313098f5c47fefc0459ae69a1b82d190bec67de1573e679170c63b",
+      "bytes": 4036
+    },
+    {
+      "archive_member": "09 Torso Decompositions/large_joint.py",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/large_joint.py",
+      "sha256": "3320a3a6bda482eeadda291a07523cf0e18640e40cd9f48059fd5264dd2ad56d",
+      "bytes": 5496
+    },
+    {
+      "archive_member": "09 Torso Decompositions/small_solver.py",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/small_solver.py",
+      "sha256": "2cd64c9949299dc8e0652588a779a46e3852227b90ea6828910b5a51ecc9d031",
+      "bytes": 4625
+    },
+    {
+      "archive_member": "09 Torso Decompositions/explanations.md",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/explanations.md",
+      "sha256": "cb42073a1135f12f43d7fc3bfecbdd901126846d9aa09c5ede49e2a713201637",
+      "bytes": 28138
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_5_10.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_5_10.json",
+      "sha256": "16d092bd2517dfa88d73dc31a942a3013192e676996419846517532e9baae57a",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_3_9.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_3_9.json",
+      "sha256": "8854438f2b0000e93b2bf9d6a953249175082efa6c31bd8374d7eaf4103cac2e",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_1_8.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_1_8.json",
+      "sha256": "d435f516b02a5706c7abeed74a76df77e44a7a2990d8028a9ea43f44872731df",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_4_11.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_4_11.json",
+      "sha256": "9396e11460cf8461448e44812c5166ab335e23034cad55a2270a1a5b126b4347",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_2_1.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_2_1.json",
+      "sha256": "1a81c36d211aee31233ee0aca50de29b9af609f10ddd81343573623f1b8ef409",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/sparse_1_3.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/sparse_1_3.json",
+      "sha256": "bdf08beb8ee421209d4031fe587a225bee7825380c2d441eb58ab2cc246f868d",
+      "bytes": 5365
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/sparse_4_0.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/sparse_4_0.json",
+      "sha256": "c9c75698f1983dc641eae327d8f65a95839c0e6d4af6b2d9d891054e72584e24",
+      "bytes": 5365
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_3_5.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_3_5.json",
+      "sha256": "8854438f2b0000e93b2bf9d6a953249175082efa6c31bd8374d7eaf4103cac2e",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/cuts_1.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/cuts_1.json",
+      "sha256": "a3734e41b0459f6d93b05ecd33efaeaf27b8195a81a7599ab6f42d2828fd676e",
+      "bytes": 58144
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_0_0.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_0_0.json",
+      "sha256": "fcfb0dc6a9472637f8fbc961889baa73a846f96b9ced47b9d7b3eb3b580c2f25",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/sparse_3_2.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/sparse_3_2.json",
+      "sha256": "a7ad479e886db2720e2abecab60cc687103a517a979896acf22dc0262a0ee4a8",
+      "bytes": 5365
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_4_7.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_4_7.json",
+      "sha256": "3726d0f4b5c0eda40902a42cd62a10ea5661979b046e2fccd146160ce8cf044e",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_1_4.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_1_4.json",
+      "sha256": "bd3f2c150a515f606077f698b7c308bf43f6ead3604791b0bfb718dfaaf4bb97",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_5_3.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_5_3.json",
+      "sha256": "c7bb22c73eb40cc5726adccdc4af0df11354e62468e20d4c5b5d12895449a97c",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_5_2.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_5_2.json",
+      "sha256": "c7bb22c73eb40cc5726adccdc4af0df11354e62468e20d4c5b5d12895449a97c",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_1_5.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_1_5.json",
+      "sha256": "7505b51e99a3f1328c2b0856e3861b429fcba78f1f27db7cdf36ee4ebd8b27aa",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/sparse_3_3.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/sparse_3_3.json",
+      "sha256": "032f302ebb4a2f5fcd9c2ed7dd2d71a97b5d4dda55dd6b450beb89ab0b639930",
+      "bytes": 5365
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_4_6.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_4_6.json",
+      "sha256": "3726d0f4b5c0eda40902a42cd62a10ea5661979b046e2fccd146160ce8cf044e",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_0_1.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_0_1.json",
+      "sha256": "d06cf2e6f1f4418a298968c76a0e2b0c8addb13343316966deec13cf64c0a06b",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/cuts_0.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/cuts_0.json",
+      "sha256": "68e25476acfb2e0a43181c680dcf2ad3d70c2ddfe0b40438331ce3ae89583f96",
+      "bytes": 57828
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/sparse_4_1.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/sparse_4_1.json",
+      "sha256": "5527652363f4fc495f5c85c777cad675004efbb1095f0f02bb3871240ce4732f",
+      "bytes": 5365
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_3_4.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_3_4.json",
+      "sha256": "8854438f2b0000e93b2bf9d6a953249175082efa6c31bd8374d7eaf4103cac2e",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/sparse_1_2.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/sparse_1_2.json",
+      "sha256": "c813960522b62dd1de71306d7df16ec3150d0d55caa3249f0385365ff608bf18",
+      "bytes": 5365
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_2_0.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_2_0.json",
+      "sha256": "d03b28b507a0b2b6ac5c007df34c8aa4e9f9d5458a281a80ba38beb56b72e3f3",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_4_10.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_4_10.json",
+      "sha256": "9396e11460cf8461448e44812c5166ab335e23034cad55a2270a1a5b126b4347",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_1_9.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_1_9.json",
+      "sha256": "d435f516b02a5706c7abeed74a76df77e44a7a2990d8028a9ea43f44872731df",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_3_8.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_3_8.json",
+      "sha256": "8854438f2b0000e93b2bf9d6a953249175082efa6c31bd8374d7eaf4103cac2e",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_5_11.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_5_11.json",
+      "sha256": "16d092bd2517dfa88d73dc31a942a3013192e676996419846517532e9baae57a",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_2_7.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_2_7.json",
+      "sha256": "a7f8c040137dfb641c7539bfef988ee2281e1924397cae98bb9d53f3e4ab6d74",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_3_3.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_3_3.json",
+      "sha256": "8e2c34e7b5f2661ecbe99bf5b888f676d37a5bf54abaa81b8821e774c9608a58",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/cuts_7.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/cuts_7.json",
+      "sha256": "a81213f82b19f6cb34e3af72ccd793319d0cb54fb822064c79cae93604dc5bd4",
+      "bytes": 58214
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/sparse_0_1.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/sparse_0_1.json",
+      "sha256": "aebdc7ca4fa648506570879fb8aff80c2811e301562720c75f875624fc2a57f9",
+      "bytes": 5365
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_0_6.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_0_6.json",
+      "sha256": "b7ab51041ad1fb13438226551675364de0422f64eba555c203a465e5a8a674b8",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_4_1.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_4_1.json",
+      "sha256": "273c6a98b4b8623e7039f9e4e6d08cd6375a0f5250c4e03051798f56666c123f",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_1_2.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_1_2.json",
+      "sha256": "ed63db9634749633ecadf802e8a773c25df577dc505b25cdd69cc67c3e72672c",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_5_5.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_5_5.json",
+      "sha256": "c7bb22c73eb40cc5726adccdc4af0df11354e62468e20d4c5b5d12895449a97c",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/sparse_2_0.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/sparse_2_0.json",
+      "sha256": "1c1eddcfd3edb112dbb8891eb93c18b4b48fd9d8640612373af4bff0f33f479e",
+      "bytes": 5365
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_5_9.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_5_9.json",
+      "sha256": "16d092bd2517dfa88d73dc31a942a3013192e676996419846517532e9baae57a",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_5_8.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_5_8.json",
+      "sha256": "16d092bd2517dfa88d73dc31a942a3013192e676996419846517532e9baae57a",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_5_4.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_5_4.json",
+      "sha256": "c7bb22c73eb40cc5726adccdc4af0df11354e62468e20d4c5b5d12895449a97c",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/sparse_2_1.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/sparse_2_1.json",
+      "sha256": "db4cba45ec1594a7e78ceacb3944dda73da9cf74084381c7cf35af4353b46b85",
+      "bytes": 5365
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_1_3.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_1_3.json",
+      "sha256": "bd3f2c150a515f606077f698b7c308bf43f6ead3604791b0bfb718dfaaf4bb97",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_4_0.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_4_0.json",
+      "sha256": "273c6a98b4b8623e7039f9e4e6d08cd6375a0f5250c4e03051798f56666c123f",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_0_7.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_0_7.json",
+      "sha256": "7ab85596a84872569603d0c4e9f64733b578f860b62c9de15cd6898ef15b8391",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/sparse_0_0.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/sparse_0_0.json",
+      "sha256": "7bf012527ecc87a9d9e8a17a88736b546e051a5452d67409827bd675d8cf3b7a",
+      "bytes": 5365
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/cuts_6.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/cuts_6.json",
+      "sha256": "2879be02caebc3732b4bfb9ac219185a830a212f999c728860db918a7b78c4df",
+      "bytes": 57981
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_3_2.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_3_2.json",
+      "sha256": "8e2c34e7b5f2661ecbe99bf5b888f676d37a5bf54abaa81b8821e774c9608a58",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_2_6.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_2_6.json",
+      "sha256": "49a1089fd055442d9caee16193335fc3e37a5abd476c091806f52adedb2edc02",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/sparse_2_2.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/sparse_2_2.json",
+      "sha256": "152485c6a709b8d4c3fe1a1d9aea457c7e141f9b39f5145d6b34518d3e02a64f",
+      "bytes": 5365
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_5_7.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_5_7.json",
+      "sha256": "c7bb22c73eb40cc5726adccdc4af0df11354e62468e20d4c5b5d12895449a97c",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_1_0.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_1_0.json",
+      "sha256": "ed63db9634749633ecadf802e8a773c25df577dc505b25cdd69cc67c3e72672c",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_4_3.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_4_3.json",
+      "sha256": "eb28063af7f3a3593c9c196b3fcac5f2ce457c97da3099956d75697da71218fb",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_0_4.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_0_4.json",
+      "sha256": "b7ab51041ad1fb13438226551675364de0422f64eba555c203a465e5a8a674b8",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/sparse_0_3.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/sparse_0_3.json",
+      "sha256": "38a182a5795e06697679d712a156fb7561145e09b572c4e7d31c0b134e3b54b0",
+      "bytes": 5365
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/cuts_5.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/cuts_5.json",
+      "sha256": "7070ede07a4c25f7e2f5774b69f7c0bc54877d07a5b13f99f7d580948db08471",
+      "bytes": 58162
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_3_1.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_3_1.json",
+      "sha256": "898c8e0c19bdaa8689c0779d777d475b03c062ff5f2715a2395f3b803737df57",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_2_5.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_2_5.json",
+      "sha256": "b317789cfd143fe59321c04055074b536491640ca917d8a781faae5567621e56",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_3_11.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_3_11.json",
+      "sha256": "c74c975541dd53adf7fb16eb292f68d2ac0113dc302c36f34cc1f7251a82ee8d",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_0_8.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_0_8.json",
+      "sha256": "7ab85596a84872569603d0c4e9f64733b578f860b62c9de15cd6898ef15b8391",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_2_10.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_2_10.json",
+      "sha256": "2d0fe855181ab9605a0c3b10d493d31afcb45a8c332a2c341fb55e8218bcfe63",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_2_9.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_2_9.json",
+      "sha256": "2d0fe855181ab9605a0c3b10d493d31afcb45a8c332a2c341fb55e8218bcfe63",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_2_11.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_2_11.json",
+      "sha256": "8c9a7a3aa732c94c38feba0d15558c6a6405f0d9fabcb1b378040ca05ccd7a71",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_2_8.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_2_8.json",
+      "sha256": "a7f8c040137dfb641c7539bfef988ee2281e1924397cae98bb9d53f3e4ab6d74",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/cuts_8.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/cuts_8.json",
+      "sha256": "36dae01204e98b568a0848371f4550a4cead947cb2cbb135b1a5118ee5504e5d",
+      "bytes": 58139
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_0_9.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_0_9.json",
+      "sha256": "7ab85596a84872569603d0c4e9f64733b578f860b62c9de15cd6898ef15b8391",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_3_10.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_3_10.json",
+      "sha256": "8854438f2b0000e93b2bf9d6a953249175082efa6c31bd8374d7eaf4103cac2e",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_2_4.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_2_4.json",
+      "sha256": "c1ff8fd6bfa742362408bb9d02fe8ad036f68a3945b852c1e5a77aae213c6c7f",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_3_0.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_3_0.json",
+      "sha256": "898c8e0c19bdaa8689c0779d777d475b03c062ff5f2715a2395f3b803737df57",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/cuts_4.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/cuts_4.json",
+      "sha256": "1fdd8c354c73c7d2cf8c1efc7a00e09febcf8c567ad67cbee467ddb52f9532a6",
+      "bytes": 57799
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/sparse_0_2.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/sparse_0_2.json",
+      "sha256": "6d0efaca4ec625b9743083dc657d5fd1e9899a2c52e62d1ba5ca01f0a441a354",
+      "bytes": 5365
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_0_5.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_0_5.json",
+      "sha256": "b7ab51041ad1fb13438226551675364de0422f64eba555c203a465e5a8a674b8",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_4_2.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_4_2.json",
+      "sha256": "4451b43f4681d8f8deec1d61b95f55e13609651de106041fd392c68056f9b578",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_1_1.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_1_1.json",
+      "sha256": "ed63db9634749633ecadf802e8a773c25df577dc505b25cdd69cc67c3e72672c",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/sparse_2_3.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/sparse_2_3.json",
+      "sha256": "152485c6a709b8d4c3fe1a1d9aea457c7e141f9b39f5145d6b34518d3e02a64f",
+      "bytes": 5365
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_5_6.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_5_6.json",
+      "sha256": "c7bb22c73eb40cc5726adccdc4af0df11354e62468e20d4c5b5d12895449a97c",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_0_11.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_0_11.json",
+      "sha256": "7ab85596a84872569603d0c4e9f64733b578f860b62c9de15cd6898ef15b8391",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_4_9.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_4_9.json",
+      "sha256": "9396e11460cf8461448e44812c5166ab335e23034cad55a2270a1a5b126b4347",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_1_10.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_1_10.json",
+      "sha256": "a7878c1cb46fcc07443817515b23f6b3f25e25b755db156bf10e2c086faf258f",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_5_1.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_5_1.json",
+      "sha256": "c7bb22c73eb40cc5726adccdc4af0df11354e62468e20d4c5b5d12895449a97c",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_1_6.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_1_6.json",
+      "sha256": "7505b51e99a3f1328c2b0856e3861b429fcba78f1f27db7cdf36ee4ebd8b27aa",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_4_5.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_4_5.json",
+      "sha256": "3726d0f4b5c0eda40902a42cd62a10ea5661979b046e2fccd146160ce8cf044e",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/sparse_3_0.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/sparse_3_0.json",
+      "sha256": "efb03f7fe2ed9e60a573df171fa52b97605c40881b8550f39a24a2eb5d2f2f80",
+      "bytes": 5365
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_0_2.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_0_2.json",
+      "sha256": "59358741861ce170631ae65107ce18b448ad7babcbd53bc836dfdb244feaa8a1",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/cuts_3.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/cuts_3.json",
+      "sha256": "5841cf96fc70c5172bb0ac39b56b63576ab5c28ae7dab79ffa61b483470961f3",
+      "bytes": 58099
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_3_7.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_3_7.json",
+      "sha256": "8854438f2b0000e93b2bf9d6a953249175082efa6c31bd8374d7eaf4103cac2e",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/sparse_4_2.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/sparse_4_2.json",
+      "sha256": "5527652363f4fc495f5c85c777cad675004efbb1095f0f02bb3871240ce4732f",
+      "bytes": 5365
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/sparse_1_1.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/sparse_1_1.json",
+      "sha256": "97db18b159c86c25d275a3bfd42a2450ad407c1348a41d30f5316f738d616db0",
+      "bytes": 5365
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_2_3.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_2_3.json",
+      "sha256": "80201964c2f506136c5a4bf714da071541fd4ce87751ec7f5f412e4edd4e31fa",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_2_2.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_2_2.json",
+      "sha256": "1a81c36d211aee31233ee0aca50de29b9af609f10ddd81343573623f1b8ef409",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/sparse_1_0.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/sparse_1_0.json",
+      "sha256": "7e93a6083e2d6730fe890fd1d164d9deb3fd34af1c0df6fc8f127b5fe1b83784",
+      "bytes": 5365
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_3_6.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_3_6.json",
+      "sha256": "8854438f2b0000e93b2bf9d6a953249175082efa6c31bd8374d7eaf4103cac2e",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/sparse_4_3.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/sparse_4_3.json",
+      "sha256": "75a916077e29a7bf767bad2f4abc6dc035ad905deb254f26965d735cf47f4228",
+      "bytes": 5365
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/cuts_2.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/cuts_2.json",
+      "sha256": "6228ef49af5adb511dd61968a687b6b3ef038433c8c082f3caeb07a06c37f04b",
+      "bytes": 57975
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_0_3.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_0_3.json",
+      "sha256": "b7ab51041ad1fb13438226551675364de0422f64eba555c203a465e5a8a674b8",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_4_4.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_4_4.json",
+      "sha256": "eb28063af7f3a3593c9c196b3fcac5f2ce457c97da3099956d75697da71218fb",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/sparse_3_1.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/sparse_3_1.json",
+      "sha256": "efb03f7fe2ed9e60a573df171fa52b97605c40881b8550f39a24a2eb5d2f2f80",
+      "bytes": 5365
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_1_7.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_1_7.json",
+      "sha256": "7505b51e99a3f1328c2b0856e3861b429fcba78f1f27db7cdf36ee4ebd8b27aa",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_5_0.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_5_0.json",
+      "sha256": "c7bb22c73eb40cc5726adccdc4af0df11354e62468e20d4c5b5d12895449a97c",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_1_11.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_1_11.json",
+      "sha256": "b2477526d4894f1fb5deb5fdb50830841e398926062f81ee2c662196d611a7b3",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_4_8.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_4_8.json",
+      "sha256": "3726d0f4b5c0eda40902a42cd62a10ea5661979b046e2fccd146160ce8cf044e",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/partial/open_0_10.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/partial/open_0_10.json",
+      "sha256": "7ab85596a84872569603d0c4e9f64733b578f860b62c9de15cd6898ef15b8391",
+      "bytes": 5409
+    },
+    {
+      "archive_member": "09 Torso Decompositions/standings/scores.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/standings/scores.json",
+      "sha256": "edee19954642890db0e2872df165213125be96e5e9419d72b50dcf063fe882bc",
+      "bytes": 9414
+    },
+    {
+      "archive_member": "09 Torso Decompositions/standings/comparison.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/standings/comparison.json",
+      "sha256": "919c98bc522d338bfcb604a01608f6c9ff8b43e3738bb41436f41b228dfc3eeb",
+      "bytes": 479
+    },
+    {
+      "archive_member": "09 Torso Decompositions/standings/leaderboard.md",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/standings/leaderboard.md",
+      "sha256": "4db96239177bd0d0bbf0df6741cc4363592cf18eb5932a1a606d86555311c553",
+      "bytes": 1816
+    },
+    {
+      "archive_member": "09 Torso Decompositions/standings/refresh.py",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/standings/refresh.py",
+      "sha256": "348d52d109a9bf838ce8292904663357dca4ca0dfc24b851bcd72b7fdd2d7bdc",
+      "bytes": 1321
+    },
+    {
+      "archive_member": "09 Torso Decompositions/standings/compare.py",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/standings/compare.py",
+      "sha256": "75458c111662fc097a901cca7e79d4448d483277449455f615d8526369bffed2",
+      "bytes": 2074
+    },
+    {
+      "archive_member": "09 Torso Decompositions/results/started.txt",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/results/started.txt",
+      "sha256": "1bc5f0a6e90250914bc965f1946cd1bdcfda2378ca366be919b3767fb2bf1027",
+      "bytes": 19
+    },
+    {
+      "archive_member": "09 Torso Decompositions/official/LICENSE",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/official/LICENSE",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "bytes": 35149
+    },
+    {
+      "archive_member": "09 Torso Decompositions/official/medium.py",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/official/medium.py",
+      "sha256": "cccfb1c19c794ce6d786b25bbee9a9830fc34ee8c4dcdffbeeec5119d6aa9b56",
+      "bytes": 17608
+    },
+    {
+      "archive_member": "09 Torso Decompositions/official/__init__.py",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/official/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "archive_member": "09 Torso Decompositions/official/small.py",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/official/small.py",
+      "sha256": "5d64ac5d67c003d96675ce8e85c02cb9d6aefa85ba3c51f55e4a16530b9163e6",
+      "bytes": 17576
+    },
+    {
+      "archive_member": "09 Torso Decompositions/official/large.py",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/official/large.py",
+      "sha256": "5839d2e5acce5bd0c719946375acc16fb05d4ce67fcbc7f81d9a4a26dab3a782",
+      "bytes": 17577
+    },
+    {
+      "archive_member": "09 Torso Decompositions/recheck/started.txt",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/recheck/started.txt",
+      "sha256": "3cf72dcaa8cc136cf8dcfd60df712d6d711308d0e0961f49b087da23d13631b8",
+      "bytes": 19
+    },
+    {
+      "archive_member": "09 Torso Decompositions/results/large/evaluations.csv",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/results/large/evaluations.csv",
+      "sha256": "668b4defb49c530e3ec2e8366467f144b08413b8fad8a38fc4af40165e7e7d8e",
+      "bytes": 8549643
+    },
+    {
+      "archive_member": "09 Torso Decompositions/results/large/verification.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/results/large/verification.json",
+      "sha256": "c313bc35ee0d89fee05e8594c0b99038708b0918607bf6d8b0d450504d8ff51d",
+      "bytes": 945
+    },
+    {
+      "archive_member": "09 Torso Decompositions/results/large/solution.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/results/large/solution.json",
+      "sha256": "9b24bedcafbae95118578e04c2349f53ea53d34fa5d8740e0f7529b1a21806e3",
+      "bytes": 269157
+    },
+    {
+      "archive_member": "09 Torso Decompositions/results/medium/evaluations.csv",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/results/medium/evaluations.csv",
+      "sha256": "f2c993dec4c79cb7a304486e7498ff226b29935bde7fba0461335307823e4e61",
+      "bytes": 6703077
+    },
+    {
+      "archive_member": "09 Torso Decompositions/results/medium/verification.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/results/medium/verification.json",
+      "sha256": "33878adaebf76a5058738086565d0f78e15eb6a42f293c705b4417fe9a5a7823",
+      "bytes": 957
+    },
+    {
+      "archive_member": "09 Torso Decompositions/results/medium/solution.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/results/medium/solution.json",
+      "sha256": "6a785174b5329c9c6a6aa44ec9da3905cbf10090b5ab076e4603030c53659838",
+      "bytes": 145920
+    },
+    {
+      "archive_member": "09 Torso Decompositions/results/small/evaluations.csv",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/results/small/evaluations.csv",
+      "sha256": "5f31aeacf53b9c74470b175af76785669a0d5f8087ee2ef5d40240cb687174a8",
+      "bytes": 47950
+    },
+    {
+      "archive_member": "09 Torso Decompositions/results/small/verification.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/results/small/verification.json",
+      "sha256": "f784af902c484187a0579d9e0709e1d4874087c013fe164d6569d063e252db06",
+      "bytes": 700
+    },
+    {
+      "archive_member": "09 Torso Decompositions/results/small/solution.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/results/small/solution.json",
+      "sha256": "c0587378e959930bb74a4cb78b3bc0e84035568fe26cc542d707f7e7bc16504a",
+      "bytes": 112719
+    },
+    {
+      "archive_member": "09 Torso Decompositions/recheck/large/evaluations.csv",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/recheck/large/evaluations.csv",
+      "sha256": "d9f8acd63b465baade566ce500ede9aa1ff745d024f3e497d9e7cd149aa326d7",
+      "bytes": 109668
+    },
+    {
+      "archive_member": "09 Torso Decompositions/recheck/large/verification.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/recheck/large/verification.json",
+      "sha256": "58e5b60a45343bc7ca5b1ddd835cbd674c06254e01ac98073b80b4c3f1810129",
+      "bytes": 890
+    },
+    {
+      "archive_member": "09 Torso Decompositions/recheck/large/solution.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/recheck/large/solution.json",
+      "sha256": "9b24bedcafbae95118578e04c2349f53ea53d34fa5d8740e0f7529b1a21806e3",
+      "bytes": 269157
+    },
+    {
+      "archive_member": "09 Torso Decompositions/recheck/medium/evaluations.csv",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/recheck/medium/evaluations.csv",
+      "sha256": "ab6fe76e9541e98a28151536effdecdfa6c07bb8ab4b3add6b6bafe6bac717a5",
+      "bytes": 61605
+    },
+    {
+      "archive_member": "09 Torso Decompositions/recheck/medium/verification.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/recheck/medium/verification.json",
+      "sha256": "73820bbeb10794fc236392d0479cfd9428d83e68293b939cdcc5b3d45951e18f",
+      "bytes": 888
+    },
+    {
+      "archive_member": "09 Torso Decompositions/recheck/medium/solution.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/recheck/medium/solution.json",
+      "sha256": "6a785174b5329c9c6a6aa44ec9da3905cbf10090b5ab076e4603030c53659838",
+      "bytes": 145920
+    },
+    {
+      "archive_member": "09 Torso Decompositions/recheck/small/evaluations.csv",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/recheck/small/evaluations.csv",
+      "sha256": "0b3aebd4affdf43964ec9a209c4fa8fde54efd8d5d03948bcabd759d6dba9dea",
+      "bytes": 47935
+    },
+    {
+      "archive_member": "09 Torso Decompositions/recheck/small/verification.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/recheck/small/verification.json",
+      "sha256": "f784af902c484187a0579d9e0709e1d4874087c013fe164d6569d063e252db06",
+      "bytes": 700
+    },
+    {
+      "archive_member": "09 Torso Decompositions/recheck/small/solution.json",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/recheck/small/solution.json",
+      "sha256": "c0587378e959930bb74a4cb78b3bc0e84035568fe26cc542d707f7e7bc16504a",
+      "bytes": 112719
+    },
+    {
+      "archive_member": "09 Torso Decompositions/official/data/spoc3/torso/hard.gr",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/official/data/spoc3/torso/hard.gr",
+      "sha256": "d657ddc5e84d6e90837233d26ccf8c9b2fce57d3f7c381341f8313f8afa0aa89",
+      "bytes": 2312152
+    },
+    {
+      "archive_member": "09 Torso Decompositions/official/data/spoc3/torso/medium.gr",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/official/data/spoc3/torso/medium.gr",
+      "sha256": "5efe9a480cc11ab6ccd2406423f2fcdb38913f3fc924990a0cbca2e2f7ff8345",
+      "bytes": 115389
+    },
+    {
+      "archive_member": "09 Torso Decompositions/official/data/spoc3/torso/easy.gr",
+      "repository_path": "data/09-torso-decompositions/original-chatgpt/official/data/spoc3/torso/easy.gr",
+      "sha256": "1013552d860d1f54b2658979aa9276aab01999bd0fd74551f7ffc00030f46030",
+      "bytes": 19137
+    }
+  ]
+}

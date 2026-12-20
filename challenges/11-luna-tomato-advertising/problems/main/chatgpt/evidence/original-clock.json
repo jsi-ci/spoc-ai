@@ -1,0 +1,8 @@
+{
+  "task_start_ms": 1797628452228.0,
+  "implementation_time": 1797628605.9013147,
+  "opt_start": 1797628825.4587374,
+  "board_time": 1797629614.4560218,
+  "reproduction_origin": 1797629572.440883,
+  "clock_notes": "UNIX seconds except task_start_ms. repeat_clock.txt contains rerun evaluation number, global optimization elapsed seconds at CSV row arrival and elapsed seconds from the separate search invocation. Its first row is the header arrival."
+}

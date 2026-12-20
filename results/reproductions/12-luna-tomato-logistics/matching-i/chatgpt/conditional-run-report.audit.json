@@ -1,0 +1,44 @@
+{
+  "challenge": "12-luna-tomato-logistics",
+  "problem_id": "matching-i",
+  "model": "chatgpt",
+  "reported_status": "completed_conditional",
+  "reported_through": "full",
+  "reported_execution_kind": "conditional_prediversification_recipe",
+  "reported_historical_search_inputs_used": true,
+  "solution_hash_matches": true,
+  "reported_result_matches": true,
+  "reported_algorithm_source_hashes_match": true,
+  "reported_algorithm_source_count": 36,
+  "reported_official_input_hashes_match": true,
+  "reported_stage_summary_consistent": true,
+  "reported_historical_input_hashes_match": true,
+  "reported_convergence_consistent": true,
+  "recomputed_result": {
+    "official_fitness": -33567.56399999998,
+    "feasible": true,
+    "in_bounds": true,
+    "decision_dimension": 25000,
+    "selected": 4483,
+    "unique_ids": [
+      4483,
+      4483,
+      4483
+    ],
+    "exact_weight_thousandths": 33567564,
+    "exact_delivered_weight": 33567.564,
+    "arithmetic_agrees": true
+  },
+  "comparison": {
+    "archived_official_fitness": -33567.56399999998,
+    "public_best": -33567.56399999998,
+    "same_official_fitness": true,
+    "fitness_within_1e_8": true,
+    "official_fitness_difference": 0.0,
+    "same_decision_vector": true,
+    "better_than_public_best": false,
+    "matched_public_best": true,
+    "different_bits": 0
+  },
+  "note": "Official fitness independently evaluated, including all transfer validations on the trajectory problem. Report hashes and stage consistency do not by themselves establish execution provenance."
+}

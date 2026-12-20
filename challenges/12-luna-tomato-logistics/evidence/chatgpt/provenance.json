@@ -1,0 +1,58 @@
+{
+  "files": [
+    {
+      "repository_path": "evidence/chatgpt/README.md",
+      "source_archive_member": "12 Luna Tomato Logistics/README.md",
+      "sha256": "81721b890cdb670689d58d3a1bf053b99769830aa4decd27425a1894b575abff",
+      "bytes": 3052
+    },
+    {
+      "repository_path": "evidence/chatgpt/REPORT.md",
+      "source_archive_member": "12 Luna Tomato Logistics/REPORT.md",
+      "sha256": "7ac8a455a392ee4324b7958eecc9528185eddbe0cafa0630a8417821f9807059",
+      "bytes": 5230
+    },
+    {
+      "repository_path": "evidence/chatgpt/explanations.md",
+      "source_archive_member": "12 Luna Tomato Logistics/explanations.md",
+      "sha256": "676d46576d1487d1412d101713f56e63e7ce2d075195bf83d757ff0f1f3267a1",
+      "bytes": 29211
+    },
+    {
+      "repository_path": "evidence/chatgpt/comparison.json",
+      "source_archive_member": "12 Luna Tomato Logistics/comparison.json",
+      "sha256": "ddf1b6757dd5fef393c89f5b546402c1710f65bcf007ad122f19cc39e7a37ce3",
+      "bytes": 2562
+    },
+    {
+      "repository_path": "evidence/chatgpt/standings.json",
+      "source_archive_member": "12 Luna Tomato Logistics/standings.json",
+      "sha256": "7915c9b5b6a466eb484f3f30ee0a1663a85a7e0a894f190fae2c3d0b4018da3a",
+      "bytes": 8466
+    },
+    {
+      "repository_path": "evidence/chatgpt/timing.json",
+      "source_archive_member": "12 Luna Tomato Logistics/timing.json",
+      "sha256": "674eeb347e29c5f433fefb93e8fbc87655bb16383f38e1093d46657ef784380f",
+      "bytes": 1630
+    },
+    {
+      "repository_path": "evidence/chatgpt/ranking.py",
+      "source_archive_member": "12 Luna Tomato Logistics/ranking.py",
+      "sha256": "15a53088fd8cb9dd53ed6bd76fc70d727f2619df2267975092a6d78bdbd341e7",
+      "bytes": 4707
+    },
+    {
+      "repository_path": "evidence/chatgpt/official/sha256.txt",
+      "source_archive_member": "12 Luna Tomato Logistics/official/sha256.txt",
+      "sha256": "f0751a1344579fcf6e495e3d7ea6dc5077c82506c608f6d8a67bbb9b914defa6",
+      "bytes": 753
+    },
+    {
+      "repository_path": "evidence/chatgpt/official/urls.json",
+      "source_archive_member": "12 Luna Tomato Logistics/official/urls.json",
+      "sha256": "5a2dfb33b25e1c2d084a49d62a571dbbf8675bd7468fb2722fec780b164fe60c",
+      "bytes": 913
+    }
+  ]
+}

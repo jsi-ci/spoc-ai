@@ -1,0 +1,388 @@
+{
+  "model": "chatgpt",
+  "challenge_id": "12-luna-tomato-logistics",
+  "problem_id": "matching-ii",
+  "objective_type": "single_objective",
+  "result": {
+    "official_fitness": -73815.84700000014,
+    "solution_count": 1,
+    "selected": 9184,
+    "verification_status": "independently_verified_official_evaluator",
+    "feasible": true,
+    "in_bounds": true,
+    "decision_dimension": 92103,
+    "unique_ids": [
+      9184,
+      9184,
+      9184
+    ],
+    "exact_weight_thousandths": 73815847,
+    "exact_delivered_weight": 73815.847,
+    "arithmetic_agrees": true
+  },
+  "leaderboard": {
+    "best_official_fitness": -73805.5900000003,
+    "checked_on": "2026-12-18",
+    "estimated_rank": 1,
+    "conservative_rank": 1,
+    "score_tie": false,
+    "entries": 16,
+    "submitted": false
+  },
+  "timing": {
+    "problem_elapsed_seconds": 702.643162,
+    "first_best_evaluation": 522,
+    "best_logged_elapsed_seconds": 383.290504,
+    "best_timestamp_semantics": "Completion of first best official evaluation on individual problem clock. Problem clocks overlap."
+  },
+  "evaluation_log": {
+    "total_rows": 633,
+    "distinct_vectors": 301,
+    "replayed_exact_score_rows": 633,
+    "max_absolute_replay_score_difference": 0.0,
+    "feasible_rows": 633,
+    "first_best_evaluation": 522,
+    "best_official_fitness": -73815.84700000014,
+    "winning_vector_occurrences": 3,
+    "runs": {
+      "cal": 30,
+      "tune": 36,
+      "long": 40,
+      "cross": 58,
+      "loc": 6,
+      "g": 120,
+      "deep": 60,
+      "m": 29,
+      "active": 25,
+      "polish": 59,
+      "final": 59,
+      "recipe": 110,
+      "verify": 1
+    },
+    "evaluation_kinds": {
+      "bp": 419,
+      "mincut": 204,
+      "improve": 9,
+      "verify_winner": 1
+    },
+    "source_log": "data/12-luna-tomato-logistics/original-chatgpt/matching/matching-ii.csv.gz",
+    "source_log_sha256": "db850f930cce8779b0ade0116b4284860cad4b9cbc71dce6bd24a8900d4b6aab",
+    "official_min_curve": [
+      [
+        1,
+        0.217597,
+        -73242.96100000013,
+        "cal",
+        "1",
+        9115
+      ],
+      [
+        3,
+        0.716755,
+        -73392.02700000018,
+        "cal",
+        "3",
+        9136
+      ],
+      [
+        6,
+        1.373207,
+        -73404.82200000013,
+        "cal",
+        "6",
+        9133
+      ],
+      [
+        9,
+        2.170368,
+        -73477.82699999996,
+        "cal",
+        "9",
+        9167
+      ],
+      [
+        15,
+        3.841687,
+        -73544.9920000002,
+        "cal",
+        "15",
+        9173
+      ],
+      [
+        32,
+        9.973362,
+        -73646.31100000007,
+        "tune",
+        "2",
+        9179
+      ],
+      [
+        33,
+        10.663528,
+        -73695.47399999987,
+        "tune",
+        "3",
+        9183
+      ],
+      [
+        43,
+        20.331743,
+        -73731.7510000001,
+        "tune",
+        "13",
+        9197
+      ],
+      [
+        44,
+        22.129393,
+        -73765.28500000027,
+        "tune",
+        "14",
+        9200
+      ],
+      [
+        58,
+        42.865293,
+        -73779.56800000022,
+        "tune",
+        "25",
+        9213
+      ],
+      [
+        60,
+        45.91878,
+        -73786.05599999995,
+        "tune",
+        "26",
+        9213
+      ],
+      [
+        66,
+        54.764312,
+        -73792.08400000008,
+        "tune",
+        "29",
+        9213
+      ],
+      [
+        69,
+        60.005522,
+        -73792.09100000007,
+        "cross",
+        "1",
+        9213
+      ],
+      [
+        70,
+        60.020686,
+        -73792.09400000008,
+        "cross",
+        "2",
+        9213
+      ],
+      [
+        72,
+        60.040881,
+        -73792.43000000008,
+        "cross",
+        "4",
+        9213
+      ],
+      [
+        76,
+        60.079864,
+        -73792.55200000008,
+        "cross",
+        "8",
+        9213
+      ],
+      [
+        80,
+        60.119124,
+        -73792.91100000011,
+        "cross",
+        "12",
+        9211
+      ],
+      [
+        131,
+        67.019236,
+        -73794.66400000008,
+        "loc",
+        "1",
+        9210
+      ],
+      [
+        134,
+        72.063809,
+        -73801.84100000028,
+        "long",
+        "11",
+        9205
+      ],
+      [
+        239,
+        158.310195,
+        -73801.85000000027,
+        "deep",
+        "9",
+        9205
+      ],
+      [
+        379,
+        213.259235,
+        -73802.63200000025,
+        "active",
+        "3",
+        9185
+      ],
+      [
+        386,
+        241.295781,
+        -73804.44400000022,
+        "active",
+        "7",
+        9177
+      ],
+      [
+        387,
+        248.808385,
+        -73804.44700000023,
+        "polish",
+        "1",
+        9185
+      ],
+      [
+        388,
+        248.821943,
+        -73804.46800000024,
+        "polish",
+        "2",
+        9185
+      ],
+      [
+        398,
+        248.923842,
+        -73805.82100000024,
+        "polish",
+        "12",
+        9186
+      ],
+      [
+        412,
+        249.05288,
+        -73805.82700000024,
+        "polish",
+        "26",
+        9186
+      ],
+      [
+        445,
+        250.252393,
+        -73811.88400000024,
+        "polish",
+        "59",
+        9195
+      ],
+      [
+        463,
+        373.483581,
+        -73813.80800000014,
+        "active",
+        "25",
+        9182
+      ],
+      [
+        478,
+        382.043826,
+        -73813.96800000015,
+        "final",
+        "15",
+        9181
+      ],
+      [
+        522,
+        383.290504,
+        -73815.84700000014,
+        "final",
+        "59",
+        9184
+      ]
+    ],
+    "wall_time_replay_seconds": 6.047136545181274,
+    "scope": "All completed official fitness calls in consolidated log, including original verification and replay. Internal cavity field iterations, partial MILP states and exchange moves are not complete evaluator calls."
+  },
+  "reproducibility": {
+    "status": "fresh_exact",
+    "heading": "Fresh recipe reproduced the exact winner",
+    "description": "The original fresh 110-call recipe recovered the entire archived decision vector and exact official fitness. All 110 vectors and scores also matched the original recorded recipe by evaluation order, including all 106 preliminary runs. No optimized historical input was supplied. The broader exploratory campaign is not reconstructed.",
+    "fresh_execution": {
+      "status": "completed_full",
+      "execution_kind": "delivered_fresh_recipe",
+      "elapsed_wall_seconds": 229.3993124509998,
+      "time_limit_seconds": null,
+      "historical_search_inputs_used": false,
+      "original_solution_used_as_search_input": false,
+      "stages": [
+        {
+          "stage": "original_matching_search",
+          "elapsed_seconds": 229.09118172599983,
+          "returncode": 0
+        }
+      ],
+      "logged_evaluations": {
+        "total": 110,
+        "best_score": -73815.84700000014,
+        "incumbent_records": 16
+      },
+      "result": {
+        "official_fitness": -73815.84700000014,
+        "feasible": true,
+        "in_bounds": true,
+        "decision_dimension": 92103,
+        "selected": 9184,
+        "unique_ids": [
+          9184,
+          9184,
+          9184
+        ],
+        "exact_weight_thousandths": 73815847,
+        "exact_delivered_weight": 73815.847,
+        "arithmetic_agrees": true
+      },
+      "comparison": {
+        "archived_official_fitness": -73815.84700000014,
+        "public_best": -73805.5900000003,
+        "same_official_fitness": true,
+        "fitness_within_1e_8": true,
+        "official_fitness_difference": 0.0,
+        "same_decision_vector": true,
+        "better_than_public_best": true,
+        "matched_public_best": false,
+        "different_bits": 0
+      }
+    },
+    "stage_comparison": {
+      "fresh_recipe_calls": 110,
+      "original_recipe_calls": 110,
+      "exact_matching_vector_rows": 110,
+      "exact_matching_score_rows": 110,
+      "original_recipe_label": "recipe",
+      "first_original_recipe_evaluation": 523,
+      "last_original_recipe_evaluation": 632,
+      "scope": "All 110 selected recipe evaluations matched by order; timestamps and run-label strings excluded."
+    },
+    "stage_comparison_file": "stage-content-audit.json",
+    "reports": [
+      {
+        "name": "full-run-report.zip",
+        "label": "Fresh execution report"
+      },
+      {
+        "name": "full-run-report.audit.json",
+        "label": "Independent full check"
+      }
+    ],
+    "historical_winning_run_reconstruction": "selected_recipe_exact"
+  }
+}

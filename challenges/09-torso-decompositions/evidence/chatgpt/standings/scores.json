@@ -1,0 +1,317 @@
+{
+  "data": {
+    "challenge": {
+      "id": "spoc-3-torso-decompositions",
+      "name": "SpOC 3: Torso Decompositions",
+      "problems": [
+        {
+          "id": "large-graph",
+          "name": "Large graph",
+          "objectives": 2,
+          "decisionDimension": 2427,
+          "difficulty": "A_3",
+          "solutions": [
+            {
+              "score": -5493062.0,
+              "submittedAt": "2024-07-01T10:01:09.734005+00:00",
+              "user": {
+                "username": "anonymous7631",
+                "deleted": true
+              }
+            },
+            {
+              "score": -5491042.0,
+              "submittedAt": "2024-06-28T12:37:29.667860+00:00",
+              "user": {
+                "username": "anonymous2905",
+                "deleted": true
+              }
+            },
+            {
+              "score": -5479264.0,
+              "submittedAt": "2024-06-24T12:49:47.493437+00:00",
+              "user": {
+                "username": "anonymous3651",
+                "deleted": true
+              }
+            },
+            {
+              "score": -5433672.0,
+              "submittedAt": "2024-06-17T08:47:06.772806+00:00",
+              "user": {
+                "username": "anonymous8716",
+                "deleted": true
+              }
+            },
+            {
+              "score": -5164088.0,
+              "submittedAt": "2024-06-29T17:28:49.216794+00:00",
+              "user": {
+                "username": "anonymous2725",
+                "deleted": true
+              }
+            },
+            {
+              "score": -4848771.0,
+              "submittedAt": "2024-06-23T00:30:09.210611+00:00",
+              "user": {
+                "username": "anonymous6036",
+                "deleted": true
+              }
+            },
+            {
+              "score": -4793652.0,
+              "submittedAt": "2024-04-26T14:03:54.524764+00:00",
+              "user": {
+                "username": "anonymous5524",
+                "deleted": true
+              }
+            },
+            {
+              "score": -4674902.0,
+              "submittedAt": "2025-02-22T03:41:04.968601+00:00",
+              "user": {
+                "username": "anonymous3207",
+                "deleted": true
+              }
+            },
+            {
+              "score": -4666200.0,
+              "submittedAt": "2024-06-06T15:31:24.688727+00:00",
+              "user": {
+                "username": "anonymous1189",
+                "deleted": true
+              }
+            },
+            {
+              "score": -4648875.0,
+              "submittedAt": "2024-04-18T08:59:30.545329+00:00",
+              "user": {
+                "username": "anonymous3646",
+                "deleted": true
+              }
+            },
+            {
+              "score": -0.0,
+              "submittedAt": "2025-10-04T04:09:12.710285+00:00",
+              "user": {
+                "username": "anonymous9795",
+                "deleted": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "medium-graph",
+          "name": "Medium graph",
+          "objectives": 2,
+          "decisionDimension": 1400,
+          "difficulty": "A_2",
+          "solutions": [
+            {
+              "score": -1745122.0,
+              "submittedAt": "2024-06-28T12:35:37.022816+00:00",
+              "user": {
+                "username": "anonymous2905",
+                "deleted": true
+              }
+            },
+            {
+              "score": -1736698.0,
+              "submittedAt": "2024-06-08T19:45:25.713025+00:00",
+              "user": {
+                "username": "anonymous8716",
+                "deleted": true
+              }
+            },
+            {
+              "score": -1733729.0,
+              "submittedAt": "2024-07-01T11:57:46.384416+00:00",
+              "user": {
+                "username": "anonymous7631",
+                "deleted": true
+              }
+            },
+            {
+              "score": -1732287.0,
+              "submittedAt": "2025-09-12T18:55:39.243754+00:00",
+              "user": {
+                "username": "anonymous3207",
+                "deleted": true
+              }
+            },
+            {
+              "score": -1725223.0,
+              "submittedAt": "2024-06-29T07:11:59.807293+00:00",
+              "user": {
+                "username": "anonymous3651",
+                "deleted": true
+              }
+            },
+            {
+              "score": -1661858.0,
+              "submittedAt": "2024-06-08T10:45:17.569653+00:00",
+              "user": {
+                "username": "anonymous2725",
+                "deleted": true
+              }
+            },
+            {
+              "score": -1648904.0,
+              "submittedAt": "2024-04-30T16:07:05.489154+00:00",
+              "user": {
+                "username": "anonymous5524",
+                "deleted": true
+              }
+            },
+            {
+              "score": -1629967.0,
+              "submittedAt": "2024-06-30T16:50:05.032316+00:00",
+              "user": {
+                "username": "anonymous6036",
+                "deleted": true
+              }
+            },
+            {
+              "score": -1595455.0,
+              "submittedAt": "2024-04-13T16:18:57.496461+00:00",
+              "user": {
+                "username": "anonymous3396",
+                "deleted": true
+              }
+            },
+            {
+              "score": -1246424.0,
+              "submittedAt": "2024-04-18T08:57:04.798544+00:00",
+              "user": {
+                "username": "anonymous3646",
+                "deleted": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "small-graph",
+          "name": "Small graph",
+          "objectives": 2,
+          "decisionDimension": 1358,
+          "difficulty": "A_1",
+          "solutions": [
+            {
+              "score": -1829919.0,
+              "submittedAt": "2024-06-30T12:36:34.245412+00:00",
+              "user": {
+                "username": "anonymous7631",
+                "deleted": true
+              }
+            },
+            {
+              "score": -1829917.0,
+              "submittedAt": "2024-06-22T11:14:10.270942+00:00",
+              "user": {
+                "username": "anonymous8716",
+                "deleted": true
+              }
+            },
+            {
+              "score": -1829891.0,
+              "submittedAt": "2024-06-24T20:36:12.974880+00:00",
+              "user": {
+                "username": "anonymous3651",
+                "deleted": true
+              }
+            },
+            {
+              "score": -1829808.0,
+              "submittedAt": "2024-06-24T11:04:09.049712+00:00",
+              "user": {
+                "username": "anonymous2905",
+                "deleted": true
+              }
+            },
+            {
+              "score": -1829798.0,
+              "submittedAt": "2025-09-22T22:28:12.736588+00:00",
+              "user": {
+                "username": "anonymous3207",
+                "deleted": true
+              }
+            },
+            {
+              "score": -1827568.0,
+              "submittedAt": "2024-06-29T18:13:23.625984+00:00",
+              "user": {
+                "username": "anonymous6036",
+                "deleted": true
+              }
+            },
+            {
+              "score": -1821747.0,
+              "submittedAt": "2024-05-03T10:38:17.990613+00:00",
+              "user": {
+                "username": "anonymous2725",
+                "deleted": true
+              }
+            },
+            {
+              "score": -1815042.0,
+              "submittedAt": "2024-04-30T06:59:13.609713+00:00",
+              "user": {
+                "username": "anonymous5524",
+                "deleted": true
+              }
+            },
+            {
+              "score": -1814516.0,
+              "submittedAt": "2024-04-13T16:07:18.919787+00:00",
+              "user": {
+                "username": "anonymous3396",
+                "deleted": true
+              }
+            },
+            {
+              "score": -1804038.0,
+              "submittedAt": "2024-06-30T15:37:11.393682+00:00",
+              "user": {
+                "username": "anonymous8537",
+                "deleted": true
+              }
+            },
+            {
+              "score": -1792665.0,
+              "submittedAt": "2024-04-20T12:52:50.599507+00:00",
+              "user": {
+                "username": "anonymous3646",
+                "deleted": true
+              }
+            },
+            {
+              "score": -1771984.0,
+              "submittedAt": "2024-04-06T21:19:20.629911+00:00",
+              "user": {
+                "username": "anonymous8411",
+                "deleted": true
+              }
+            },
+            {
+              "score": -1756943.0,
+              "submittedAt": "2024-06-21T12:05:40.470819+00:00",
+              "user": {
+                "username": "anonymous7195",
+                "deleted": true
+              }
+            },
+            {
+              "score": -1594023.0,
+              "submittedAt": "2025-01-15T10:15:36.781165+00:00",
+              "user": {
+                "username": "anonymous3037",
+                "deleted": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

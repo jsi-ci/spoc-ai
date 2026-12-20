@@ -1,0 +1,20 @@
+{
+  "reported_status": "time_limit_reached",
+  "reported_stages": [
+    {
+      "stage": "regenerate_pairing",
+      "elapsed_seconds": 0.6173944900001516,
+      "returncode": 0
+    },
+    {
+      "stage": "original_cold_trajectory",
+      "elapsed_seconds": 419.365047024,
+      "returncode": null,
+      "timed_out": true
+    }
+  ],
+  "regenerated_pairing_matches": true,
+  "historical_search_inputs_used": false,
+  "full_official_evaluations": 0,
+  "note": "No full solution present; cold execution is pending."
+}

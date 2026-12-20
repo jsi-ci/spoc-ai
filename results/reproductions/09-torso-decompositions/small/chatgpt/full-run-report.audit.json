@@ -1,0 +1,103 @@
+{
+  "challenge": "09-torso-decompositions",
+  "problem_id": "small",
+  "model": "chatgpt",
+  "reported_status": "completed_full",
+  "reported_through": "full",
+  "reported_execution_kind": "delivered_entrypoint",
+  "reported_quick": false,
+  "reported_historical_search_inputs_used": false,
+  "solution_hash_matches": true,
+  "reported_result_matches": true,
+  "reported_algorithm_source_hashes_match": true,
+  "reported_algorithm_source_count": 7,
+  "reported_official_input_hashes_match": true,
+  "reported_cache_summary_consistent": null,
+  "reported_stage_summary_consistent": true,
+  "recomputed_result": {
+    "official_fitness": -1829923.0,
+    "derived_fitness": -1829923,
+    "aggregation_matches": true,
+    "in_bounds": true,
+    "feasible": true,
+    "vertices": 1357,
+    "solution_count": 16,
+    "fitness_pairs": [
+      [
+        15,
+        0
+      ],
+      [
+        14,
+        118
+      ],
+      [
+        13,
+        236
+      ],
+      [
+        12,
+        352
+      ],
+      [
+        11,
+        465
+      ],
+      [
+        10,
+        574
+      ],
+      [
+        9,
+        678
+      ],
+      [
+        8,
+        776
+      ],
+      [
+        7,
+        867
+      ],
+      [
+        6,
+        924
+      ],
+      [
+        5,
+        972
+      ],
+      [
+        4,
+        1012
+      ],
+      [
+        3,
+        1044
+      ],
+      [
+        2,
+        1068
+      ],
+      [
+        1,
+        1084
+      ],
+      [
+        0,
+        1356
+      ]
+    ]
+  },
+  "comparison": {
+    "archived_official_fitness": -1829923.0,
+    "same_official_fitness": true,
+    "same_ordered_fitness_pairs": true,
+    "same_fitness_pair_set": true,
+    "same_decision_vector_set": true,
+    "official_fitness_difference": 0.0,
+    "public_best": -1829919.0,
+    "better_than_public_best": true
+  },
+  "note": "All population members and official negative hypervolume were independently evaluated. Reported hashes and stage consistency were checked; the receipt alone cannot establish intermediate evaluation or execution provenance."
+}

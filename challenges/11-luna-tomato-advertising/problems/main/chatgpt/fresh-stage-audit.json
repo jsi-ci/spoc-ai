@@ -1,0 +1,70 @@
+{
+  "lp_origin": "regenerated",
+  "lp_arrays": {
+    "rc": {
+      "archived_sha256": "a4e65fa0d97c1dcac6e3b1a658140c2e0fea93a4ea44f8040558d314ad807f25",
+      "run_sha256": "a4e65fa0d97c1dcac6e3b1a658140c2e0fea93a4ea44f8040558d314ad807f25",
+      "identical": true,
+      "max_absolute_difference": 0.0
+    },
+    "x": {
+      "archived_sha256": "cabaf932594316958739b7cee8c1a52793d5f6943e0125c931b28e9207ed2805",
+      "run_sha256": "cabaf932594316958739b7cee8c1a52793d5f6943e0125c931b28e9207ed2805",
+      "identical": true,
+      "max_absolute_difference": 0.0
+    },
+    "dual": {
+      "archived_sha256": "0d7a2dbb1082e35b83664340740cf3ba8d20b51291e6fb50e62eeacad9982d5f",
+      "run_sha256": "0d7a2dbb1082e35b83664340740cf3ba8d20b51291e6fb50e62eeacad9982d5f",
+      "identical": true,
+      "max_absolute_difference": 0.0
+    }
+  },
+  "seed_13": {
+    "identical": false,
+    "archived_sha256": "bda88932324cb2db30879db6ab3fdc38ed4beb1884c09eac0f10dd6cc38d349d",
+    "regenerated_sha256": "f81b4b9993a11662ed173adc455b0c36ab66c6d8146121962c85342dfc3eac66",
+    "shared_columns": 3,
+    "column_count": 21
+  },
+  "parent_13": {
+    "identical_proposal_rows": 0,
+    "generated_rows": 24,
+    "archived_rows": 24,
+    "matching_index_sets": 0
+  },
+  "seed_14": {
+    "identical": false,
+    "archived_sha256": "60a544ef86dee17a39f4ae5e2fff3f1560f125f08ffab2096b75d5d12f4c2fef",
+    "regenerated_sha256": "fc371caaa3239024a8c9b08c5ec461817c06bd0a0aa75e2c1e233f6684ff2b0f",
+    "shared_columns": 11,
+    "column_count": 21
+  },
+  "parent_14": {
+    "identical_proposal_rows": 0,
+    "generated_rows": 24,
+    "archived_rows": 24,
+    "matching_index_sets": 0
+  },
+  "seed_16": {
+    "identical": false,
+    "archived_sha256": "9d9099d9e6bd9aae42e158e54e078918318f817588435c6bd49187257efd60b9",
+    "regenerated_sha256": "1269960481be4d093c0fa1878d0bbbab0ccb9487a6695fbc77f5f5ebfef43eef",
+    "shared_columns": 4,
+    "column_count": 21
+  },
+  "parent_16": {
+    "identical_proposal_rows": 0,
+    "generated_rows": 24,
+    "archived_rows": 24,
+    "matching_index_sets": 0
+  },
+  "scope": "Regenerated stage data compared with archived evidence only after parent search; archived evidence not supplied to fresh stages.",
+  "initial_single_process_failure": "Original reprice/dive driver produced an empty active LP solution in the initial diving solve, and failed at priority.argmax(). Running the unchanged routine after separate-process pricing succeeded. The cause of the different subsets is not established.",
+  "refinement": {
+    "identical_proposal_rows": 0,
+    "generated_rows": 36,
+    "archived_rows": 36,
+    "matching_index_sets": 0
+  }
+}

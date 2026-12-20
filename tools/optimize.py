@@ -39,6 +39,18 @@ def receipt(out,d):
             if (out/name).is_file():z.write(out/name,name)
 
 def main():
+    if len(sys.argv)>1 and sys.argv[1]=='12-luna-tomato-logistics':
+        from logistics_execute import main
+        return main(sys.argv[1:])
+    if len(sys.argv)>1 and sys.argv[1]=='11-luna-tomato-advertising':
+        from advertising_execute import main
+        return main(sys.argv[1:])
+    if len(sys.argv)>1 and sys.argv[1]=='10-keplerian-tomato-traveling-salesperson':
+        from kttsp_execute import main
+        return main(sys.argv[1:])
+    if len(sys.argv)>1 and sys.argv[1]=='09-torso-decompositions':
+        from torso_execute import main
+        return main(sys.argv[1:])
     if len(sys.argv)>1 and sys.argv[1]=='08-interferometric-mission':
         from interferometric_execute import main
         return main(sys.argv[1:])

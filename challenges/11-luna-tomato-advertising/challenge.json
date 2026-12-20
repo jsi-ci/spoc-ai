@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "challenge_id": "11-luna-tomato-advertising",
+  "title": "Luna Tomato Advertising",
+  "official_url": "https://optimize.esa.int/challenge/spoc-4-luna-tomato-advertising/About",
+  "prompt": null,
+  "problems": [
+    {
+      "problem_id": "main",
+      "title": "Luna Tomato Advertising",
+      "official_problem_id": "tie-breaker",
+      "objective_type": "single_objective",
+      "fitness_direction": "minimize",
+      "status": "partial",
+      "adapter": "advertising",
+      "models_available": [
+        "chatgpt"
+      ]
+    }
+  ]
+}
