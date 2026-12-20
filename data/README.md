@@ -33,3 +33,15 @@ Resulting layout:
 ```
 
 `load-pools.zip` is a **reproduction input**, not a log. The solver wrapper checks all seven expected entry digests and extracts only the listed members into the new run directory. The supplied original archive checksum is checked by the assembly tool; the reproduction wrapper also checks individual member hashes, so an identical-content rezip can be used. The normalized schedule logs are generated derivatives, never presented as contemporaneous model output. Raw files preserve original bytes. For a later Zenodo release, archive the complete `01-delivery-scheduling/main/` tree and the corresponding data for all other challenges, keeping source manifests. Retain the original as-collected model archives separately.
+
+
+## Trappist Tour
+
+The two original logs are kept at `data/02-trappist-tour/main/chatgpt/evaluations.csv` and `data/02-trappist-tour/main/claude/evaluation_log.csv`. The problem's `data-manifest.json` contains their exact sizes and SHA-256 digests. To assemble the data from your original archives:
+
+```sh
+python tools/prepare_trappist_data.py --chatgpt-zip "path/to/chatgpt 02 Trappist Tour.zip" --claude-zip "path/to/claude 02 Trappist Tour.zip"
+python tools/plot_trappist.py
+```
+
+Alternatively run `tools/plot_trappist.py` with the same two ZIP arguments without extracting. This reconstructs sampled, capped (100-tour) negative-hypervolume convergence from the complete official-call logs and the Pareto-front figure. The full log archives are not needed to verify the delivered solution set.

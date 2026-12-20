@@ -1,0 +1,11 @@
+name: spoc-ai-trappist
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pykep=2.6.4
+  - pygmo=2.19.7
+  - numpy
+  - scipy
+  - numba
+  - matplotlib

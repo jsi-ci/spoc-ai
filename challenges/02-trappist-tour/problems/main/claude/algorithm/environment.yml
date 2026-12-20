@@ -1,0 +1,10 @@
+name: trappist
+channels: [conda-forge]
+dependencies:
+  - python=3.12
+  - pykep=2.6.4        # the official evaluator needs the 2.x API (pykep 3 from PyPI does not work)
+  - pygmo=2.19.7
+  - numpy
+  - scipy
+  - numba
+  - matplotlib

@@ -2,7 +2,7 @@
 
 Can a frontier LLM develop and execute a competitive optimization algorithm from a short description of a difficult problem? This study investigates that question across 12 challenges from ESA's Space Optimization Competition (SpOC), using ChatGPT 6.3 Astra Pro and Claude Opus 5.5 Extra (model labels as reported by the experimenter).
 
-Each model was prompted independently for each challenge in a new chat with memory disabled. It was given access to the official challenge materials and asked to design, implement and execute its best algorithm, using the official evaluator locally. The models were instructed not to consult competitor solutions or submit to the competition. The public leaderboards were checked on December 18. Submissions were reported unavailable due to a competition website [issue](https://github.com/esa/SpOC4/issues/14).
+Each model was prompted independently for each challenge in a new chat with memory disabled. Each model was given access to the official challenge materials and asked to design, implement and execute its best algorithm, using the official evaluator locally. The models were instructed not to consult competitor solutions or submit to the competition. The public leaderboards were checked on December 18. Submissions were reported unavailable due to a competition website [issue](https://github.com/esa/SpOC4/issues/14).
 
 The study examines the capability demonstrated by each model rather than treating the two models as competitors under a fixed compute budget. For complete context, see the [study website](docs/index.html), the [reproduction guide](REPRODUCIBILITY.md) and the [research-data conventions](SCHEMA.md).
 
@@ -11,6 +11,7 @@ The study examines the capability demonstrated by each model rather than treatin
 | Challenge | Problems | Report |
 | --- | ---: | --- |
 | 01 Delivery Scheduling | 1 | [Problem description, methods and results](challenges/01-delivery-scheduling/problems/main/README.md) · [Web page](docs/challenges/01-delivery-scheduling/index.html) |
+| 02 Trappist Tour | 1 | [Problem description, methods and results](challenges/02-trappist-tour/problems/main/README.md) · [Web page](docs/challenges/02-trappist-tour/index.html) |
 
 Additional challenges and their individual problems will be added after audit. Problem-level original results are recorded in [results/summary.csv](results/summary.csv). Reproduction evidence is collected separately in [results/reproductions/](results/reproductions/README.md).
 
@@ -43,7 +44,7 @@ spoc-ai/
           README.md
           provenance-manifest.json
           data-manifest.json
-  prompts/                         # Exact original prompts
+  prompts/                         # Exact original prompts, where supplied
   results/                         # Small derived result tables, plots and reproduction reports
   tools/                           # Evaluation, execution, data and website tools
   tests/

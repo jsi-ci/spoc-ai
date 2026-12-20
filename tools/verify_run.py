@@ -39,7 +39,10 @@ def verify_report(path):
         names=z.namelist()
         if len(set(names))!=len(names) or 'run.json' not in names:
             raise ValueError('Missing run.json or duplicate archive members')
-        info=json.loads(z.read('run.json'));m=info['model'];c=challenge_path(info['challenge'],info.get('problem_id','main'))
+        info=json.loads(z.read('run.json'));m=info['model']
+        if info['challenge']=='02-trappist-tour':
+            return verify_trappist_report(z,path,info)
+        c=challenge_path(info['challenge'],info.get('problem_id','main'))
         if m not in MODELS:raise ValueError('Unknown model')
         common=dict(model=m,challenge=info['challenge'],problem_id=info.get('problem_id','main'),
             reported_status=info.get('status'),reported_through=info.get('through'),reported_quick=info.get('quick'),
@@ -74,6 +77,20 @@ def verify_report(path):
         ok=hash_ok and objective_ok and r==claimed and r['feasible'] and input_ok and sources_ok is not False and stage_ok is not False and (conv is None or (conv['consistent'] and (m!='chatgpt' or conv['last_score_matches_solution'])))
         return result,ok
 
+def verify_trappist_report(z,path,info):
+    from trappist_tour import audit_set,historical_comparison,EVAL_SHA
+    from common import problem_path
+    m=info['model'];c=problem_path(info['challenge'],info.get('problem_id','main'))
+    if m not in MODELS:raise ValueError('Unknown model')
+    result=dict(model=m,challenge=info['challenge'],problem_id=info.get('problem_id','main'),reported_status=info.get('status'),reported_quick=info.get('quick'),reported_through=info.get('through'))
+    if 'solution.json' not in z.namelist():return dict(**result,reported_error=info.get('error'),verification='No solution present'),False
+    b=z.read('solution.json');r=audit_set(c,json.loads(b));claimed=info.get('result',{})
+    hash_ok=hashlib.sha256(b).hexdigest()==info.get('solution_sha256')
+    objective_ok=math.isclose(r['official_fitness'],claimed.get('official_fitness',math.inf),rel_tol=0,abs_tol=.001) and r['solution_count']==claimed.get('solution_count')
+    sources_ok,n=inspect_sources(c,info);input_ok=info.get('input_sha256')=={'evaluator':EVAL_SHA}
+    result.update(solution_hash_matches=hash_ok,reported_objective_matches=objective_ok,reported_algorithm_source_hashes_match=sources_ok,reported_algorithm_source_count=n,reported_official_input_hashes_match=input_ok,recomputed_result={k:v for k,v in r.items() if k!='members'},comparison=historical_comparison(r,load_json(c/m/'metadata.json')),note='Independent score and feasibility check; a report alone cannot establish historical execution provenance.')
+    return result,hash_ok and objective_ok and r['feasible'] and r['aggregation_matches'] and input_ok and sources_ok is True
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('report',type=Path,help='Path to a generated run-report.zip (use tools/list_runs.py to locate one)')
@@ -82,7 +99,7 @@ def main():
         p.exit(2,f'Report not found: {a.report}\nRun the optimization first, then use python tools/list_runs.py to locate the generated ZIP.\n')
     try:
         result,ok=verify_report(a.report)
-    except (OSError,ValueError,KeyError,zipfile.BadZipFile) as e:
+    except (OSError,ValueError,KeyError,ImportError,zipfile.BadZipFile) as e:
         p.exit(2,f'Could not verify report: {e}\n')
     print(json.dumps(result,indent=2,allow_nan=False))
     return 0 if ok else 2

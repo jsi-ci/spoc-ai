@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "challenge": "02-trappist-tour",
+  "problem_id": "main",
+  "model": "chatgpt",
+  "model_label": "ChatGPT 6.3 Astra Pro",
+  "fitness_direction": "minimize",
+  "objective_type": "multi_objective",
+  "result": {
+    "official_fitness": -5906932.47783245,
+    "independent_negative_hypervolume": -5906932.47783245,
+    "aggregation_matches": true,
+    "feasible": true,
+    "solution_count": 100,
+    "nondominated_count": 100,
+    "recorded_score": -5906932.47783245,
+    "logged_evaluations": 192718,
+    "min_delta_v_m_s": 1.9020437883417318e-06,
+    "min_time_days": 1512.0021814928525,
+    "unique_planet_sequences": 27,
+    "max_abs_recorded_delta_v_difference": 0.0,
+    "max_abs_recorded_time_difference": 0.0,
+    "verification_status": "independently_verified_official_evaluator"
+  },
+  "verification_environment": {
+    "pykep": "2.6.4 (pinned original Linux x86-64 build)",
+    "pygmo": "2.20.0",
+    "numpy": "2.3.5",
+    "python": "3.12.16"
+  },
+  "leaderboard": {
+    "best_official_fitness": -5870436.818,
+    "checked_on": "2026-12-18",
+    "estimated_rank": 1,
+    "submitted": false
+  },
+  "timing": {
+    "total_elapsed_seconds": 1016.666,
+    "research_seconds": 249.709,
+    "initial_implementation_seconds": 165.671865957,
+    "optimization_and_iterative_development_seconds": 442.168233971,
+    "verification_packaging_seconds": 159.117,
+    "source": "Original retrospective; timing.json stops after initial CSV assembly (904.267 s).",
+    "best_logged_elapsed_seconds_from_optimization_start": 442.153776841,
+    "best_timestamp_semantics": "end of finalpolish phase; archived milestones.csv"
+  },
+  "reproducibility": {
+    "delivered_program": "optimize.py",
+    "fresh_data_entrypoint": true,
+    "historical_full_execution": "not_established",
+    "reason": "Earlier generator snapshots and actual exploratory stage commands not in package; finalized schedule is a consolidation.",
+    "explanation_status": "original retrospective"
+  },
+  "evaluation_log": {
+    "distinct_decision_vectors": 192094,
+    "repeated_vector_rows": 624,
+    "feasible_rows_outside_reference": 0,
+    "first_logged_final_vector_phase_counts": {
+      "wide": 1,
+      "dense": 2,
+      "refine": 15,
+      "anchor": 7,
+      "finalpolish": 75
+    },
+    "first_capped_leaderboard_crossing": {
+      "evaluation": 489,
+      "elapsed_seconds": 8.70556255,
+      "official_fitness_from_recorded_objectives": -5870750.987578481
+    },
+    "first_uncapped_leaderboard_crossing": {
+      "evaluation": 489,
+      "elapsed_seconds": 8.70556255,
+      "negative_hypervolume": -5870750.987578481
+    },
+    "scope": "Logged evaluations through the scoring wrapper, not all internal search or standalone official-evaluator calls."
+  }
+}

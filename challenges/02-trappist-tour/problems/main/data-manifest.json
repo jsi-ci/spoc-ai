@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "model": "chatgpt",
+      "archive_member": "02 Trappist Tour/evaluations.csv",
+      "repository_path": "data/02-trappist-tour/main/chatgpt/evaluations.csv",
+      "sha256": "914db47bf92c601eb03d18659692bb36cef924af9d52980cdbd206a8f86b88b4",
+      "bytes": 127440403
+    },
+    {
+      "model": "claude",
+      "archive_member": "02 Trappist Tour/evaluation_log.csv",
+      "repository_path": "data/02-trappist-tour/main/claude/evaluation_log.csv",
+      "sha256": "8890f41a7d400ca4c117dc80c95c90772336e540bbbf51a0b89932a6b9be9433",
+      "bytes": 93979857
+    }
+  ]
+}

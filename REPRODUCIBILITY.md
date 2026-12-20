@@ -137,3 +137,8 @@ Extract the complete original model outputs into the corresponding folders. The 
 ## Validation status
 
 The original Delivery Scheduling solutions are independently verified. ChatGPT's original window generator reproduced all 320 output rows byte for byte conditional on its saved seed pool. The original fresh-data entry points have been staged but not independently executed end-to-end using the revised wrapper; a faithful historical winning-run reconstruction is not established for either model. See [the validation record](results/01-delivery-scheduling-full-execution-validation.md).
+
+
+## Trappist Tour (02)
+
+This challenge has a separate Conda environment because the official evaluator uses PyKEP 2.6.4. See the [challenge report](challenges/02-trappist-tour/problems/main/README.md) for all commands, including WSL and macOS notes. The original Linux x86-64 PyKEP binary was used in our independent verification. Both original delivered-program quick modes completed successfully. Full executions remain to be tested locally; they begin from official data, not saved solution sets or historical pools.

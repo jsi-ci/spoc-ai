@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "challenge_id": "02-trappist-tour",
+  "title": "Trappist Tour",
+  "official_url": "https://optimize.esa.int/challenge/spoc-trappist-tour/About",
+  "prompt": null,
+  "problems": [
+    {
+      "problem_id": "main",
+      "title": "Trappist Tour",
+      "objective_type": "multi_objective",
+      "fitness_direction": "minimize",
+      "status": "audited",
+      "adapter": "trappist_tour"
+    }
+  ]
+}

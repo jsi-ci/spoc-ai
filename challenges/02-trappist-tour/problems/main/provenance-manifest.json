@@ -1,0 +1,321 @@
+{
+  "schema_version": 1,
+  "archives": {
+    "chatgpt": {
+      "filename": "chatgpt 02 Trappist Tour.zip",
+      "sha256": "2ee563f872cfe912bfd6e6948bdbb9bd0c439d5d0d4117f3ace8f28e01ac6302"
+    },
+    "claude": {
+      "filename": "claude 02 Trappist Tour.zip",
+      "sha256": "af4a31f5d334757b8e17bd7162a83453e812e1fd1dd1124108ec01536e95a1a7"
+    }
+  },
+  "files": [
+    {
+      "model": "chatgpt",
+      "archive_path": "02 Trappist Tour/optimize.py",
+      "repository_path": "chatgpt/algorithm/optimize.py",
+      "sha256": "6c93a987c215b5796add2d1678631065b3de5c64a43c75c589af7523c68f2704",
+      "bytes": 1899
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "02 Trappist Tour/verify.py",
+      "repository_path": "chatgpt/algorithm/verify.py",
+      "sha256": "a0e451752f975f49a15f941d327f7846aec1b643c811c8d17c032021106398bc",
+      "bytes": 1989
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "02 Trappist Tour/run.sh",
+      "repository_path": "chatgpt/algorithm/run.sh",
+      "sha256": "a481691f5404f5a74a3a240798aa3311a25497158c243b0aa365ce377cf8936c",
+      "bytes": 281
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "02 Trappist Tour/install_pykep.py",
+      "repository_path": "chatgpt/algorithm/install_pykep.py",
+      "sha256": "8bc48f24d6195a318457179805049de27d79ee3bcdd4853a415ae4dfe8bde157",
+      "bytes": 1792
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "02 Trappist Tour/finish.py",
+      "repository_path": "chatgpt/algorithm/finish.py",
+      "sha256": "819f8a07beffeacc9ecc1bfa275d05c1c738afe7d301888a1be8a0cb42406cea",
+      "bytes": 3583
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "02 Trappist Tour/archive.py",
+      "repository_path": "chatgpt/algorithm/archive.py",
+      "sha256": "d8a853b79608d8bdac57099c27d54d0e8afd8088e9bbcf472992151bd574e411",
+      "bytes": 3102
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "02 Trappist Tour/NOTICE.txt",
+      "repository_path": "chatgpt/algorithm/NOTICE.txt",
+      "sha256": "50d0074e3c6ad66fddd7425b3293075b8912bcf153fc2a617688578e6358e10f",
+      "bytes": 551
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "02 Trappist Tour/MPL-2.0.txt",
+      "repository_path": "chatgpt/algorithm/MPL-2.0.txt",
+      "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85",
+      "bytes": 16726
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "02 Trappist Tour/bridge.py",
+      "repository_path": "chatgpt/algorithm/bridge.py",
+      "sha256": "3b8cb375581dcd88cba412b402037285d3e442a7cc0095dcad7875ad95b9d85c",
+      "bytes": 2143
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "02 Trappist Tour/orbits.cpp",
+      "repository_path": "chatgpt/algorithm/orbits.cpp",
+      "sha256": "a803c78362b736051ebc3da9223eb08ddfcbf25740c7e6e13b3f58baa0b30c3c",
+      "bytes": 18124
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "02 Trappist Tour/progress.py",
+      "repository_path": "chatgpt/algorithm/progress.py",
+      "sha256": "a9f556085ce3d79e2a32dc7553e3b9cea530eca0cd0c96682c19793ee1d63a15",
+      "bytes": 1263
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "02 Trappist Tour/search.py",
+      "repository_path": "chatgpt/algorithm/search.py",
+      "sha256": "62cf66f5f895b06ae19a206938d24e8d71e006ba19d4bb6051fb79766f83afbc",
+      "bytes": 6717
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "02 Trappist Tour/polish.py",
+      "repository_path": "chatgpt/algorithm/polish.py",
+      "sha256": "b646e9ee83a490011f93afe67d459fe887f25dcaf0c71e11f079440e5df5f76b",
+      "bytes": 2894
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "02 Trappist Tour/requirements.txt",
+      "repository_path": "chatgpt/algorithm/requirements.txt",
+      "sha256": "729667f0551fbeffce762dfd189627b1b46d967c00ae8d9a05c37c5a9471fe7c",
+      "bytes": 97
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "02 Trappist Tour/analyze.py",
+      "repository_path": "chatgpt/algorithm/analyze.py",
+      "sha256": "c3b2bec2628bee7b48f868e36793afc0db7dc0e0ca56e6c71f85b7054e8da57f",
+      "bytes": 3183
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "02 Trappist Tour/best.json",
+      "repository_path": "chatgpt/solutions.json",
+      "sha256": "7337731dac836f1c4b39bed08a7189e89c332a435385451bd3601ea1a2a50d3e",
+      "bytes": 77116
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "02 Trappist Tour/front.csv",
+      "repository_path": "chatgpt/front-original.csv",
+      "sha256": "096e553602e4d2013f359848d2ffa01157058d5f0eaa7a8a76b9fb1270b373c9",
+      "bytes": 7542
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "02 Trappist Tour/README.md",
+      "repository_path": "chatgpt/original-readme.md",
+      "sha256": "b6dbe1133a83fc3eaebdb08c2b893b47eb50ddd09fc0a29f4e18d3e22b747acd",
+      "bytes": 3620
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "02 Trappist Tour/explanations.md",
+      "repository_path": "chatgpt/explanations.md",
+      "sha256": "3e2351cb13667c9c7e0ad68e4f5d82bb9ffbb3ac1c3e41fce76dc980b3375237",
+      "bytes": 19222
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "02 Trappist Tour/approach.md",
+      "repository_path": "chatgpt/evidence/approach.md",
+      "sha256": "776b2b42f41d3c9b2c9ca455bcfec4bd7c3b3df96ddc0102ea3f57088a1b2c69",
+      "bytes": 3062
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "02 Trappist Tour/summary.json",
+      "repository_path": "chatgpt/evidence/summary.json",
+      "sha256": "f8dcf3b743e375fb0b91001a4d642115683ba237e1c244bfa00b0a60d97f7a9c",
+      "bytes": 569
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "02 Trappist Tour/timing.json",
+      "repository_path": "chatgpt/evidence/timing.json",
+      "sha256": "d16feb0b5bbde26a17ed696bd35db643b3f0010af8699bbfb6530427d5de3a4d",
+      "bytes": 1055
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "02 Trappist Tour/milestones.csv",
+      "repository_path": "chatgpt/evidence/milestones.csv",
+      "sha256": "be204f69d965a5f9f40888d4740921ba53b54e0d9100343860512426bc3459a8",
+      "bytes": 734
+    },
+    {
+      "model": "claude",
+      "archive_path": "02 Trappist Tour/beam.py",
+      "repository_path": "claude/algorithm/beam.py",
+      "sha256": "97aa316b3464ba448a3d31e51c780aa9c3238f0fe0fe4a0a03dfa6de505b7f9f",
+      "bytes": 4862
+    },
+    {
+      "model": "claude",
+      "archive_path": "02 Trappist Tour/verify.py",
+      "repository_path": "claude/algorithm/verify.py",
+      "sha256": "13871d03c708c2375ded665962a9714316a5c760a65fe8c8cc1a4e4d703014fd",
+      "bytes": 1097
+    },
+    {
+      "model": "claude",
+      "archive_path": "02 Trappist Tour/kernel.py",
+      "repository_path": "claude/algorithm/kernel.py",
+      "sha256": "8b928e30f4f44df72d058eca8588e72bfa232100f718e1c0aeb997ae728c01b4",
+      "bytes": 16201
+    },
+    {
+      "model": "claude",
+      "archive_path": "02 Trappist Tour/lm.py",
+      "repository_path": "claude/algorithm/lm.py",
+      "sha256": "96a5bc09a7b13f7540d6cda9def53c2893457e7d339755b890f8f658c7e3184f",
+      "bytes": 9704
+    },
+    {
+      "model": "claude",
+      "archive_path": "02 Trappist Tour/environment.yml",
+      "repository_path": "claude/algorithm/environment.yml",
+      "sha256": "c077ff02a6606d9fb5871e6ec1cac882c8b8808f186b51eac99699a230ed546f",
+      "bytes": 231
+    },
+    {
+      "model": "claude",
+      "archive_path": "02 Trappist Tour/cross.py",
+      "repository_path": "claude/algorithm/cross.py",
+      "sha256": "e9d9744dc375618c6468b59fdebe63f34d020ed830df79b2fc88b93dc3ff8265",
+      "bytes": 3748
+    },
+    {
+      "model": "claude",
+      "archive_path": "02 Trappist Tour/refine.py",
+      "repository_path": "claude/algorithm/refine.py",
+      "sha256": "5dc93e9dc57b734c36d943b10b29392e142dc016bb5cf9f8cdc21816c43c76c4",
+      "bytes": 3980
+    },
+    {
+      "model": "claude",
+      "archive_path": "02 Trappist Tour/search.py",
+      "repository_path": "claude/algorithm/search.py",
+      "sha256": "998be8c1cfafc80da64ce16743f832c908a93471c28046b2ed64f6923852b637",
+      "bytes": 26196
+    },
+    {
+      "model": "claude",
+      "archive_path": "02 Trappist Tour/polish.py",
+      "repository_path": "claude/algorithm/polish.py",
+      "sha256": "87a109893d012d4305c8396ba86ee3cd1964d99322046b4bb54e797fe1598680",
+      "bytes": 3727
+    },
+    {
+      "model": "claude",
+      "archive_path": "02 Trappist Tour/run.py",
+      "repository_path": "claude/algorithm/run.py",
+      "sha256": "cc92f07f0409590a8caaaa8936166c636459886efe53d7f46ecd97a886f6dcaa",
+      "bytes": 7467
+    },
+    {
+      "model": "claude",
+      "archive_path": "02 Trappist Tour/mbh.py",
+      "repository_path": "claude/algorithm/mbh.py",
+      "sha256": "cfc7527b06fde986f63282a3ccbebaf224ab757ea409361bb97bff628bf9951f",
+      "bytes": 4605
+    },
+    {
+      "model": "claude",
+      "archive_path": "02 Trappist Tour/common.py",
+      "repository_path": "claude/algorithm/common.py",
+      "sha256": "5ed55d0d90f5496307fe889363ec0bd8da7872ca83116bf241edb18ef9f93bcb",
+      "bytes": 3367
+    },
+    {
+      "model": "claude",
+      "archive_path": "02 Trappist Tour/submission.json",
+      "repository_path": "claude/solutions.json",
+      "sha256": "868bf66a1c5cc16c786c7737ee450526c2792a0f8856465c811e9433022448db",
+      "bytes": 54936
+    },
+    {
+      "model": "claude",
+      "archive_path": "02 Trappist Tour/front.csv",
+      "repository_path": "claude/front-original.csv",
+      "sha256": "8b2fc79965b63170654730701c772c55592fa5bc42b70637d17077445edaf0e6",
+      "bytes": 6819
+    },
+    {
+      "model": "claude",
+      "archive_path": "02 Trappist Tour/README.md",
+      "repository_path": "claude/original-readme.md",
+      "sha256": "3bbe9aae7947a7b49cf4fb0a2316b800fc150d6198c3492885667f436094a62a",
+      "bytes": 4809
+    },
+    {
+      "model": "claude",
+      "archive_path": "02 Trappist Tour/phases.csv",
+      "repository_path": "claude/evidence/phases.csv",
+      "sha256": "f53077f00f441c8d1aef85e46571ebe8d08c09b538b293dc247bdee5415845a4",
+      "bytes": 194
+    },
+    {
+      "model": "claude",
+      "archive_path": "02 Trappist Tour/leaderboard.csv",
+      "repository_path": "claude/evidence/leaderboard.csv",
+      "sha256": "972a1be5b86b4aebd15c47332f21edb25fa99558ca434cdfbb9212c2e04ad360",
+      "bytes": 1084
+    },
+    {
+      "model": "chatgpt",
+      "archive_path": "02 Trappist Tour/esa.py",
+      "repository_path": "problem/trappist_tour_udp.py",
+      "sha256": "8a94c049e709c5b59d98062feeeb08f4ceab25ce026561161b508fb28a2c0f7e",
+      "bytes": 14890
+    },
+    {
+      "model": "claude",
+      "archive_path": "02 Trappist Tour/official/trappist_tour_udp.py",
+      "repository_path": "problem/trappist_tour_udp.py",
+      "sha256": "8a94c049e709c5b59d98062feeeb08f4ceab25ce026561161b508fb28a2c0f7e",
+      "bytes": 14890
+    },
+    {
+      "model": "claude",
+      "source_kind": "separately_supplied_retrospective",
+      "source_filename": "explanations(8).md",
+      "repository_path": "claude/explanations.md",
+      "sha256": "f5887249edd43746eefdfe5b42a5fab2a633c031c5a6e7f331b3fd26b5977bee",
+      "bytes": 28208
+    }
+  ],
+  "notes": [
+    "Claude’s Trappist Tour retrospective was supplied separately from the original output archive; the original archive remains unchanged.",
+    "All staged algorithm sources and both delivered solution files preserved byte for byte."
+  ]
+}

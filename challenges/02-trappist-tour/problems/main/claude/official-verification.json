@@ -1,0 +1,810 @@
+{
+  "official_fitness": -5907097.769045892,
+  "independent_negative_hypervolume": -5907097.769045893,
+  "aggregation_matches": true,
+  "feasible": true,
+  "solution_count": 100,
+  "nondominated_count": 100,
+  "members": [
+    {
+      "member": 1,
+      "delta_v_m_s": 4.394440942588512e-08,
+      "time_days": 1802.892954666462,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -275188820.9787164,
+      "feasible": true
+    },
+    {
+      "member": 2,
+      "delta_v_m_s": 2.365668480573491,
+      "time_days": 1792.7282453186797,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -242368441.92559195,
+      "feasible": true
+    },
+    {
+      "member": 3,
+      "delta_v_m_s": 20.326475981629045,
+      "time_days": 1791.835270564838,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -185667375.08351326,
+      "feasible": true
+    },
+    {
+      "member": 4,
+      "delta_v_m_s": 38.04504978991984,
+      "time_days": 1785.40239222064,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -167138450.68000007,
+      "feasible": true
+    },
+    {
+      "member": 5,
+      "delta_v_m_s": 45.20602759709391,
+      "time_days": 1780.63500462212,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -155370174.4562881,
+      "feasible": true
+    },
+    {
+      "member": 6,
+      "delta_v_m_s": 54.872632082336196,
+      "time_days": 1779.068138775695,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -142091522.71602523,
+      "feasible": true
+    },
+    {
+      "member": 7,
+      "delta_v_m_s": 64.4296678175284,
+      "time_days": 1775.349864480566,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -201796869.77515697,
+      "feasible": true
+    },
+    {
+      "member": 8,
+      "delta_v_m_s": 69.65136374338027,
+      "time_days": 1774.6651604004055,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -215299320.03025687,
+      "feasible": true
+    },
+    {
+      "member": 9,
+      "delta_v_m_s": 77.1471646375402,
+      "time_days": 1772.605354565727,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -168323378.75760198,
+      "feasible": true
+    },
+    {
+      "member": 10,
+      "delta_v_m_s": 87.48962417065438,
+      "time_days": 1772.0468961563008,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -186756543.79523587,
+      "feasible": true
+    },
+    {
+      "member": 11,
+      "delta_v_m_s": 128.6898154728404,
+      "time_days": 1761.4335516941358,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -164213260.0123552,
+      "feasible": true
+    },
+    {
+      "member": 12,
+      "delta_v_m_s": 156.04517157222068,
+      "time_days": 1755.0601844769797,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -138368636.5446049,
+      "feasible": true
+    },
+    {
+      "member": 13,
+      "delta_v_m_s": 229.61986840092473,
+      "time_days": 1751.4707316565116,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -32289238.575229406,
+      "feasible": true
+    },
+    {
+      "member": 14,
+      "delta_v_m_s": 243.99013943091393,
+      "time_days": 1750.4487388205687,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -257239845.11734796,
+      "feasible": true
+    },
+    {
+      "member": 15,
+      "delta_v_m_s": 252.5249506024061,
+      "time_days": 1745.0416174915317,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -97297146.67280984,
+      "feasible": true
+    },
+    {
+      "member": 16,
+      "delta_v_m_s": 296.9829608400987,
+      "time_days": 1738.2610929936275,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -202236049.60269356,
+      "feasible": true
+    },
+    {
+      "member": 17,
+      "delta_v_m_s": 301.69732280410585,
+      "time_days": 1737.3892229433754,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -229280162.47476113,
+      "feasible": true
+    },
+    {
+      "member": 18,
+      "delta_v_m_s": 315.6436155936731,
+      "time_days": 1731.0944216004118,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -64148764.405124664,
+      "feasible": true
+    },
+    {
+      "member": 19,
+      "delta_v_m_s": 324.69923590363805,
+      "time_days": 1728.4259737241862,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -125784075.49826694,
+      "feasible": true
+    },
+    {
+      "member": 20,
+      "delta_v_m_s": 380.59771881885354,
+      "time_days": 1727.1583791271905,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -149695974.92288482,
+      "feasible": true
+    },
+    {
+      "member": 21,
+      "delta_v_m_s": 424.3966344095724,
+      "time_days": 1726.1254232664085,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -179890580.64556324,
+      "feasible": true
+    },
+    {
+      "member": 22,
+      "delta_v_m_s": 453.85441084165575,
+      "time_days": 1717.863594109196,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -153785179.71614552,
+      "feasible": true
+    },
+    {
+      "member": 23,
+      "delta_v_m_s": 467.8830274798747,
+      "time_days": 1717.5441209515366,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -202327481.18691957,
+      "feasible": true
+    },
+    {
+      "member": 24,
+      "delta_v_m_s": 515.8954666253646,
+      "time_days": 1716.9788069712558,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -278276029.2557137,
+      "feasible": true
+    },
+    {
+      "member": 25,
+      "delta_v_m_s": 534.7152000179844,
+      "time_days": 1710.7015987749435,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -23082398.331116557,
+      "feasible": true
+    },
+    {
+      "member": 26,
+      "delta_v_m_s": 547.5705446988622,
+      "time_days": 1708.2008275071073,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -207215592.85348034,
+      "feasible": true
+    },
+    {
+      "member": 27,
+      "delta_v_m_s": 557.9327503991536,
+      "time_days": 1704.9388653700548,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -154909701.5526384,
+      "feasible": true
+    },
+    {
+      "member": 28,
+      "delta_v_m_s": 587.1689853039663,
+      "time_days": 1701.697092442978,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -96471468.31707048,
+      "feasible": true
+    },
+    {
+      "member": 29,
+      "delta_v_m_s": 617.970535149071,
+      "time_days": 1699.6199823948464,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -201849422.2718209,
+      "feasible": true
+    },
+    {
+      "member": 30,
+      "delta_v_m_s": 628.9017379379842,
+      "time_days": 1698.633224894589,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -256422243.78952074,
+      "feasible": true
+    },
+    {
+      "member": 31,
+      "delta_v_m_s": 644.5641309278192,
+      "time_days": 1694.9318648969074,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -64920032.238483906,
+      "feasible": true
+    },
+    {
+      "member": 32,
+      "delta_v_m_s": 655.3309968767069,
+      "time_days": 1693.8515290453026,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -141190234.04297686,
+      "feasible": true
+    },
+    {
+      "member": 33,
+      "delta_v_m_s": 701.1025597860835,
+      "time_days": 1692.0007358876323,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -256686627.58812308,
+      "feasible": true
+    },
+    {
+      "member": 34,
+      "delta_v_m_s": 729.4082480917131,
+      "time_days": 1684.0185285997234,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -50455045.00913656,
+      "feasible": true
+    },
+    {
+      "member": 35,
+      "delta_v_m_s": 804.132650564998,
+      "time_days": 1681.5682124347986,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -223286777.9263785,
+      "feasible": true
+    },
+    {
+      "member": 36,
+      "delta_v_m_s": 806.583833904285,
+      "time_days": 1680.5122480746743,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -152130447.77745092,
+      "feasible": true
+    },
+    {
+      "member": 37,
+      "delta_v_m_s": 851.8037103570539,
+      "time_days": 1677.1297551140697,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -297238825.58755016,
+      "feasible": true
+    },
+    {
+      "member": 38,
+      "delta_v_m_s": 855.6887743715185,
+      "time_days": 1668.8773784142525,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -149084329.02076674,
+      "feasible": true
+    },
+    {
+      "member": 39,
+      "delta_v_m_s": 895.0974076617067,
+      "time_days": 1667.561322543542,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -197271932.38143933,
+      "feasible": true
+    },
+    {
+      "member": 40,
+      "delta_v_m_s": 928.0673344391748,
+      "time_days": 1665.1151893411982,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -73405647.36172092,
+      "feasible": true
+    },
+    {
+      "member": 41,
+      "delta_v_m_s": 938.097599082871,
+      "time_days": 1662.4721913678359,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -72189241.79416013,
+      "feasible": true
+    },
+    {
+      "member": 42,
+      "delta_v_m_s": 956.3536975989491,
+      "time_days": 1661.6313448117862,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -250846931.96364975,
+      "feasible": true
+    },
+    {
+      "member": 43,
+      "delta_v_m_s": 974.8215725428961,
+      "time_days": 1661.2271023630751,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -149499020.56070888,
+      "feasible": true
+    },
+    {
+      "member": 44,
+      "delta_v_m_s": 992.7580190875854,
+      "time_days": 1660.6693850084653,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -125680847.65463138,
+      "feasible": true
+    },
+    {
+      "member": 45,
+      "delta_v_m_s": 1014.0261401142434,
+      "time_days": 1658.8292215384702,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -94243573.40883231,
+      "feasible": true
+    },
+    {
+      "member": 46,
+      "delta_v_m_s": 1018.5808538743577,
+      "time_days": 1653.8386579661224,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -123574305.94993305,
+      "feasible": true
+    },
+    {
+      "member": 47,
+      "delta_v_m_s": 1020.8987766210073,
+      "time_days": 1653.5904251354884,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -126837135.44793677,
+      "feasible": true
+    },
+    {
+      "member": 48,
+      "delta_v_m_s": 1061.448208747623,
+      "time_days": 1647.859433569222,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -67531471.93911183,
+      "feasible": true
+    },
+    {
+      "member": 49,
+      "delta_v_m_s": 1070.1218658770745,
+      "time_days": 1647.6374904965292,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -125147805.07666993,
+      "feasible": true
+    },
+    {
+      "member": 50,
+      "delta_v_m_s": 1141.5409857063494,
+      "time_days": 1644.853676453856,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -278244426.0449991,
+      "feasible": true
+    },
+    {
+      "member": 51,
+      "delta_v_m_s": 1169.1119283253147,
+      "time_days": 1642.172636694793,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -92583034.00654316,
+      "feasible": true
+    },
+    {
+      "member": 52,
+      "delta_v_m_s": 1181.9287632970381,
+      "time_days": 1640.772432119709,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -260313151.95986152,
+      "feasible": true
+    },
+    {
+      "member": 53,
+      "delta_v_m_s": 1193.1329750020072,
+      "time_days": 1634.2691672061758,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -183003728.48280215,
+      "feasible": true
+    },
+    {
+      "member": 54,
+      "delta_v_m_s": 1204.95838104516,
+      "time_days": 1633.636425014155,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -184868404.59914124,
+      "feasible": true
+    },
+    {
+      "member": 55,
+      "delta_v_m_s": 1220.0759236691765,
+      "time_days": 1633.0652247854675,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -190191386.064021,
+      "feasible": true
+    },
+    {
+      "member": 56,
+      "delta_v_m_s": 1245.8233107294827,
+      "time_days": 1632.571858604322,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -169185506.08097303,
+      "feasible": true
+    },
+    {
+      "member": 57,
+      "delta_v_m_s": 1259.8007379468454,
+      "time_days": 1623.915038976538,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -150835735.93942332,
+      "feasible": true
+    },
+    {
+      "member": 58,
+      "delta_v_m_s": 1346.906205876293,
+      "time_days": 1621.0631069560366,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -134239596.36406732,
+      "feasible": true
+    },
+    {
+      "member": 59,
+      "delta_v_m_s": 1395.5750000579833,
+      "time_days": 1616.1788971006324,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -113847390.39876223,
+      "feasible": true
+    },
+    {
+      "member": 60,
+      "delta_v_m_s": 1433.939927204869,
+      "time_days": 1611.3942977997208,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -144459040.4962945,
+      "feasible": true
+    },
+    {
+      "member": 61,
+      "delta_v_m_s": 1458.8779704839126,
+      "time_days": 1609.038979114302,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -131300905.94380116,
+      "feasible": true
+    },
+    {
+      "member": 62,
+      "delta_v_m_s": 1472.0421913939795,
+      "time_days": 1608.586263725985,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -291632118.1245849,
+      "feasible": true
+    },
+    {
+      "member": 63,
+      "delta_v_m_s": 1503.9395309415531,
+      "time_days": 1606.132740901384,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -167719000.4396702,
+      "feasible": true
+    },
+    {
+      "member": 64,
+      "delta_v_m_s": 1543.0146059991898,
+      "time_days": 1604.6369971070026,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -264539219.89933014,
+      "feasible": true
+    },
+    {
+      "member": 65,
+      "delta_v_m_s": 1547.4459486699784,
+      "time_days": 1600.684804981773,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -153100320.79511285,
+      "feasible": true
+    },
+    {
+      "member": 66,
+      "delta_v_m_s": 1555.8858693786005,
+      "time_days": 1597.7020148926622,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -184937051.47712624,
+      "feasible": true
+    },
+    {
+      "member": 67,
+      "delta_v_m_s": 1567.0817193385278,
+      "time_days": 1596.7316373368985,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -186455954.64876223,
+      "feasible": true
+    },
+    {
+      "member": 68,
+      "delta_v_m_s": 1588.230663327252,
+      "time_days": 1596.1134619047095,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -224864421.72832727,
+      "feasible": true
+    },
+    {
+      "member": 69,
+      "delta_v_m_s": 1625.5469074474613,
+      "time_days": 1595.274331791259,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -179949726.49791837,
+      "feasible": true
+    },
+    {
+      "member": 70,
+      "delta_v_m_s": 1634.3682502624995,
+      "time_days": 1588.0460447242897,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -160267713.5428822,
+      "feasible": true
+    },
+    {
+      "member": 71,
+      "delta_v_m_s": 1681.4433667982626,
+      "time_days": 1586.0577444181333,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -180491891.286088,
+      "feasible": true
+    },
+    {
+      "member": 72,
+      "delta_v_m_s": 1770.8784523943218,
+      "time_days": 1584.7902217249773,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -136292528.2596444,
+      "feasible": true
+    },
+    {
+      "member": 73,
+      "delta_v_m_s": 1781.3225019688405,
+      "time_days": 1583.649065884835,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -177858719.4993143,
+      "feasible": true
+    },
+    {
+      "member": 74,
+      "delta_v_m_s": 1801.6296321583502,
+      "time_days": 1578.91093246131,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -184957792.44434536,
+      "feasible": true
+    },
+    {
+      "member": 75,
+      "delta_v_m_s": 1828.3292205938474,
+      "time_days": 1576.0537463388282,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -276061863.4460964,
+      "feasible": true
+    },
+    {
+      "member": 76,
+      "delta_v_m_s": 1846.935953810565,
+      "time_days": 1570.001163862621,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -166732612.28140187,
+      "feasible": true
+    },
+    {
+      "member": 77,
+      "delta_v_m_s": 1894.626955809017,
+      "time_days": 1569.3613034635327,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -107524521.59478521,
+      "feasible": true
+    },
+    {
+      "member": 78,
+      "delta_v_m_s": 1915.466167685679,
+      "time_days": 1564.5927440357202,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -136841579.2387215,
+      "feasible": true
+    },
+    {
+      "member": 79,
+      "delta_v_m_s": 1939.564992690309,
+      "time_days": 1562.9787080584188,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -94544262.76991224,
+      "feasible": true
+    },
+    {
+      "member": 80,
+      "delta_v_m_s": 1948.9645983659682,
+      "time_days": 1560.4078403611168,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -170917554.84181643,
+      "feasible": true
+    },
+    {
+      "member": 81,
+      "delta_v_m_s": 1952.6732751711165,
+      "time_days": 1559.3666136007134,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -45666673.07682705,
+      "feasible": true
+    },
+    {
+      "member": 82,
+      "delta_v_m_s": 1958.1479622070883,
+      "time_days": 1557.5045935922226,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -83607029.63706267,
+      "feasible": true
+    },
+    {
+      "member": 83,
+      "delta_v_m_s": 2018.3555036893592,
+      "time_days": 1555.8216246727306,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -144932897.1373961,
+      "feasible": true
+    },
+    {
+      "member": 84,
+      "delta_v_m_s": 2066.5188646804972,
+      "time_days": 1555.253377941146,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -213647623.0273471,
+      "feasible": true
+    },
+    {
+      "member": 85,
+      "delta_v_m_s": 2075.0934138638245,
+      "time_days": 1552.0185574824945,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -113774618.06541705,
+      "feasible": true
+    },
+    {
+      "member": 86,
+      "delta_v_m_s": 2083.0729970810726,
+      "time_days": 1548.5126512558754,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -142521130.35575902,
+      "feasible": true
+    },
+    {
+      "member": 87,
+      "delta_v_m_s": 2155.879776471551,
+      "time_days": 1545.0531343386729,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -77493378.76105917,
+      "feasible": true
+    },
+    {
+      "member": 88,
+      "delta_v_m_s": 2169.2918432835563,
+      "time_days": 1543.6834909190113,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -176497316.71897376,
+      "feasible": true
+    },
+    {
+      "member": 89,
+      "delta_v_m_s": 2200.2782301842417,
+      "time_days": 1539.925364406497,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -274700196.88628554,
+      "feasible": true
+    },
+    {
+      "member": 90,
+      "delta_v_m_s": 2218.7984514359678,
+      "time_days": 1536.833544580192,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -122904951.78842187,
+      "feasible": true
+    },
+    {
+      "member": 91,
+      "delta_v_m_s": 2228.2864074269246,
+      "time_days": 1533.8749286392735,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -169861444.36621118,
+      "feasible": true
+    },
+    {
+      "member": 92,
+      "delta_v_m_s": 2234.367134449776,
+      "time_days": 1533.704554796714,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -157047848.08188307,
+      "feasible": true
+    },
+    {
+      "member": 93,
+      "delta_v_m_s": 2285.172924011431,
+      "time_days": 1531.9952373633012,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -174219375.5731827,
+      "feasible": true
+    },
+    {
+      "member": 94,
+      "delta_v_m_s": 2298.3223590592715,
+      "time_days": 1530.455360130322,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -229766392.39602518,
+      "feasible": true
+    },
+    {
+      "member": 95,
+      "delta_v_m_s": 2320.913006910494,
+      "time_days": 1528.3887969368304,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -121686301.54313934,
+      "feasible": true
+    },
+    {
+      "member": 96,
+      "delta_v_m_s": 2329.744361708903,
+      "time_days": 1524.8775390093977,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -193858979.30909407,
+      "feasible": true
+    },
+    {
+      "member": 97,
+      "delta_v_m_s": 2361.1640227999596,
+      "time_days": 1521.1909412119471,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -137954632.62872672,
+      "feasible": true
+    },
+    {
+      "member": 98,
+      "delta_v_m_s": 2367.8090252819534,
+      "time_days": 1518.5062333745066,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -86620285.06608665,
+      "feasible": true
+    },
+    {
+      "member": 99,
+      "delta_v_m_s": 2403.1576880089037,
+      "time_days": 1518.2030551522603,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -130149823.77146983,
+      "feasible": true
+    },
+    {
+      "member": 100,
+      "delta_v_m_s": 2461.7735715666536,
+      "time_days": 1516.0203929803668,
+      "eq_constraint": 0.0,
+      "star_constraint_m": -138991487.44755268,
+      "feasible": true
+    }
+  ]
+}

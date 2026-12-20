@@ -1,0 +1,29 @@
+{
+  "note": "Measured wall time. Timings partition the task through initial CSV assembly. Final distribution and documentation time is reported separately in the accompanying response. Optimization includes tuning and work between batches.",
+  "phases": [
+    {
+      "phase": "research_setup_design",
+      "from_utc": "2026-12-18T17:19:25.608000+00:00",
+      "to_utc": "2026-12-18T17:23:35.317000+00:00",
+      "elapsed_s": 249.709
+    },
+    {
+      "phase": "initial_implementation",
+      "from_utc": "2026-12-18T17:23:35.317000+00:00",
+      "to_utc": "2026-12-18T17:26:20.988866+00:00",
+      "elapsed_s": 165.671865957
+    },
+    {
+      "phase": "optimization_and_iterative_development",
+      "from_utc": "2026-12-18T17:26:20.988866+00:00",
+      "to_utc": "2026-12-18T17:33:43.157100+00:00",
+      "elapsed_s": 442.168233971
+    },
+    {
+      "phase": "replay_verification_and_csv_assembly",
+      "from_utc": "2026-12-18T17:33:43.157100+00:00",
+      "to_utc": "2026-12-18T17:34:29.874252+00:00",
+      "elapsed_s": 46.717152243
+    }
+  ]
+}

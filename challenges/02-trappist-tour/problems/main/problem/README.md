@@ -1,0 +1,3 @@
+# Official evaluator
+
+`trappist_tour_udp.py` is the byte-identical ESA evaluator included in both original deliveries (SHA-256 `8a94c049e709c5b59d98062feeeb08f4ceab25ce026561161b508fb28a2c0f7e`). Its original download URL is [ESA's evaluator](https://api.optimize.esa.int/media/problems/spoc-trappist-tour-trappist-tour-1679042673855.py). The original license and source notice are retained in [MPL-2.0.txt](../chatgpt/algorithm/MPL-2.0.txt) and [NOTICE.txt](../chatgpt/algorithm/NOTICE.txt). The wrapper restores the original filename expected by each model's source. No changes were made to the evaluation logic or line endings.
