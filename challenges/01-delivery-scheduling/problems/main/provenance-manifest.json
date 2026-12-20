@@ -1,0 +1,531 @@
+{
+  "schema_version": 1,
+  "challenge": "01-delivery-scheduling",
+  "source_archives": {
+    "chatgpt": {
+      "filename": "chatgpt 01 Delivery Scheduling.zip",
+      "sha256": "0ac1a52b910539a24ea32266279cb39a3630de093ec18d8e968849ed64d7438b"
+    },
+    "claude": {
+      "filename": "claude 01 Delivery Scheduling.zip",
+      "sha256": "32b62792b22e809d81fa8c35a16a8d36dde79124f160394921a877a5ce339da9"
+    }
+  },
+  "files": [
+    {
+      "model": "chatgpt",
+      "source_member": "01 Delivery Scheduling/screen.py",
+      "repository_path": "chatgpt/algorithm/screen.py",
+      "sha256": "dcf12b0310de74ce6d198cb76d3c847a00e6aef4c3f07bdceceadaaef4191147",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "chatgpt",
+      "source_member": "01 Delivery Scheduling/branches.py",
+      "repository_path": "chatgpt/algorithm/branches.py",
+      "sha256": "dd1111b6e5b30e9d7ecf8f518dde2787c8e834b05c62242ec5eccfa073267f6d",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "chatgpt",
+      "source_member": "01 Delivery Scheduling/narrow.py",
+      "repository_path": "chatgpt/algorithm/narrow.py",
+      "sha256": "32126e595714f1e2f2110be99ba7acfbc25386b15bbd68217b02633c61a739f0",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "chatgpt",
+      "source_member": "01 Delivery Scheduling/feasibility.py",
+      "repository_path": "chatgpt/algorithm/feasibility.py",
+      "sha256": "20e4a093c0004f4bdfc5ddd32295ffc4e622dc2c3d2749447375b4e66059b2e6",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "chatgpt",
+      "source_member": "01 Delivery Scheduling/scoring.py",
+      "repository_path": "chatgpt/algorithm/scoring.py",
+      "sha256": "b282cbfe9642c6740c20a3259886cda2c2ad67ca168db2799b88b48ace989ed5",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "chatgpt",
+      "source_member": "01 Delivery Scheduling/refine.py",
+      "repository_path": "chatgpt/algorithm/refine.py",
+      "sha256": "b0d02701cd7dc4a095b4826adf912e27964263082b0d1056303a069d58a1977e",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "chatgpt",
+      "source_member": "01 Delivery Scheduling/champion_windows.txt",
+      "repository_path": "chatgpt/algorithm/champion_windows.txt",
+      "sha256": "75cb5a7e97a533d91091d96db8a2c1da1a16859ffb3e3576cd7c00dd390e8de4",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "chatgpt",
+      "source_member": "01 Delivery Scheduling/windows.txt",
+      "repository_path": "chatgpt/algorithm/windows.txt",
+      "sha256": "6ca325c73a03101f6393c794bea7aa182ede2cf7458d67aa9e2c7a571d2768aa",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "chatgpt",
+      "source_member": "01 Delivery Scheduling/neighborhood.py",
+      "repository_path": "chatgpt/algorithm/neighborhood.py",
+      "sha256": "784aa5d41326cfd21b4574141858d9587ddf2124a650c2d4eb6e9a6e139c2bbf",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "chatgpt",
+      "source_member": "01 Delivery Scheduling/search.cpp",
+      "repository_path": "chatgpt/algorithm/search.cpp",
+      "sha256": "9c2589d320aebcd0e1c9642ba520c8142abae62f491ee5ff17e90cc4965a89a4",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "chatgpt",
+      "source_member": "01 Delivery Scheduling/permutation.py",
+      "repository_path": "chatgpt/algorithm/permutation.py",
+      "sha256": "84cbab4d47564a3be630e96dc6a5c404a2787cd150b64d758f37285f5bad097d",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "chatgpt",
+      "source_member": "01 Delivery Scheduling/ordering.py",
+      "repository_path": "chatgpt/algorithm/ordering.py",
+      "sha256": "38f40320905f2aab9d03ce932fbcd3a636cbdcd9a36af545ade8b6146454c709",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "chatgpt",
+      "source_member": "01 Delivery Scheduling/scan.py",
+      "repository_path": "chatgpt/algorithm/scan.py",
+      "sha256": "83e118324b16ada829729f42ce46256489051adc9a6e0fe2de1f0396ae9ede92",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "chatgpt",
+      "source_member": "01 Delivery Scheduling/target.py",
+      "repository_path": "chatgpt/algorithm/target.py",
+      "sha256": "7cfa2125a72261f3b65f9f18caa2278e942b052c480399b444322eb364eb87fd",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "chatgpt",
+      "source_member": "01 Delivery Scheduling/solve.py",
+      "repository_path": "chatgpt/algorithm/solve.py",
+      "sha256": "c38312e43ba2c6b2b9c078a37bbbc57ccb432a4a2f044eb6dcd4529a9292d5b1",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "chatgpt",
+      "source_member": "01 Delivery Scheduling/windows.py",
+      "repository_path": "chatgpt/algorithm/windows.py",
+      "sha256": "4be52c6a2db5f4f2c6547416c051c96e191d2512e0d8c5b13d66869070bc7fcf",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "chatgpt",
+      "source_member": "01 Delivery Scheduling/cpsolve.py",
+      "repository_path": "chatgpt/algorithm/cpsolve.py",
+      "sha256": "b79d49e617ca284077ea407e3445470e9f989985291aa1fca4a15efe5c3fd601",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "chatgpt",
+      "source_member": "01 Delivery Scheduling/finish.py",
+      "repository_path": "chatgpt/algorithm/finish.py",
+      "sha256": "43bd69c7f4502f068097b74f86fe49b6d7396ff81e3b8c4c1e5a3aefc73e6f18",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "chatgpt",
+      "source_member": "01 Delivery Scheduling/preferred.txt",
+      "repository_path": "chatgpt/algorithm/preferred.txt",
+      "sha256": "9a2ff89233f32a502e7f9aee5fdc2dda170e5690add0021c1de362129cc4cde0",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "chatgpt",
+      "source_member": "01 Delivery Scheduling/push.py",
+      "repository_path": "chatgpt/algorithm/push.py",
+      "sha256": "5cd61a5ca2d3c9be796df88051b3cc0a42f8efaa419a23189eb03622f6c4827f",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "chatgpt",
+      "source_member": "01 Delivery Scheduling/experiments/crossovers.txt",
+      "repository_path": "chatgpt/algorithm/experiments/crossovers.txt",
+      "sha256": "f01b17787a4aab86380ffee0cf906a8831c3564a4f1ae8af7483eea50f355f37",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "chatgpt",
+      "source_member": "01 Delivery Scheduling/experiments/branches.txt",
+      "repository_path": "chatgpt/algorithm/experiments/branches.txt",
+      "sha256": "ff22c2dce7984e606248cf65352a4ef0c0e1a01ba782354c3d09560dd26445bc",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "chatgpt",
+      "source_member": "01 Delivery Scheduling/experiments/three_windows.txt",
+      "repository_path": "chatgpt/algorithm/experiments/three_windows.txt",
+      "sha256": "793f91e6f114e1bdc97ba64b47aa5c4ea8f04dce8f58d66646f3de17ead11d61",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "chatgpt",
+      "source_member": "01 Delivery Scheduling/experiments/initial_pool.txt",
+      "repository_path": "chatgpt/algorithm/experiments/initial_pool.txt",
+      "sha256": "8f0f5820c48ab89a5319aa59c59e20cfce1c0ffda05868cb68495ba65676bf78",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "chatgpt",
+      "source_member": "01 Delivery Scheduling/dual/warm.cpp",
+      "repository_path": "chatgpt/algorithm/dual/warm.cpp",
+      "sha256": "0ad645a4e39f4330dcb7101ac63755f09a9354e58da0fc40a5131dbfce3673b9",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "chatgpt",
+      "source_member": "01 Delivery Scheduling/dual/r_suffix.cpp",
+      "repository_path": "chatgpt/algorithm/dual/r_suffix.cpp",
+      "sha256": "e4a12b7731756f2c8d3d4d909be554abc7e15e5fbabf4f572ebd289d4d346253",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "chatgpt",
+      "source_member": "01 Delivery Scheduling/dual/start_suffix.txt",
+      "repository_path": "chatgpt/algorithm/dual/start_suffix.txt",
+      "sha256": "f8a0a6f9ce95945ef5bafddf3ad90a926577759f0c48a9a2ffb34e61ba9bbd2f",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "chatgpt",
+      "source_member": "01 Delivery Scheduling/dual/three.py",
+      "repository_path": "chatgpt/algorithm/dual/three.py",
+      "sha256": "668868ad596319a2728649f5ef7361720973c62d613b6fdbb886c253c51d7ec6",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "chatgpt",
+      "source_member": "01 Delivery Scheduling/dual/suffix.cpp",
+      "repository_path": "chatgpt/algorithm/dual/suffix.cpp",
+      "sha256": "201f27a60ee48dad86754ac1fb182a5d6fb7d3e2b49107e77a7fb630881c6ad5",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "chatgpt",
+      "source_member": "01 Delivery Scheduling/dual/start_three.txt",
+      "repository_path": "chatgpt/algorithm/dual/start_three.txt",
+      "sha256": "cb1e463b0370bf6078b8cb29983ec9ec9d98f27f4f2569f4bce5cf1b7d1adeb9",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "chatgpt",
+      "source_member": "01 Delivery Scheduling/dual/warm.py",
+      "repository_path": "chatgpt/algorithm/dual/warm.py",
+      "sha256": "92780b5fb2c311c1c780cc26df81b4358465d0c64c64326cf313fa97a0393093",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "chatgpt",
+      "source_member": "01 Delivery Scheduling/dual/start3.txt",
+      "repository_path": "chatgpt/algorithm/dual/start3.txt",
+      "sha256": "ff730e5e716de7d58f963317700fcfea4601aaeaffc73937f05c3f8dde55d35a",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "chatgpt",
+      "source_member": "01 Delivery Scheduling/dual/start2.txt",
+      "repository_path": "chatgpt/algorithm/dual/start2.txt",
+      "sha256": "046cbd14cf554505abb2059317f2aab95c7e58243fd76749bb54e8e74537162b",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "chatgpt",
+      "source_member": "01 Delivery Scheduling/dual/suffix.py",
+      "repository_path": "chatgpt/algorithm/dual/suffix.py",
+      "sha256": "b4828968160d962d0fa04faf076667ab14534fdc1ba7b808e16ad8a1c32663dc",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "chatgpt",
+      "source_member": "01 Delivery Scheduling/dual/start1.txt",
+      "repository_path": "chatgpt/algorithm/dual/start1.txt",
+      "sha256": "22008dd3c72c5a7fc62e2497df5fdd2802a7d0196a705547f5c4c8a9c4012da3",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "chatgpt",
+      "source_member": "01 Delivery Scheduling/dual/start4.txt",
+      "repository_path": "chatgpt/algorithm/dual/start4.txt",
+      "sha256": "bbb141045b91f2e8ea60894933e6a03d5bec865d2cd8b361a80bfab226257bf0",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "chatgpt",
+      "source_member": "01 Delivery Scheduling/dual/three.cpp",
+      "repository_path": "chatgpt/algorithm/dual/three.cpp",
+      "sha256": "272ac99f5924099f523e13990808f8342eff5dd3d5d6f3282054c77c65aee279",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "chatgpt",
+      "source_member": "01 Delivery Scheduling/requirements.txt",
+      "repository_path": "chatgpt/requirements-original.txt",
+      "sha256": "f2477eba5ce30630cc51a5d9c1cd48257ce3e4b0c361a20028ce446c7f967ad2",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "chatgpt",
+      "source_member": "01 Delivery Scheduling/explanations.md",
+      "repository_path": "chatgpt/explanations.md",
+      "sha256": "c6b040d5c3fbc0ca2e5bd8366f7417d8f22d06af421649d355ce1b38023c4062",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "chatgpt",
+      "source_member": "01 Delivery Scheduling/README.md",
+      "repository_path": "chatgpt/provenance/original-readme.md",
+      "sha256": "7ada9e115a792fd9ceddc0a4e17efadb0dbe59f97ee609a4abb321452d088474",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "chatgpt",
+      "source_member": "01 Delivery Scheduling/approach.md",
+      "repository_path": "chatgpt/provenance/original-approach.md",
+      "sha256": "bf850502244f419cba4fc3b07e9e4cf4e2502d164c6add51a0ec62b100f14f08",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "chatgpt",
+      "source_member": "01 Delivery Scheduling/leaderboard.json",
+      "repository_path": "chatgpt/provenance/leaderboard.json",
+      "sha256": "9b7a688433fa0de475ebb4ce66755553401f8c642810eec29a05bbaf2e2400a4",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "chatgpt",
+      "source_member": "01 Delivery Scheduling/stations.csv",
+      "repository_path": "chatgpt/provenance/stations.csv",
+      "sha256": "ba4d26d33e69461944eb1b72fe08b28b09e15dd186aa2be38b6e151d433b605b",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "chatgpt",
+      "source_member": "01 Delivery Scheduling/canonical.json",
+      "repository_path": "chatgpt/canonical.json",
+      "sha256": "1633bef374631dde4771476900dc266eba4de72b0926ae1e6bd7a628bc7617a9",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "chatgpt",
+      "source_member": "01 Delivery Scheduling/best.json",
+      "repository_path": "chatgpt/solution.json",
+      "sha256": "e72421dd85edd3fc47f2a6364def30948dfe7865bf5afc55a59757a0f5be5bf0",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "claude",
+      "source_member": "01 Delivery Scheduling/run.py",
+      "repository_path": "claude/algorithm/run.py",
+      "sha256": "e027f6e7b64fcf6a0ad019b021feb86492969fcd5cbb3793ed5b6df4ab28a015",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "claude",
+      "source_member": "01 Delivery Scheduling/official/submission_helper.py",
+      "repository_path": "claude/algorithm/official/submission_helper.py",
+      "sha256": "50893af5c8da9014059b99243a7893054599c4c728c93803195e1a9b7e004a82",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "claude",
+      "source_member": "01 Delivery Scheduling/exploratory/branch_price.py",
+      "repository_path": "claude/algorithm/exploratory/branch_price.py",
+      "sha256": "d96149f179a1cf863cc27dfe7d65831100b9e551d5e0c7be770ce7209258e6ce",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "claude",
+      "source_member": "01 Delivery Scheduling/exploratory/int_sa.cpp",
+      "repository_path": "claude/algorithm/exploratory/int_sa.cpp",
+      "sha256": "19e5d58d496a5577a48d9709257f2e6c63b1036d5386a729a55b908a2b685332",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "claude",
+      "source_member": "01 Delivery Scheduling/exploratory/make_seeds.py",
+      "repository_path": "claude/algorithm/exploratory/make_seeds.py",
+      "sha256": "6fe7e52670a1977528d030ccefd581fac700b743fe1d1bdc48051371c4bda688",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "claude",
+      "source_member": "01 Delivery Scheduling/exploratory/master.cpp",
+      "repository_path": "claude/algorithm/exploratory/master.cpp",
+      "sha256": "531217e6240e7eff2b832c261ab9be31025e1fb74a196567728cff23d1514608",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "claude",
+      "source_member": "01 Delivery Scheduling/exploratory/int_pt.cpp",
+      "repository_path": "claude/algorithm/exploratory/int_pt.cpp",
+      "sha256": "1e3adf8e24b92171ff12b1ac93663a257f47cb04085a66edc728c0f110a2a151",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "claude",
+      "source_member": "01 Delivery Scheduling/exploratory/test_lp.cpp",
+      "repository_path": "claude/algorithm/exploratory/test_lp.cpp",
+      "sha256": "22b2f7f20ddea33bdeb195045a1f190d88593d9f901d154c938771cc6eec0fab",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "claude",
+      "source_member": "01 Delivery Scheduling/src/enum_modes.cpp",
+      "repository_path": "claude/algorithm/src/enum_modes.cpp",
+      "sha256": "c1c78ac2dd3aaee1a99eb359c2e84382b2caf0dbe678440648f087c3b96bef3f",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "claude",
+      "source_member": "01 Delivery Scheduling/src/reduce_pool.cpp",
+      "repository_path": "claude/algorithm/src/reduce_pool.cpp",
+      "sha256": "5ef930ca8f269f2c75fb569c6bf3729641cd1e8b73622e053e78f382154a0c50",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "claude",
+      "source_member": "01 Delivery Scheduling/src/outer_pt.cpp",
+      "repository_path": "claude/algorithm/src/outer_pt.cpp",
+      "sha256": "4e1346964ae10d10bb9ce329a5fe6612102e5c9e7450fd59d2e1d3235a067183",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "claude",
+      "source_member": "01 Delivery Scheduling/src/lp.hpp",
+      "repository_path": "claude/algorithm/src/lp.hpp",
+      "sha256": "1dbfc1058bd2803c7a8a1dff06e9e30e492f7cc601a47fed98408fba915aed2c",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "claude",
+      "source_member": "01 Delivery Scheduling/src/int_chain.cpp",
+      "repository_path": "claude/algorithm/src/int_chain.cpp",
+      "sha256": "ef43eadd8a0eac740320c82640e7d23b0cd3e1d98a0a1e12fc01d9903ae3783c",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "claude",
+      "source_member": "01 Delivery Scheduling/src/pricer.cpp",
+      "repository_path": "claude/algorithm/src/pricer.cpp",
+      "sha256": "a96f06ea244c6d173531b537d673db8cedead488f6bd946713a4c52fcb680ad4",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "claude",
+      "source_member": "01 Delivery Scheduling/src/prep_data.py",
+      "repository_path": "claude/algorithm/src/prep_data.py",
+      "sha256": "148654f9e6a62da3e34581b7ac54fe2c6431d55370ce0d911e5798a530b38353",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "claude",
+      "source_member": "01 Delivery Scheduling/src/build_logs.py",
+      "repository_path": "claude/algorithm/src/build_logs.py",
+      "sha256": "8d2deda3d872dd72655dbe7f73d36e24b6f8ae1ad1a78875008d6bb4d526ce0d",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "claude",
+      "source_member": "01 Delivery Scheduling/src/pattern_bp.py",
+      "repository_path": "claude/algorithm/src/pattern_bp.py",
+      "sha256": "de9e6e63cf2509e537149d6d027e512ad206e491f384658b687e7eb33e077566",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "claude",
+      "source_member": "01 Delivery Scheduling/src/official_eval.py",
+      "repository_path": "claude/algorithm/src/official_eval.py",
+      "sha256": "d8192ed5e1a55dc1e99e5eb3bb4fbe1efe313ad23193e02477c2182fb9b1ea77",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "claude",
+      "source_member": "01 Delivery Scheduling/src/exact_bp.py",
+      "repository_path": "claude/algorithm/src/exact_bp.py",
+      "sha256": "f4ab2027506d7f5dff7afbb77a2b6a4fcd9bb1e2a9837e7e6bc747e8558eff23",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "claude",
+      "source_member": "01 Delivery Scheduling/src/outer_sa.cpp",
+      "repository_path": "claude/algorithm/src/outer_sa.cpp",
+      "sha256": "00c4f7d6b3a8819fc5855fd0ab524b1964496c4caafdd1a46e519048c39e9027",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "claude",
+      "source_member": "01 Delivery Scheduling/requirements.txt",
+      "repository_path": "claude/requirements-original.txt",
+      "sha256": "9191c066373ec9b8a1160a36a7536e469de0a61cbd942498d843c6f3b360e5ae",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "claude",
+      "source_member": "01 Delivery Scheduling/explanations.md",
+      "repository_path": "claude/explanations.md",
+      "sha256": "7ea9e5ac1d66d86eaff2643ed1e13c8f7832a08075ec5ddfb1b2d10743b98e08",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "claude",
+      "source_member": "01 Delivery Scheduling/REPORT.md",
+      "repository_path": "claude/provenance/original-report.md",
+      "sha256": "cffb5651842269f4c90b4970c8e38a04f0543bfe1224139731b3f66d39fe36e3",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "claude",
+      "source_member": "01 Delivery Scheduling/results/timestamps.log",
+      "repository_path": "claude/provenance/timestamps.log",
+      "sha256": "49d91e35c3d0b14267bb98188ba5f4cf9262f82d638552967018be29b4e0c58b",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "claude",
+      "source_member": "01 Delivery Scheduling/results/best_solution_table.csv",
+      "repository_path": "claude/provenance/best_solution_table.csv",
+      "sha256": "ecd4ac0e281d766693130f072e9af941a7160e6a0ba10a801a084b2caba624f0",
+      "transformation": "byte-identical"
+    },
+    {
+      "model": "claude",
+      "source_member": "01 Delivery Scheduling/best_solution.json",
+      "repository_path": "claude/solution.json",
+      "source_sha256": "3e9283886749119b2d12167854c73d4fccb9364e820dca5bd48e1c3b0aa35717",
+      "sha256": "ac01c57a48f4de2d76d69c1ad42bc8769510fe95a8235d350ec3f66be99e1d42",
+      "transformation": "extract decisionVector from submission wrapper, preserve element sequence and numerical values"
+    },
+    {
+      "model": "both",
+      "source_member_chatgpt": "01 Delivery Scheduling/esa.py",
+      "source_member_claude": "01 Delivery Scheduling/official/udp_official.py",
+      "repository_path": "problem/evaluator.py",
+      "sha256": "15d206c41941d5310f877b5399d709bdf59d04403698906c6c8d2f1830588c7e",
+      "transformation": "byte-identical; deduplicated"
+    },
+    {
+      "model": "both",
+      "source_member_chatgpt": "01 Delivery Scheduling/data/spoc/scheduling/candidates.txt",
+      "source_member_claude": "01 Delivery Scheduling/official/data/spoc/scheduling/candidates.txt",
+      "repository_path": "problem/data/spoc/scheduling/candidates.txt",
+      "sha256": "19efd9d40f28441a79d6a5fb89586f511f3843d4276470ea2549fe2f02d33543",
+      "transformation": "byte-identical; deduplicated"
+    }
+  ],
+  "problem_id": "main"
+}

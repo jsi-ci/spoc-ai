@@ -1,0 +1,58 @@
+"""Shared repository paths, integrity checks and non-destructive output helpers."""
+from pathlib import Path
+import hashlib, json, os, time
+ROOT = Path(__file__).resolve().parents[1]
+CHALLENGE = '01-delivery-scheduling'
+MODELS = ('chatgpt','claude')
+
+DEFAULT_PROBLEM = 'main'
+
+def challenge_manifest(challenge):
+    path = ROOT/'challenges'/challenge/'challenge.json'
+    if Path(challenge).name != challenge or not path.is_file():
+        raise ValueError(f'Unsupported challenge {challenge!r}')
+    return load_json(path)
+
+def problem_path(challenge, problem=None):
+    """Resolve a registered problem. A sole problem is selected automatically."""
+    manifest=challenge_manifest(challenge)
+    problems=manifest['problems']
+    if problem is None:
+        if len(problems)!=1:
+            raise ValueError(f'Select a problem in {challenge}: '+', '.join(p['problem_id'] for p in problems))
+        problem=problems[0]['problem_id']
+    if problem not in {p['problem_id'] for p in problems} or Path(problem).name!=problem:
+        raise ValueError(f'Unknown problem {problem!r} in {challenge}')
+    return ROOT/'challenges'/challenge/'problems'/problem
+
+def challenge_path(challenge, problem=None):
+    # Delivery Scheduling adapter is the currently implemented adapter.
+    if challenge != CHALLENGE or problem not in (None,DEFAULT_PROBLEM):
+        raise ValueError(f'No execution adapter for {challenge!r}, problem {problem!r}')
+    return problem_path(challenge,problem)
+
+def load_json(path):
+    return json.loads(Path(path).read_text(encoding='utf-8'))
+
+def write_json(path, value):
+    Path(path).write_text(json.dumps(value, indent=2, allow_nan=False, ensure_ascii=False)+'\n', encoding='utf-8')
+
+def sha256(path):
+    h=hashlib.sha256()
+    with Path(path).open('rb') as f:
+        for chunk in iter(lambda:f.read(1024*1024),b''): h.update(chunk)
+    return h.hexdigest()
+
+def check_sha(path, expected):
+    actual=sha256(path)
+    if expected!=actual: raise ValueError(f'SHA-256 mismatch: {path}\nexpected {expected}\nactual   {actual}')
+
+def execution_run_label(model, quick=False, through='full'):
+    """Name execution directories by budget and, when applicable, partial stage."""
+    label = model + ('-quick' if quick else '-full')
+    return label if through == 'full' else f'{label}-{through}'
+
+def unique_run(challenge,model,out=None,problem=DEFAULT_PROBLEM):
+    path=Path(out).expanduser().resolve() if out else ROOT/'runs'/challenge/problem/model/str(time.time_ns())
+    path.mkdir(parents=True,exist_ok=False)
+    return path

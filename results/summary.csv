@@ -1,0 +1,3 @@
+challenge,problem_id,model,official_fitness,exact_min_material,feasible,total_elapsed_seconds,best_logged_elapsed_seconds_from_optimization_start,best_timestamp_semantics,archived_public_best,comparison,leaderboard_checked_on
+01-delivery-scheduling,main,chatgpt,-9.593937873840332,9.593933,True,1335.88,895.238957,evaluation completion,-9.593932151794434,numerical improvement due to summation order,2026-12-18
+01-delivery-scheduling,main,claude,-9.593932151794434,9.593933,True,22928.800883824,14047.118,recorded run completion,-9.593932151794434,matched,2026-12-18

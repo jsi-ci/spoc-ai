@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "challenge_id": "01-delivery-scheduling",
+  "title": "Delivery Scheduling",
+  "official_url": "https://optimize.esa.int/challenge/spoc-delivery-scheduling/About",
+  "prompt": "prompts/01-delivery-scheduling.md",
+  "problems": [
+    {
+      "problem_id": "main",
+      "title": "Delivery Scheduling",
+      "objective_type": "single_objective",
+      "fitness_direction": "minimize",
+      "status": "audited",
+      "adapter": "delivery_scheduling"
+    }
+  ]
+}

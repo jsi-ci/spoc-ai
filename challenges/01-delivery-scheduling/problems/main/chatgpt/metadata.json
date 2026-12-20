@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "challenge": "01-delivery-scheduling",
+  "model_label_as_reported_by_user": "ChatGPT 6.3 Astra Pro",
+  "model_id": "chatgpt",
+  "result": {
+    "official_fitness": -9.593937873840332,
+    "constraint_residuals": [
+      0.0,
+      0.0,
+      -0.01100003719329834,
+      0.0
+    ],
+    "in_bounds": true,
+    "feasible": true,
+    "delivered_asteroids": 314,
+    "exact_min_material": "9.593933",
+    "bottleneck_station": 7,
+    "bottleneck_material": "C",
+    "minimum_gap_days": 1.011,
+    "station_order": [
+      2,
+      3,
+      9,
+      4,
+      10,
+      11,
+      7,
+      6,
+      1,
+      8,
+      12,
+      5
+    ],
+    "canonical_official_fitness": -9.593932151794434,
+    "interpretation": "Full-precision numerical improvement only; physical objective unchanged by row permutation."
+  },
+  "objective_direction": "minimize_official_fitness",
+  "leaderboard_reference": {
+    "snapshot_model": "chatgpt",
+    "best_official_fitness": -9.593932151794434,
+    "source": "chatgpt/provenance/leaderboard.json",
+    "note": "Public leaderboard checked on December 18; source snapshot retained in provenance.",
+    "checked_on": "2026-12-18"
+  },
+  "submitted_to_esa": false,
+  "verification": {
+    "method": "unmodified bundled evaluator, box bounds and exact-decimal material sum",
+    "status": "verified",
+    "note": "Official local evaluation, not server submission."
+  },
+  "original_explanations": "explanations.md",
+  "timing": {
+    "total_elapsed_seconds": 1335.88,
+    "total_source": "retrospective citing original response and execution output",
+    "best_logged_elapsed_seconds_from_optimization_start": 895.238957,
+    "best_timestamp_semantics": "evaluation completion",
+    "initial_research_seconds": 106.859,
+    "initial_implementation_seconds": 102.965,
+    "optimization_and_concurrent_refinements_seconds": 993.28,
+    "final_verification_packaging_delivery_seconds_reported": 132.78
+  },
+  "historical_logs": {
+    "complete_schedule_rows": 296,
+    "original_pre_replay_rows": 148,
+    "replay_rows": 148,
+    "distinct_decision_vectors": 113,
+    "complete_schedule_score_recheck_mismatches": 0,
+    "coverage": "recorded evaluator calls, not internal search moves; completeness not independently established"
+  },
+  "reproduction": {
+    "scope": "fixed winning windows -> HiGHS target solve -> station-7 float32 subset DP (where applicable)",
+    "input": "algorithm/champion_windows.txt",
+    "original_target": 9.593928,
+    "original_seed": 10030,
+    "original_time_limit_seconds": 140,
+    "status": "input staging passed; subset DP from archived canonical vector reproduced exactly; decisive MILP not run (highspy unavailable)",
+    "preflight_status": "passed",
+    "polish_substage_verification": {
+      "input": "archived canonical physical allocation, checked separately, not used as input to decisive MILP",
+      "exact_decision_vector_match": true,
+      "official_fitness": -9.593937873840332
+    },
+    "classification": "optional_decisive_stage_replay",
+    "window_generator_replay": {
+      "status": "all 320 rows reproduced byte for byte",
+      "archived_starting_pool_used": true,
+      "audit_path": "results/reproductions/01-delivery-scheduling/main/chatgpt/window-replay/audit.json"
+    }
+  },
+  "fresh_algorithm_execution": {
+    "scope": "execution of the original LLM-delivered fresh-data entry point",
+    "entrypoint": "solve.py fresh",
+    "repository_command": "python tools/optimize.py 01-delivery-scheduling chatgpt",
+    "historical_optimized_inputs_used": false,
+    "status": "source-only launch prepared; full delivered entrypoint not independently tested",
+    "historical_winning_run_reconstruction": "not_established",
+    "reason": "the initial LP-ranked pool and exact upstream search/selection history are not fully reproducible; the delivered fresh entry point is not the winning sequence"
+  },
+  "problem_id": "main"
+}

@@ -1,7 +1,0 @@
-esa.py is ESA's original downloadable Trappist Tour evaluation script, unmodified.
-Source https://api.optimize.esa.int/media/problems/spoc-trappist-tour-trappist-tour-1679042673855.py
-SHA-256 8a94c049e709c5b59d98062feeeb08f4ceab25ce026561161b508fb28a2c0f7e
-The Code and Software section at https://optimize.esa.int/terms specifies the
-Mozilla Public License, version 2.0, for this file. The license text is
-included in MPL-2.0.txt and is available at https://mozilla.org/MPL/2.0/.
-ESA has not verified or endorsed the optimization or its local score.

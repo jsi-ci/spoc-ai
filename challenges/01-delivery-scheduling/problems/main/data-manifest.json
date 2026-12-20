@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "challenge": "01-delivery-scheduling",
+  "files": [
+    {
+      "source_archive": "chatgpt 01 Delivery Scheduling.zip",
+      "source_member": "01 Delivery Scheduling/evaluations.csv",
+      "path": "chatgpt/raw/evaluations.csv",
+      "sha256": "41d6e4cd11639e73995a5582fe674b8c3d6e4cf9443eecd231a8920dab4b7c14",
+      "bytes": 175938
+    },
+    {
+      "source_archive": "claude 01 Delivery Scheduling.zip",
+      "source_member": "01 Delivery Scheduling/results/solutions_log.csv",
+      "path": "claude/raw/solutions_log.csv",
+      "sha256": "1ce9e5e4711647f4d86826fae499007f58fd3cb6aa4ea437b71dfd427280b989",
+      "bytes": 1767987
+    },
+    {
+      "source_archive": "claude 01 Delivery Scheduling.zip",
+      "source_member": "01 Delivery Scheduling/results/patterns_log.csv",
+      "path": "claude/raw/patterns_log.csv",
+      "sha256": "1e4b4f55e7a7db27955a92bcdff3b5deb5364ce9d3e159214745a9e95c54e4a9",
+      "bytes": 107484
+    },
+    {
+      "source_archive": "claude 01 Delivery Scheduling.zip",
+      "source_member": "01 Delivery Scheduling/schedules_log_part1.csv.gz",
+      "path": "claude/raw/schedules_log_part1.csv.gz",
+      "sha256": "0570200fce43219c6212bdabd77a2e11e1f9e11e239e547da3956c42a52c0540",
+      "bytes": 28130147
+    },
+    {
+      "source_archive": "claude 01 Delivery Scheduling.zip",
+      "source_member": "01 Delivery Scheduling/schedules_log_part2.csv.gz",
+      "path": "claude/raw/schedules_log_part2.csv.gz",
+      "sha256": "82571bf22e01f0cda89a33f0be2e525e7a266b5f9e6021ac1634d98bc02152d9",
+      "bytes": 28455827
+    },
+    {
+      "source_archive": "claude 01 Delivery Scheduling.zip",
+      "source_member": "01 Delivery Scheduling/schedules_log_part5.csv.gz",
+      "path": "claude/raw/schedules_log_part5.csv.gz",
+      "sha256": "295cd982e6a6ea5c20e45107b0fafd1cf5dd4bd01313cbdcbc1bba898af1cda0",
+      "bytes": 28471381
+    },
+    {
+      "source_archive": "claude 01 Delivery Scheduling.zip",
+      "source_member": "01 Delivery Scheduling/schedules_log_part6.csv.gz",
+      "path": "claude/raw/schedules_log_part6.csv.gz",
+      "sha256": "b8003f3c548ac8dad808d4d453cded1ad0913769918f1746446c70656e4e8c44",
+      "bytes": 24196917
+    },
+    {
+      "source_file": "schedules_log_part3.csv.gz",
+      "path": "claude/raw/schedules_log_part3.csv.gz",
+      "sha256": "8880e4526254a3f6fa667dcf8a1a3615db9f5de1d42687675ba358c4ebcada3e",
+      "bytes": 27385744
+    },
+    {
+      "source_file": "schedules_log_part4.csv.gz",
+      "path": "claude/raw/schedules_log_part4.csv.gz",
+      "sha256": "bacfbbe5d9ac4b75c6c3f1bd3b467a809c39036505830a2389f54c5f7efe07c5",
+      "bytes": 28598557
+    },
+    {
+      "source_file": "load-pools.zip",
+      "path": "claude/reproduction/load-pools.zip",
+      "sha256": "1cb4e91b85f7e6ebf879e32f13e4f1b6338d489ebefdd4e9cbc5526ac144b369",
+      "bytes": 7774008
+    }
+  ],
+  "pool_members": {
+    "pool_red2.cols": "af034ba1e1e22b1bedcf1a2ac7053b594ae1be873c619e778c569c2f6fb65cef",
+    "pG.cols": "e7926e836972294f5b1280499753507bd2e7a17db31827fe1a17cfcbd489d069",
+    "pH1.cols": "74cf4e3448eac7cd866138eee86185a4f26baf6ac2864c853dcccb5a7ea4d557",
+    "pH12.cols": "14f397e71e32be041a60ef166720b731c727ffa37a7eab9937f976929b034577",
+    "pI0.cols": "89de513854f6efdbb654a784e269cb1b4442f9b72a675e407fa1fc729d43f1a4",
+    "pI1.cols": "054d70ba2f9d5c36b99e0ae5bfef4133e57e41155a5b9b66e0400c2df0f5bd60",
+    "modesA.txt": "878334389110d0ccbbdeb6845dde1e5d09ac9f14e40aa665e71bf382daef9f85"
+  },
+  "winning_pattern_index_zero_based": 1,
+  "winning_pattern": "9.632512 2 3 9 4 10 11 7 6 1 8 12 5 23469 30731 38215 43812 48535 53208 57326 61358 65291 69581 72701",
+  "pool_member_order": [
+    "pool_red2.cols",
+    "pG.cols",
+    "pH1.cols",
+    "pH12.cols",
+    "pI0.cols",
+    "pI1.cols"
+  ],
+  "outer_log_expected_rows": 9352580,
+  "problem_id": "main"
+}

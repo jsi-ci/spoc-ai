@@ -1,0 +1,3 @@
+# Sufficient for independent verification, data normalization and plotting.
+numpy==2.3.5
+matplotlib==3.10.8

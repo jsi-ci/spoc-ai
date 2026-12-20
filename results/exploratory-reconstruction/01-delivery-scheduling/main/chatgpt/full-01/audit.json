@@ -1,0 +1,220 @@
+{
+  "model": "chatgpt",
+  "challenge": "01-delivery-scheduling",
+  "problem_id": "main",
+  "reported_status": "completed_full",
+  "reported_through": "full",
+  "reported_quick": false,
+  "reported_execution_kind": "exploratory_reconstruction",
+  "report_sha256": "f451df66576008428e1ed24a4208ddf591383764bf1e236870cc423067dce156",
+  "solution_hash_matches": true,
+  "reported_objective_matches": true,
+  "reported_result_matches": true,
+  "reported_official_input_hashes_match": true,
+  "reported_algorithm_source_hashes_match": true,
+  "reported_algorithm_source_count": 24,
+  "stage_summary_matches": true,
+  "convergence": {
+    "records": 14,
+    "consistent": true,
+    "last_record": {
+      "elapsed_seconds": "1460.630212",
+      "official_fitness": "-9.583812713623047",
+      "stage": "fresh_subset_dp_station3_C",
+      "timestamp_semantics": "evaluation completion"
+    },
+    "last_score_matches_solution": true
+  },
+  "recomputed_result": {
+    "official_fitness": -9.583812713623047,
+    "constraint_residuals": [
+      0.0,
+      0.0,
+      -0.01100003719329834,
+      0.0
+    ],
+    "in_bounds": true,
+    "feasible": true,
+    "delivered_asteroids": 314,
+    "exact_min_material": "9.583809",
+    "bottleneck_station": 3,
+    "bottleneck_material": "C",
+    "minimum_gap_days": 1.011,
+    "station_order": [
+      2,
+      3,
+      9,
+      4,
+      10,
+      11,
+      7,
+      6,
+      1,
+      8,
+      12,
+      5
+    ]
+  },
+  "comparison": {
+    "archived_official_fitness": -9.593937873840332,
+    "archived_exact_min_material": "9.593933",
+    "same_official_fitness": false,
+    "same_physical_objective": false,
+    "official_fitness_difference": 0.010125160217285156,
+    "physical_shortfall_percent": 0.10552502294939937,
+    "same_station_order": true,
+    "identical_asteroid_triples": 294,
+    "changed_station_assignments": 46,
+    "changed_opportunity_same_assigned_station": 0,
+    "newly_assigned": 0,
+    "newly_unassigned": 0,
+    "identical_window_count": 4,
+    "station_windows": [
+      {
+        "station": 1,
+        "historical_days": [
+          62.369,
+          65.291
+        ],
+        "new_days": [
+          62.369,
+          65.291
+        ],
+        "identical": true
+      },
+      {
+        "station": 2,
+        "historical_days": [
+          3.026,
+          23.469
+        ],
+        "new_days": [
+          4.296,
+          23.469
+        ],
+        "identical": false
+      },
+      {
+        "station": 3,
+        "historical_days": [
+          24.677,
+          30.632
+        ],
+        "new_days": [
+          24.677,
+          30.632
+        ],
+        "identical": true
+      },
+      {
+        "station": 4,
+        "historical_days": [
+          39.386,
+          43.812
+        ],
+        "new_days": [
+          39.386,
+          43.097
+        ],
+        "identical": false
+      },
+      {
+        "station": 5,
+        "historical_days": [
+          73.712,
+          77.238
+        ],
+        "new_days": [
+          73.712,
+          77.238
+        ],
+        "identical": true
+      },
+      {
+        "station": 6,
+        "historical_days": [
+          58.374,
+          61.358
+        ],
+        "new_days": [
+          58.374,
+          61.358
+        ],
+        "identical": true
+      },
+      {
+        "station": 7,
+        "historical_days": [
+          54.317,
+          57.326
+        ],
+        "new_days": [
+          54.305,
+          57.326
+        ],
+        "identical": false
+      },
+      {
+        "station": 8,
+        "historical_days": [
+          66.462,
+          69.581
+        ],
+        "new_days": [
+          66.326,
+          69.581
+        ],
+        "identical": false
+      },
+      {
+        "station": 9,
+        "historical_days": [
+          31.976,
+          38.141
+        ],
+        "new_days": [
+          31.976,
+          38.215
+        ],
+        "identical": false
+      },
+      {
+        "station": 10,
+        "historical_days": [
+          44.873,
+          48.535
+        ],
+        "new_days": [
+          44.232,
+          49.731
+        ],
+        "identical": false
+      },
+      {
+        "station": 11,
+        "historical_days": [
+          49.866,
+          53.208
+        ],
+        "new_days": [
+          50.754,
+          53.208
+        ],
+        "identical": false
+      },
+      {
+        "station": 12,
+        "historical_days": [
+          70.617,
+          72.652
+        ],
+        "new_days": [
+          70.642,
+          72.652
+        ],
+        "identical": false
+      }
+    ]
+  },
+  "note": "The solution was independently evaluated. Reported hashes and internal record consistency were checked; the report alone cannot establish execution provenance or validate every intermediate evaluation."
+}

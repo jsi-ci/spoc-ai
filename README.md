@@ -1,68 +1,76 @@
-# spoc-ai
+# spoc-ai — Frontier LLMs as optimization researchers
 
-**Results of LLMs on the Space Optimization Competition challenges by ESA**
+Can a frontier LLM develop and execute a competitive optimization algorithm from a short description of a difficult problem? This study investigates that question across 12 challenges from ESA's Space Optimization Competition (SpOC), using ChatGPT 6.3 Astra Pro and Claude Opus 5.5 Extra (model labels as reported by the experimenter).
 
-Summary of the 12 ESA challenge results preserved in this repository. Scores and rank estimates use public leaderboard snapshots from **18 December 2026**. No solution was submitted to ESA. Rankings are unofficial estimates, and the public boards may since have changed.
+Each model was prompted independently for each challenge in a new chat with memory disabled. It was given access to the official challenge materials and asked to design, implement and execute its best algorithm, using the official evaluator locally. The models were instructed not to consult competitor solutions or submit to the competition. The public leaderboards were checked on December 18. Submissions were reported unavailable due to a competition website [issue](https://github.com/esa/SpOC4/issues/14).
 
-Scores below are the local results reported by the challenge evaluators. Lower is better unless the row describes leaderboard points. “Public best” is the best score shown in the cited snapshot. Reports linked in the first column describe the method, validation, and source data.
+The study examines the capability demonstrated by each model rather than treating the two models as competitors under a fixed compute budget. For complete context, see the [study website](docs/index.html), the [reproduction guide](REPRODUCIBILITY.md) and the [research-data conventions](SCHEMA.md).
 
-## Scores and estimated rankings
+## Challenges
 
-| Challenge / problem | Local result | Public best | Estimated placement |
-|---|---:|---:|---|
-| [Delivery Scheduling](<results-chatgpt/01 Delivery Scheduling/approach.md>) | −9.593937873840332 | −9.593932151794434 | 1st of 20 |
-| [TRAPPIST Tour](<results-chatgpt/02 Trappist Tour/approach.md>) | −5,906,932.47783245 (100-tour set) | −5,870,436.818 | 1st of 20 |
-| [Mine the Belt](<results-chatgpt/03 Mining/approach.md>) | −11.046300325581022 | −10.82479917043413 | 1st of 34 |
-| [Quantum Communications Constellations](<results-chatgpt/04 Quantum Communications Constellations/approach.md>) | −6,484.75753784174 (100-design set) | −6,466.645 | Estimated 1st |
-| [Morphing Rovers](<results-chatgpt/05 Morphing Rovers/approach.md>) | 1.364320993423462; all 30 missions recovered | 1.8563424348831177 | 1st of 19 |
-| [Wormhole Transportation Network](<results-chatgpt/06 Wormhole Transportation Network/approach.md>) | 273.2498964815022 | 273.335 | Estimated 1st |
-| [Programmable Cubes — ISS](<results-chatgpt/07 Programmable Cubes/Approach.md>) | −0.992452087008; 148/148 cubes | −0.991190476190 | 1st of 8 |
-| [Programmable Cubes — JWST](<results-chatgpt/07 Programmable Cubes/Approach.md>) | −0.990902740741; 643/643 cubes | −0.981553044444 | 1st of 8 |
-| [Programmable Cubes — Enterprise](<results-chatgpt/07 Programmable Cubes/Approach.md>) | −0.994376338028; 1,472/1,472 cubes | −0.986096338028 | 1st of 8 |
-| [Programmable Cubes — combined](<results-chatgpt/07 Programmable Cubes/Approach.md>) | **41.1111 points** | 36.0000 points | Projected 1st overall |
-| [Interferometric Mission — Tiny DRO](<results-chatgpt/08 Interferometric Mission/Interferometric-Mission.md>) | −0.14285714285714285 | −0.14285714285714285 | Tied best score; likely 8th by tie order |
-| [Interferometric Mission — Large DRO](<results-chatgpt/08 Interferometric Mission/Interferometric-Mission.md>) | −1.9851279000594886 | −1.9232599643069601 | 1st |
-| [Interferometric Mission — Large HALO](<results-chatgpt/08 Interferometric Mission/Interferometric-Mission.md>) | −1.7209994051160025 | −1.5960737656157051 | 1st |
-| [Interferometric Mission — combined](<results-chatgpt/08 Interferometric Mission/Interferometric-Mission.md>) | **34.1111 points** | 33.4444 points for next entrant after insertion | Projected 1st |
-| [Torso Decompositions — Small](<results-chatgpt/09 Torso Decompositions/Approach.md>) | −1,829,923; 16 vectors | −1,829,919 | 1st of 15 |
-| [Torso Decompositions — Medium](<results-chatgpt/09 Torso Decompositions/Approach.md>) | −1,755,492; 20 vectors | −1,745,122 | 1st of 11 |
-| [Torso Decompositions — Large](<results-chatgpt/09 Torso Decompositions/Approach.md>) | −5,503,437; 20 vectors | −5,493,062 | 1st of 12 |
-| [Torso Decompositions — combined](<results-chatgpt/09 Torso Decompositions/Approach.md>) | **41.1111 points** | 38.4444 points | Projected 1st |
-| [Keplerian Tomato TSP — Small](<results-chatgpt/10 Keplerian Tomato Traveling Salesperson/Results.md>) | 111.756014773 days | 101.209 days | 6th–10th |
-| [Keplerian Tomato TSP — Medium](<results-chatgpt/10 Keplerian Tomato Traveling Salesperson/Results.md>) | 146.064118716 days | 146.402 days | 1st |
-| [Keplerian Tomato TSP — Large](<results-chatgpt/10 Keplerian Tomato Traveling Salesperson/Results.md>) | 240.959267982 days | 272.712 days | 1st |
-| [Keplerian Tomato TSP — combined](<results-chatgpt/10 Keplerian Tomato Traveling Salesperson/Results.md>) | **32.1111–36.1111 points** | 32.5556 points before insertion | Projected 1st after reranking |
-| [Luna Tomato Advertising](<results-chatgpt/11 Luna Tomato Advertising/Approach.md>) | 28 spacecraft; MSE 0.0492619926333055 | 28 spacecraft | Tied best score |
-| [Luna Tomato Logistics — Matching I](<results-chatgpt/12 Luna Tomato Logistics/REPORT.md>) | −33,567.564 | −33,567.564 | Tied best score; conservatively placed 2nd |
-| [Luna Tomato Logistics — Matching II](<results-chatgpt/12 Luna Tomato Logistics/REPORT.md>) | −73,815.847 | −73,805.590 | 1st of 16 |
-| [Luna Tomato Logistics — Trajectory Matching](<results-chatgpt/12 Luna Tomato Logistics/REPORT.md>) | −526,064.320449 | −522,821.534733 | 1st of 12 |
-| [Luna Tomato Logistics — combined](<results-chatgpt/12 Luna Tomato Logistics/REPORT.md>) | **36.7778 points** | 36.0000 points | Projected 1st |
+| Challenge | Problems | Report |
+| --- | ---: | --- |
+| 01 Delivery Scheduling | 1 | [Problem description, methods and results](challenges/01-delivery-scheduling/problems/main/README.md) · [Web page](docs/challenges/01-delivery-scheduling/index.html) |
 
-For Luna Tomato Advertising, the public board is a tie-breaker scored by spacecraft count; the local MSE is the secondary quality measure. For Interferometric Mission Tiny DRO, the score ties seven existing entries; the projected row assumes the new tie is placed after them. For Luna Tomato Logistics Matching I, the combined estimate conservatively assumes the same tie order. The per-challenge reports explain these assumptions and the relevant scoring rules.
+Additional challenges and their individual problems will be added after audit. Problem-level original results are recorded in [results/summary.csv](results/summary.csv). Reproduction evidence is collected separately in [results/reproductions/](results/reproductions/README.md).
 
-## Measured wall-clock times
+## Get started
 
-All figures are measured seconds from the challenge records, rounded to the nearest millisecond. Phase columns are research/setup, initial implementation, and optimization/search. “Other” is additional recorded validation, replay, or packaging work. The last column is the latest milestone with a measured elapsed time—not necessarily completion of the final response or delivery.
+On macOS or Linux, open Terminal in the repository root. On Windows, use Anaconda Prompt or a PowerShell session with Conda initialized. The same setup commands work on both:
 
-| Challenge | Research / setup | Implementation | Optimization / search | Other measured work | Elapsed to latest recorded milestone |
-|---|---:|---:|---:|---|---:|
-| Delivery Scheduling | 106.859 | 102.965 | 993.280 | Final replay and packaging not timed in the preserved report | 1,203.103 s; search stopped |
-| TRAPPIST Tour | 249.709 | 165.672 | 442.168 | 46.717 s replay, verification, and CSV assembly | 904.266 s; initial CSV assembly |
-| Mine the Belt | 112.926 | 255.719 | 538.071 | Optimization interval includes the completed transfer audit | 906.716 s; transfer audit |
-| Quantum Communications Constellations | 141.716 | 108.857 | 506.165 | 32.679 s selection/validation + 66.069 s packaging/replay | 855.486 s; packaged replay |
-| Morphing Rovers | 144.719 | 42.092 | 634.946 | Full replay finished after 938.804 s from the first clock; later delivery not timed | 938.804 s; last replay |
-| Wormhole Transportation Network | 115.252 | 130.237 | 582.383 | Optimization interval includes experiments and verification | 827.872 s; last fitness call |
-| Programmable Cubes | 164.928 | 95.375 | 439.776 | Subsequent delivery time not recorded | 700.079 s; last search evaluation |
-| Interferometric Mission | 148.389 | 407.798 | 106.159 | 95.624 s official replay; 63.297 s clean reproduction (separate, partly overlapping work) | 662.346 s; original search ended |
-| Torso Decompositions | 248.782 | 41.955 | 494.140 | 265.924 s final verification, packaging, replay, and audit/documentation | 1,050.801 s; documentation complete |
-| Keplerian Tomato TSP | 96.269 | 149.661 | 722.130 | 296.227 s verification, reruns, and packaging | 1,264.287 s; package checkpoint |
-| Luna Tomato Advertising | 153.673 | 219.557 | 901.648 | Delivery time not recorded | 1,274.878 s; last official score |
-| Luna Tomato Logistics | 68.477 | 85.936 | 1,247.653 | Optimization interval includes verification; delivery time not recorded | 1,402.066 s; last official evaluation |
+```sh
+conda create -n spoc-ai python=3.12 pip -y
+conda activate spoc-ai
+python -m pip install -r requirements.txt
+python tools/verify.py 01-delivery-scheduling
+python -m unittest discover -s tests -v
+```
 
-These are not a uniform set of end-to-end “task-to-delivery” totals: several original records explicitly leave final packaging or delivery time to an accompanying response, and that response timing is not preserved here. Where verification/replay overlapped search work, it is identified separately and must not be added to the elapsed total. Challenge-specific timing records give timestamps and phase definitions.
+This independently evaluates the delivered solutions. To execute the optimization algorithms, follow the [platform-specific reproduction guide](REPRODUCIBILITY.md). The execution commands launch the original LLM-delivered fresh-data programs. Whether the original winning execution itself can be reconstructed is recorded separately for each model and problem. Conditional stage replay uses the original saved intermediate data where necessary.
 
-Some recorded best-discovery times, where available: Delivery Scheduling evaluation 145 at 895.239 s into optimization; Mine the Belt evaluation 9,523 at 456.117 s; Wormhole evaluation 2 at 199.308 s; Programmable Cubes best evaluations at 360.633 s (ISS), 366.044 s (JWST), and 410.535 s (Enterprise).
+## Repository layout
 
-## Curation
+```text
+spoc-ai/
+  challenges/
+    <challenge-id>/
+      challenge.json
+      problems/
+        <problem-id>/
+          problem/                 # Official evaluator and instance data
+          chatgpt/                 # Code, solution(s), metadata, explanation
+          claude/
+          README.md
+          provenance-manifest.json
+          data-manifest.json
+  prompts/                         # Exact original prompts
+  results/                         # Small derived result tables, plots and reproduction reports
+  tools/                           # Evaluation, execution, data and website tools
+  tests/
+  docs/                            # Website source (GitHub Pages)
+  results_all/                     # Original model output archive, local only
+    chatgpt/
+    claude/
+  data/                            # Large historical logs and intermediate data
+  runs/                            # New executions and their reports
+```
 
-This repository keeps the final optimizer code, final vectors, run instructions, score/rank/time evidence, and runtime inputs or seeds needed by the retained workflows. Historical evaluation logs and most exploratory outputs were intentionally omitted, so optional replay or audit commands described in individual READMEs may need files not included here.
+A challenge may contain several separate problems, each with its own evaluator, fitness, algorithms and solutions. A problem with multiple objectives may contain an approximation set rather than a single solution. The challenge manifest describes its problem list and links to the correct report. See [SCHEMA.md](SCHEMA.md) for the conventions.
+
+### Preserve the original output
+
+Extract each model's complete original result ZIP into `results_all/chatgpt/` or `results_all/claude/`, retaining its original subfolder names and file contents. The entire `results_all/` directory is ignored by Git. It is local storage for the original experiment, separate from the refactored sources, normalized historical data and new runs. Keep a backup of the original archives as well. If a Git clone does not contain these empty directories, create them using the commands in [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
+
+### Large data and plots
+
+The large evaluation logs and intermediate files are retained in an external data archive. See [data/README.md](data/README.md) for assembly and use instructions. Small derived convergence tables and figures are included in the repository. All official fitness plots use the competition's fitness convention.
+
+## Website
+
+Open [docs/index.html](docs/index.html) locally to browse the site. Configure GitHub Pages to serve the `docs/` directory when ready. Build challenge pages and the catalog using:
+
+```sh
+python tools/build_website.py
+```
+
+The publication will include the refactored algorithm code and final solutions, a separate archive of original model output, and a separate archive of large data needed for analyses. Archive locations and citation details will be added once assigned. Confirm redistribution permissions for third-party materials before publishing.

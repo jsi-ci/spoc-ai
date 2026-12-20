@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""Independently verify and compare a compact new run-report.zip."""
+import argparse,csv,hashlib,io,json,math,sys,zipfile
+from decimal import Decimal
+from pathlib import Path
+from common import MODELS,challenge_path,load_json,sha256
+from delivery_scheduling import audit_vector,triples,EVAL_SHA,DATA_SHA
+
+def inspect_sources(c,info):
+    model=info['model']
+    manifest=load_json(c/'provenance-manifest.json')
+    prefix=model+'/algorithm/'
+    expected={row['repository_path'][len(prefix):]:row['sha256']
+        for row in manifest['files']
+        if row['repository_path'].startswith(prefix)
+        and Path(row['repository_path']).suffix in {'.py','.cpp','.hpp','.h'}}
+    listed=info.get('staged_algorithm_sources')
+    if listed is None:return None,0
+    reported={row['path']:row['sha256'] for row in listed}
+    matches=len(reported)==len(listed) and reported==expected and all(
+        sha256(c/model/'algorithm'/p)==h for p,h in expected.items())
+    return matches,len(reported)
+
+def compare_allocations(original,new):
+    a={x[0]:x[1:] for x in triples(original)}
+    b={x[0]:x[1:] for x in triples(new)}
+    windows=[{'station':s,'historical_days':original[2*s-2:2*s],
+        'new_days':new[2*s-2:2*s],
+        'identical':original[2*s-2:2*s]==new[2*s-2:2*s]} for s in range(1,13)]
+    return dict(identical_asteroid_triples=sum(a[i]==b[i] for i in a),
+        changed_station_assignments=sum(a[i][0]!=b[i][0] and a[i][0]!=0 and b[i][0]!=0 for i in a),
+        changed_opportunity_same_assigned_station=sum(a[i][0]==b[i][0]!=0 and a[i][1]!=b[i][1] for i in a),
+        newly_assigned=sum(a[i][0]==0 and b[i][0]!=0 for i in a),
+        newly_unassigned=sum(a[i][0]!=0 and b[i][0]==0 for i in a),
+        identical_window_count=sum(w['identical'] for w in windows),station_windows=windows)
+
+def verify_report(path):
+    with zipfile.ZipFile(path) as z:
+        names=z.namelist()
+        if len(set(names))!=len(names) or 'run.json' not in names:
+            raise ValueError('Missing run.json or duplicate archive members')
+        info=json.loads(z.read('run.json'));m=info['model'];c=challenge_path(info['challenge'],info.get('problem_id','main'))
+        if m not in MODELS:raise ValueError('Unknown model')
+        common=dict(model=m,challenge=info['challenge'],problem_id=info.get('problem_id','main'),
+            reported_status=info.get('status'),reported_through=info.get('through'),reported_quick=info.get('quick'),
+            reported_execution_kind=info.get('execution_kind') or ('exploratory_reconstruction' if 'post-experiment orchestration' in info.get('scope','') else 'earlier_report'))
+        if 'solution.json' not in names:
+            return dict(**common,reported_error=info.get('error'),verification='No solution present. Inspect diagnostics.txt if included.'),False
+        b=z.read('solution.json');hash_ok=hashlib.sha256(b).hexdigest()==info.get('solution_sha256')
+        x=json.loads(b);r=audit_vector(c,x);orig=load_json(c/m/'metadata.json')['result'];claimed=info.get('result',{})
+        objective_ok=r['official_fitness']==claimed.get('official_fitness') and Decimal(r['exact_min_material'])==Decimal(str(claimed.get('exact_min_material','NaN')))
+        input_ok=info.get('input_sha256')=={'evaluator':EVAL_SHA,'candidate_database':DATA_SHA}
+        sources_ok,source_count=inspect_sources(c,info)
+        stage_ok=(json.loads(z.read('stage-summary.json'))==info.get('stages')) if 'stage-summary.json' in names else None
+        conv=None
+        if 'convergence.csv' in names:
+            rows=list(csv.DictReader(io.StringIO(z.read('convergence.csv').decode())))
+            when=[float(row['elapsed_seconds']) for row in rows];fitness=[float(row['official_fitness']) for row in rows]
+            valid=all(math.isfinite(v) for v in when+fitness) and all(t>=0 for t in when) and all(a<=b for a,b in zip(when,when[1:])) and all(a>b for a,b in zip(fitness,fitness[1:])) and len(rows)==info.get('new_convergence_improvements')
+            conv=dict(records=len(rows),consistent=valid,last_record=rows[-1] if rows else None,last_score_matches_solution=bool(rows) and fitness[-1]==r['official_fitness'])
+        old=load_json(c/m/'solution.json')
+        comp=dict(archived_official_fitness=orig['official_fitness'],archived_exact_min_material=orig['exact_min_material'],
+            same_official_fitness=r['official_fitness']==orig['official_fitness'],
+            same_physical_objective=Decimal(r['exact_min_material'])==Decimal(orig['exact_min_material']),
+            official_fitness_difference=r['official_fitness']-orig['official_fitness'],
+            physical_shortfall_percent=float(100*(Decimal(orig['exact_min_material'])-Decimal(r['exact_min_material']))/Decimal(orig['exact_min_material'])),
+            same_station_order=r['station_order']==orig['station_order'],
+            **compare_allocations(old,x))
+        result=dict(**common,report_sha256=sha256(path),solution_hash_matches=hash_ok,reported_objective_matches=objective_ok,
+            reported_result_matches=r==claimed,reported_official_input_hashes_match=input_ok,
+            reported_algorithm_source_hashes_match=sources_ok,reported_algorithm_source_count=source_count,
+            stage_summary_matches=stage_ok,convergence=conv,recomputed_result=r,comparison=comp,
+            note='The solution was independently evaluated. Reported hashes and internal record consistency were checked; the report alone cannot establish execution provenance or validate every intermediate evaluation.')
+        ok=hash_ok and objective_ok and r==claimed and r['feasible'] and input_ok and sources_ok is not False and stage_ok is not False and (conv is None or (conv['consistent'] and (m!='chatgpt' or conv['last_score_matches_solution'])))
+        return result,ok
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('report',type=Path,help='Path to a generated run-report.zip (use tools/list_runs.py to locate one)')
+    a=p.parse_args()
+    if not a.report.is_file():
+        p.exit(2,f'Report not found: {a.report}\nRun the optimization first, then use python tools/list_runs.py to locate the generated ZIP.\n')
+    try:
+        result,ok=verify_report(a.report)
+    except (OSError,ValueError,KeyError,zipfile.BadZipFile) as e:
+        p.exit(2,f'Could not verify report: {e}\n')
+    print(json.dumps(result,indent=2,allow_nan=False))
+    return 0 if ok else 2
+if __name__=='__main__':sys.exit(main())

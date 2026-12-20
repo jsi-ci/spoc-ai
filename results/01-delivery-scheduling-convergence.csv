@@ -1,0 +1,34 @@
+model,record_id,elapsed_seconds,timestamp_semantics,stage,official_fitness,exact_min_material
+chatgpt,1,83.734951,evaluation wall-clock time,lp9.55709594_flex0_seed101,-3.1866867542266846,3.186687
+chatgpt,2,83.743970,evaluation wall-clock time,lp9.55709594_flex0_seed101,-8.819514274597168,8.819514
+chatgpt,3,83.774511,evaluation wall-clock time,lp9.55709594_flex0_seed101,-9.17920207977295,9.179201
+chatgpt,4,84.325661,evaluation wall-clock time,lp9.55709594_flex0_seed101,-9.500486373901367,9.500486
+chatgpt,25,163.454284,evaluation wall-clock time,lp9.62010345_flex130_seed301,-9.506974220275879,9.506974
+chatgpt,26,164.156518,evaluation wall-clock time,lp9.62010345_flex0_seed201,-9.511735916137695,9.511737
+chatgpt,27,164.229730,evaluation wall-clock time,lp9.62010345_flex130_seed301,-9.523691177368164,9.523691
+chatgpt,30,167.455161,evaluation wall-clock time,lp9.62010345_flex130_seed301,-9.528403282165527,9.528403
+chatgpt,32,168.695611,evaluation wall-clock time,lp9.62010345_flex130_seed301,-9.529511451721191,9.529512
+chatgpt,35,171.022185,evaluation wall-clock time,lp9.62010345_flex130_seed301,-9.530843734741211,9.530843
+chatgpt,36,171.900712,evaluation wall-clock time,lp9.62010345_flex130_seed301,-9.535896301269531,9.535897
+chatgpt,37,172.914595,evaluation wall-clock time,lp9.62010345_flex130_seed301,-9.536520957946777,9.536521
+chatgpt,43,175.196832,evaluation wall-clock time,lp9.62258508_flex0_seed401,-9.546443939208984,9.546444
+chatgpt,44,175.569326,evaluation wall-clock time,lp9.62258508_flex0_seed401,-9.556998252868652,9.556998
+chatgpt,54,188.077277,evaluation wall-clock time,lp9.62010345_flex0_seed201,-9.558414459228516,9.558414
+chatgpt,57,192.680068,evaluation wall-clock time,lp9.62010345_flex0_seed201,-9.559860229492188,9.559860
+chatgpt,65,208.668984,evaluation wall-clock time,"fixed(2, 3, 9)_rad0.045_seed1101_lbNone",-9.560298919677734,9.560299
+chatgpt,78,209.756168,evaluation wall-clock time,"fixed(4, 7, 9)_rad0.025_seed1200_lbNone",-9.566245079040527,9.566245
+chatgpt,85,211.737586,evaluation wall-clock time,"fixed(4, 7, 9)_rad0.045_seed1201_lbNone",-9.57084846496582,9.570848
+chatgpt,86,211.762596,evaluation wall-clock time,"fixed(4, 7, 9)_rad0.045_seed1201_lbNone",-9.572790145874023,9.572791
+chatgpt,87,211.825671,evaluation wall-clock time,"fixed(4, 7, 9)_rad0.045_seed1201_lbNone",-9.572998046875,9.572998
+chatgpt,93,213.372574,evaluation wall-clock time,"fixed(2, 3, 9)_rad0.045_seed1101_lbNone",-9.577914237976074,9.577915
+chatgpt,94,213.815039,evaluation wall-clock time,"fixed(2, 3, 9)_rad0.045_seed1101_lbNone",-9.58116626739502,9.581166
+chatgpt,106,222.134399,evaluation wall-clock time,"fixed(2, 3, 9)_rad0.08_seed1102_lbNone",-9.59218692779541,9.592188
+chatgpt,144,843.593046,evaluation wall-clock time,push30_rad0.0_flex0.0_target9.593928,-9.593932151794434,9.593933
+chatgpt,145,895.238957,evaluation wall-clock time,subset_dp_station7_C,-9.593937873840332,9.593933
+claude,1,1099.577,run end (recorded),integer tempering,-9.560298919677734,9.560299
+claude,2,1114.589,run end (recorded),integer tempering,-9.566226959228516,9.566228
+claude,3,1129.599,run end (recorded),integer tempering,-9.584370613098145,9.584370
+claude,15,1370.586,run end (recorded),integer tempering,-9.586576461791992,9.586577
+claude,55,2624.943,run end (recorded),integer tempering,-9.586862564086914,9.586863
+claude,90,3777.707,run end (recorded),integer tempering,-9.591461181640625,9.591461
+claude,659,14047.118,run end (recorded),branch-and-price,-9.593932151794434,9.593933

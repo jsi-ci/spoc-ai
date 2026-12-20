@@ -1,0 +1,38 @@
+# spoc-ai research-data conventions
+
+A **challenge** is the unit of independent prompting. A **problem** is an optimization instance within a challenge. Each challenge has a `challenge.json` manifest containing its stable challenge ID, title, prompt path, official URL and ordered list of problems, with stable problem IDs, titles, objective type, fitness direction, status and adapter. Single-problem challenges use `main`.
+
+Canonical storage is `challenges/<challenge>/problems/<problem>/`. The two model directories and shared official instance files live inside each problem directory. The challenge-level prompt and any shared timings, code or evidence belong at challenge level, with explicit references from the applicable problems. Where timings apply to the entire challenge, report them once at challenge level rather than counting them for every problem. Use problem IDs in result tables, plots, data and run reports. Model IDs are `chatgpt` and `claude`; full model labels are recorded as given by the experimenter.
+
+A challenge report on the website links to individual problem reports when there is more than one problem; a single-problem report is shown directly on its challenge page. Adapters define problem-specific decision representations and evaluation. The Delivery Scheduling adapter is the first implemented one.
+
+## Files
+
+- `solution.json`: plain JSON decision vector in its **original exact order** for this single-objective challenge. A multi-objective problem may use `solutions.json`, an approximation set of decision vectors with objective arrays, feasibility and stable solution IDs. Record official set fitness separately from per-solution objective values and use the competition's sign convention, including for hypervolume-based fitness. Define the exact adapter with the problem.
+- `metadata.json`: schema version, model label, independently evaluated result, constraints and feasibility, score direction, original timing values plus timestamp semantics and provenance, retained historical leaderboard baseline, explicit reproducibility scope and status.
+- `explanations.md`: original retrospective from the model, with its uncertainty labels; subsequent audit corrections appear in challenge documentation, not edits to that report.
+- `provenance-manifest.json`: source archive hashes and file mapping. Delivered algorithm files are byte-identical: original paths are retained inside `algorithm/`; the shared official evaluator and data are deduplicated and restored to the expected paths in a new run directory. Claude's delivered wrapper is normalized to the exact decision-vector sequence.
+- `data-manifest.json`: expected bytes/hashes of full logs and the recovered pool ZIP; pool entry digests and winning pattern. The source archives remain immutable.
+- `results/summary.csv`: one row per model and problem (challenge ID and problem ID). Separate measured official fitness from exact physical value, and recorded elapsed time from total elapsed time.
+
+## Normalized complete-schedule logs
+
+External `data/<challenge>/<problem>/<model>/normalized/complete_schedules.csv.gz` holds the fields below. The source CSVs remain intact in `raw/`.
+
+| Field | Semantics |
+|---|---|
+| `model`, `record_id`, `stage`, `run_id` | Original record identity and model-specific stage or worker/run |
+| `elapsed_seconds`, `clock_origin`, `timestamp_semantics` | Reported time, reference clock, and meaning; never inferred as exact discovery time |
+| `record_kind` | `recorded_complete_evaluation`, `verification_replay`, or `retained_run_best` |
+| `official_fitness_reported`, `official_fitness_recomputed` | Original value and local independent full-precision evaluation |
+| `exact_min_material` | Exact order-independent decimal minimum across 36 station-material totals |
+| `feasible`, `eq_asteroids`, `eq_opportunities`, `ineq_gap`, `ineq_arrivals`, `in_bounds` | Independently verified feasibility and residuals |
+| `decision_vector_json` | Complete order-preserving vector reconstructed from original recorded representation |
+
+Outer-search LP values and upper bounds are not official complete-schedule scores. Their original gzip CSV format is already structured; retain it with `score_type=lp` or `ub`. The branch-and-price pattern log is kept as a separate diagnostic table. These three log families must not be merged as if they were equivalent evaluations. Counts describe the records that survive, not all calls or moves during the experiment. Verification replay is excluded from historical best-progress summaries.
+
+## Reproduction outputs
+
+`runs/<challenge>/<problem>/<model>/<run-id>/` stages a copy of the delivered implementation, restores shared problem files, and contains only *new* reproduction artifacts. `reproduction.json` records wrapper command, execution time, feasibility, whether the archived official score and physical objective match, and relevant compilation flags. Saved final vectors are not supplied to the decisive optimization procedures. Decisive-stage replay may require archived intermediate inputs and is optional. Execution via `tools/optimize.py` stages only original source and official inputs and invokes the delivered fresh-data entry point unchanged, apart from platform/path adaptation. A delivered fresh-data entry point is not necessarily the historical winning sequence. Each new execution records `run.json`, the independently evaluated `solution.json` when available, the original entry point’s output files and logs, a small derived `convergence.csv` when available, and compact `run-report.zip`; failure diagnostics are bounded. The model-specific original search budgets, environment and exploratory history need not be exactly reproducible; independent LLM rediscovery is not part of the study.
+
+Audited compact new execution reports are preserved under `results/reproductions/<challenge>/<problem>/<model>/<run-id>/`, with the received ZIP, derived audit JSON, compact convergence data and analysis as appropriate. Conditional replay records include the scope and archived intermediate inputs. Historical `results/summary.csv` remains unchanged. Exploratory investigator-written reconstructions remain separately classified and are not evidence of faithful reproduction. Quick and full executions use separate directory names, and report budget metadata establishes the run mode.

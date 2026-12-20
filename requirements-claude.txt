@@ -1,0 +1,5 @@
+# Original declared minima; exact solve-time dependency versions were not retained.
+numpy>=2.0
+scipy>=1.14
+highspy>=1.8
+matplotlib>=3.4.3

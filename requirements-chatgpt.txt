@@ -1,0 +1,3 @@
+-r requirements.txt
+highspy==1.16.1
+# OR-Tools is only needed for archived alternative CP-SAT scripts, not the decisive path.

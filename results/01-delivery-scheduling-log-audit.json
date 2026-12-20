@@ -1,0 +1,88 @@
+{
+  "complete_schedule_logs": [
+    {
+      "model": "chatgpt",
+      "rows": 296,
+      "distinct_vectors": 113,
+      "mismatches": 0,
+      "all_feasible": true
+    },
+    {
+      "model": "claude",
+      "rows": 659,
+      "distinct_vectors": 659,
+      "mismatches": 0,
+      "all_feasible": true
+    }
+  ],
+  "outer_search": {
+    "rows": 9352580,
+    "score_types": {
+      "lp": 7321809,
+      "ub": 2030771
+    },
+    "parts": [
+      {
+        "part": 1,
+        "first_id": 1,
+        "last_id": 1600000,
+        "rows": 1600000,
+        "score_types": {
+          "lp": 1060988,
+          "ub": 539012
+        }
+      },
+      {
+        "part": 2,
+        "first_id": 1600001,
+        "last_id": 3200000,
+        "rows": 1600000,
+        "score_types": {
+          "lp": 1192135,
+          "ub": 407865
+        }
+      },
+      {
+        "part": 3,
+        "first_id": 3200001,
+        "last_id": 4800000,
+        "rows": 1600000,
+        "score_types": {
+          "lp": 1312862,
+          "ub": 287138
+        }
+      },
+      {
+        "part": 4,
+        "first_id": 4800001,
+        "last_id": 6400000,
+        "rows": 1600000,
+        "score_types": {
+          "ub": 281295,
+          "lp": 1318705
+        }
+      },
+      {
+        "part": 5,
+        "first_id": 6400001,
+        "last_id": 8000000,
+        "rows": 1600000,
+        "score_types": {
+          "lp": 1319834,
+          "ub": 280166
+        }
+      },
+      {
+        "part": 6,
+        "first_id": 8000001,
+        "last_id": 9352580,
+        "rows": 1352580,
+        "score_types": {
+          "lp": 1117285,
+          "ub": 235295
+        }
+      }
+    ],
+    "continuity_verified": true
+  }
+}
