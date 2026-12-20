@@ -24,6 +24,8 @@ The two models independently discovered the same station order (2, 3, 9, 4, 10, 
 
 ## Methods
 
+Both algorithms separate station-window selection from asteroid assignment. A fractional allocation provides an upper bound on the minimum material delivered, allowing promising windows to be screened before solving the discrete allocation problem.
+
 ### ChatGPT
 
 1. Explore station order and handover times with simulated annealing and adaptive material pricing; use LP bounds to screen window proposals.
