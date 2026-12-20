@@ -1,0 +1,95 @@
+{
+  "chatgpt": {
+    "rows": 1013283,
+    "last_elapsed_seconds": 604.901545082,
+    "stage_counts": {
+      "survey": 28000,
+      "check": 6,
+      "evolve": 99113,
+      "resonance": 70000,
+      "fill": 2168,
+      "rings": 201120,
+      "fill2": 1932,
+      "polish": 144049,
+      "fill3": 1881,
+      "dense": 147886,
+      "fill4": 1893,
+      "target": 218798,
+      "local": 89430,
+      "quality": 6807,
+      "verify": 100,
+      "replay": 100
+    },
+    "record_types": {
+      "screen": 1013077,
+      "ESA": 206
+    },
+    "logged_constraint_failures": 2717,
+    "final_vector_occurrences": 321,
+    "search_rows_matching_final_16_parameters": 121,
+    "distinct_16_parameter_records": 969631,
+    "distinct_complete_logged_vectors": 969633,
+    "complete_rows": 1013283,
+    "final_vectors_present": 100,
+    "final_vectors_present_in_search": 100,
+    "first_final_vector_phase_counts": {
+      "dense": 7,
+      "target": 3,
+      "local": 11,
+      "quality": 79
+    },
+    "final_capped_fitness_from_recorded_objectives": -6484.757549142901,
+    "final_uncapped_fitness_from_recorded_objectives": -6488.1007479932705,
+    "final_nondominated_candidates": 1069,
+    "first_capped_leaderboard_crossing": {
+      "evaluation": 582180,
+      "elapsed_seconds": 367.63100237,
+      "capped_fitness_from_recorded_objectives": -6466.773023794996
+    }
+  },
+  "claude": {
+    "rows": 147688,
+    "last_elapsed_seconds": 4438.979,
+    "stage_counts": {
+      "seed": 28144,
+      "block": 90597,
+      "refine": 13472,
+      "low": 14087,
+      "polish": 1288,
+      "official_code": 100
+    },
+    "record_types": {
+      "accepted_archive": 147588,
+      "official": 100
+    },
+    "missing_rover_rows": 17843,
+    "bounds_or_integer_failures": 6,
+    "final_vector_occurrences": 100,
+    "distinct_16_parameter_records": 146763,
+    "distinct_complete_logged_vectors": 129151,
+    "complete_rows": 129845,
+    "final_vectors_present": 100,
+    "final_vectors_present_in_search": 0,
+    "first_final_vector_phase_counts": {
+      "official_code": 100
+    },
+    "final_capped_fitness_from_recorded_objectives": -6533.462978376031,
+    "final_uncapped_fitness_from_recorded_objectives": -6534.444836571685,
+    "final_nondominated_candidates": 151,
+    "first_capped_leaderboard_crossing": {
+      "evaluation": 132459,
+      "elapsed_seconds": 2960.89,
+      "capped_fitness_from_recorded_objectives": -6471.058627898353
+    },
+    "worker_max_exact_eval_counters": {
+      "0": 33201253,
+      "1": 33202495
+    },
+    "total_worker_exact_evaluations_lower_bound": 66403748,
+    "recorded_final_uncapped_fitness": -6534.4448,
+    "batch_rows": 454,
+    "batch_screened_halves": 21568000,
+    "batch_screened_pairs": 2962128000,
+    "batch_exact_evals_in_batch": 31860400
+  }
+}

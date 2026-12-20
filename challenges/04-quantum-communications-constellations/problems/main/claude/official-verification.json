@@ -1,0 +1,925 @@
+{
+  "official_fitness": -6533.462978377465,
+  "independent_negative_scaled_hypervolume": -6533.462978377465,
+  "aggregation_matches": true,
+  "feasible": true,
+  "solution_count": 100,
+  "nondominated_count": 100,
+  "min_rover_km": 3134.96776080528,
+  "min_satellite_km": 183.6967850122963,
+  "J1_range": [
+    0.7140545537518554,
+    1.1439362639405786
+  ],
+  "J2_range": [
+    0.00024963017751,
+    1.17
+  ],
+  "satellite_count_range": [
+    16,
+    117
+  ],
+  "distinct_rover_sets": 7,
+  "members": [
+    {
+      "member": 1,
+      "J1": 1.1439362639405786,
+      "J2": 0.00024963017751,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 2,
+      "J1": 1.1147508957449432,
+      "J2": 0.00040051775147999995,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 3,
+      "J1": 1.0836107124208179,
+      "J2": 0.0006659999999999999,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 4,
+      "J1": 1.062958921081039,
+      "J2": 0.0009330621301799999,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 5,
+      "J1": 1.0471358667326118,
+      "J2": 0.00120821005917,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 6,
+      "J1": 1.0294949873923152,
+      "J2": 0.0016115555555599999,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 7,
+      "J1": 1.0147151379481638,
+      "J2": 0.00205140532544,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 8,
+      "J1": 0.9987170160922015,
+      "J2": 0.00266383136095,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 9,
+      "J1": 0.9845682620067786,
+      "J2": 0.00335613905325,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 10,
+      "J1": 0.9718836712529106,
+      "J2": 0.00412832840237,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 11,
+      "J1": 0.9603942106534162,
+      "J2": 0.00498039940828,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 12,
+      "J1": 0.9513386029659995,
+      "J2": 0.00577405555556,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 13,
+      "J1": 0.9433545423085522,
+      "J2": 0.0065780325443799996,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 14,
+      "J1": 0.9341641452365422,
+      "J2": 0.0076431213017799995,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 15,
+      "J1": 0.9256197732238528,
+      "J2": 0.00878809171598,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 16,
+      "J1": 0.9176300252730388,
+      "J2": 0.01001294378698,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 17,
+      "J1": 0.9101288937101257,
+      "J2": 0.01131767751479,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 18,
+      "J1": 0.9040157703861633,
+      "J2": 0.012506,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 19,
+      "J1": 0.8985624223479468,
+      "J2": 0.01366974852071,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 20,
+      "J1": 0.8921194827473725,
+      "J2": 0.0151875,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 21,
+      "J1": 0.8859934666749227,
+      "J2": 0.01678513313609,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 22,
+      "J1": 0.8801570719279703,
+      "J2": 0.018462647928989998,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 23,
+      "J1": 0.8745871588124468,
+      "J2": 0.020220044378699998,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 24,
+      "J1": 0.8699668904994082,
+      "J2": 0.02180738888889,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 25,
+      "J1": 0.8658371286671785,
+      "J2": 0.02332655325444,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 26,
+      "J1": 0.860872109544421,
+      "J2": 0.02529696745562,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 27,
+      "J1": 0.8560981165713111,
+      "J2": 0.027347263313610003,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 28,
+      "J1": 0.8515062776880908,
+      "J2": 0.0294774408284,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 29,
+      "J1": 0.8470794550596218,
+      "J2": 0.0316875,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 30,
+      "J1": 0.8433484268019361,
+      "J2": 0.03367822222222,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 31,
+      "J1": 0.840037134921552,
+      "J2": 0.03554844674556,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 32,
+      "J1": 0.835998677895751,
+      "J2": 0.037971523668640005,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 33,
+      "J1": 0.8320890008310231,
+      "J2": 0.040474482248519995,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 34,
+      "J1": 0.8283003818410558,
+      "J2": 0.04305732248521,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 35,
+      "J1": 0.8246253160009304,
+      "J2": 0.0457200443787,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 36,
+      "J1": 0.821497759057947,
+      "J2": 0.0481185,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 37,
+      "J1": 0.8187356133228838,
+      "J2": 0.05033542899408,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 38,
+      "J1": 0.8153344314500663,
+      "J2": 0.053211168639050004,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 39,
+      "J1": 0.8120238785646293,
+      "J2": 0.056166789940830006,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 40,
+      "J1": 0.8088019645315914,
+      "J2": 0.05920229289941,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 41,
+      "J1": 0.8056588163508951,
+      "J2": 0.062317677514790004,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 42,
+      "J1": 0.8029573298050514,
+      "J2": 0.06512822222222,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 43,
+      "J1": 0.800596982381833,
+      "J2": 0.0676875,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 44,
+      "J1": 0.7976593803390151,
+      "J2": 0.07101590236686,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 45,
+      "J1": 0.7947856373215827,
+      "J2": 0.07442418639053,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 46,
+      "J1": 0.7919810881051729,
+      "J2": 0.07791235207101,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 47,
+      "J1": 0.789241201547861,
+      "J2": 0.08148039940828,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 48,
+      "J1": 0.7868617488553582,
+      "J2": 0.08470738888889,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 49,
+      "J1": 0.7848028283010153,
+      "J2": 0.08760465976330999,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 50,
+      "J1": 0.7822132107465739,
+      "J2": 0.09138572485207,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 51,
+      "J1": 0.7796806577869001,
+      "J2": 0.09524667159762999,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 52,
+      "J1": 0.7771970578139455,
+      "J2": 0.0991875,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 53,
+      "J1": 0.7747647252141564,
+      "J2": 0.10320821005917,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 54,
+      "J1": 0.7726396706404914,
+      "J2": 0.106856,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 55,
+      "J1": 0.7708118802519277,
+      "J2": 0.11008690828401999,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 56,
+      "J1": 0.7685641557347361,
+      "J2": 0.11432063609467001,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 57,
+      "J1": 0.7665211029444227,
+      "J2": 0.11863424556213,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 58,
+      "J1": 0.764653990227022,
+      "J2": 0.12302773668639,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 59,
+      "J1": 0.7629399762310346,
+      "J2": 0.12750110946746,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 60,
+      "J1": 0.7613535862666253,
+      "J2": 0.13205436390532999,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 61,
+      "J1": 0.7598765704898263,
+      "J2": 0.1366875,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 62,
+      "J1": 0.7584868238599699,
+      "J2": 0.14140051775148,
+      "rover_constraint": -4635.322182522998,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 63,
+      "J1": 0.7569202807022543,
+      "J2": 0.14619341715976,
+      "rover_constraint": -5473.799001763522,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 64,
+      "J1": 0.7552051510461399,
+      "J2": 0.15106619822484998,
+      "rover_constraint": -5473.799001763522,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 65,
+      "J1": 0.7533983116188818,
+      "J2": 0.15601886094675,
+      "rover_constraint": -5473.799001763522,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 66,
+      "J1": 0.7519828391636778,
+      "J2": 0.16,
+      "rover_constraint": -5473.799001763522,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 16
+    },
+    {
+      "member": 67,
+      "J1": 0.7507663110216981,
+      "J2": 0.18,
+      "rover_constraint": -134.9677608052798,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 18
+    },
+    {
+      "member": 68,
+      "J1": 0.7494414507706239,
+      "J2": 0.18559282544379,
+      "rover_constraint": -134.9677608052798,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 20
+    },
+    {
+      "member": 69,
+      "J1": 0.7476486011039656,
+      "J2": 0.19107803254438,
+      "rover_constraint": -134.9677608052798,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 20
+    },
+    {
+      "member": 70,
+      "J1": 0.7464771156566865,
+      "J2": 0.19477921597633002,
+      "rover_constraint": -134.9677608052798,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 20
+    },
+    {
+      "member": 71,
+      "J1": 0.7449000667347586,
+      "J2": 0.2,
+      "rover_constraint": -134.9677608052798,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 20
+    },
+    {
+      "member": 72,
+      "J1": 0.7432974412199911,
+      "J2": 0.21577034023668998,
+      "rover_constraint": -5473.799001763522,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 24
+    },
+    {
+      "member": 73,
+      "J1": 0.742052043614156,
+      "J2": 0.22168158284024,
+      "rover_constraint": -5473.799001763522,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 24
+    },
+    {
+      "member": 74,
+      "J1": 0.7408326490188111,
+      "J2": 0.22767270710059,
+      "rover_constraint": -5473.799001763522,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 24
+    },
+    {
+      "member": 75,
+      "J1": 0.7396430766480983,
+      "J2": 0.23374371301775002,
+      "rover_constraint": -5473.799001763522,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 24
+    },
+    {
+      "member": 76,
+      "J1": 0.7384555373531647,
+      "J2": 0.24,
+      "rover_constraint": -5473.799001763522,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 24
+    },
+    {
+      "member": 77,
+      "J1": 0.7374701462221885,
+      "J2": 0.27184726331361,
+      "rover_constraint": -829.1842416122868,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 28
+    },
+    {
+      "member": 78,
+      "J1": 0.7361161395154883,
+      "J2": 0.28,
+      "rover_constraint": -829.1842416122868,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 28
+    },
+    {
+      "member": 79,
+      "J1": 0.7338780649183367,
+      "J2": 0.32,
+      "rover_constraint": -829.1842416122868,
+      "satellite_constraint": -533.7443709908778,
+      "feasible": true,
+      "satellite_count": 32
+    },
+    {
+      "member": 80,
+      "J1": 0.7331034081459247,
+      "J2": 0.35,
+      "rover_constraint": -930.3734166526606,
+      "satellite_constraint": -913.2870043496,
+      "feasible": true,
+      "satellite_count": 35
+    },
+    {
+      "member": 81,
+      "J1": 0.7304686475759311,
+      "J2": 0.36,
+      "rover_constraint": -829.1842416122868,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 36
+    },
+    {
+      "member": 82,
+      "J1": 0.730115922235119,
+      "J2": 0.4,
+      "rover_constraint": -829.1842416122868,
+      "satellite_constraint": -151.36981009816301,
+      "feasible": true,
+      "satellite_count": 40
+    },
+    {
+      "member": 83,
+      "J1": 0.7271125381617115,
+      "J2": 0.44,
+      "rover_constraint": -829.1842416122868,
+      "satellite_constraint": -806.6174818057914,
+      "feasible": true,
+      "satellite_count": 44
+    },
+    {
+      "member": 84,
+      "J1": 0.7255922880029901,
+      "J2": 0.52,
+      "rover_constraint": -223.44571212931533,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 52
+    },
+    {
+      "member": 85,
+      "J1": 0.7251833978028067,
+      "J2": 0.55,
+      "rover_constraint": -223.44571212931533,
+      "satellite_constraint": -133.6967850122963,
+      "feasible": true,
+      "satellite_count": 55
+    },
+    {
+      "member": 86,
+      "J1": 0.7242899241950527,
+      "J2": 0.57,
+      "rover_constraint": -223.44571212931533,
+      "satellite_constraint": -923.9306410084937,
+      "feasible": true,
+      "satellite_count": 57
+    },
+    {
+      "member": 87,
+      "J1": 0.7234559856460765,
+      "J2": 0.6,
+      "rover_constraint": -829.1842416122868,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 60
+    },
+    {
+      "member": 88,
+      "J1": 0.7232360593799152,
+      "J2": 0.62,
+      "rover_constraint": -223.44571212931533,
+      "satellite_constraint": -629.9874940271195,
+      "feasible": true,
+      "satellite_count": 62
+    },
+    {
+      "member": 89,
+      "J1": 0.7222125231399937,
+      "J2": 0.68,
+      "rover_constraint": -223.44571212931533,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 68
+    },
+    {
+      "member": 90,
+      "J1": 0.7216566711116142,
+      "J2": 0.7,
+      "rover_constraint": -223.44571212931533,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 70
+    },
+    {
+      "member": 91,
+      "J1": 0.7210494265633307,
+      "J2": 0.74,
+      "rover_constraint": -223.44571212931533,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 74
+    },
+    {
+      "member": 92,
+      "J1": 0.7202521900371527,
+      "J2": 0.75,
+      "rover_constraint": -223.44571212931533,
+      "satellite_constraint": -589.2584711136262,
+      "feasible": true,
+      "satellite_count": 75
+    },
+    {
+      "member": 93,
+      "J1": 0.7194762817658378,
+      "J2": 0.8,
+      "rover_constraint": -223.44571212931533,
+      "satellite_constraint": -595.8979201890035,
+      "feasible": true,
+      "satellite_count": 80
+    },
+    {
+      "member": 94,
+      "J1": 0.7190069427465362,
+      "J2": 0.84,
+      "rover_constraint": -223.44571212931533,
+      "satellite_constraint": -629.4262640528495,
+      "feasible": true,
+      "satellite_count": 84
+    },
+    {
+      "member": 95,
+      "J1": 0.7181730865989788,
+      "J2": 0.9,
+      "rover_constraint": -223.44571212931533,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 90
+    },
+    {
+      "member": 96,
+      "J1": 0.7178255619755114,
+      "J2": 0.95,
+      "rover_constraint": -223.44571212931533,
+      "satellite_constraint": -501.54126804955945,
+      "feasible": true,
+      "satellite_count": 95
+    },
+    {
+      "member": 97,
+      "J1": 0.7172336779045734,
+      "J2": 0.99,
+      "rover_constraint": -223.44571212931533,
+      "satellite_constraint": -501.54206302423654,
+      "feasible": true,
+      "satellite_count": 99
+    },
+    {
+      "member": 98,
+      "J1": 0.7160920795623745,
+      "J2": 1.1,
+      "rover_constraint": -223.44571212931533,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 110
+    },
+    {
+      "member": 99,
+      "J1": 0.715530139854791,
+      "J2": 1.13,
+      "rover_constraint": -223.44571212931533,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 113
+    },
+    {
+      "member": 100,
+      "J1": 0.7140545537518554,
+      "J2": 1.17,
+      "rover_constraint": -223.44571212931533,
+      "satellite_constraint": -1027.4580730777343,
+      "feasible": true,
+      "satellite_count": 117
+    }
+  ]
+}

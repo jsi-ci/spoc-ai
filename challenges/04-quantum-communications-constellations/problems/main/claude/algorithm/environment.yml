@@ -1,0 +1,13 @@
+name: spoc2-qcc
+channels: [conda-forge]
+dependencies:
+  - python=3.9
+  - pykep=2.6
+  - pygmo
+  - sgp4
+  - networkx
+  - numpy
+  - scipy
+  - matplotlib
+  - seaborn
+  - c-compiler      # kernel.c is compiled on first import (gcc with OpenMP, x86-64)

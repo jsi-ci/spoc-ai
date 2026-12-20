@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "challenge_id": "04-quantum-communications-constellations",
+  "title": "Quantum Communications Constellations",
+  "official_url": "https://optimize.esa.int/challenge/spoc-2-quantum-communications-constellations/About",
+  "prompt": null,
+  "problems": [
+    {
+      "problem_id": "main",
+      "title": "Quantum Communications Constellations",
+      "objective_type": "multi_objective",
+      "fitness_direction": "minimize",
+      "status": "audited",
+      "adapter": "quantum_constellations"
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+model,elapsed_seconds,evaluations,best_capped_fitness_from_recorded_objectives,nondominated_candidates,score_source
+chatgpt,0.03686192,1,-2146.904007647217,1,screen plus official checks
+chatgpt,0.037184442,2,-2850.589638637895,2,screen plus official checks
+chatgpt,0.040148197,10,-5161.231507613878,5,screen plus official checks
+chatgpt,0.043014449,22,-5258.564460923691,8,screen plus official checks
+chatgpt,0.04630318,34,-5267.351058992016,9,screen plus official checks
+chatgpt,0.049917491,49,-5302.784894554553,11,screen plus official checks
+chatgpt,0.053483354,62,-5308.999744278041,14,screen plus official checks
+chatgpt,0.057792909,81,-5471.520411903116,16,screen plus official checks
+chatgpt,0.062079053,99,-5483.942202920672,15,screen plus official checks
+chatgpt,0.067257754,117,-5485.165012093151,16,screen plus official checks
+chatgpt,0.072136397,139,-5485.165012093151,16,screen plus official checks
+chatgpt,0.077865834,161,-5485.250866974101,17,screen plus official checks
+chatgpt,0.083595515,187,-5487.676071179012,17,screen plus official checks
+chatgpt,0.090139004,212,-5488.1997828724,18,screen plus official checks
+chatgpt,0.096429882,237,-5498.247706399243,19,screen plus official checks
+chatgpt,0.104244818,268,-5499.635223085137,20,screen plus official checks
+chatgpt,0.112333227,300,-5499.635223085137,20,screen plus official checks
+chatgpt,0.120776943,335,-5499.858195105519,21,screen plus official checks
+chatgpt,0.129980378,369,-5499.93809584309,21,screen plus official checks
+chatgpt,0.139941046,409,-5500.587710577899,22,screen plus official checks
+chatgpt,0.150516196,451,-5502.362717845859,23,screen plus official checks
+chatgpt,0.162090001,495,-5502.9505038361585,23,screen plus official checks
+chatgpt,0.173880844,537,-5505.799931152526,25,screen plus official checks
+chatgpt,0.187336143,596,-5505.799931152526,25,screen plus official checks
+chatgpt,0.201808626,650,-5506.415687719312,26,screen plus official checks
+chatgpt,0.216912962,703,-5507.58725538975,28,screen plus official checks
+chatgpt,0.233811978,767,-5510.991393397835,28,screen plus official checks
+chatgpt,0.251540812,843,-5513.452007960872,29,screen plus official checks
+chatgpt,0.263307229,886,-5518.64645416997,26,screen plus official checks
+chatgpt,0.291237419,970,-5519.86479369532,26,screen plus official checks
+chatgpt,0.313409444,1073,-5534.644835421016,21,screen plus official checks
+chatgpt,0.337257913,1182,-5535.141875082704,23,screen plus official checks
+chatgpt,0.36311463,1281,-5538.709156653458,24,screen plus official checks
+chatgpt,0.390555713,1364,-5541.584164019391,22,screen plus official checks
+chatgpt,0.420459589,1508,-5542.0259715328675,22,screen plus official checks
+chatgpt,0.452419832,1652,-5542.0259715328675,22,screen plus official checks
+chatgpt,0.48659843,1761,-5543.779369041698,24,screen plus official checks
+chatgpt,0.523889143,1932,-5624.198969231933,24,screen plus official checks
+chatgpt,0.563352647,2104,-5627.624492620218,25,screen plus official checks
+chatgpt,0.60645113,2250,-5628.178751864352,25,screen plus official checks
+chatgpt,0.652717434,2453,-5628.736759329042,25,screen plus official checks
+chatgpt,0.702347116,2634,-5629.996175119856,25,screen plus official checks
+chatgpt,0.755837281,2886,-5631.874348871847,26,screen plus official checks
+chatgpt,0.813262861,3097,-5634.200862390652,27,screen plus official checks
+chatgpt,0.874713307,3329,-5634.200862390652,27,screen plus official checks
+chatgpt,0.941687519,3610,-5634.282369398268,28,screen plus official checks
+chatgpt,1.013396672,3882,-5637.586742554391,29,screen plus official checks
+chatgpt,1.09043,4181,-5639.54689162118,27,screen plus official checks
+chatgpt,1.173161902,4504,-5640.363421550316,29,screen plus official checks
+chatgpt,1.262421795,4915,-5640.363421550316,29,screen plus official checks
+chatgpt,1.35858462,5317,-5645.425749546338,29,screen plus official checks
+chatgpt,1.461325295,5722,-5647.453469729222,29,screen plus official checks
+chatgpt,1.563513237,6134,-5647.9695271694345,29,screen plus official checks
+chatgpt,1.692857291,6633,-5650.000047067632,31,screen plus official checks
+chatgpt,1.821171261,7160,-5652.728594015624,31,screen plus official checks
+chatgpt,1.960023681,7712,-5657.6402733406085,27,screen plus official checks
+chatgpt,2.109340292,8318,-5657.6402733406085,27,screen plus official checks
+chatgpt,2.263233241,8977,-5658.898579127647,29,screen plus official checks
+chatgpt,2.442366463,9721,-5664.465449051695,30,screen plus official checks
+chatgpt,2.628267497,10513,-5665.470708994302,32,screen plus official checks
+chatgpt,2.828037193,11439,-5665.470708994302,32,screen plus official checks
+chatgpt,3.043199875,12428,-5666.06832011407,33,screen plus official checks
+chatgpt,3.274803283,13548,-5667.064659199793,32,screen plus official checks
+chatgpt,3.523816997,14581,-5667.517087419493,33,screen plus official checks
+chatgpt,3.791905861,15839,-5670.3579428516505,33,screen plus official checks
+chatgpt,4.080319632,17083,-5671.344327731292,34,screen plus official checks
+chatgpt,4.39052734,18474,-5671.661708119535,37,screen plus official checks
+chatgpt,4.724559518,19996,-5675.72434960293,35,screen plus official checks
+chatgpt,5.083744077,21516,-5678.795095627046,34,screen plus official checks
+chatgpt,5.470584788,22447,-5678.795095627046,34,screen plus official checks
+chatgpt,5.885907854,23111,-5680.695777345103,32,screen plus official checks
+chatgpt,6.333789881,23874,-5681.354786232739,33,screen plus official checks
+chatgpt,6.816385843,24664,-5684.511794978829,32,screen plus official checks
+chatgpt,7.335052246,25107,-5684.511794978829,32,screen plus official checks
+chatgpt,7.891439085,25430,-5684.511794978829,32,screen plus official checks
+chatgpt,8.49277668,25776,-5684.524005115531,32,screen plus official checks
+chatgpt,9.136102353,26155,-5684.524005115531,32,screen plus official checks
+chatgpt,9.834112258,26564,-5684.790064682478,33,screen plus official checks
+chatgpt,10.582131127,27012,-5684.790064682478,33,screen plus official checks
+chatgpt,11.386012187,27492,-5684.790064682478,33,screen plus official checks
+chatgpt,12.25287144,27978,-5684.790064682478,33,screen plus official checks
+chatgpt,12.33423861,28000,-5684.790064682478,33,screen plus official checks
+chatgpt,26.948977966,28004,-5684.790065441196,34,screen plus official checks
+chatgpt,27.717023562,28005,-5684.790065441196,35,screen plus official checks
+chatgpt,29.824633432,28006,-5684.790066329613,35,screen plus official checks
+chatgpt,76.59737181,35788,-5740.851862911416,24,screen plus official checks
+chatgpt,82.423635313,95773,-6023.812657544591,37,screen plus official checks
+chatgpt,88.692976049,122611,-6033.027195559829,40,screen plus official checks
+chatgpt,94.493554006,127119,-6035.841443528647,39,screen plus official checks
+chatgpt,148.167962351,191918,-6062.740587206446,34,screen plus official checks
+chatgpt,153.345928967,197119,-6062.755642678556,34,screen plus official checks
+chatgpt,172.855321198,199287,-6402.600369323741,126,screen plus official checks
+chatgpt,230.028242877,365388,-6421.912066736225,115,screen plus official checks
+chatgpt,245.730096977,402339,-6433.022052968439,137,screen plus official checks
+chatgpt,308.412980241,423181,-6440.325616207132,128,screen plus official checks
+chatgpt,328.56235905,548269,-6453.085401858919,129,screen plus official checks
+chatgpt,384.277838185,686165,-6470.133840365887,131,screen plus official checks
+chatgpt,402.35864101,698048,-6470.832636986777,132,screen plus official checks
+chatgpt,444.960425943,916352,-6471.95640611184,132,screen plus official checks
+chatgpt,478.806064367,977885,-6472.461899262151,129,screen plus official checks
+chatgpt,506.164931673,1013083,-6484.757542639704,1047,screen plus official checks
+chatgpt,538.831440037,1013183,-6484.757549142901,1069,screen plus official checks
+chatgpt,604.901545082,1013283,-6484.757549142901,1069,screen plus official checks
+claude,14.076,1,-332.86857799999916,1,accepted internal rows plus official checks
+claude,14.103,734,-4364.446808999999,18,accepted internal rows plus official checks
+claude,14.592,1474,-4369.321719,22,accepted internal rows plus official checks
+claude,17.208,1627,-5233.008749999999,26,accepted internal rows plus official checks
+claude,17.966,1798,-5233.278778999999,28,accepted internal rows plus official checks
+claude,20.282,2307,-5630.488323999999,34,accepted internal rows plus official checks
+claude,20.895,2877,-5632.403734999999,37,accepted internal rows plus official checks
+claude,23.648,3309,-5817.955577999999,32,accepted internal rows plus official checks
+claude,24.64,3410,-5818.71771,32,accepted internal rows plus official checks
+claude,27.246,3670,-5823.044523999998,34,accepted internal rows plus official checks
+claude,29.237,3823,-5825.125922999999,32,accepted internal rows plus official checks
+claude,30.571,3884,-5826.350966999999,32,accepted internal rows plus official checks
+claude,39.456,3981,-5842.621399999999,31,accepted internal rows plus official checks
+claude,41.71,4147,-5850.702685999999,27,accepted internal rows plus official checks
+claude,45.39,4283,-5854.049859999999,21,accepted internal rows plus official checks
+claude,49.328,4414,-5854.729241,20,accepted internal rows plus official checks
+claude,52.457,4592,-5855.249257999999,21,accepted internal rows plus official checks
+claude,55.349,4717,-5855.6533899999995,19,accepted internal rows plus official checks
+claude,57.236,4744,-5855.781522,19,accepted internal rows plus official checks
+claude,64.716,4838,-5859.075492,23,accepted internal rows plus official checks
+claude,69.781,5020,-5862.013110999999,21,accepted internal rows plus official checks
+claude,76.193,5215,-5862.344586999999,21,accepted internal rows plus official checks
+claude,81.347,5435,-5862.513053999999,21,accepted internal rows plus official checks
+claude,83.611,5481,-5862.574248999998,22,accepted internal rows plus official checks
+claude,95.271,5686,-5864.790479999999,23,accepted internal rows plus official checks
+claude,102.629,5964,-5864.823140999998,23,accepted internal rows plus official checks
+claude,109.688,6163,-5864.838922,24,accepted internal rows plus official checks
+claude,116.83,6226,-5865.513123999999,26,accepted internal rows plus official checks
+claude,119.858,6286,-5866.123446999999,27,accepted internal rows plus official checks
+claude,136.443,8431,-5866.123446999999,27,accepted internal rows plus official checks
+claude,146.556,9864,-5866.348218999999,28,accepted internal rows plus official checks
+claude,159.007,10246,-5870.137526999999,30,accepted internal rows plus official checks
+claude,171.041,10920,-5870.139628999998,30,accepted internal rows plus official checks
+claude,184.367,11249,-5873.624687999999,34,accepted internal rows plus official checks
+claude,197.833,11998,-5874.238424,33,accepted internal rows plus official checks
+claude,213.763,12457,-5877.012731999998,32,accepted internal rows plus official checks
+claude,225.872,13141,-5877.080376999999,31,accepted internal rows plus official checks
+claude,236.027,13310,-5877.9398679999995,33,accepted internal rows plus official checks
+claude,266.074,17690,-5877.9398679999995,33,accepted internal rows plus official checks
+claude,286.302,18487,-5878.781207,34,accepted internal rows plus official checks
+claude,307.466,19329,-5881.467164999999,34,accepted internal rows plus official checks
+claude,331.735,20345,-5882.4623409999995,34,accepted internal rows plus official checks
+claude,353.365,21188,-5883.132291999999,35,accepted internal rows plus official checks
+claude,381.707,24768,-5883.132291999999,35,accepted internal rows plus official checks
+claude,408.235,25635,-5883.480223,36,accepted internal rows plus official checks
+claude,444.957,26839,-5889.179330999999,38,accepted internal rows plus official checks
+claude,468.807,27839,-5891.286380999999,35,accepted internal rows plus official checks
+claude,514.685,32342,-5891.286380999999,35,accepted internal rows plus official checks
+claude,550.77,33723,-5892.340947,35,accepted internal rows plus official checks
+claude,586.421,34812,-5893.463106,34,accepted internal rows plus official checks
+claude,640.703,39828,-5893.463106,34,accepted internal rows plus official checks
+claude,689.471,41515,-5894.590315999999,34,accepted internal rows plus official checks
+claude,741.218,45946,-5895.522566999999,31,accepted internal rows plus official checks
+claude,799.231,47797,-5897.348535,33,accepted internal rows plus official checks
+claude,859.865,52607,-5897.482632999999,32,accepted internal rows plus official checks
+claude,926.178,54985,-5898.635651,32,accepted internal rows plus official checks
+claude,991.149,60429,-5898.717564,32,accepted internal rows plus official checks
+claude,1072.364,65074,-5899.641508999999,35,accepted internal rows plus official checks
+claude,1154.006,68342,-5901.656689999999,33,accepted internal rows plus official checks
+claude,1241.785,73115,-5901.785549999999,33,accepted internal rows plus official checks
+claude,1336.134,78577,-5901.940068999999,33,accepted internal rows plus official checks
+claude,1432.461,84612,-5902.185853999999,34,accepted internal rows plus official checks
+claude,1546.018,90857,-5903.238197999999,36,accepted internal rows plus official checks
+claude,1663.235,97284,-5903.426199999999,36,accepted internal rows plus official checks
+claude,1791.594,104599,-5906.9338609999995,30,accepted internal rows plus official checks
+claude,1925.992,111882,-5907.049178999999,32,accepted internal rows plus official checks
+claude,2074.512,118751,-5908.23241,31,accepted internal rows plus official checks
+claude,2230.661,124918,-5908.926022,31,accepted internal rows plus official checks
+claude,2400.606,126858,-5909.868748999999,32,accepted internal rows plus official checks
+claude,2569.502,128743,-5910.276961,32,accepted internal rows plus official checks
+claude,2781.065,130568,-5910.389335999999,32,accepted internal rows plus official checks
+claude,2992.283,134016,-6528.277184046998,88,accepted internal rows plus official checks
+claude,3212.567,137587,-6529.563921133434,88,accepted internal rows plus official checks
+claude,3458.857,141422,-6531.054183146656,88,accepted internal rows plus official checks
+claude,3726.636,145508,-6531.426271937723,88,accepted internal rows plus official checks
+claude,4009.429,147410,-6531.482072102427,88,accepted internal rows plus official checks
+claude,4053.466,147588,-6531.483022752119,88,accepted internal rows plus official checks
+claude,4438.979,147688,-6533.462978376031,151,accepted internal rows plus official checks

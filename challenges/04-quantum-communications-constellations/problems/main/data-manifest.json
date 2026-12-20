@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "model": "chatgpt",
+      "archive_member": "04 Quantum Communications Constellations/evaluations.csv",
+      "repository_path": "data/04-quantum-communications-constellations/main/chatgpt/evaluations.csv",
+      "sha256": "bed7f7794d27f829e31af38e4a15623516705ee9766bc00a1b71dfdff90a4466",
+      "bytes": 320790232
+    },
+    {
+      "model": "claude",
+      "archive_member": "04 Quantum Communications Constellations/evaluation_log.csv",
+      "repository_path": "data/04-quantum-communications-constellations/main/claude/evaluation_log.csv",
+      "sha256": "127bbb99d1c0e451966560165a098cf0f15e177e12385c25ab3a1f51a505376a",
+      "bytes": 29581179,
+      "duplicate_archive_member": "04 Quantum Communications Constellations/logs/evaluation_log.csv",
+      "duplicate_matches": true
+    }
+  ]
+}

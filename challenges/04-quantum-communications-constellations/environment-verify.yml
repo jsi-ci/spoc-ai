@@ -1,0 +1,15 @@
+name: spoc-ai-qcc-verify
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pykep=2.6.4
+  - numpy=2.3.5
+  - scipy=1.17.0
+  - matplotlib-base=3.10.8
+  - seaborn-base=0.13.2
+  - pip
+  - pip:
+      - networkx==3.7
+      - sgp4==2.25
+      - pygmo==2.20.0

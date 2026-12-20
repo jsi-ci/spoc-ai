@@ -39,6 +39,9 @@ def receipt(out,d):
             if (out/name).is_file():z.write(out/name,name)
 
 def main():
+    if len(sys.argv)>1 and sys.argv[1]=='04-quantum-communications-constellations':
+        from quantum_execute import main as qcc_main
+        return qcc_main(sys.argv[1:])
     if len(sys.argv)>1 and sys.argv[1]=='03-mining':
         from mining_execute import main as mining_main
         return mining_main()
@@ -46,7 +49,7 @@ def main():
         from trappist_execute import main as trappist_main
         return trappist_main()
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('challenge',choices=[CHALLENGE,'02-trappist-tour','03-mining']);p.add_argument('model',choices=MODELS);p.add_argument('--problem',choices=['main'],default='main')
+    p.add_argument('challenge',choices=[CHALLENGE,'02-trappist-tour','03-mining','04-quantum-communications-constellations']);p.add_argument('model',choices=MODELS);p.add_argument('--problem',choices=['main'],default='main')
     p.add_argument('--quick',action='store_true',help='Reduced-budget smoke test: Claude original --quick; ChatGPT reduced original command options')
     p.add_argument('--procs',type=int,default=2,help='Claude worker count (two as in original reported environment)')
     p.add_argument('--compiler',default=os.environ.get('CXX','g++'));p.add_argument('--out',type=Path);p.add_argument('--prepare-only',action='store_true')

@@ -6,8 +6,20 @@ from common import CHALLENGE, MODELS, challenge_path, load_json
 from delivery_scheduling import audit_vector
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__); p.add_argument('challenge',nargs='?',choices=[CHALLENGE,'02-trappist-tour','03-mining'],default=CHALLENGE);p.add_argument('--problem',choices=['main'],default='main');p.add_argument('--model',choices=(*MODELS,'both'),default='both');p.add_argument('--vector',type=Path,help='Optional replacement vector (requires --model chatgpt or claude)');a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__); p.add_argument('challenge',nargs='?',choices=[CHALLENGE,'02-trappist-tour','03-mining','04-quantum-communications-constellations'],default=CHALLENGE);p.add_argument('--problem',choices=['main'],default='main');p.add_argument('--model',choices=(*MODELS,'both'),default='both');p.add_argument('--vector',type=Path,help='Optional replacement vector (requires --model chatgpt or claude)');a=p.parse_args()
     if a.vector and a.model=='both':p.error('--vector requires a single model')
+    if a.challenge=='04-quantum-communications-constellations':
+        from common import problem_path
+        from quantum_constellations import audit_set,comparison
+        c=problem_path(a.challenge,a.problem);ok=True
+        for model in MODELS if a.model=='both' else (a.model,):
+            try:r=audit_set(c,load_json(a.vector or c/model/'solutions.json'),workers=4)
+            except ImportError as e:p.exit(2,str(e)+'\n')
+            brief={k:v for k,v in r.items() if k!='members'}
+            if not a.vector:brief.update(comparison(r,load_json(c/model/'metadata.json')))
+            ok &= r['feasible'] and r['aggregation_matches'] and (a.vector is not None or brief['same_official_fitness'])
+            print(json.dumps({'challenge':a.challenge,'problem_id':a.problem,'model':model,**brief},indent=2))
+        return 0 if ok else 1
     if a.challenge=='03-mining':
         from common import problem_path
         from mine_the_belt import audit_vector as mining_audit,summary,comparison

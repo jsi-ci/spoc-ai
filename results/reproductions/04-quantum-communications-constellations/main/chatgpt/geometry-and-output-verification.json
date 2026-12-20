@@ -1,0 +1,28 @@
+{
+  "original_seed_sha256": "da4aad0245876fe19a0cf394ec97e6b3b957d4a2d3477598132fa1d06afcef01",
+  "regenerated_seed_sha256": "5a6d2b6ead921d46d59a425757c34ac0314b365971a332c678fa149da89c1678",
+  "same_seed_file_bytes": false,
+  "all_21_seed_parameter_tuples_match_exactly": true,
+  "number_of_regenerated_seed_tuples": 21,
+  "best_json_sha256": "7fa2ad12b5d6235b6da790d75495e0e49bf6081c7b501e0cee24e0ce2b5504dd",
+  "new_best_json_sha256": "7fa2ad12b5d6235b6da790d75495e0e49bf6081c7b501e0cee24e0ce2b5504dd",
+  "frontier_csv_sha256": "7dcf6d94107e3220f3e2f51434340a8fb753cd8f89aef474eb55fc5396d542cf",
+  "new_frontier_csv_sha256": "7dcf6d94107e3220f3e2f51434340a8fb753cd8f89aef474eb55fc5396d542cf",
+  "new_stage_counts": {
+    "survey": 28000,
+    "check": 6,
+    "evolve": 99113,
+    "resonance": 70000,
+    "fill": 2168,
+    "rings": 201120,
+    "fill2": 1932,
+    "polish": 144049,
+    "fill3": 1881,
+    "dense": 147886,
+    "fill4": 1893,
+    "target": 218798,
+    "local": 89430,
+    "quality": 6807,
+    "verify": 100
+  }
+}

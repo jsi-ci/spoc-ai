@@ -57,3 +57,15 @@ python tools/plot_mining.py
 ```
 
 Alternatively use the same ZIP options directly with `tools/plot_mining.py`. ChatGPT's log stores complete schedules and fitness from official evaluator calls; Claude's stores route order and rounded simulator scores, interspersed with seven official checks. The logs are not interchangeable and neither contains every internal search operation. They are unnecessary for independent solution verification or full delivered-optimizer execution, which consume only the bundled official evaluator, catalogue and code.
+
+
+## Quantum Communications Constellations
+
+The problem's [data manifest](../challenges/04-quantum-communications-constellations/problems/main/data-manifest.json) lists the original ZIP members, sizes, digests and destination paths. The two Claude copies of its original large log are byte-identical; retain one in the analysis archive while preserving the original delivery separately.
+
+```sh
+python tools/prepare_quantum_data.py --chatgpt-zip "path/to/chatgpt 04 Quantum Communications Constellations.zip" --claude-zip "path/to/claude 04 Quantum Communications Constellations.zip"
+python tools/plot_quantum.py
+```
+
+Alternatively use the ZIP options directly with `tools/plot_quantum.py`. The curve uses capped (100-design) hypervolume from logged objective records. ChatGPT's log records accelerated complete-design and official calls; Claude's log records archive-accepted designs, including incomplete rover representations, and final official calls. The small batch and official logs are also preserved under evidence. Do not equate these record counts with complete or comparable evaluation counts. Official final sets can be verified without the large logs.

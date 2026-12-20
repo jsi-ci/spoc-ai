@@ -1,0 +1,369 @@
+{
+  "schema_version": 1,
+  "archives": {
+    "chatgpt": {
+      "filename": "chatgpt 04 Quantum Communications Constellations.zip",
+      "sha256": "d73702890df14dd172d1bf4bc3d629f16ca5809917200717aa31134bfd1deb26",
+      "bytes": 75277171
+    },
+    "claude": {
+      "filename": "claude 04 Quantum Communications Constellations.zip",
+      "sha256": "93a1a92756007b15d7de3a6578b8319c07d167af4cdf645b33e1c1299e94ba29",
+      "bytes": 13460882
+    }
+  },
+  "files": [
+    {
+      "model": "chatgpt",
+      "archive_member": "04 Quantum Communications Constellations/subset.py",
+      "repository_path": "chatgpt/algorithm/subset.py",
+      "sha256": "b7a027366552db59ffad726754395ba0aa46cb345da2a3e8a90ae150b45a903a",
+      "bytes": 2670
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "04 Quantum Communications Constellations/udp.py",
+      "repository_path": "problem/constellations_udp.py",
+      "sha256": "88637e1f28009364f4bdfba3f0e4334162d281353cbb6b6a8863017d03c69131",
+      "bytes": 33154
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "04 Quantum Communications Constellations/rings.py",
+      "repository_path": "chatgpt/algorithm/rings.py",
+      "sha256": "9c7ae0fa6237c3ad64b16e38387495b6eb95b64ac2fd2f962b663ecaf82a0fe0",
+      "bytes": 4043
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "04 Quantum Communications Constellations/explanations.md",
+      "repository_path": "chatgpt/explanations.md",
+      "sha256": "ff6428ff14f0e9c70f713256f03805fdc36c563cbae7791733d11530b946ca13",
+      "bytes": 20654
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "04 Quantum Communications Constellations/validate.py",
+      "repository_path": "chatgpt/algorithm/validate.py",
+      "sha256": "01cb0704b1202bfb10b89cecb8c539c4e63f2e5eede28c23f9b2675b473803e8",
+      "bytes": 4099
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "04 Quantum Communications Constellations/engine.py",
+      "repository_path": "chatgpt/algorithm/engine.py",
+      "sha256": "7d157294b6c25ea985bac1c8e1e92afd00de36e35ba53addd0b98bdc146e2f39",
+      "bytes": 4504
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "04 Quantum Communications Constellations/best.json",
+      "repository_path": "chatgpt/solutions.json",
+      "sha256": "7fa2ad12b5d6235b6da790d75495e0e49bf6081c7b501e0cee24e0ce2b5504dd",
+      "bytes": 39879
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "04 Quantum Communications Constellations/quality.py",
+      "repository_path": "chatgpt/algorithm/quality.py",
+      "sha256": "afc1563cb61838ca7f357b1f3bf95bf5b1723e98e16bb6adec6661ff9785793e",
+      "bytes": 2883
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "04 Quantum Communications Constellations/audit.json",
+      "repository_path": "chatgpt/evidence/audit.json",
+      "sha256": "2d7d94e172488cac1335f067105d7505974dec2de0db82ed8ec5dd0ce909a0a0",
+      "bytes": 1403
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "04 Quantum Communications Constellations/frontier.py",
+      "repository_path": "chatgpt/algorithm/frontier.py",
+      "sha256": "f860a381e11affffca5c434fb272e4acb9430cce18e2ac8f42f6bc7b7e67285d",
+      "bytes": 3245
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "04 Quantum Communications Constellations/README.md",
+      "repository_path": "chatgpt/original-readme.md",
+      "sha256": "9ed1dab0465f2a3c057dc5c2a27ec84c9fe0c9c15c55dceecc6b539f5efcea8e",
+      "bytes": 6792
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "04 Quantum Communications Constellations/install_pykep_linux.py",
+      "repository_path": "chatgpt/algorithm/install_pykep_linux.py",
+      "sha256": "5750f2d946fffe513a231b08731dfe5e1f48efb12c819eed3bbba615b2888c01",
+      "bytes": 2536
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "04 Quantum Communications Constellations/evolve.py",
+      "repository_path": "chatgpt/algorithm/evolve.py",
+      "sha256": "bbc553bf63c0d80435541232c0696a8f56509fbe8a32d5ffcd9980c4d74fda11",
+      "bytes": 5234
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "04 Quantum Communications Constellations/approach.md",
+      "repository_path": "chatgpt/evidence/approach.md",
+      "sha256": "70ffe79c82dd73b73d7c3ffff1e877a2fcba370664bfe22ae95c21db38f79ac0",
+      "bytes": 3080
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "04 Quantum Communications Constellations/merge.py",
+      "repository_path": "chatgpt/algorithm/merge.py",
+      "sha256": "0482a0edbaf36a12e4d74e0e0d525861c989cd393f2b5cd0db1078447ef9c4d8",
+      "bytes": 3545
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "04 Quantum Communications Constellations/environment.yml",
+      "repository_path": "chatgpt/algorithm/environment.yml",
+      "sha256": "e0ad96d6f9eebdbc3a2ca248cfaf84da2a00221480b086aa705d34c105ea95bb",
+      "bytes": 248
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "04 Quantum Communications Constellations/score.json",
+      "repository_path": "chatgpt/evidence/score.json",
+      "sha256": "f14b876440c0f3f41d3b4cf8876f14d2893e9a9d1a5ca8fce3cd200866a1ec97",
+      "bytes": 587
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "04 Quantum Communications Constellations/resonate.py",
+      "repository_path": "chatgpt/algorithm/resonate.py",
+      "sha256": "79a7a2c66c8e6952374b67ee05833237dbe2382952d0593f95043c9e8503f47e",
+      "bytes": 4587
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "04 Quantum Communications Constellations/timing.json",
+      "repository_path": "chatgpt/evidence/timing.json",
+      "sha256": "2236712fea35fa3df3ae343826d13e7eed3ce9214af52be5ee46538accd0deb8",
+      "bytes": 763
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "04 Quantum Communications Constellations/check.py",
+      "repository_path": "chatgpt/algorithm/check.py",
+      "sha256": "565a603ca13568494799c83488fecfd8526da329ae669354f081d34c88a48e85",
+      "bytes": 435
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "04 Quantum Communications Constellations/polish.py",
+      "repository_path": "chatgpt/algorithm/polish.py",
+      "sha256": "d7f9e0d3e9f750cdd6c42a7dad65ee098771a8cc55104a44692224535226c04c",
+      "bytes": 4486
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "04 Quantum Communications Constellations/survey.py",
+      "repository_path": "chatgpt/algorithm/survey.py",
+      "sha256": "f1305f0b02bfd2039c9dfa9f5184c2c1bc0288949e7b7c56f7a4ebdc2e048266",
+      "bytes": 1321
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "04 Quantum Communications Constellations/targeted.py",
+      "repository_path": "chatgpt/algorithm/targeted.py",
+      "sha256": "7acbbf4e1532654eb2e1e2e4bbc01c0277ae71638b88625be4faadad6fd6272b",
+      "bytes": 3099
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "04 Quantum Communications Constellations/run.py",
+      "repository_path": "chatgpt/algorithm/run.py",
+      "sha256": "a9aa276972525b8ff1267c2948bbf7e90901c83408e3d472a76faa63b33b781b",
+      "bytes": 2788
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "04 Quantum Communications Constellations/requirements.txt",
+      "repository_path": "chatgpt/algorithm/requirements.txt",
+      "sha256": "b5969e04991d88747ec391c356d1f7511d07849a271775ea020e15e5eb6e65ae",
+      "bytes": 306
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "04 Quantum Communications Constellations/densify.py",
+      "repository_path": "chatgpt/algorithm/densify.py",
+      "sha256": "82005f1417d67eb9ad818414b922609e1dfb63b316c229e42ad6e64c2ce437d5",
+      "bytes": 2411
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "04 Quantum Communications Constellations/frontier.csv",
+      "repository_path": "chatgpt/front-original.csv",
+      "sha256": "7dcf6d94107e3220f3e2f51434340a8fb753cd8f89aef474eb55fc5396d542cf",
+      "bytes": 29740
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "04 Quantum Communications Constellations/paths.cpp",
+      "repository_path": "chatgpt/algorithm/paths.cpp",
+      "sha256": "1492519e7850a4353dc543c7ff2ca499536830d01be6738515174b20bd5bfd00",
+      "bytes": 4881
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "04 Quantum Communications Constellations/counts.json",
+      "repository_path": "chatgpt/evidence/counts.json",
+      "sha256": "c9fc00358ced3a3de796c0bc94c120baab1628a8a1b80b34c2caefe1c4f7f2cd",
+      "bytes": 521
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "04 Quantum Communications Constellations/local.py",
+      "repository_path": "chatgpt/algorithm/local.py",
+      "sha256": "fd6ed144efb821df44d3305234a0c70cbd3920bbc45d6a1f9e8fd1597a7ee752",
+      "bytes": 2476
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "04 Quantum Communications Constellations/geometry/preselect.py",
+      "repository_path": "chatgpt/algorithm/geometry/preselect.py",
+      "sha256": "08b869e8bfd16d06efc6a9ecfe7c20dc663eaf4576aaeed72339cb2e03a4019b",
+      "bytes": 4923
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "04 Quantum Communications Constellations/geometry/geom_high.cpp",
+      "repository_path": "chatgpt/algorithm/geometry/geom_high.cpp",
+      "sha256": "9e36edb27e8e9d1eb083434e9f53ba625a3c249669fc4a1b93c8df9f02fb6533",
+      "bytes": 1414
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "04 Quantum Communications Constellations/geometry/high.log",
+      "repository_path": "chatgpt/evidence/geometry/high.log",
+      "sha256": "da4aad0245876fe19a0cf394ec97e6b3b957d4a2d3477598132fa1d06afcef01",
+      "bytes": 2699,
+      "notes": "Optimized outer geometry seeds; not original data. Optional conditional execution only."
+    },
+    {
+      "model": "chatgpt",
+      "archive_member": "04 Quantum Communications Constellations/data/spoc2/constellations/rovers.txt",
+      "repository_path": "problem/data/spoc2/constellations/rovers.txt",
+      "sha256": "aeab692283f60b9d0fcd2db7af480f2572176811d0c3cfceabac5bd94c17cd08",
+      "bytes": 5045
+    },
+    {
+      "model": "claude",
+      "archive_member": "04 Quantum Communications Constellations/optimize.py",
+      "repository_path": "claude/algorithm/optimize.py",
+      "sha256": "8c2ac9487240b751531f663a848d634a4391b18bfa42d7c404a78938ae01e3ec",
+      "bytes": 8392
+    },
+    {
+      "model": "claude",
+      "archive_member": "04 Quantum Communications Constellations/explanations.md",
+      "repository_path": "claude/explanations.md",
+      "sha256": "5d8900b2110ce1e8bf1717db0b3a27640195314764f20d01f4a461c33bdf5034",
+      "bytes": 22560
+    },
+    {
+      "model": "claude",
+      "archive_member": "04 Quantum Communications Constellations/kernel.c",
+      "repository_path": "claude/algorithm/kernel.c",
+      "sha256": "fb299cc136ce677a43b8084040ae41f141d37b9853a0f708dadfc3829e1ebf0a",
+      "bytes": 35541
+    },
+    {
+      "model": "claude",
+      "archive_member": "04 Quantum Communications Constellations/validate.py",
+      "repository_path": "claude/algorithm/validate.py",
+      "sha256": "e74ded457e361a05772d79af35f8e27d3ff79a732c119114afe94cb1ab12035b",
+      "bytes": 1360
+    },
+    {
+      "model": "claude",
+      "archive_member": "04 Quantum Communications Constellations/qcc_eval.py",
+      "repository_path": "claude/algorithm/qcc_eval.py",
+      "sha256": "bf23ab56fba7d576218e2f0d4e505e0db3f3159ee8bdbf8b6e34cd291d0bea1d",
+      "bytes": 9162
+    },
+    {
+      "model": "claude",
+      "archive_member": "04 Quantum Communications Constellations/optimizer.py",
+      "repository_path": "claude/algorithm/optimizer.py",
+      "sha256": "e1870acd0e5c1e93561b1f9e41ac6e77f96c43d8dfc006b5b42e417a9baa89ad",
+      "bytes": 18350
+    },
+    {
+      "model": "claude",
+      "archive_member": "04 Quantum Communications Constellations/environment.yml",
+      "repository_path": "claude/algorithm/environment.yml",
+      "sha256": "adcb55f5d9a2e367b3a0803552f95e299960159b47f56e166f34f6b856fbc8fd",
+      "bytes": 247
+    },
+    {
+      "model": "claude",
+      "archive_member": "04 Quantum Communications Constellations/APPROACH.md",
+      "repository_path": "claude/original-readme.md",
+      "sha256": "0897f0ae21f37bbb6e023c80b628c246edc30a9c2a560874b61d1a0e7801a321",
+      "bytes": 6428
+    },
+    {
+      "model": "claude",
+      "archive_member": "04 Quantum Communications Constellations/merge_logs.py",
+      "repository_path": "claude/algorithm/merge_logs.py",
+      "sha256": "7996974ccff2dcf15bc7865bfebf1403a7968f4661b3491c7cf532b83a331ae7",
+      "bytes": 2161
+    },
+    {
+      "model": "claude",
+      "archive_member": "04 Quantum Communications Constellations/setup_official.py",
+      "repository_path": "claude/algorithm/setup_official.py",
+      "sha256": "ba5e98da30478445e3aafe53f69f5063231e6d8fc48009f0d8c79e7e9dc4f7bf",
+      "bytes": 1355
+    },
+    {
+      "model": "claude",
+      "archive_member": "04 Quantum Communications Constellations/official_eval.py",
+      "repository_path": "claude/algorithm/official_eval.py",
+      "sha256": "4783e96222456c42d21e883c824d0c3029a3e135e131d5c0fd81504f4a1474bb",
+      "bytes": 1752
+    },
+    {
+      "model": "claude",
+      "archive_member": "04 Quantum Communications Constellations/solutions.json",
+      "repository_path": "claude/solutions.json",
+      "sha256": "f00ff918cea5714814bbf1a7e5796076db3b394d924728a0de1c66544e331f6c",
+      "bytes": 22822
+    },
+    {
+      "model": "claude",
+      "archive_member": "04 Quantum Communications Constellations/solutions.csv",
+      "repository_path": "claude/front-original.csv",
+      "sha256": "53d3efedd1187a52ccc105a606ea43a9c4cf956bfae2a5dcd878e7f77be8682e",
+      "bytes": 27988
+    },
+    {
+      "model": "claude",
+      "archive_member": "04 Quantum Communications Constellations/logs/evaluation_batches.csv",
+      "repository_path": "claude/evidence/logs/evaluation_batches.csv",
+      "sha256": "ca73275f75d52a8702bd137d3bce2701b6beddb8e33eb547fb9939026c1bbff9",
+      "bytes": 21231
+    },
+    {
+      "model": "claude",
+      "archive_member": "04 Quantum Communications Constellations/logs/production_run.log",
+      "repository_path": "claude/evidence/logs/production_run.log",
+      "sha256": "32827f18bc31e6f04820bb8d1d9c322aa19304b699914b5c6ca84c8e86d502f1",
+      "bytes": 8978
+    },
+    {
+      "model": "claude",
+      "archive_member": "04 Quantum Communications Constellations/logs/official_evaluation_log.csv",
+      "repository_path": "claude/evidence/logs/official_evaluation_log.csv",
+      "sha256": "d6b0259b48d3f5cf7c2c281d6f565ac1ea4669093d34deeac324802b20b1f589",
+      "bytes": 30142
+    }
+  ],
+  "notes": "Claude package omitted the official evaluator and roster, but both expected digests in its setup_official.py exactly match the ChatGPT archive. Shared copy used. Original source retained byte for byte."
+}

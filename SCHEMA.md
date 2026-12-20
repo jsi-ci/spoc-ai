@@ -4,7 +4,7 @@ A **challenge** is the unit of independent prompting. A **problem** is an optimi
 
 Canonical storage is `challenges/<challenge>/problems/<problem>/`. The two model directories and shared official instance files live inside each problem directory. The challenge-level prompt and any shared timings, code or evidence belong at challenge level, with explicit references from the applicable problems. Where timings apply to the entire challenge, report them once at challenge level rather than counting them for every problem. Use problem IDs in result tables, plots, data and run reports. Model IDs are `chatgpt` and `claude`; full model labels are recorded as given by the experimenter.
 
-A challenge report on the website links to individual problem reports when there is more than one problem; a single-problem report is shown directly on its challenge page. Adapters define problem-specific decision representations and evaluation. Delivery Scheduling, Trappist Tour and Mine the Belt have separate adapters.
+A challenge report on the website links to individual problem reports when there is more than one problem; a single-problem report is shown directly on its challenge page. Adapters define problem-specific decision representations and evaluation. Delivery Scheduling, Trappist Tour, Mine the Belt and Quantum Communications Constellations have separate adapters.
 
 ## Files
 
@@ -41,3 +41,7 @@ Audited compact new execution reports are preserved under `results/reproductions
 ## Mine the Belt itinerary and log representations
 
 The canonical single-objective decision vector holds 10,000 arrival days, 10,000 stay lengths, and the 10,000 asteroid permutation, in the official order. `route.csv` records every active transfer and harvesting stop, including dates, material type, Δv, tank fractions and cumulative material totals independently computed from the vector. The deadline-truncated harvest is a diagnostic only; the reported official fitness always uses the unchanged evaluator. Raw archived ChatGPT records contain complete schedule representations, whereas Claude records only the order and rounded internal fitness. A repeated order is not necessarily a repeated schedule. Derived convergence distinguishes the score sources; official final fitness comes from the delivered vector.
+
+## Quantum Communications Constellations
+
+The `solutions.json` contains the exact original ESA wrapper and up to 100 20-variable designs, with integer structure and rover selections. `front-original.csv` retains the delivered objective/constraint table; `front.csv` contains independent official per-design objective and constraint values. Official set fitness is −10,000 × hypervolume relative to (1.2, 1.4). Intermediate convergence uses capped hypervolume from recorded screening or accepted-objective rows and is not an official re-evaluation. ChatGPT's archived geometry-only optimized seed file is evidence; the default wrapper runs the original generator to regenerate its parameter tuples. Conditional execution with archived seeds is recorded separately.

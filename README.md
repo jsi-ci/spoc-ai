@@ -13,6 +13,7 @@ The study examines the capability demonstrated by each model rather than treatin
 | 01 Delivery Scheduling | 1 | [Problem description, methods and results](challenges/01-delivery-scheduling/problems/main/README.md) · [Web page](docs/challenges/01-delivery-scheduling/index.html) |
 | 02 Trappist Tour | 1 | [Problem description, methods and results](challenges/02-trappist-tour/problems/main/README.md) · [Web page](docs/challenges/02-trappist-tour/index.html) |
 | 03 Mine the Belt | 1 | [Problem description, methods and results](challenges/03-mining/problems/main/README.md) · [Web page](docs/challenges/03-mining/index.html) |
+| 04 Quantum Communications Constellations | 1 | [Problem description, methods and results](challenges/04-quantum-communications-constellations/problems/main/README.md) · [Web page](docs/challenges/04-quantum-communications-constellations/index.html) |
 
 Additional challenges and their individual problems will be added after audit. Problem-level original results are recorded in [results/summary.csv](results/summary.csv). Reproduction evidence is collected separately in [results/reproductions/](results/reproductions/README.md).
 

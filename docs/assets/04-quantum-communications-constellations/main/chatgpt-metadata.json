@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "challenge": "04-quantum-communications-constellations",
+  "problem_id": "main",
+  "model": "chatgpt",
+  "model_label": "ChatGPT 6.3 Astra Pro",
+  "fitness_direction": "minimize",
+  "objective_type": "multi_objective",
+  "result": {
+    "official_fitness": -6484.75753784174,
+    "independent_negative_scaled_hypervolume": -6484.75753784174,
+    "aggregation_matches": true,
+    "feasible": true,
+    "solution_count": 100,
+    "nondominated_count": 100,
+    "min_rover_km": 3244.1139133918473,
+    "min_satellite_km": 261.438220742557,
+    "J1_range": [
+      0.7157751364126741,
+      1.1420262190132904
+    ],
+    "J2_range": [
+      0.00039979494013171193,
+      1.24
+    ],
+    "satellite_count_range": [
+      20,
+      124
+    ],
+    "distinct_rover_sets": 2,
+    "max_original_objective_constraint_abs_differences": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "verification_status": "independently_verified_official_evaluator",
+    "logged_evaluations": 1013283
+  },
+  "verification_environment": {
+    "python": "3.12.16",
+    "pykep": "2.6.4 (legacy Linux x86-64 binary)",
+    "pygmo": "2.20.0",
+    "sgp4": "2.25",
+    "networkx": "3.7",
+    "numpy": "2.3.5"
+  },
+  "leaderboard": {
+    "best_official_fitness": -6466.645,
+    "checked_on": "2026-12-18",
+    "estimated_rank": 1,
+    "submitted": false
+  },
+  "timing": {
+    "total_elapsed_seconds": 1078.557,
+    "research_seconds": 141.716,
+    "initial_implementation_seconds": 108.857,
+    "optimization_seconds": 506.165,
+    "selection_initial_validation_seconds": 32.679,
+    "verification_packaging_seconds": 289.14,
+    "source": "Original retrospective; timing.json records measured boundaries through replay; retrospective supplies final delivery interval.",
+    "first_benchmark_crossing_logged_seconds": 367.63100237,
+    "best_timestamp_semantics": "Final capped logged archive score is derived from recorded screening or accepted points, not necessarily the time the final official set was available."
+  },
+  "reproducibility": {
+    "delivered_program": "run.py search",
+    "fresh_data_entrypoint": true,
+    "historical_full_execution": "not_established",
+    "reason": "Original search driver reads 21 optimized outer geometry seeds. The wrapper regenerates them with the original geometry/preselect.py by default; optional archived-seed run is conditional. Historical development and exact platform numerics not guaranteed.",
+    "complete_delivered_execution": "exact_solution_set_and_fitness_reproduced",
+    "regenerated_geometry_parameters": "21 of 21 match original exactly; coverage statistics differ at floating-point level",
+    "local_validation": "Original seed generator regenerated all 21 outer-orbit parameter tuples exactly; complete delivered run then reproduced the original best.json and frontier.csv byte for byte and matched all 100 vectors and fitness exactly. 286.579 s measured wall clock from staging to independent verification.",
+    "report": "results/reproductions/04-quantum-communications-constellations/main/chatgpt/full-run-report.zip"
+  },
+  "evaluation_log": {
+    "rows": 1013283,
+    "last_elapsed_seconds": 604.901545082,
+    "stage_counts": {
+      "survey": 28000,
+      "check": 6,
+      "evolve": 99113,
+      "resonance": 70000,
+      "fill": 2168,
+      "rings": 201120,
+      "fill2": 1932,
+      "polish": 144049,
+      "fill3": 1881,
+      "dense": 147886,
+      "fill4": 1893,
+      "target": 218798,
+      "local": 89430,
+      "quality": 6807,
+      "verify": 100,
+      "replay": 100
+    },
+    "record_types": {
+      "screen": 1013077,
+      "ESA": 206
+    },
+    "logged_constraint_failures": 2717,
+    "final_vector_occurrences": 321,
+    "search_rows_matching_final_16_parameters": 121,
+    "distinct_16_parameter_records": 969631,
+    "distinct_complete_logged_vectors": 969633,
+    "complete_rows": 1013283,
+    "final_vectors_present": 100,
+    "final_vectors_present_in_search": 100,
+    "first_final_vector_phase_counts": {
+      "dense": 7,
+      "target": 3,
+      "local": 11,
+      "quality": 79
+    },
+    "final_capped_fitness_from_recorded_objectives": -6484.757549142901,
+    "final_uncapped_fitness_from_recorded_objectives": -6488.1007479932705,
+    "final_nondominated_candidates": 1069,
+    "first_capped_leaderboard_crossing": {
+      "evaluation": 582180,
+      "elapsed_seconds": 367.63100237,
+      "capped_fitness_from_recorded_objectives": -6466.773023794996
+    }
+  }
+}
