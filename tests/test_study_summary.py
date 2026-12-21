@@ -41,9 +41,17 @@ class StudySummaryTests(unittest.TestCase):
   self.assertIn('challenges/example/problems/a/index.html',text)
   self.assertNotIn('Large',text)
   self.assertNotIn('id="timing"',text)
+ def test_minimization_label(self):
+  base=dict(archived_public_best='-0.99119',feasible='True',comparison='not_improved')
+  self.assertIn('>Worse</small>',summary.score_cell(dict(base,official_fitness='-0.989777'),6))
+  self.assertIn('>Improved</small>',summary.score_cell(dict(base,official_fitness='-0.992452'),6))
+  self.assertIn('>Matched</small>',summary.score_cell(dict(base,official_fitness='-0.99119'),6))
  def test_website_sections_link(self):
   html=site.home(self.manifests)
   self.assertLess(html.index('id="question"'),html.index('id="results"'))
+  self.assertIn('Given only a simple prompt, two frontier language models would have won all 12 challenges',html)
+  self.assertNotIn('Above best',html)
+  self.assertIn('>Worse</small>',html)
   for frag in ['question','results','timing','design','challenge-reports']:
    self.assertIn('href="#'+frag+'"',html)
    self.assertIn('id="'+frag+'"',html)

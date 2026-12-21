@@ -48,7 +48,7 @@ def score_cell(r,places):
     elif score<benchmark:
         label,style='Improved','improved'
     else:
-        label,style='Above best','below'
+        label,style='Worse','below'
     return f'<td class="summary-score"><span title="{escape(value)}">{scoreformat(value,places)}</span><small class="outcome {style}">{label}</small></td>'
 
 def duration(value):
