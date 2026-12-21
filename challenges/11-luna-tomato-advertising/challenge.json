@@ -11,11 +11,17 @@
       "official_problem_id": "tie-breaker",
       "objective_type": "single_objective",
       "fitness_direction": "minimize",
-      "status": "partial",
+      "status": "audited",
       "adapter": "advertising",
       "models_available": [
-        "chatgpt"
-      ]
+        "chatgpt",
+        "claude"
+      ],
+      "specification": {
+        "decision_variables": 4674,
+        "explicit_equalities": 0,
+        "explicit_inequalities": 0
+      }
     }
   ]
 }

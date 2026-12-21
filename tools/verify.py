@@ -23,14 +23,17 @@ def main():
         print(json.dumps(results[0] if len(results)==1 else results,indent=2))
         return 0 if ok else 1
     if a.challenge=='11-luna-tomato-advertising':
-        from advertising import audit_vector,summary,comparison
+        from advertising import audit_vector,summary,comparison,official
         from common import problem_path
-        if a.model=='claude':p.error('Claude results are pending')
         if a.problem not in (None,'main'):p.error('Choose main.')
-        c=problem_path(a.challenge,'main');x=load_json(a.vector or c/'chatgpt/solution.json');r=summary(audit_vector(c,x))
-        if not a.vector:r.update(comparison(c,r,x))
-        print(json.dumps(dict(challenge=a.challenge,problem_id='main',model='chatgpt',**r),indent=2))
-        return 0 if r['feasible'] and r['score_agrees'] and r['mse_agrees'] and r['fleet_count_matches'] and (a.vector is not None or (r['same_official_fitness'] and r['same_mse'])) else 1
+        c=problem_path(a.challenge,'main');udp=official(c);results=[];ok=True
+        for model in MODELS if a.model=='both' else (a.model,):
+            x=load_json(a.vector or c/model/'solution.json');r=summary(audit_vector(c,x,udp))
+            if not a.vector:r.update(comparison(c,r,x,model))
+            ok &= r['feasible'] and r['score_agrees'] and r['mse_agrees'] and r['fleet_count_matches'] and (a.vector is not None or (r['same_official_fitness'] and r['same_mse']))
+            results.append(dict(challenge=a.challenge,problem_id='main',model=model,**r))
+        print(json.dumps(results[0] if len(results)==1 else results,indent=2))
+        return 0 if ok else 1
     if a.challenge=='10-keplerian-tomato-traveling-salesperson':
         from kttsp import IDS,audit_vector,summary,comparison
         from common import problem_path

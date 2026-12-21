@@ -20,7 +20,7 @@ The study examines the capability demonstrated by each model rather than treatin
 | 08 Interferometric Mission | 3 | [Both models](challenges/08-interferometric-mission/README.md) · [Web page](docs/challenges/08-interferometric-mission/index.html) |
 | 09 Torso Decompositions | 3 | [Both models](challenges/09-torso-decompositions/README.md) · [Web page](docs/challenges/09-torso-decompositions/index.html) |
 | 10 Keplerian Tomato Traveling Salesperson | 3 | [ChatGPT reports](challenges/10-keplerian-tomato-traveling-salesperson/README.md) · [Web page](docs/challenges/10-keplerian-tomato-traveling-salesperson/index.html) (Claude pending) |
-| 11 Luna Tomato Advertising | 1 | [ChatGPT report](challenges/11-luna-tomato-advertising/README.md) · [Web page](docs/challenges/11-luna-tomato-advertising/index.html) (Claude pending) |
+| 11 Luna Tomato Advertising | 1 | [Reports](challenges/11-luna-tomato-advertising/README.md) · [Web page](docs/challenges/11-luna-tomato-advertising/index.html) |
 | 12 Luna Tomato Logistics | 3 | [ChatGPT reports](challenges/12-luna-tomato-logistics/README.md) · [Web page](docs/challenges/12-luna-tomato-logistics/index.html) (Claude pending) |
 
 Outstanding model results will be added after audit. Problem-level original results are recorded in [results/summary.csv](results/summary.csv), with session wall times in [results/challenge-timing.csv](results/challenge-timing.csv). Reproduction evidence is collected separately in [results/reproductions/](results/reproductions/README.md).

@@ -1,0 +1,210 @@
+{
+  "archive": "clause 11 Luna Tomato Advertising.zip",
+  "sha256": "c6894fc2458a2cc1fc0848b050e1be4a2bc08fd0cbc24e9917f97432d6cb5202",
+  "files": [
+    {
+      "archive_member": "11 Luna Tomato Advertising/best_x.npy",
+      "repository_path": "data/11-luna-tomato-advertising/original-claude/best_x.npy",
+      "sha256": "cf5609fe4532d64de75349611c322649456609604a7b53d8c82882aa30e7c6a5",
+      "bytes": 37520
+    },
+    {
+      "archive_member": "11 Luna Tomato Advertising/evaluations.csv",
+      "repository_path": "data/11-luna-tomato-advertising/original-claude/evaluations.csv",
+      "sha256": "26e171d506a4ee4eaa0ca16fa691af8fb500220d234b612b9852043824be793a",
+      "bytes": 27141149
+    },
+    {
+      "archive_member": "11 Luna Tomato Advertising/requirements.txt",
+      "repository_path": "data/11-luna-tomato-advertising/original-claude/requirements.txt",
+      "sha256": "27ca2c673428cc023719122ed060297fbfe133588ca56f971daaec3275ade4e6",
+      "bytes": 77
+    },
+    {
+      "archive_member": "11 Luna Tomato Advertising/final_run_evaluations.csv",
+      "repository_path": "data/11-luna-tomato-advertising/original-claude/final_run_evaluations.csv",
+      "sha256": "0c615d71b413bfaf4dc822e6ff37635df3ca8261aa8880a605612cfbf312af9f",
+      "bytes": 1467192
+    },
+    {
+      "archive_member": "11 Luna Tomato Advertising/luna_opt.py",
+      "repository_path": "data/11-luna-tomato-advertising/original-claude/luna_opt.py",
+      "sha256": "f1d78c34c5a54edb5d13c3e8e4b7eb3da1d3bbf7304291945ce297f072dc618f",
+      "bytes": 21981
+    },
+    {
+      "archive_member": "11 Luna Tomato Advertising/README.md",
+      "repository_path": "data/11-luna-tomato-advertising/original-claude/README.md",
+      "sha256": "01d498048aff8e3914130efa4c16063c062e5fb90fdd15f36a094fe6052f4d50",
+      "bytes": 5791
+    },
+    {
+      "archive_member": "11 Luna Tomato Advertising/final_run.log",
+      "repository_path": "data/11-luna-tomato-advertising/original-claude/final_run.log",
+      "sha256": "677ae5fa8e7b4b6c9c226a0ec454f386ca58745e7ffb7d95952fa4ea43e1bf4b",
+      "bytes": 3092
+    },
+    {
+      "archive_member": "11 Luna Tomato Advertising/best_solution.json",
+      "repository_path": "data/11-luna-tomato-advertising/original-claude/best_solution.json",
+      "sha256": "174398c7f199579517c0b413065184842928a0a4808dea4a81c6c585dd16d8c4",
+      "bytes": 24649
+    },
+    {
+      "archive_member": "11 Luna Tomato Advertising/verify.py",
+      "repository_path": "data/11-luna-tomato-advertising/original-claude/verify.py",
+      "sha256": "288fbdf268ed1c247120cce2bf357fb482d8f105e9e8175dde37b07fb1c8ad8f",
+      "bytes": 631
+    },
+    {
+      "archive_member": "11 Luna Tomato Advertising/explanations.md",
+      "repository_path": "data/11-luna-tomato-advertising/original-claude/explanations.md",
+      "sha256": "802060c04d4b2a6bc4601fd00bf409addcbd541a3227e95a120b600494e712e5",
+      "bytes": 23991
+    },
+    {
+      "archive_member": "11 Luna Tomato Advertising/prototype_cpp/gibbsf.cpp",
+      "repository_path": "data/11-luna-tomato-advertising/original-claude/prototype_cpp/gibbsf.cpp",
+      "sha256": "30658c12ca8c38ffe534b3ba976d8fcd85037198f2de6f789b2c4c08f393189d",
+      "bytes": 5710
+    },
+    {
+      "archive_member": "11 Luna Tomato Advertising/prototype_cpp/merge.py",
+      "repository_path": "data/11-luna-tomato-advertising/original-claude/prototype_cpp/merge.py",
+      "sha256": "6e277cd72f4d115ced49cc291d070ab03702ddb5a994998bc07a0924cf97c5eb",
+      "bytes": 2424
+    },
+    {
+      "archive_member": "11 Luna Tomato Advertising/prototype_cpp/gibbs.cpp",
+      "repository_path": "data/11-luna-tomato-advertising/original-claude/prototype_cpp/gibbs.cpp",
+      "sha256": "671f3997dc61535fdcf59738b2ba9c305e49c462740dc262badaf50d10b26a20",
+      "bytes": 6562
+    },
+    {
+      "archive_member": "11 Luna Tomato Advertising/prototype_cpp/rc.py",
+      "repository_path": "data/11-luna-tomato-advertising/original-claude/prototype_cpp/rc.py",
+      "sha256": "cc72a56d5c17361cdf362aadd33ffc11d29ca83a179bc370e6381e456206cd40",
+      "bytes": 644
+    },
+    {
+      "archive_member": "11 Luna Tomato Advertising/prototype_cpp/skpool.py",
+      "repository_path": "data/11-luna-tomato-advertising/original-claude/prototype_cpp/skpool.py",
+      "sha256": "c1422e1d663681dd430ed8272f6a528e0ef1cf388ac7ecabde853c15a4002de0",
+      "bytes": 939
+    },
+    {
+      "archive_member": "11 Luna Tomato Advertising/prototype_cpp/lns.cpp",
+      "repository_path": "data/11-luna-tomato-advertising/original-claude/prototype_cpp/lns.cpp",
+      "sha256": "9b9ea360f6f247954c4a707cf49bce864c41fbf4ef193684c1f55d35a016eb8a",
+      "bytes": 7825
+    },
+    {
+      "archive_member": "11 Luna Tomato Advertising/prototype_cpp/filt.py",
+      "repository_path": "data/11-luna-tomato-advertising/original-claude/prototype_cpp/filt.py",
+      "sha256": "f124ff3fcddb2aca1cc922abcfe891b6a5f8f236387645cdb39fe534d6ab3de2",
+      "bytes": 672
+    },
+    {
+      "archive_member": "11 Luna Tomato Advertising/prototype_cpp/pt.cpp",
+      "repository_path": "data/11-luna-tomato-advertising/original-claude/prototype_cpp/pt.cpp",
+      "sha256": "ec466f004e25cb888a61cb3a24f2fcd8aac34110f34770cf8bf2ef44f40e884e",
+      "bytes": 6623
+    },
+    {
+      "archive_member": "11 Luna Tomato Advertising/prototype_cpp/pt3.cpp",
+      "repository_path": "data/11-luna-tomato-advertising/original-claude/prototype_cpp/pt3.cpp",
+      "sha256": "0fade122e8c9ba58b871d8763eb416d06f001b61ad83ea434610cbef9172735e",
+      "bytes": 7770
+    },
+    {
+      "archive_member": "11 Luna Tomato Advertising/prototype_cpp/pt2.cpp",
+      "repository_path": "data/11-luna-tomato-advertising/original-claude/prototype_cpp/pt2.cpp",
+      "sha256": "ea7036f79954596c41f391bb327f36dadd324ea15dd935dc024022c79ff0fbfb",
+      "bytes": 7114
+    },
+    {
+      "archive_member": "11 Luna Tomato Advertising/prototype_cpp/skel.py",
+      "repository_path": "data/11-luna-tomato-advertising/original-claude/prototype_cpp/skel.py",
+      "sha256": "b03b8782f9f8bfff5f7a4160c42cd999ba642a7a6d9d2e9dcf3fa66383b31f20",
+      "bytes": 2795
+    },
+    {
+      "archive_member": "11 Luna Tomato Advertising/lower_bound/export_instance.py",
+      "repository_path": "data/11-luna-tomato-advertising/original-claude/lower_bound/export_instance.py",
+      "sha256": "957b19500765ef5d126ec4452501f77f3afdb0376a9aac9f8d5789b8dbae3cbe",
+      "bytes": 555
+    },
+    {
+      "archive_member": "11 Luna Tomato Advertising/lower_bound/sep.c",
+      "repository_path": "data/11-luna-tomato-advertising/original-claude/lower_bound/sep.c",
+      "sha256": "439383334f1d9a3fc60126d6f42686978e5255df0ffcaf1192ff2ee6e4faabd1",
+      "bytes": 1180
+    },
+    {
+      "archive_member": "11 Luna Tomato Advertising/lower_bound/run.sh",
+      "repository_path": "data/11-luna-tomato-advertising/original-claude/lower_bound/run.sh",
+      "sha256": "0b38d7318c722629b82578953c258708ae283ef6267e71535e5991e9132abd86",
+      "bytes": 442
+    },
+    {
+      "archive_member": "11 Luna Tomato Advertising/lower_bound/lp.py",
+      "repository_path": "data/11-luna-tomato-advertising/original-claude/lower_bound/lp.py",
+      "sha256": "5aa84edbba0b7183d02c4c3c7a48f3a4bade0c909c86b72cdc5fc7304171ef34",
+      "bytes": 2430
+    },
+    {
+      "archive_member": "11 Luna Tomato Advertising/lower_bound/pool.cpp",
+      "repository_path": "data/11-luna-tomato-advertising/original-claude/lower_bound/pool.cpp",
+      "sha256": "c25fef4728e2d47f5d73189cbdbe304f33e9113634329cb86d133ec09f81494f",
+      "bytes": 3835
+    },
+    {
+      "archive_member": "11 Luna Tomato Advertising/lower_bound/certificate_27_limit135.5.log",
+      "repository_path": "data/11-luna-tomato-advertising/original-claude/lower_bound/certificate_27_limit135.5.log",
+      "sha256": "999fc44ec4321086c300ca8d91eb7ddd8be9d7167584df2295d66a7461715ab2",
+      "bytes": 2128
+    },
+    {
+      "archive_member": "11 Luna Tomato Advertising/lower_bound/bnb.py",
+      "repository_path": "data/11-luna-tomato-advertising/original-claude/lower_bound/bnb.py",
+      "sha256": "8a924b4686d1aec17515bcac7103b1f879e3634a91838192db4db583ea137502",
+      "bytes": 10833
+    },
+    {
+      "archive_member": "11 Luna Tomato Advertising/lower_bound/dump.cpp",
+      "repository_path": "data/11-luna-tomato-advertising/original-claude/lower_bound/dump.cpp",
+      "sha256": "80eab22129a08432b32c4b18d5073ccc9da6a974428a1a6e93c4c46e45b5f612",
+      "bytes": 1892
+    },
+    {
+      "archive_member": "11 Luna Tomato Advertising/official/LICENSE",
+      "repository_path": "data/11-luna-tomato-advertising/original-claude/official/LICENSE",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "bytes": 35149
+    },
+    {
+      "archive_member": "11 Luna Tomato Advertising/official/lta_udp.py",
+      "repository_path": "data/11-luna-tomato-advertising/original-claude/official/lta_udp.py",
+      "sha256": "693997a58cc7d48cb91917d74d2d8918e31a31b0c291fd729d83c772185c0fc9",
+      "bytes": 32356
+    },
+    {
+      "archive_member": "11 Luna Tomato Advertising/official/data/spoc4/cmc/db_dro.txt",
+      "repository_path": "data/11-luna-tomato-advertising/original-claude/official/data/spoc4/cmc/db_dro.txt",
+      "sha256": "38281519fb723bbf760b74ba09d5987efed3dd45c782a57c4d4dfc017f75ea07",
+      "bytes": 35021
+    },
+    {
+      "archive_member": "11 Luna Tomato Advertising/official/data/spoc4/cmc/db_lyap.txt",
+      "repository_path": "data/11-luna-tomato-advertising/original-claude/official/data/spoc4/cmc/db_lyap.txt",
+      "sha256": "ba30311d621facc6dfe617c8890b25c4ee3b2e359164b38b24335b74d6274d87",
+      "bytes": 66078
+    },
+    {
+      "archive_member": "11 Luna Tomato Advertising/official/data/spoc4/cmc/db_axial.txt",
+      "repository_path": "data/11-luna-tomato-advertising/original-claude/official/data/spoc4/cmc/db_axial.txt",
+      "sha256": "6cb5f8ccfe313a4a80d83b7ffd2c98ef17b8508bdeea3d72cb43ede7f8e20f1d",
+      "bytes": 67173
+    }
+  ]
+}

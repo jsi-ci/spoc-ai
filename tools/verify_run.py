@@ -131,6 +131,7 @@ def verify_logistics_report(z,path,info):
 def verify_advertising_report(z,path,info):
     from advertising import audit_vector,summary,comparison,input_hashes,historical_hashes
     from common import problem_path
+    if info['model']=='claude':return verify_advertising_claude_report(z,info)
     if info['model']!='chatgpt':raise ValueError('Unknown model')
     c=problem_path(info['challenge'],info['problem_id']);mode=info['execution_kind']
     base=dict(challenge=info['challenge'],problem_id=info['problem_id'],model=info['model'],reported_status=info['status'],reported_through=info['through'],reported_execution_kind=mode,reported_quick=info.get('quick'),reported_historical_search_inputs_used=info.get('historical_search_inputs_used'))
@@ -157,6 +158,28 @@ def verify_advertising_report(z,path,info):
     converges=bool(coords) and all(t>=0 and all(math.isfinite(v) for v in (t,s,e)) for t,s,e in coords) and all(a[0]<=b[0] and a[1:]>b[1:] for a,b in zip(coords,coords[1:])) and coords[-1][1]==r['official_fitness'] and math.isclose(coords[-1][2],r['mse'],abs_tol=1e-12,rel_tol=0)
     stage_ok=stage_ok and info.get('original_solution_used_as_search_input') is False
     return dict(**base,reported_convergence_consistent=converges,solution_hash_matches=hash_ok,reported_result_matches=result_ok,reported_algorithm_source_hashes_match=sources,reported_algorithm_source_count=n,reported_official_input_hashes_match=inputs,reported_stage_summary_consistent=stage_ok,reported_historical_input_hashes_match=historical,recomputed_result=r,comparison=comparison(c,r,x),note='Official fitness and reconstruction MSE independently evaluated. Reported hashes and internal stage consistency are checked; a receipt alone cannot establish intermediate evaluation or execution provenance.'),bool(hash_ok and result_ok and sources and inputs and stage_ok and historical is not False and converges and r['feasible'] and r['score_agrees'] and r['mse_agrees'])
+
+def verify_advertising_claude_report(z,info):
+    from advertising import audit_vector,summary,comparison,input_hashes
+    from common import problem_path
+    c=problem_path(info['challenge'],info['problem_id'])
+    base=dict(challenge=info['challenge'],problem_id=info['problem_id'],model='claude',reported_status=info['status'],reported_through=info['through'],reported_execution_kind=info['execution_kind'],reported_quick=info.get('quick'),reported_historical_search_inputs_used=info.get('historical_search_inputs_used'))
+    if 'solution.json' not in z.namelist():return dict(**base,reported_error=info.get('error'),verification='No solution present'),False
+    b=z.read('solution.json');x=json.loads(b);r=summary(audit_vector(c,x));hash_ok=hashlib.sha256(b).hexdigest()==info.get('solution_sha256')
+    claim=info.get('result',{});numerics={'mse','derived_mse','squared_error','error_margin'}
+    result_ok=set(r)==set(claim) and all(math.isclose(r[k],claim[k],abs_tol=1e-8 if k=='squared_error' else 1e-12,rel_tol=0) if k in numerics else r[k]==claim[k] for k in r)
+    result_ok=result_ok and r['official_fitness']==info.get('original_reported_score') and math.isclose(r['mse'],info.get('original_reported_mse',math.inf),abs_tol=1e-12,rel_tol=0)
+    sources,n=inspect_sources(c,info);inputs=info.get('input_sha256')==input_hashes(c)
+    budget=120 if info.get('quick') else 2700
+    stages=info.get('stages',[]);cmd=stages[0].get('command',[]) if len(stages)==1 else []
+    stage_ok=(info['execution_kind']=='delivered_entrypoint' and info.get('historical_search_inputs_used') is False and info.get('original_solution_used_as_search_input') is False
+        and info.get('settings')==dict(time_seconds=budget,workers=2,seed=1,k_min=28,k_start=32)
+        and len(stages)==1 and stages[0]['stage']=='original_luna_opt' and stages[0]['returncode']==0
+        and len(cmd)==13 and cmd[:4]==['luna_opt.py','--official','official','--out'] and cmd[5:]==['--time',str(budget),'--workers','2','--seed','1','--k-min','28'])
+    conv=list(csv.DictReader(io.StringIO(z.read('convergence.csv').decode())))
+    coords=[(float(row['elapsed_seconds']),float(row['official_fitness'])) for row in conv]
+    converges=bool(coords) and all(t>=0 and math.isfinite(t) and math.isfinite(s) for t,s in coords) and all(a[0]<=b[0] and a[1]>b[1] for a,b in zip(coords,coords[1:])) and coords[-1][1]==r['official_fitness']
+    return dict(**base,reported_convergence_consistent=converges,solution_hash_matches=hash_ok,reported_result_matches=result_ok,reported_algorithm_source_hashes_match=sources,reported_algorithm_source_count=n,reported_official_input_hashes_match=inputs,reported_stage_summary_consistent=stage_ok,recomputed_result=r,comparison=comparison(c,r,x,'claude'),note='Official fitness and reconstruction MSE independently evaluated. Report consistency does not establish historical execution provenance.'),bool(hash_ok and result_ok and sources and inputs and stage_ok and converges and r['feasible'] and r['score_agrees'] and r['mse_agrees'] and r['fleet_count_matches'])
 
 def verify_kttsp_report(z,path,info):
     from kttsp import audit_vector,summary,comparison,input_hashes

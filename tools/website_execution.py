@@ -58,7 +58,8 @@ STATUS = {
  ('10','large'): (
   ('Exact route and fitness','The tuned search regenerates its intermediate routes and schedules.'), None),
  ('11','main'): (
-  ('Full run: no feasible solution','The fresh selected branch regenerated the LP, but its subset starts and parent proposals differ from the historical ones. Conditional refinement from the saved optimized LP and three parent files recovered the archived winner.'), None),
+  ('Full run: no feasible solution','The fresh selected branch regenerated the LP, but its subset starts and parent proposals differ from the historical ones. Conditional refinement from the saved optimized LP and three parent files recovered the archived winner.'),
+  ('Quick test: feasible 29','The delivered optimizer starts from official data, regenerates the columns and LP pools, and polishes newly found fleets. The 120-second quick execution returned a feasible 29; full 2,700-second-budget execution pending. No archived optimized starting state is needed.')),
  ('12','matching-i'): (
   ('Full run: different fitness','Fresh search recovered an earlier incumbent, 1.575 fitness units worse than the archived best. Conditional replay starts from an already-optimized population and recovered the archived winner.'), None),
  ('12','matching-ii'): (
@@ -163,7 +164,8 @@ def execution_section(c,p,root):
         setup=kttsp_setup(code);note='The run builds the delivered native kernels and regenerates intermediate routes and schedules. The original search enforces the stricter minimum flight-time limits where official input copies differ.'
     elif num=='11':
         from advertising_website import setup as advertising_setup
-        setup=advertising_setup(code);venv='spoc-ai-advertising';env={'chatgpt':venv};note='The selected fresh branch regenerates the LP and searches for parent proposals before final refinement. The independent full execution produced no feasible fleet.'
+        setup=advertising_setup(code);venv='spoc-ai-advertising';env={'chatgpt':venv,'claude':'spoc-ai-advertising-claude'}
+        quick=['claude'];note='ChatGPT’s selected fresh branch regenerates the LP and searches for parent proposals before final refinement; the independent full execution produced no feasible fleet. Claude’s original final command uses a 2,700-second time limit, two workers, seed 1 and fleet sizes 32 down to 28. The same seed need not reproduce the winner with a time-based budget. The optional 120-second test changes only that budget.'
         conditional.append(('ChatGPT — final refinement','Uses the original optimized LP and three saved parent proposal files.',activate(venv)+run('chatgpt')+' --conditional'))
     elif num=='12':
         from logistics_website import setup as logistics_setup

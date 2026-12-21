@@ -1,0 +1,1782 @@
+{
+  "source_log_sha256": "26e171d506a4ee4eaa0ca16fa691af8fb500220d234b612b9852043824be793a",
+  "source_final_log_sha256": "0c615d71b413bfaf4dc822e6ff37635df3ca8261aa8880a605612cfbf312af9f",
+  "total_rows": 54705,
+  "final_run_rows": 2916,
+  "distinct_unordered_fleets": 54687,
+  "rows_by_stage": {
+    "exploration (C++ prototype)": 51380,
+    "short test of luna_opt.py (31 to 29)": 7,
+    "first run of luna_opt.py (stopped by a check, then fixed)": 402,
+    "final run (delivered luna_opt.py)": 2916
+  },
+  "counts_by_fleet": {
+    "28": 27357,
+    "27": 27308,
+    "31": 3,
+    "30": 5,
+    "29": 29,
+    "32": 3
+  },
+  "feasible_by_fleet": {
+    "28": 2,
+    "27": 0,
+    "31": 3,
+    "30": 5,
+    "29": 3,
+    "32": 3
+  },
+  "minimum_mse_by_fleet": {
+    "28": 0.0498155,
+    "27": 0.0601476,
+    "31": 0.04686347,
+    "30": 0.04907749,
+    "29": 0.0498155,
+    "32": 0.04169742
+  },
+  "first_feasible_by_fleet": {
+    "28": {
+      "evaluation": 28702,
+      "elapsed_seconds": 2089.103,
+      "mse": 0.0498155
+    },
+    "31": {
+      "evaluation": 46476,
+      "elapsed_seconds": 4576.702,
+      "mse": 0.0498155
+    },
+    "30": {
+      "evaluation": 46507,
+      "elapsed_seconds": 4582.426,
+      "mse": 0.04944649
+    },
+    "29": {
+      "evaluation": 46560,
+      "elapsed_seconds": 4591.659,
+      "mse": 0.0498155
+    },
+    "32": {
+      "evaluation": 46717,
+      "elapsed_seconds": 5398.275,
+      "mse": 0.0498155
+    }
+  },
+  "official_internal_disagreements_by_stage": {
+    "exploration (C++ prototype)": 1121
+  },
+  "arithmetic_disagreement_evaluations": [],
+  "merged_final_rows_match": true,
+  "merged_final_clock_offset_min": 6044.248,
+  "merged_final_clock_offset_max": 6044.2480000000005,
+  "final_run_clock_reversals": 172,
+  "first_28_evaluation": 28702,
+  "delivered_28_evaluation": 52029,
+  "final_run_winning_evaluation": 2914,
+  "official_replay_sample_count": 170,
+  "sample_max_abs_mse_difference": 4.944649446836369e-09,
+  "sample_max_abs_score_difference": 4.99691395816626e-07,
+  "sample_same_feasible": 170,
+  "replay_scope": "Stratified sample of original rounded phase records; not full ledger replay",
+  "sample_records": [
+    {
+      "evaluation": 1,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 28,
+      "logged_score": 3978.816383,
+      "recomputed_score": 3978.816383319749,
+      "logged_mse": 0.09450901,
+      "recomputed_mse": 0.09450901225903083,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 3,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3985.865759,
+      "recomputed_score": 3985.865758969823,
+      "logged_mse": 0.09889299,
+      "recomputed_mse": 0.0988929889298893,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 2745,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3931.963114,
+      "recomputed_score": 3931.963114110139,
+      "logged_mse": 0.06789668,
+      "recomputed_mse": 0.06789667896678966,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 5943,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3929.11527,
+      "recomputed_score": 3929.1152700025555,
+      "logged_mse": 0.06642066,
+      "recomputed_mse": 0.06642066420664207,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 6051,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 28,
+      "logged_score": 3914.375898,
+      "recomputed_score": 3914.375897942336,
+      "logged_mse": 0.05904059,
+      "recomputed_mse": 0.05904059040590406,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 6054,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3926.958562,
+      "recomputed_score": 3926.9585620633793,
+      "logged_mse": 0.06531365,
+      "recomputed_mse": 0.06531365313653137,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 6055,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 4095.930406,
+      "recomputed_score": 4095.930406137253,
+      "logged_mse": 0.18023184,
+      "recomputed_mse": 0.18023183748438928,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 6056,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 4107.979967,
+      "recomputed_score": 4107.979966588176,
+      "logged_mse": 0.190608,
+      "recomputed_mse": 0.1906080027952593,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 6169,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3973.293701,
+      "recomputed_score": 3973.2937014863,
+      "logged_mse": 0.09114391,
+      "recomputed_mse": 0.09114391143911439,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 7319,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3930.543104,
+      "recomputed_score": 3930.5431040187,
+      "logged_mse": 0.06715867,
+      "recomputed_mse": 0.06715867158671587,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 7516,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3932.670225,
+      "recomputed_score": 3932.6702250760372,
+      "logged_mse": 0.06826568,
+      "recomputed_mse": 0.06826568265682657,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 7517,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 28,
+      "logged_score": 4020.111247,
+      "recomputed_score": 4020.1112474974584,
+      "logged_mse": 0.12160428,
+      "recomputed_mse": 0.12160427508119376,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 7518,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 28,
+      "logged_score": 4014.485285,
+      "recomputed_score": 4014.4852848193673,
+      "logged_mse": 0.11771218,
+      "recomputed_mse": 0.11771217712177122,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 8593,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 28,
+      "logged_score": 3910.54916,
+      "recomputed_score": 3910.549159641259,
+      "logged_mse": 0.05719557,
+      "recomputed_mse": 0.05719557195571956,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 8941,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 28,
+      "logged_score": 3912.087156,
+      "recomputed_score": 3912.0871559252087,
+      "logged_mse": 0.05793358,
+      "recomputed_mse": 0.05793357933579336,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 8942,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 28,
+      "logged_score": 3995.99775,
+      "recomputed_score": 3995.997750461487,
+      "logged_mse": 0.10536811,
+      "recomputed_mse": 0.10536811271957014,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 8943,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 28,
+      "logged_score": 3999.253271,
+      "recomputed_score": 3999.2532706001166,
+      "logged_mse": 0.10749222,
+      "recomputed_mse": 0.10749222441852933,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 9293,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 28,
+      "logged_score": 4003.859971,
+      "recomputed_score": 4003.8599711329025,
+      "logged_mse": 0.11053415,
+      "recomputed_mse": 0.11053415241142332,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 9910,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 28,
+      "logged_score": 3901.906827,
+      "recomputed_score": 3901.9068273686107,
+      "logged_mse": 0.05313653,
+      "recomputed_mse": 0.053136531365313655,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 9952,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 28,
+      "logged_score": 3897.869499,
+      "recomputed_score": 3897.869498835622,
+      "logged_mse": 0.05129151,
+      "recomputed_mse": 0.05129151291512915,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 9953,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 28,
+      "logged_score": 3996.822241,
+      "recomputed_score": 3996.822240660226,
+      "logged_mse": 0.10590406,
+      "recomputed_mse": 0.1059040590405904,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 9954,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 4011.3083,
+      "recomputed_score": 4011.3083004196205,
+      "logged_mse": 0.11554227,
+      "recomputed_mse": 0.11554227396364838,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 10660,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3916.643282,
+      "recomputed_score": 3916.643281711812,
+      "logged_mse": 0.0601476,
+      "recomputed_mse": 0.06014760147601476,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 10899,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3932.670225,
+      "recomputed_score": 3932.6702250760372,
+      "logged_mse": 0.06826568,
+      "recomputed_mse": 0.06826568265682657,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 10926,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 28,
+      "logged_score": 3998.518668,
+      "recomputed_score": 3998.5186676462527,
+      "logged_mse": 0.10701107,
+      "recomputed_mse": 0.1070110701107011,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 12040,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 28,
+      "logged_score": 3913.615387,
+      "recomputed_score": 3913.6153868571855,
+      "logged_mse": 0.05867159,
+      "recomputed_mse": 0.05867158671586716,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 12082,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 28,
+      "logged_score": 3901.105038,
+      "recomputed_score": 3901.1050384171563,
+      "logged_mse": 0.05276753,
+      "recomputed_mse": 0.05276752767527675,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 12083,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 28,
+      "logged_score": 3999.711904,
+      "recomputed_score": 3999.7119035789615,
+      "logged_mse": 0.10779317,
+      "recomputed_mse": 0.10779316964232215,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 12102,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 28,
+      "logged_score": 3974.513506,
+      "recomputed_score": 3974.5135064514852,
+      "logged_mse": 0.09188192,
+      "recomputed_mse": 0.0918819188191882,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 12118,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 4011.540588,
+      "recomputed_score": 4011.5405878566826,
+      "logged_mse": 0.11570024,
+      "recomputed_mse": 0.1157002439350468,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 12202,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3947.76933,
+      "recomputed_score": 3947.7693297242267,
+      "logged_mse": 0.07638376,
+      "recomputed_mse": 0.07638376383763838,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 12446,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3926.958562,
+      "recomputed_score": 3926.9585620633793,
+      "logged_mse": 0.06531365,
+      "recomputed_mse": 0.06531365313653137,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 17781,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 28,
+      "logged_score": 3896.23427,
+      "recomputed_score": 3896.234269528789,
+      "logged_mse": 0.05055351,
+      "recomputed_mse": 0.05055350553505535,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 17782,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3921.116296,
+      "recomputed_score": 3921.116296128493,
+      "logged_mse": 0.06236162,
+      "recomputed_mse": 0.062361623616236164,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 17783,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 28,
+      "logged_score": 4005.218178,
+      "recomputed_score": 4005.2181779351004,
+      "logged_mse": 0.11143911,
+      "recomputed_mse": 0.11143911439114391,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 17822,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 28,
+      "logged_score": 3994.79078,
+      "recomputed_score": 3994.7907799120194,
+      "logged_mse": 0.10458599,
+      "recomputed_mse": 0.10458599323764825,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 19884,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 28,
+      "logged_score": 3902.705837,
+      "recomputed_score": 3902.7058371305015,
+      "logged_mse": 0.05350554,
+      "recomputed_mse": 0.05350553505535055,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 25963,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 28,
+      "logged_score": 3900.300441,
+      "recomputed_score": 3900.3004410723,
+      "logged_mse": 0.05239852,
+      "recomputed_mse": 0.05239852398523985,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 28552,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 28,
+      "logged_score": 3897.869499,
+      "recomputed_score": 3897.869498835622,
+      "logged_mse": 0.05129151,
+      "recomputed_mse": 0.05129151291512915,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 28554,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 28,
+      "logged_score": 3897.053365,
+      "recomputed_score": 3897.053365382755,
+      "logged_mse": 0.05092251,
+      "recomputed_mse": 0.05092250922509225,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 28555,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 28,
+      "logged_score": 4004.177202,
+      "recomputed_score": 4004.177202004503,
+      "logged_mse": 0.11074519,
+      "recomputed_mse": 0.11074519049259111,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 28589,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 28,
+      "logged_score": 3895.412179,
+      "recomputed_score": 3895.4121787788376,
+      "logged_mse": 0.0501845,
+      "recomputed_mse": 0.05018450184501845,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 28702,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 28,
+      "logged_score": 28.0,
+      "recomputed_score": 28.0,
+      "logged_mse": 0.0498155,
+      "recomputed_mse": 0.04981549815498155,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 29268,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 28,
+      "logged_score": 3904.295633,
+      "recomputed_score": 3904.295633399686,
+      "logged_mse": 0.05424354,
+      "recomputed_mse": 0.054243542435424355,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 29421,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 28,
+      "logged_score": 3903.502096,
+      "recomputed_score": 3903.5020964040095,
+      "logged_mse": 0.05387454,
+      "recomputed_mse": 0.05387453874538745,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 29422,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 4016.158785,
+      "recomputed_score": 4016.158785181352,
+      "logged_mse": 0.11886331,
+      "recomputed_mse": 0.11886330717398048,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 29612,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3920.376374,
+      "recomputed_score": 3920.3763742239503,
+      "logged_mse": 0.06199262,
+      "recomputed_mse": 0.06199261992619926,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 29648,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3921.854032,
+      "recomputed_score": 3921.854032134203,
+      "logged_mse": 0.06273063,
+      "recomputed_mse": 0.06273062730627306,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 29688,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3920.376374,
+      "recomputed_score": 3920.3763742239503,
+      "logged_mse": 0.06199262,
+      "recomputed_mse": 0.06199261992619926,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 30517,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3922.589602,
+      "recomputed_score": 3922.5896015003086,
+      "logged_mse": 0.06309963,
+      "recomputed_mse": 0.06309963099630997,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 31180,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3920.376374,
+      "recomputed_score": 3920.3763742239503,
+      "logged_mse": 0.06199262,
+      "recomputed_mse": 0.06199261992619926,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 31997,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3918.889894,
+      "recomputed_score": 3918.889894240289,
+      "logged_mse": 0.06125461,
+      "recomputed_mse": 0.061254612546125464,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 31998,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 4005.35024,
+      "recomputed_score": 4005.3502398015744,
+      "logged_mse": 0.1115273,
+      "recomputed_mse": 0.11152730293020957,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 33282,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3919.634247,
+      "recomputed_score": 3919.6342468743183,
+      "logged_mse": 0.06162362,
+      "recomputed_mse": 0.06162361623616236,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 33549,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3921.116296,
+      "recomputed_score": 3921.116296128493,
+      "logged_mse": 0.06236162,
+      "recomputed_mse": 0.062361623616236164,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 33729,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3920.376374,
+      "recomputed_score": 3920.3763742239503,
+      "logged_mse": 0.06199262,
+      "recomputed_mse": 0.06199261992619926,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 33730,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 4003.622306,
+      "recomputed_score": 4003.6223064001433,
+      "logged_mse": 0.11037618,
+      "recomputed_mse": 0.11037617764439278,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 33731,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 4010.453977,
+      "recomputed_score": 4010.4539765376544,
+      "logged_mse": 0.11496221,
+      "recomputed_mse": 0.11496220866052954,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 35304,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3924.054316,
+      "recomputed_score": 3924.0543159505346,
+      "logged_mse": 0.06383764,
+      "recomputed_mse": 0.06383763837638376,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 36686,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3921.116296,
+      "recomputed_score": 3921.116296128493,
+      "logged_mse": 0.06236162,
+      "recomputed_mse": 0.062361623616236164,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 38495,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3920.376374,
+      "recomputed_score": 3920.3763742239503,
+      "logged_mse": 0.06199262,
+      "recomputed_mse": 0.06199261992619926,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 39023,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3921.854032,
+      "recomputed_score": 3921.854032134203,
+      "logged_mse": 0.06273063,
+      "recomputed_mse": 0.06273062730627306,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 39864,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3919.634247,
+      "recomputed_score": 3919.6342468743183,
+      "logged_mse": 0.06162362,
+      "recomputed_mse": 0.06162361623616236,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 39865,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3920.376374,
+      "recomputed_score": 3920.3763742239503,
+      "logged_mse": 0.06199262,
+      "recomputed_mse": 0.06199261992619926,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 39866,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 4016.922145,
+      "recomputed_score": 4016.92214546393,
+      "logged_mse": 0.11939025,
+      "recomputed_mse": 0.11939025059852061,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 40237,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3926.958562,
+      "recomputed_score": 3926.9585620633793,
+      "logged_mse": 0.06531365,
+      "recomputed_mse": 0.06531365313653137,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 40342,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3926.958562,
+      "recomputed_score": 3926.9585620633793,
+      "logged_mse": 0.06531365,
+      "recomputed_mse": 0.06531365313653137,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 40445,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3926.958562,
+      "recomputed_score": 3926.9585620633793,
+      "logged_mse": 0.06531365,
+      "recomputed_mse": 0.06531365313653137,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 40446,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 4006.387525,
+      "recomputed_score": 4006.3875247311303,
+      "logged_mse": 0.1122212,
+      "recomputed_mse": 0.11222119609457729,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 41019,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3920.376374,
+      "recomputed_score": 3920.3763742239503,
+      "logged_mse": 0.06199262,
+      "recomputed_mse": 0.06199261992619926,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 41020,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3991.171457,
+      "recomputed_score": 3991.17145686335,
+      "logged_mse": 0.10225813,
+      "recomputed_mse": 0.10225813212354722,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 41280,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3924.054316,
+      "recomputed_score": 3924.0543159505346,
+      "logged_mse": 0.06383764,
+      "recomputed_mse": 0.06383763837638376,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 41580,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3919.634247,
+      "recomputed_score": 3919.6342468743183,
+      "logged_mse": 0.06162362,
+      "recomputed_mse": 0.06162361623616236,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 41604,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3920.376374,
+      "recomputed_score": 3920.3763742239503,
+      "logged_mse": 0.06199262,
+      "recomputed_mse": 0.06199261992619926,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 41605,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 4000.766979,
+      "recomputed_score": 4000.766979091543,
+      "logged_mse": 0.10848708,
+      "recomputed_mse": 0.10848708487084871,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 42160,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3926.958562,
+      "recomputed_score": 3926.9585620633793,
+      "logged_mse": 0.06531365,
+      "recomputed_mse": 0.06531365313653137,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 42161,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 4007.722235,
+      "recomputed_score": 4007.7222347535926,
+      "logged_mse": 0.11311722,
+      "recomputed_mse": 0.11311721810478849,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 42759,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3925.510588,
+      "recomputed_score": 3925.5105880315878,
+      "logged_mse": 0.06457565,
+      "recomputed_mse": 0.06457564575645756,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 42760,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 4004.665029,
+      "recomputed_score": 4004.665029293813,
+      "logged_mse": 0.11107011,
+      "recomputed_mse": 0.111070110701107,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 42856,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3931.963114,
+      "recomputed_score": 3931.963114110139,
+      "logged_mse": 0.06789668,
+      "recomputed_mse": 0.06789667896678966,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 43378,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3923.323023,
+      "recomputed_score": 3923.323023204879,
+      "logged_mse": 0.06346863,
+      "recomputed_mse": 0.06346863468634686,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 43379,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 4007.173229,
+      "recomputed_score": 4007.173229048879,
+      "logged_mse": 0.11274823,
+      "recomputed_mse": 0.11274822639704163,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 43983,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3921.854032,
+      "recomputed_score": 3921.854032134203,
+      "logged_mse": 0.06273063,
+      "recomputed_mse": 0.06273062730627306,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 43984,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 4003.132992,
+      "recomputed_score": 4003.132992100533,
+      "logged_mse": 0.11005129,
+      "recomputed_mse": 0.11005128817006198,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 44584,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3929.11527,
+      "recomputed_score": 3929.1152700025555,
+      "logged_mse": 0.06642066,
+      "recomputed_mse": 0.06642066420664207,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 44585,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 4016.387807,
+      "recomputed_score": 4016.387806766351,
+      "logged_mse": 0.11902128,
+      "recomputed_mse": 0.1190212771453789,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 45166,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3943.13721,
+      "recomputed_score": 3943.137209758861,
+      "logged_mse": 0.07384481,
+      "recomputed_mse": 0.0738448056169644,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 45167,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3993.402576,
+      "recomputed_score": 3993.402576182472,
+      "logged_mse": 0.10369004,
+      "recomputed_mse": 0.103690036900369,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 45446,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3927.679481,
+      "recomputed_score": 3927.6794812947023,
+      "logged_mse": 0.06568266,
+      "recomputed_mse": 0.06568265682656826,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 45757,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3929.11527,
+      "recomputed_score": 3929.1152700025555,
+      "logged_mse": 0.06642066,
+      "recomputed_mse": 0.06642066420664207,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 45758,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 4009.064848,
+      "recomputed_score": 4009.0648478192074,
+      "logged_mse": 0.11402214,
+      "recomputed_mse": 0.11402214022140221,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 46287,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3924.783498,
+      "recomputed_score": 3924.783498170012,
+      "logged_mse": 0.06420664,
+      "recomputed_mse": 0.06420664206642067,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 46288,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 4011.3083,
+      "recomputed_score": 4011.3083004196205,
+      "logged_mse": 0.11554227,
+      "recomputed_mse": 0.11554227396364838,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 46476,
+      "stage": "short test of luna_opt.py (31 to 29)",
+      "spacecraft": 31,
+      "logged_score": 31.0,
+      "recomputed_score": 31.0,
+      "logged_mse": 0.0498155,
+      "recomputed_mse": 0.04981549815498155,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 46507,
+      "stage": "short test of luna_opt.py (31 to 29)",
+      "spacecraft": 30,
+      "logged_score": 30.0,
+      "recomputed_score": 30.0,
+      "logged_mse": 0.04944649,
+      "recomputed_mse": 0.04944649446494465,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 46560,
+      "stage": "short test of luna_opt.py (31 to 29)",
+      "spacecraft": 29,
+      "logged_score": 29.0,
+      "recomputed_score": 29.0,
+      "logged_mse": 0.0498155,
+      "recomputed_mse": 0.04981549815498155,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 46716,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3926.958562,
+      "recomputed_score": 3926.9585620633793,
+      "logged_mse": 0.06531365,
+      "recomputed_mse": 0.06531365313653137,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 46717,
+      "stage": "first run of luna_opt.py (stopped by a check, then fixed)",
+      "spacecraft": 32,
+      "logged_score": 32.0,
+      "recomputed_score": 32.0,
+      "logged_mse": 0.0498155,
+      "recomputed_mse": 0.04981549815498155,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 46718,
+      "stage": "first run of luna_opt.py (stopped by a check, then fixed)",
+      "spacecraft": 31,
+      "logged_score": 31.0,
+      "recomputed_score": 31.0,
+      "logged_mse": 0.0498155,
+      "recomputed_mse": 0.04981549815498155,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 46960,
+      "stage": "first run of luna_opt.py (stopped by a check, then fixed)",
+      "spacecraft": 28,
+      "logged_score": 3903.502096,
+      "recomputed_score": 3903.5020964040095,
+      "logged_mse": 0.05387454,
+      "recomputed_mse": 0.05387453874538745,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 46961,
+      "stage": "first run of luna_opt.py (stopped by a check, then fixed)",
+      "spacecraft": 28,
+      "logged_score": 3901.105038,
+      "recomputed_score": 3901.1050384171563,
+      "logged_mse": 0.05276753,
+      "recomputed_mse": 0.05276752767527675,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 46962,
+      "stage": "first run of luna_opt.py (stopped by a check, then fixed)",
+      "spacecraft": 28,
+      "logged_score": 3900.300441,
+      "recomputed_score": 3900.3004410723,
+      "logged_mse": 0.05239852,
+      "recomputed_mse": 0.05239852398523985,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 46963,
+      "stage": "first run of luna_opt.py (stopped by a check, then fixed)",
+      "spacecraft": 28,
+      "logged_score": 3901.105038,
+      "recomputed_score": 3901.1050384171563,
+      "logged_mse": 0.05276753,
+      "recomputed_mse": 0.05276752767527675,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 46984,
+      "stage": "first run of luna_opt.py (stopped by a check, then fixed)",
+      "spacecraft": 28,
+      "logged_score": 3900.300441,
+      "recomputed_score": 3900.3004410723,
+      "logged_mse": 0.05239852,
+      "recomputed_mse": 0.05239852398523985,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 46985,
+      "stage": "first run of luna_opt.py (stopped by a check, then fixed)",
+      "spacecraft": 28,
+      "logged_score": 3900.300441,
+      "recomputed_score": 3900.3004410723,
+      "logged_mse": 0.05239852,
+      "recomputed_mse": 0.05239852398523985,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 46986,
+      "stage": "first run of luna_opt.py (stopped by a check, then fixed)",
+      "spacecraft": 28,
+      "logged_score": 3914.375898,
+      "recomputed_score": 3914.375897942336,
+      "logged_mse": 0.05904059,
+      "recomputed_mse": 0.05904059040590406,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 46988,
+      "stage": "first run of luna_opt.py (stopped by a check, then fixed)",
+      "spacecraft": 28,
+      "logged_score": 3916.643282,
+      "recomputed_score": 3916.643281711812,
+      "logged_mse": 0.0601476,
+      "recomputed_mse": 0.06014760147601476,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 47042,
+      "stage": "first run of luna_opt.py (stopped by a check, then fixed)",
+      "spacecraft": 28,
+      "logged_score": 3910.54916,
+      "recomputed_score": 3910.549159641259,
+      "logged_mse": 0.05719557,
+      "recomputed_mse": 0.05719557195571956,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 47118,
+      "stage": "first run of luna_opt.py (stopped by a check, then fixed)",
+      "spacecraft": 28,
+      "logged_score": 3901.906827,
+      "recomputed_score": 3901.9068273686107,
+      "logged_mse": 0.05313653,
+      "recomputed_mse": 0.053136531365313655,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 47119,
+      "stage": "final run (delivered luna_opt.py)",
+      "spacecraft": 32,
+      "logged_score": 32.0,
+      "recomputed_score": 32.0,
+      "logged_mse": 0.04612546,
+      "recomputed_mse": 0.046125461254612546,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 47120,
+      "stage": "final run (delivered luna_opt.py)",
+      "spacecraft": 32,
+      "logged_score": 32.0,
+      "recomputed_score": 32.0,
+      "logged_mse": 0.04169742,
+      "recomputed_mse": 0.04169741697416974,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 47121,
+      "stage": "final run (delivered luna_opt.py)",
+      "spacecraft": 31,
+      "logged_score": 31.0,
+      "recomputed_score": 31.0,
+      "logged_mse": 0.04686347,
+      "recomputed_mse": 0.046863468634686344,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 47122,
+      "stage": "final run (delivered luna_opt.py)",
+      "spacecraft": 30,
+      "logged_score": 30.0,
+      "recomputed_score": 30.0,
+      "logged_mse": 0.04907749,
+      "recomputed_mse": 0.04907749077490775,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 47624,
+      "stage": "final run (delivered luna_opt.py)",
+      "spacecraft": 28,
+      "logged_score": 3902.705837,
+      "recomputed_score": 3902.7058371305015,
+      "logged_mse": 0.05350554,
+      "recomputed_mse": 0.05350553505535055,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 47625,
+      "stage": "final run (delivered luna_opt.py)",
+      "spacecraft": 28,
+      "logged_score": 3902.705837,
+      "recomputed_score": 3902.7058371305015,
+      "logged_mse": 0.05350554,
+      "recomputed_mse": 0.05350553505535055,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 47626,
+      "stage": "final run (delivered luna_opt.py)",
+      "spacecraft": 28,
+      "logged_score": 3899.493006,
+      "recomputed_score": 3899.4930056151334,
+      "logged_mse": 0.05202952,
+      "recomputed_mse": 0.052029520295202955,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 47627,
+      "stage": "final run (delivered luna_opt.py)",
+      "spacecraft": 28,
+      "logged_score": 3901.906827,
+      "recomputed_score": 3901.9068273686107,
+      "logged_mse": 0.05313653,
+      "recomputed_mse": 0.053136531365313655,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 47691,
+      "stage": "final run (delivered luna_opt.py)",
+      "spacecraft": 28,
+      "logged_score": 3904.295633,
+      "recomputed_score": 3904.295633399686,
+      "logged_mse": 0.05424354,
+      "recomputed_mse": 0.054243542435424355,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 47692,
+      "stage": "final run (delivered luna_opt.py)",
+      "spacecraft": 28,
+      "logged_score": 3899.493006,
+      "recomputed_score": 3899.4930056151334,
+      "logged_mse": 0.05202952,
+      "recomputed_mse": 0.052029520295202955,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 47693,
+      "stage": "final run (delivered luna_opt.py)",
+      "spacecraft": 28,
+      "logged_score": 3916.643282,
+      "recomputed_score": 3916.643281711812,
+      "logged_mse": 0.0601476,
+      "recomputed_mse": 0.06014760147601476,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 47694,
+      "stage": "final run (delivered luna_opt.py)",
+      "spacecraft": 28,
+      "logged_score": 3917.394432,
+      "recomputed_score": 3917.394432259246,
+      "logged_mse": 0.06051661,
+      "recomputed_mse": 0.06051660516605166,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 48286,
+      "stage": "final run (delivered luna_opt.py)",
+      "spacecraft": 28,
+      "logged_score": 3904.295633,
+      "recomputed_score": 3904.295633399686,
+      "logged_mse": 0.05424354,
+      "recomputed_mse": 0.054243542435424355,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 48287,
+      "stage": "final run (delivered luna_opt.py)",
+      "spacecraft": 28,
+      "logged_score": 3906.660186,
+      "recomputed_score": 3906.660185708251,
+      "logged_mse": 0.05535055,
+      "recomputed_mse": 0.055350553505535055,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 48288,
+      "stage": "final run (delivered luna_opt.py)",
+      "spacecraft": 28,
+      "logged_score": 3900.300441,
+      "recomputed_score": 3900.3004410723,
+      "logged_mse": 0.05239852,
+      "recomputed_mse": 0.05239852398523985,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 48290,
+      "stage": "final run (delivered luna_opt.py)",
+      "spacecraft": 28,
+      "logged_score": 3901.105038,
+      "recomputed_score": 3901.1050384171563,
+      "logged_mse": 0.05276753,
+      "recomputed_mse": 0.05276752767527675,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 48353,
+      "stage": "final run (delivered luna_opt.py)",
+      "spacecraft": 28,
+      "logged_score": 3901.105038,
+      "recomputed_score": 3901.1050384171563,
+      "logged_mse": 0.05276753,
+      "recomputed_mse": 0.05276752767527675,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 48354,
+      "stage": "final run (delivered luna_opt.py)",
+      "spacecraft": 28,
+      "logged_score": 3915.889823,
+      "recomputed_score": 3915.8898234658936,
+      "logged_mse": 0.0597786,
+      "recomputed_mse": 0.05977859778597786,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 48356,
+      "stage": "final run (delivered luna_opt.py)",
+      "spacecraft": 28,
+      "logged_score": 3901.105038,
+      "recomputed_score": 3901.1050384171563,
+      "logged_mse": 0.05276753,
+      "recomputed_mse": 0.05276752767527675,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 48359,
+      "stage": "final run (delivered luna_opt.py)",
+      "spacecraft": 28,
+      "logged_score": 3915.134036,
+      "recomputed_score": 3915.1340361206326,
+      "logged_mse": 0.05940959,
+      "recomputed_mse": 0.05940959409594096,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 48426,
+      "stage": "final run (delivered luna_opt.py)",
+      "spacecraft": 28,
+      "logged_score": 3905.874651,
+      "recomputed_score": 3905.8746510162255,
+      "logged_mse": 0.05498155,
+      "recomputed_mse": 0.05498154981549815,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 48844,
+      "stage": "final run (delivered luna_opt.py)",
+      "spacecraft": 28,
+      "logged_score": 3901.105038,
+      "recomputed_score": 3901.1050384171563,
+      "logged_mse": 0.05276753,
+      "recomputed_mse": 0.05276752767527675,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 48846,
+      "stage": "final run (delivered luna_opt.py)",
+      "spacecraft": 28,
+      "logged_score": 3900.300441,
+      "recomputed_score": 3900.3004410723,
+      "logged_mse": 0.05239852,
+      "recomputed_mse": 0.05239852398523985,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 48847,
+      "stage": "final run (delivered luna_opt.py)",
+      "spacecraft": 28,
+      "logged_score": 3901.105038,
+      "recomputed_score": 3901.1050384171563,
+      "logged_mse": 0.05276753,
+      "recomputed_mse": 0.05276752767527675,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 48849,
+      "stage": "final run (delivered luna_opt.py)",
+      "spacecraft": 28,
+      "logged_score": 3897.869499,
+      "recomputed_score": 3897.869498835622,
+      "logged_mse": 0.05129151,
+      "recomputed_mse": 0.05129151291512915,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 48901,
+      "stage": "final run (delivered luna_opt.py)",
+      "spacecraft": 28,
+      "logged_score": 3901.105038,
+      "recomputed_score": 3901.1050384171563,
+      "logged_mse": 0.05276753,
+      "recomputed_mse": 0.05276752767527675,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 48902,
+      "stage": "final run (delivered luna_opt.py)",
+      "spacecraft": 28,
+      "logged_score": 3914.375898,
+      "recomputed_score": 3914.375897942336,
+      "logged_mse": 0.05904059,
+      "recomputed_mse": 0.05904059040590406,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 48904,
+      "stage": "final run (delivered luna_opt.py)",
+      "spacecraft": 28,
+      "logged_score": 3897.869499,
+      "recomputed_score": 3897.869498835622,
+      "logged_mse": 0.05129151,
+      "recomputed_mse": 0.05129151291512915,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 48907,
+      "stage": "final run (delivered luna_opt.py)",
+      "spacecraft": 28,
+      "logged_score": 3917.394432,
+      "recomputed_score": 3917.394432259246,
+      "logged_mse": 0.06051661,
+      "recomputed_mse": 0.06051660516605166,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 49414,
+      "stage": "final run (delivered luna_opt.py)",
+      "spacecraft": 28,
+      "logged_score": 3905.874651,
+      "recomputed_score": 3905.8746510162255,
+      "logged_mse": 0.05498155,
+      "recomputed_mse": 0.05498154981549815,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 49416,
+      "stage": "final run (delivered luna_opt.py)",
+      "spacecraft": 28,
+      "logged_score": 3901.105038,
+      "recomputed_score": 3901.1050384171563,
+      "logged_mse": 0.05276753,
+      "recomputed_mse": 0.05276752767527675,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 49417,
+      "stage": "final run (delivered luna_opt.py)",
+      "spacecraft": 28,
+      "logged_score": 3897.053365,
+      "recomputed_score": 3897.053365382755,
+      "logged_mse": 0.05092251,
+      "recomputed_mse": 0.05092250922509225,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 49419,
+      "stage": "final run (delivered luna_opt.py)",
+      "spacecraft": 28,
+      "logged_score": 3901.105038,
+      "recomputed_score": 3901.1050384171563,
+      "logged_mse": 0.05276753,
+      "recomputed_mse": 0.05276752767527675,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 49461,
+      "stage": "final run (delivered luna_opt.py)",
+      "spacecraft": 28,
+      "logged_score": 3897.053365,
+      "recomputed_score": 3897.053365382755,
+      "logged_mse": 0.05092251,
+      "recomputed_mse": 0.05092250922509225,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 49462,
+      "stage": "final run (delivered luna_opt.py)",
+      "spacecraft": 28,
+      "logged_score": 3918.889894,
+      "recomputed_score": 3918.889894240289,
+      "logged_mse": 0.06125461,
+      "recomputed_mse": 0.061254612546125464,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 49464,
+      "stage": "final run (delivered luna_opt.py)",
+      "spacecraft": 28,
+      "logged_score": 3901.906827,
+      "recomputed_score": 3901.9068273686107,
+      "logged_mse": 0.05313653,
+      "recomputed_mse": 0.053136531365313655,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 49467,
+      "stage": "final run (delivered luna_opt.py)",
+      "spacecraft": 28,
+      "logged_score": 3917.394432,
+      "recomputed_score": 3917.394432259246,
+      "logged_mse": 0.06051661,
+      "recomputed_mse": 0.06051660516605166,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 49728,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 28,
+      "logged_score": 3966.494661,
+      "recomputed_score": 3966.4946608175933,
+      "logged_mse": 0.08708487,
+      "recomputed_mse": 0.08708487084870849,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 50722,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 28,
+      "logged_score": 3904.295633,
+      "recomputed_score": 3904.295633399686,
+      "logged_mse": 0.05424354,
+      "recomputed_mse": 0.054243542435424355,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 50723,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 28,
+      "logged_score": 3955.01761,
+      "recomputed_score": 3955.0176095707666,
+      "logged_mse": 0.0804428,
+      "recomputed_mse": 0.08044280442804429,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 51198,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 28,
+      "logged_score": 3900.300441,
+      "recomputed_score": 3900.3004410723,
+      "logged_mse": 0.05239852,
+      "recomputed_mse": 0.05239852398523985,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 51406,
+      "stage": "final run (delivered luna_opt.py)",
+      "spacecraft": 28,
+      "logged_score": 3906.660186,
+      "recomputed_score": 3906.660185708251,
+      "logged_mse": 0.05535055,
+      "recomputed_mse": 0.055350553505535055,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 51429,
+      "stage": "final run (delivered luna_opt.py)",
+      "spacecraft": 28,
+      "logged_score": 3901.906827,
+      "recomputed_score": 3901.9068273686107,
+      "logged_mse": 0.05313653,
+      "recomputed_mse": 0.053136531365313655,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 51441,
+      "stage": "final run (delivered luna_opt.py)",
+      "spacecraft": 28,
+      "logged_score": 3899.493006,
+      "recomputed_score": 3899.4930056151334,
+      "logged_mse": 0.05202952,
+      "recomputed_mse": 0.052029520295202955,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 51456,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 28,
+      "logged_score": 3899.493006,
+      "recomputed_score": 3899.4930056151334,
+      "logged_mse": 0.05202952,
+      "recomputed_mse": 0.052029520295202955,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 51457,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 28,
+      "logged_score": 3951.111621,
+      "recomputed_score": 3951.111621123609,
+      "logged_mse": 0.07824239,
+      "recomputed_mse": 0.07824239385713996,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 51501,
+      "stage": "final run (delivered luna_opt.py)",
+      "spacecraft": 28,
+      "logged_score": 3898.682702,
+      "recomputed_score": 3898.68270179887,
+      "logged_mse": 0.05166052,
+      "recomputed_mse": 0.05166051660516605,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 51969,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 28,
+      "logged_score": 3901.906827,
+      "recomputed_score": 3901.9068273686107,
+      "logged_mse": 0.05313653,
+      "recomputed_mse": 0.053136531365313655,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 52029,
+      "stage": "final run (delivered luna_opt.py)",
+      "spacecraft": 28,
+      "logged_score": 28.0,
+      "recomputed_score": 28.0,
+      "logged_mse": 0.0498155,
+      "recomputed_mse": 0.04981549815498155,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 52046,
+      "stage": "final run (delivered luna_opt.py)",
+      "spacecraft": 28,
+      "logged_score": 3901.906827,
+      "recomputed_score": 3901.9068273686107,
+      "logged_mse": 0.05313653,
+      "recomputed_mse": 0.053136531365313655,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 52381,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 28,
+      "logged_score": 3901.906827,
+      "recomputed_score": 3901.9068273686107,
+      "logged_mse": 0.05313653,
+      "recomputed_mse": 0.053136531365313655,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 52382,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 28,
+      "logged_score": 3963.351851,
+      "recomputed_score": 3963.3518506893574,
+      "logged_mse": 0.08523985,
+      "recomputed_mse": 0.08523985239852398,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 52685,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 28,
+      "logged_score": 3906.660186,
+      "recomputed_score": 3906.660185708251,
+      "logged_mse": 0.05535055,
+      "recomputed_mse": 0.055350553505535055,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 52936,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 28,
+      "logged_score": 3906.660186,
+      "recomputed_score": 3906.660185708251,
+      "logged_mse": 0.05535055,
+      "recomputed_mse": 0.055350553505535055,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 52937,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3973.293701,
+      "recomputed_score": 3973.2937014863,
+      "logged_mse": 0.09114391,
+      "recomputed_mse": 0.09114391143911439,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 53061,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3927.679481,
+      "recomputed_score": 3927.6794812947023,
+      "logged_mse": 0.06568266,
+      "recomputed_mse": 0.06568265682656826,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 53510,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3921.116296,
+      "recomputed_score": 3921.116296128493,
+      "logged_mse": 0.06236162,
+      "recomputed_mse": 0.062361623616236164,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 53511,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3967.119215,
+      "recomputed_score": 3967.1192148676896,
+      "logged_mse": 0.08745387,
+      "recomputed_mse": 0.08745387453874538,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 54073,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3921.854032,
+      "recomputed_score": 3921.854032134203,
+      "logged_mse": 0.06273063,
+      "recomputed_mse": 0.06273062730627306,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 54074,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3973.293701,
+      "recomputed_score": 3973.2937014863,
+      "logged_mse": 0.09114391,
+      "recomputed_mse": 0.09114391143911439,
+      "same_feasible": true
+    },
+    {
+      "evaluation": 54705,
+      "stage": "exploration (C++ prototype)",
+      "spacecraft": 27,
+      "logged_score": 3921.854032,
+      "recomputed_score": 3921.854032134203,
+      "logged_mse": 0.06273063,
+      "recomputed_mse": 0.06273062730627306,
+      "same_feasible": true
+    }
+  ]
+}

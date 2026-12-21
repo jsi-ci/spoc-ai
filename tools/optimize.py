@@ -43,7 +43,9 @@ def main():
         from logistics_execute import main
         return main(sys.argv[1:])
     if len(sys.argv)>1 and sys.argv[1]=='11-luna-tomato-advertising':
-        from advertising_execute import main
+        if len(sys.argv)>2 and sys.argv[2]=='claude':
+            from advertising_claude_execute import main
+        else:from advertising_execute import main
         return main(sys.argv[1:])
     if len(sys.argv)>1 and sys.argv[1]=='10-keplerian-tomato-traveling-salesperson':
         from kttsp_execute import main

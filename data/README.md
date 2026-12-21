@@ -168,15 +168,21 @@ Convergence plots use complete original search and retiming evaluations on the s
 
 ## Luna Tomato Advertising
 
-The [original archive manifest](../challenges/11-luna-tomato-advertising/original-archive-manifest-chatgpt.json) records the historical files and their hashes. The reference evaluator and orbit tables, unchanged original source, compact conditional-stage inputs and derived figures are bundled. From the repository root in the challenge Conda environment:
+The original archive manifests ([ChatGPT](../challenges/11-luna-tomato-advertising/original-archive-manifest-chatgpt.json), [Claude](../challenges/11-luna-tomato-advertising/original-archive-manifest-claude.json)) record the files and hashes. The reference evaluator and orbit tables, unchanged original source, compact conditional-stage inputs and derived figures are bundled. From the repository root in the corresponding challenge Conda environments:
 
 ```sh
 python tools/prepare_original_data.py 11-luna-tomato-advertising chatgpt "path/to/chatgpt 11 Luna Tomato Advertising.zip"
+python tools/prepare_original_data.py 11-luna-tomato-advertising claude "path/to/clause 11 Luna Tomato Advertising.zip"
 python tools/plot_advertising.py
+python tools/plot_advertising_claude.py
 python tools/build_website.py
 ```
 
-Plot generation checks the original log SHA-256 and derives best official fitness and best MSE at each fixed fleet size. The consolidated historical clock includes the original rerun and verification calls (which do not improve the incumbent). The waveform plot uses the independently verified final fleet. Raw official-call logs remain outside Git.
+Plot generation checks the original log SHA-256 and derives best official fitness and best MSE at fixed fleet sizes. Claude's merged campaign includes selected prototype fleets rescored afterwards and a separate final-worker log, with distinct clocks. The waveform plots use the independently verified final fleets. Raw official-call logs remain outside Git. To repeat the Claude log audit (including the 2,916 final-run worker calls), use the environment with Heyoka 7.15.0:
+
+```sh
+python tools/audit_advertising_claude.py --full-final
+```
 
 ## Luna Tomato Logistics
 

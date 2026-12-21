@@ -19,4 +19,5 @@ challenge,model,total_elapsed_seconds,source
 09-torso-decompositions,claude,10804,"Original measured challenge timing, shared across three problems"
 10-keplerian-tomato-traveling-salesperson,chatgpt,1289.633,challenges/10-keplerian-tomato-traveling-salesperson/timing-chatgpt.json
 11-luna-tomato-advertising,chatgpt,1300.93,problem metadata (single-problem challenge)
+11-luna-tomato-advertising,claude,9390,Original measured 156.5 minutes (rounded to 0.1 min)
 12-luna-tomato-logistics,chatgpt,1521.561,challenges/12-luna-tomato-logistics/timing-chatgpt.json

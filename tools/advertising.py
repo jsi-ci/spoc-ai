@@ -48,7 +48,7 @@ def audit_vector(c,x,udp=None):
 
 def summary(r):return {k:v for k,v in r.items() if k!='waveform'}
 
-def comparison(c,r,x):
-    old=load_json(c/'chatgpt/metadata.json')['result'];archived=load_json(c/'chatgpt/solution.json')
-    public=load_json(c/'chatgpt/metadata.json')['leaderboard']['best_official_fitness']
+def comparison(c,r,x,model='chatgpt'):
+    old=load_json(c/model/'metadata.json')['result'];archived=load_json(c/model/'solution.json')
+    public=load_json(c/model/'metadata.json')['leaderboard']['best_official_fitness']
     return dict(archived_official_fitness=old['official_fitness'],archived_mse=old['mse'],same_official_fitness=r['official_fitness']==old['official_fitness'],mse_difference=r['mse']-old['mse'],same_mse=math.isclose(r['mse'],old['mse'],rel_tol=0,abs_tol=1e-12),same_fleet_counts=x[:779]==archived[:779],same_decision_vector=x==archived,same_unordered_fleet=sorted(active(x))==sorted(active(archived)),better_than_public_best=r['official_fitness']<public,matched_public_best=r['official_fitness']==public,public_best=public)

@@ -1,0 +1,10 @@
+{
+  "rows": 2916,
+  "same_feasible": 2916,
+  "max_abs_mse_difference": 4.944649446836369e-09,
+  "max_abs_score_difference": 4.7301909944508225e-07,
+  "rows_beyond_csv_rounding": [],
+  "elapsed_wall_seconds": 76.19263023399981,
+  "source_sha256": "0c615d71b413bfaf4dc822e6ff37635df3ca8261aa8880a605612cfbf312af9f",
+  "scope": "Official replay of all final-run worker evaluations from rounded phase records"
+}

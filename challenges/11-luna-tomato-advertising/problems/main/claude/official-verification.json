@@ -1,0 +1,25 @@
+{
+  "official_fitness": 28.0,
+  "mse": 0.04981549815498155,
+  "derived_mse": 0.04981549815498155,
+  "squared_error": 135.0,
+  "error_limit": 0.05,
+  "squared_error_limit": 135.5,
+  "error_margin": 0.00018450184501845462,
+  "score_agrees": true,
+  "mse_agrees": true,
+  "in_bounds": true,
+  "feasible": true,
+  "spacecraft": 28,
+  "fleet_count_matches": true,
+  "unique_orbits": 22,
+  "max_per_orbit": 3,
+  "spacecraft_by_family": {
+    "dro": 1,
+    "lyapunov": 27,
+    "axial": 0
+  },
+  "target_samples": 2710,
+  "target_on_samples": 1260,
+  "decision_dimension": 4674
+}
