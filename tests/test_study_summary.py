@@ -43,7 +43,8 @@ class StudySummaryTests(unittest.TestCase):
   self.assertNotIn('id="timing"',text)
  def test_website_sections_link(self):
   html=site.home(self.manifests)
-  for frag in ['results','timing','design','challenge-reports']:
+  self.assertLess(html.index('id="question"'),html.index('id="results"'))
+  for frag in ['question','results','timing','design','challenge-reports']:
    self.assertIn('href="#'+frag+'"',html)
    self.assertIn('id="'+frag+'"',html)
 if __name__=='__main__':unittest.main()
