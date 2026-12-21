@@ -17,6 +17,10 @@ def stage(c,out):
         if rel.startswith(prefix) and q.suffix in {'.py','.cpp','.c','.hpp','.h'}:sources.append(dict(path=target,sha256=row['sha256']))
     return work,sources
 def main(argv=None):
+    args=list(sys.argv[1:] if argv is None else argv)
+    if len(args)>1 and args[1]=='claude':
+        from cubes_claude_execute import main as claude_main
+        return claude_main(args)
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('challenge',choices=[CID]);p.add_argument('model',choices=['chatgpt']);p.add_argument('--problem',choices=NAMES,required=True)
     mode=p.add_mutually_exclusive_group();mode.add_argument('--prepare-only',action='store_true');mode.add_argument('--decisive',action='store_true',help='Optional historical final refinement from a saved already-optimized path; not fresh execution.')
     p.add_argument('--out',type=Path);a=p.parse_args(argv)

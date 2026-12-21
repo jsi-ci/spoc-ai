@@ -1,0 +1,68 @@
+{
+  "official_fitness": -1.6686496133254014,
+  "derived_fitness": -1.6686496133254014,
+  "aggregation_matches": true,
+  "in_bounds": true,
+  "feasible": true,
+  "satellites": 40,
+  "decision_dimension": 240,
+  "grid_width": 21,
+  "epochs": [
+    {
+      "epoch": 0,
+      "visible_satellites": 40,
+      "distinct_nonzero_baselines_by_plane": [
+        504,
+        448,
+        451
+      ],
+      "distinct_nonzero_baselines": 1403,
+      "plane_fill_factors": [
+        0.6002379535990482,
+        0.5336109458655562,
+        0.537180249851279
+      ],
+      "sum_fill_factor": 1.6710291493158835
+    },
+    {
+      "epoch": 1,
+      "visible_satellites": 39,
+      "distinct_nonzero_baselines_by_plane": [
+        564,
+        304,
+        533
+      ],
+      "distinct_nonzero_baselines": 1401,
+      "plane_fill_factors": [
+        0.6716240333135038,
+        0.36228435455086255,
+        0.6347412254610351
+      ],
+      "sum_fill_factor": 1.6686496133254014
+    },
+    {
+      "epoch": 2,
+      "visible_satellites": 36,
+      "distinct_nonzero_baselines_by_plane": [
+        507,
+        452,
+        442
+      ],
+      "distinct_nonzero_baselines": 1401,
+      "plane_fill_factors": [
+        0.603807257584771,
+        0.5383700178465199,
+        0.5264723378941106
+      ],
+      "sum_fill_factor": 1.6686496133254016
+    }
+  ],
+  "bottleneck_epochs": [
+    1,
+    2
+  ],
+  "grid": "SOAUUQUKEARJAREUGOBAAMSUVVVUUGRAOTTCFPNCKHAAMMUDUPSDAEKAMBMCTROSTITAPHUCURBTQROADUJTEHAVVVBTOAIGCANLGUPAAVVVDCRAEDFNPAAOATDGISUIHOAMQJFABTAJCEURTDGUSOJUGITLFGHPNKQSCSAQSACAEPCDEKLOECSAAUVVVUAERRMUPHACOAUCNPSDTHPTPAGJRNEQANTEEDKKAPFMAODDBVVVUDUPGOIQHASLHBKDNFRFOTSHUJRAKDQLJLALIBGGANASBQSRPOQHBIARIUHLJLHOUJHHPKAJBUKHUFTOSBAFEAQBFDLSPMAGMAKUBIRQGUARCBCAIKGOIIEN",
+  "theoretical_pair_bound": null,
+  "pair_bound_attained": null,
+  "verification_status": "independently_verified_official_evaluator"
+}

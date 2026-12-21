@@ -2,17 +2,21 @@
 
 [Web report](../../docs/challenges/08-interferometric-mission/index.html) · [ESA challenge](https://optimize.esa.int/challenge/spoc-3-interferometric-mission/About)
 
-| Problem | Independently verified ChatGPT fitness | Archived public best | Reproduction |
-|---|---:|---:|---|
-| [Tiny DRO](problems/tiny/README.md) | −0.14285714285714285 | −0.14285714285714285 | Exact; proven optimum |
-| [Large DRO](problems/dro/README.md) | −1.9851279000594886 | −1.9232599643069601 | Exact |
-| [Large HALO](problems/halo/README.md) | −1.7209994051160025 | −1.5960737656157051 | Exact |
+| Problem | ChatGPT fitness | Claude fitness | Archived public best |
+|---|---:|---:|---:|
+| [Tiny DRO](problems/tiny/README.md) | −0.14285714285714285 | −0.14285714285714285 | −0.14285714285714285 |
+| [Large DRO](problems/dro/README.md) | −1.9851279000594886 | −1.972040452111838 | −1.9232599643069601 |
+| [Large HALO](problems/halo/README.md) | −1.7209994051160025 | −1.6686496133254014 | −1.5960737656157051 |
 
-Tiny DRO matches the seven existing optimal scores. Both larger results would rank first against the December 18 public standings; the combined projected rank is first even if the new Tiny tie is placed after all seven existing entries. Claude is pending.
+All six archived solutions passed independent evaluation. Tiny DRO matches the mathematical optimum and the seven existing optimal scores. Both larger results from each model would rank first against the December 18 public standings.
 
-The [shared timing record](timing-chatgpt.json) gives 920.479 seconds of measured elapsed task time for the whole three-problem session. All 64 supplied original archive checksum entries match.
+The challenge-level elapsed times are [ChatGPT: 920.479 s](timing-chatgpt.json) and [Claude: 7,081 s](timing-claude.json), shared across the three problems.
 
 ## Reproduction
+
+**Claude:** The delivered 10-second SA command reached the same optimal Tiny score (different vector). Both large-instance two-stage smoke tests passed. The full documented 20-minute + 35-minute parallel-tempering sequence regenerates its initial state and awaits full execution. The original source is unchanged in the repository; the runner redirects only its absolute logging/import paths in the staged copy. The engine is time-based, so hardware can affect the outcome. The historical Tiny winner used an earlier SA engine.
+
+**ChatGPT:**
 
 The unchanged selected-chain driver regenerated the exact final decisions for all three problems from their original random seeds. All 75,994 selected search evaluation records matched their original search counterparts (scores, grids, evaluation order and, where logged, baseline counts; wall times excluded). For the large problems it regenerated every propagation array used by the search from the unmodified official evaluators, matching the corresponding original cached arrays exactly. None of the archived optimized formations or matrix caches were used as search inputs. The selected winning chain reproduces the delivered solutions, not all original exploratory variants.
 
@@ -42,10 +46,13 @@ On Windows, run the same Linux commands in WSL 2, using Conda inside Ubuntu. On 
 All three official evaluators are bundled.
 
 ```sh
-python tools/verify.py 08-interferometric-mission --model chatgpt
+python tools/verify.py 08-interferometric-mission --model both
 python tools/optimize.py 08-interferometric-mission chatgpt --problem tiny
 python tools/optimize.py 08-interferometric-mission chatgpt --problem dro
 python tools/optimize.py 08-interferometric-mission chatgpt --problem halo
+python tools/optimize.py 08-interferometric-mission claude --problem tiny
+python tools/optimize.py 08-interferometric-mission claude --problem dro
+python tools/optimize.py 08-interferometric-mission claude --problem halo
 ```
 
 The optimizer prints the exact report verification command to copy and paste after execution. Each run has its own output directory with source staging, generated matrices, original solver logs and compact run report. Run `python tools/list_runs.py` to locate existing reports.

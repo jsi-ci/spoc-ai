@@ -1,0 +1,11 @@
+{
+  "model": "claude",
+  "challenge_id": "07-programmable-cubes",
+  "timing_scope": "Challenge session shared by all three problems; campaigns overlap.",
+  "total_elapsed_seconds": 12718,
+  "research_seconds": 290,
+  "implementation_and_development_seconds": 9715,
+  "optimization_seconds": 2393,
+  "verification_packaging_seconds": 320,
+  "source": "Retrospective measured phase markers through completed ZIP; RESULTS.md stops 15 seconds earlier (12703 s)."
+}

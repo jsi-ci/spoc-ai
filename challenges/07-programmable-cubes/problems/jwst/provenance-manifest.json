@@ -2,7 +2,6 @@
   "schema_version": 1,
   "challenge_id": "07-programmable-cubes",
   "problem_id": "jwst",
-  "model": "chatgpt",
   "files": [
     {
       "repository_path": "chatgpt/algorithm/optimize.py",
@@ -318,7 +317,158 @@
       "sha256": "69daa63c3792625e92b20dbeddd4eedd998b260b0502f4f13f8c597606ddbd58",
       "bytes": 17872,
       "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/algorithm/build.sh",
+      "source_archive_member": "07 Programmable Cubes/code/build.sh",
+      "sha256": "913c1382325e17b9b921a83b1f51a4f6c6553a2e48c34545ad4e8a4a858bdb65",
+      "bytes": 283,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/algorithm/run_all.sh",
+      "source_archive_member": "07 Programmable Cubes/code/run_all.sh",
+      "sha256": "c3763bc8848fa9748ef62149927d4e587346ac5cc32ff8745f28fc30a1788e37",
+      "bytes": 1262,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/algorithm/src/official_eval.py",
+      "source_archive_member": "07 Programmable Cubes/code/src/official_eval.py",
+      "sha256": "75b1510c69d3b3e6b570a323c8615bb6590a938f5b521e0a7094638ae884f614",
+      "bytes": 1187,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/algorithm/src/sim.c",
+      "source_archive_member": "07 Programmable Cubes/code/src/sim.c",
+      "sha256": "ac04a4ff6425d57be29181803394413db1f1bb1b809992df2f71a7899b190629",
+      "bytes": 828,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/algorithm/src/opt3.c",
+      "source_archive_member": "07 Programmable Cubes/code/src/opt3.c",
+      "sha256": "2493501eca9b1913458197c6bd10a67014a25af98777e2439a4880a62411e9cb",
+      "bytes": 5601,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/algorithm/src/postopt.c",
+      "source_archive_member": "07 Programmable Cubes/code/src/postopt.c",
+      "sha256": "fcd54f010f61600eb33478e014319f4585ff04e0404e38e02830d7d5a51e2e00",
+      "bytes": 4446,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/algorithm/src/opt.c",
+      "source_archive_member": "07 Programmable Cubes/code/src/opt.c",
+      "sha256": "63906cb7f7b94b272d79f97c8189e729385178342de46874d4c44113f5f2982e",
+      "bytes": 5397,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/algorithm/src/assign.h",
+      "source_archive_member": "07 Programmable Cubes/code/src/assign.h",
+      "sha256": "5fa04e7dd86fa9b06cd1af697f83dd94a320d0c388a58c570184773cc416df60",
+      "bytes": 1628,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/algorithm/src/export_data.py",
+      "source_archive_member": "07 Programmable Cubes/code/src/export_data.py",
+      "sha256": "53099adfe8f4e9965f538dcf1da5d00857c4b60cd144c2117dfd974115d7c21b",
+      "bytes": 722,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/algorithm/src/plan.h",
+      "source_archive_member": "07 Programmable Cubes/code/src/plan.h",
+      "sha256": "6ab55d376bf6e4ed4599b46f45c1b5884bec62fbfd169264b4121a7d18ec508b",
+      "bytes": 4919,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/algorithm/src/finalize.py",
+      "source_archive_member": "07 Programmable Cubes/code/src/finalize.py",
+      "sha256": "6e37e4adf5d77b51efba6ab3f3bf2df106cd52be91be1c7c542bd44fe602b6a5",
+      "bytes": 3052,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/algorithm/src/endgame.c",
+      "source_archive_member": "07 Programmable Cubes/code/src/endgame.c",
+      "sha256": "00f657ac46c3ab2c1ffa8114c99b7edcba79afa5be195b38ef1f0e8a6229f101",
+      "bytes": 2275,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/algorithm/src/test_sim.py",
+      "source_archive_member": "07 Programmable Cubes/code/src/test_sim.py",
+      "sha256": "b3729e41ba13903fc7147713d22f311ab877bdb2d0e40fce764784099de1d391",
+      "bytes": 898,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/algorithm/src/core.h",
+      "source_archive_member": "07 Programmable Cubes/code/src/core.h",
+      "sha256": "86281b191bb43523a89a7165abe0213b13a1bcf3cf5e09356e81d2e71a3aa479",
+      "bytes": 9076,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/algorithm/src/pl.h",
+      "source_archive_member": "07 Programmable Cubes/code/src/pl.h",
+      "sha256": "d71d785f836b23578110cbd9e6ea3d3e5937205a9e77c71705ae9242c07d06f4",
+      "bytes": 62736,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/original-readme.md",
+      "source_archive_member": "07 Programmable Cubes/README.md",
+      "sha256": "eca8588d338882c3a9df9f54fa42edf441fadc859e35a6c45dbfe4adb5b315bb",
+      "bytes": 4382,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/original-results.md",
+      "source_archive_member": "07 Programmable Cubes/RESULTS.md",
+      "sha256": "594e3fb5ed4719c8747df08a4557fd7c9c63984aa79326d596dcd71ff565bc43",
+      "bytes": 3652,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/explanations.md",
+      "source_archive_member": "07 Programmable Cubes/explanations.md",
+      "sha256": "aa0fae05fcd5e70be672e28f1f8f5fa8e6087847a6dd1042bd2d9e451128c000",
+      "bytes": 43269,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/original-summary.json",
+      "source_archive_member": "07 Programmable Cubes/summary.json",
+      "sha256": "35737851cb9059c2b4290c4c690778afbe1351be1d7589bb9aae830b8fc4a15e",
+      "bytes": 491,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/original-best.json",
+      "source_archive_member": "07 Programmable Cubes/JWST_solution.json",
+      "sha256": "058a391ee492b9608fc79829d93475cc024646fddbdfcda25a9858b03b08f687",
+      "bytes": 239416,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/original-final.txt",
+      "source_archive_member": "07 Programmable Cubes/solutions/JWST_final.txt",
+      "sha256": "c5f0012c10979b28ad6a8f95db3938405ca233ed61e04e8bf164144f910f8dc8",
+      "bytes": 20986,
+      "origin": "original_archive"
     }
   ],
-  "external_official_inputs": []
+  "external_official_inputs": [],
+  "models": [
+    "chatgpt",
+    "claude"
+  ]
 }

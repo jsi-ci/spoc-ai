@@ -200,7 +200,7 @@ def verify_torso_report(z,path,info):
 def verify_interferometric_report(z,path,info):
     from interferometric import audit_vector,comparison,input_hashes,archived_matrix_hashes,CHAINS
     from common import problem_path
-    if info['model']!='chatgpt':raise ValueError('Unknown model')
+    if info['model'] not in MODELS:raise ValueError('Unknown model')
     c=problem_path(info['challenge'],info['problem_id']);pid=info['problem_id']
     base=dict(challenge=info['challenge'],problem_id=pid,model=info['model'],reported_status=info['status'],reported_through=info['through'],reported_execution_kind=info.get('execution_kind'),reported_quick=info.get('quick'),reported_historical_search_inputs_used=info.get('historical_search_inputs_used'))
     if 'solution.json' not in z.namelist():return dict(**base,reported_error=info.get('error'),verification='No solution present'),False
@@ -210,6 +210,12 @@ def verify_interferometric_report(z,path,info):
     grid=r['grid']==claim.get('grid')
     sources,n=inspect_sources(c,info);inputs=info.get('input_sha256')==input_hashes(c)
     stages=json.loads(z.read('stage-summary.json')) if 'stage-summary.json' in z.namelist() else None
+    if info['model']=='claude':
+        from interferometric_claude_execute import portable_finalize
+        patch=hashlib.sha256(portable_finalize((c/'claude/algorithm/finalize.py').read_text()).encode()).hexdigest()==info.get('portable_finalize_sha256')
+        ids=['sa-seed1'] if pid=='tiny' else ['pt-seed61','pt-seed71']
+        stage_ok=stages==info.get('stages') and isinstance(stages,list) and [e['stage'] for e in stages]==ids and math.isclose(stages[-1]['retained_fitness'],r['official_fitness'],rel_tol=0,abs_tol=1e-14) and all(e['regenerated_initial_state']==(e['stage']=='pt-seed71') for e in stages)
+        return dict(**base,solution_hash_matches=hashes,reported_objective_matches=obj,reported_grid_matches=grid,reported_algorithm_source_hashes_match=sources,reported_algorithm_source_count=n,reported_official_input_hashes_match=inputs,reported_portability_patch_matches=patch,reported_stage_summary_consistent=stage_ok,recomputed_result=r,comparison=comparison(c,r,x,model='claude'),note='Official final solution, grid and bounds independently evaluated. Reported command and source provenance alone cannot establish historical execution.'),bool(hashes and obj and grid and sources and inputs and patch and stage_ok and info.get('historical_search_inputs_used') is False and r['feasible'] and r['aggregation_matches'])
     ids=CHAINS[pid] if pid!='tiny' else ['tiny']
     stage_ok=stages==info.get('stages') and isinstance(stages,list) and [e['stage'] for e in stages]==ids and sum(e['logged_evaluations'] for e in stages)==info.get('logged_search_evaluations') and any(math.isclose(e['best_fitness'],r['official_fitness'],abs_tol=1e-14,rel_tol=0) and e['best_grid']==r['grid'] for e in stages)
     matrices=None
@@ -220,7 +226,8 @@ def verify_interferometric_report(z,path,info):
 def verify_cubes_report(z,path,info):
     from programmable_cubes import audit_vector,comparison,input_hashes,compact
     from common import problem_path
-    if info['model']!='chatgpt':raise ValueError('Unknown model')
+    model=info['model']
+    if model not in MODELS:raise ValueError('Unknown model')
     c=problem_path(info['challenge'],info['problem_id'])
     base=dict(challenge=info['challenge'],problem_id=info['problem_id'],model=info['model'],reported_status=info['status'],reported_through=info['through'],reported_execution_kind=info.get('execution_kind'),reported_quick=info.get('quick'),reported_historical_search_inputs_used=info.get('historical_search_inputs_used'))
     if 'solution.json' not in z.namelist():return dict(**base,reported_error=info.get('error'),verification='No solution present'),False
@@ -230,12 +237,14 @@ def verify_cubes_report(z,path,info):
     claimed=info.get('result',{})
     result_matches=obj and all(claimed.get(k)==r[k] for k in r if k not in ('official_fitness','derived_fitness')) and math.isclose(r['derived_fitness'],claimed.get('derived_fitness',math.inf),abs_tol=1e-14,rel_tol=0)
     sources,n=inspect_sources(c,info);inputs=info.get('input_sha256')==input_hashes(c)
-    same=compact(x)==compact(load_json(c/'chatgpt/solution.json'))
+    same=compact(x)==compact(load_json(c/model/'solution.json'))
     seed_ok=None
-    if info.get('historical_search_inputs_used'):
+    if info.get('historical_search_inputs_used') and model=='claude':
+        seed_ok=False
+    elif info.get('historical_search_inputs_used'):
         expected=next(row['sha256'] for row in load_json(c/'provenance-manifest.json')['files'] if row['repository_path']=='chatgpt/evidence/final-stage-seed.json')
         seed_ok=sha256(c/'chatgpt/evidence/final-stage-seed.json')==info.get('historical_seed_sha256')==expected
-    return dict(**base,solution_hash_matches=hashes,reported_objective_matches=obj,reported_result_matches=result_matches,reported_algorithm_source_hashes_match=sources,reported_algorithm_source_count=n,reported_official_input_hashes_match=inputs,reported_historical_seed_hash_matches=seed_ok,recomputed_result=r,comparison=comparison(c,r),same_command_sequence=same,note='The official score and every issued command were independently checked. A run receipt alone cannot establish the provenance of the execution.'),bool(hashes and result_matches and sources and inputs and seed_ok is not False and r['feasible'] and r['aggregation_matches'])
+    return dict(**base,solution_hash_matches=hashes,reported_objective_matches=obj,reported_result_matches=result_matches,reported_algorithm_source_hashes_match=sources,reported_algorithm_source_count=n,reported_official_input_hashes_match=inputs,reported_historical_seed_hash_matches=seed_ok,recomputed_result=r,comparison=comparison(c,r,model),same_command_sequence=same,note='The official score and every issued command were independently checked. A run receipt alone cannot establish the provenance of the execution.'),bool(hashes and result_matches and sources and inputs and seed_ok is not False and r['feasible'] and r['aggregation_matches'])
 
 def verify_wormhole_report(z,path,info):
     from wormhole import audit_vector,input_hashes

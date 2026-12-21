@@ -10,33 +10,51 @@
       "title": "ISS",
       "objective_type": "single_objective",
       "fitness_direction": "minimize",
-      "status": "partial",
+      "status": "audited",
       "adapter": "programmable_cubes",
       "models_available": [
-        "chatgpt"
-      ]
+        "chatgpt",
+        "claude"
+      ],
+      "specification": {
+        "decision_variables": 12001,
+        "explicit_equalities": 0,
+        "explicit_inequalities": 0
+      }
     },
     {
       "problem_id": "jwst",
       "title": "JWST",
       "objective_type": "single_objective",
       "fitness_direction": "minimize",
-      "status": "partial",
+      "status": "audited",
       "adapter": "programmable_cubes",
       "models_available": [
-        "chatgpt"
-      ]
+        "chatgpt",
+        "claude"
+      ],
+      "specification": {
+        "decision_variables": 60001,
+        "explicit_equalities": 0,
+        "explicit_inequalities": 0
+      }
     },
     {
       "problem_id": "enterprise",
       "title": "Enterprise",
       "objective_type": "single_objective",
       "fitness_direction": "minimize",
-      "status": "partial",
+      "status": "audited",
       "adapter": "programmable_cubes",
       "models_available": [
-        "chatgpt"
-      ]
+        "chatgpt",
+        "claude"
+      ],
+      "specification": {
+        "decision_variables": 200001,
+        "explicit_equalities": 0,
+        "explicit_inequalities": 0
+      }
     }
   ]
 }

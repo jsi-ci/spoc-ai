@@ -1,0 +1,21 @@
+{
+  "rows": 8,
+  "campaigns": {
+    "JWST_raw1": 2,
+    "JWST_raw2": 4,
+    "stage2_postprocessing": 2
+  },
+  "accelerated_campaign_rows": 6,
+  "reported_official_stage_rows": 2,
+  "score_arithmetic_matches_all_rows": true,
+  "max_rounded_fitness_error": 3.7037038991272198e-09,
+  "saved_vector_fnv64": "ef7249549e60709a",
+  "saved_vector_matching_fingerprint_rows": [],
+  "source_log": "data/07-programmable-cubes/original-claude/JWST_evaluations.csv",
+  "source_log_sha256": "77fbac5e6a0fbb39008b1bdad8ad8101a9ac9c413a949026fa20338b52125591",
+  "best_logged_elapsed_seconds": 1810.0,
+  "best_logged_row": 8,
+  "best_logged_score": -0.93080094,
+  "timestamp_semantics": "Campaign-row times are completion times relative to the problem clock; stage rows record when logged, not necessarily when evaluated.",
+  "coverage": "Campaign rows store the best prefix score, counts, parameters, and fingerprint, not the command sequence. Development runs, intermediate prefix evaluations, and most official calls are omitted. Stage rows are reported official checks."
+}

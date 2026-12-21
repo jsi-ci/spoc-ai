@@ -1,0 +1,174 @@
+{
+  "archive": "claude 07 Programmable Cubes.zip",
+  "sha256": "f2952eb2dc05fa4b05db499c77dcbd7e6058a6a6d1788afc4340f4c7ff4b9050",
+  "files": [
+    {
+      "archive_member": "07 Programmable Cubes/summary.json",
+      "repository_path": "data/07-programmable-cubes/original-claude/summary.json",
+      "sha256": "35737851cb9059c2b4290c4c690778afbe1351be1d7589bb9aae830b8fc4a15e",
+      "bytes": 491
+    },
+    {
+      "archive_member": "07 Programmable Cubes/ISS_solution.json",
+      "repository_path": "data/07-programmable-cubes/original-claude/ISS_solution.json",
+      "sha256": "d76421717d490f063d6880a007aa3642831d4adf4b9e875d37e581ab5efaffd2",
+      "bytes": 47732
+    },
+    {
+      "archive_member": "07 Programmable Cubes/JWST_solution.json",
+      "repository_path": "data/07-programmable-cubes/original-claude/JWST_solution.json",
+      "sha256": "058a391ee492b9608fc79829d93475cc024646fddbdfcda25a9858b03b08f687",
+      "bytes": 239416
+    },
+    {
+      "archive_member": "07 Programmable Cubes/README.md",
+      "repository_path": "data/07-programmable-cubes/original-claude/README.md",
+      "sha256": "eca8588d338882c3a9df9f54fa42edf441fadc859e35a6c45dbfe4adb5b315bb",
+      "bytes": 4382
+    },
+    {
+      "archive_member": "07 Programmable Cubes/RESULTS.md",
+      "repository_path": "data/07-programmable-cubes/original-claude/RESULTS.md",
+      "sha256": "594e3fb5ed4719c8747df08a4557fd7c9c63984aa79326d596dcd71ff565bc43",
+      "bytes": 3652
+    },
+    {
+      "archive_member": "07 Programmable Cubes/ISS_evaluations.csv",
+      "repository_path": "data/07-programmable-cubes/original-claude/ISS_evaluations.csv",
+      "sha256": "4de305a887392baed72efc07e556cd220544a0ad1f1fd38a5c9232a2746aca15",
+      "bytes": 927428
+    },
+    {
+      "archive_member": "07 Programmable Cubes/JWST_evaluations.csv",
+      "repository_path": "data/07-programmable-cubes/original-claude/JWST_evaluations.csv",
+      "sha256": "77fbac5e6a0fbb39008b1bdad8ad8101a9ac9c413a949026fa20338b52125591",
+      "bytes": 1344
+    },
+    {
+      "archive_member": "07 Programmable Cubes/Enterprise_solution.json",
+      "repository_path": "data/07-programmable-cubes/original-claude/Enterprise_solution.json",
+      "sha256": "5cfb51ab1498c50c31725d6a1dbab44a4f76528b80630ad33a0e26bb7455151c",
+      "bytes": 802003
+    },
+    {
+      "archive_member": "07 Programmable Cubes/explanations.md",
+      "repository_path": "data/07-programmable-cubes/original-claude/explanations.md",
+      "sha256": "aa0fae05fcd5e70be672e28f1f8f5fa8e6087847a6dd1042bd2d9e451128c000",
+      "bytes": 43269
+    },
+    {
+      "archive_member": "07 Programmable Cubes/Enterprise_evaluations.csv",
+      "repository_path": "data/07-programmable-cubes/original-claude/Enterprise_evaluations.csv",
+      "sha256": "5de0a50860d67768424251a7ad716f95253d83d6f4804e15faae4110028900bc",
+      "bytes": 925
+    },
+    {
+      "archive_member": "07 Programmable Cubes/solutions/ISS_final.txt",
+      "repository_path": "data/07-programmable-cubes/original-claude/solutions/ISS_final.txt",
+      "sha256": "784e32df1e63fcd1091790944eb08279f6443294da6c4f49177981e4f49075f5",
+      "bytes": 2458
+    },
+    {
+      "archive_member": "07 Programmable Cubes/solutions/Enterprise_final.txt",
+      "repository_path": "data/07-programmable-cubes/original-claude/solutions/Enterprise_final.txt",
+      "sha256": "195cde4a71308f9e832473dfcab9231d74b9cef1530e28dd0d37d1dad1977ba6",
+      "bytes": 47765
+    },
+    {
+      "archive_member": "07 Programmable Cubes/solutions/JWST_final.txt",
+      "repository_path": "data/07-programmable-cubes/original-claude/solutions/JWST_final.txt",
+      "sha256": "c5f0012c10979b28ad6a8f95db3938405ca233ed61e04e8bf164144f910f8dc8",
+      "bytes": 20986
+    },
+    {
+      "archive_member": "07 Programmable Cubes/code/run_all.sh",
+      "repository_path": "data/07-programmable-cubes/original-claude/code/run_all.sh",
+      "sha256": "c3763bc8848fa9748ef62149927d4e587346ac5cc32ff8745f28fc30a1788e37",
+      "bytes": 1262
+    },
+    {
+      "archive_member": "07 Programmable Cubes/code/build.sh",
+      "repository_path": "data/07-programmable-cubes/original-claude/code/build.sh",
+      "sha256": "913c1382325e17b9b921a83b1f51a4f6c6553a2e48c34545ad4e8a4a858bdb65",
+      "bytes": 283
+    },
+    {
+      "archive_member": "07 Programmable Cubes/code/src/opt.c",
+      "repository_path": "data/07-programmable-cubes/original-claude/code/src/opt.c",
+      "sha256": "63906cb7f7b94b272d79f97c8189e729385178342de46874d4c44113f5f2982e",
+      "bytes": 5397
+    },
+    {
+      "archive_member": "07 Programmable Cubes/code/src/assign.h",
+      "repository_path": "data/07-programmable-cubes/original-claude/code/src/assign.h",
+      "sha256": "5fa04e7dd86fa9b06cd1af697f83dd94a320d0c388a58c570184773cc416df60",
+      "bytes": 1628
+    },
+    {
+      "archive_member": "07 Programmable Cubes/code/src/postopt.c",
+      "repository_path": "data/07-programmable-cubes/original-claude/code/src/postopt.c",
+      "sha256": "fcd54f010f61600eb33478e014319f4585ff04e0404e38e02830d7d5a51e2e00",
+      "bytes": 4446
+    },
+    {
+      "archive_member": "07 Programmable Cubes/code/src/sim.c",
+      "repository_path": "data/07-programmable-cubes/original-claude/code/src/sim.c",
+      "sha256": "ac04a4ff6425d57be29181803394413db1f1bb1b809992df2f71a7899b190629",
+      "bytes": 828
+    },
+    {
+      "archive_member": "07 Programmable Cubes/code/src/export_data.py",
+      "repository_path": "data/07-programmable-cubes/original-claude/code/src/export_data.py",
+      "sha256": "53099adfe8f4e9965f538dcf1da5d00857c4b60cd144c2117dfd974115d7c21b",
+      "bytes": 722
+    },
+    {
+      "archive_member": "07 Programmable Cubes/code/src/core.h",
+      "repository_path": "data/07-programmable-cubes/original-claude/code/src/core.h",
+      "sha256": "86281b191bb43523a89a7165abe0213b13a1bcf3cf5e09356e81d2e71a3aa479",
+      "bytes": 9076
+    },
+    {
+      "archive_member": "07 Programmable Cubes/code/src/opt3.c",
+      "repository_path": "data/07-programmable-cubes/original-claude/code/src/opt3.c",
+      "sha256": "2493501eca9b1913458197c6bd10a67014a25af98777e2439a4880a62411e9cb",
+      "bytes": 5601
+    },
+    {
+      "archive_member": "07 Programmable Cubes/code/src/test_sim.py",
+      "repository_path": "data/07-programmable-cubes/original-claude/code/src/test_sim.py",
+      "sha256": "b3729e41ba13903fc7147713d22f311ab877bdb2d0e40fce764784099de1d391",
+      "bytes": 898
+    },
+    {
+      "archive_member": "07 Programmable Cubes/code/src/finalize.py",
+      "repository_path": "data/07-programmable-cubes/original-claude/code/src/finalize.py",
+      "sha256": "6e37e4adf5d77b51efba6ab3f3bf2df106cd52be91be1c7c542bd44fe602b6a5",
+      "bytes": 3052
+    },
+    {
+      "archive_member": "07 Programmable Cubes/code/src/endgame.c",
+      "repository_path": "data/07-programmable-cubes/original-claude/code/src/endgame.c",
+      "sha256": "00f657ac46c3ab2c1ffa8114c99b7edcba79afa5be195b38ef1f0e8a6229f101",
+      "bytes": 2275
+    },
+    {
+      "archive_member": "07 Programmable Cubes/code/src/official_eval.py",
+      "repository_path": "data/07-programmable-cubes/original-claude/code/src/official_eval.py",
+      "sha256": "75b1510c69d3b3e6b570a323c8615bb6590a938f5b521e0a7094638ae884f614",
+      "bytes": 1187
+    },
+    {
+      "archive_member": "07 Programmable Cubes/code/src/pl.h",
+      "repository_path": "data/07-programmable-cubes/original-claude/code/src/pl.h",
+      "sha256": "d71d785f836b23578110cbd9e6ea3d3e5937205a9e77c71705ae9242c07d06f4",
+      "bytes": 62736
+    },
+    {
+      "archive_member": "07 Programmable Cubes/code/src/plan.h",
+      "repository_path": "data/07-programmable-cubes/original-claude/code/src/plan.h",
+      "sha256": "6ab55d376bf6e4ed4599b46f45c1b5884bec62fbfd169264b4121a7d18ec508b",
+      "bytes": 4919
+    }
+  ]
+}

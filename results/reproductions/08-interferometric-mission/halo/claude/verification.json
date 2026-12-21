@@ -1,0 +1,95 @@
+{
+  "challenge": "08-interferometric-mission",
+  "problem_id": "halo",
+  "model": "claude",
+  "reported_status": "completed_full",
+  "reported_through": "full",
+  "reported_execution_kind": "delivered_entrypoint",
+  "reported_quick": true,
+  "reported_historical_search_inputs_used": false,
+  "solution_hash_matches": true,
+  "reported_objective_matches": true,
+  "reported_grid_matches": true,
+  "reported_algorithm_source_hashes_match": true,
+  "reported_algorithm_source_count": 15,
+  "reported_official_input_hashes_match": true,
+  "reported_portability_patch_matches": true,
+  "reported_stage_summary_consistent": true,
+  "recomputed_result": {
+    "official_fitness": -1.4616299821534802,
+    "derived_fitness": -1.4616299821534802,
+    "aggregation_matches": true,
+    "in_bounds": true,
+    "feasible": true,
+    "satellites": 40,
+    "decision_dimension": 240,
+    "grid_width": 21,
+    "epochs": [
+      {
+        "epoch": 0,
+        "visible_satellites": 40,
+        "distinct_nonzero_baselines_by_plane": [
+          493,
+          443,
+          446
+        ],
+        "distinct_nonzero_baselines": 1382,
+        "plane_fill_factors": [
+          0.587150505651398,
+          0.5276621058893516,
+          0.5312314098750743
+        ],
+        "sum_fill_factor": 1.646044021415824
+      },
+      {
+        "epoch": 1,
+        "visible_satellites": 35,
+        "distinct_nonzero_baselines_by_plane": [
+          460,
+          342,
+          429
+        ],
+        "distinct_nonzero_baselines": 1231,
+        "plane_fill_factors": [
+          0.5478881618084473,
+          0.40749553837001784,
+          0.5110053539559787
+        ],
+        "sum_fill_factor": 1.466389054134444
+      },
+      {
+        "epoch": 2,
+        "visible_satellites": 33,
+        "distinct_nonzero_baselines_by_plane": [
+          436,
+          395,
+          396
+        ],
+        "distinct_nonzero_baselines": 1227,
+        "plane_fill_factors": [
+          0.5193337299226651,
+          0.47055324211778704,
+          0.47174301011302794
+        ],
+        "sum_fill_factor": 1.4616299821534802
+      }
+    ],
+    "bottleneck_epochs": [
+      2
+    ],
+    "grid": "CAPHNHBUORHEVVVPATODCOSAVVVRLAVVVQOAEDMDRGHFOAQSDPAVVVSKQIAAVVVLCJTMOCUIOSHSAQDBDATFKFMUAIUAKLIIORJAMQAJFACOERBLADVVVQTEUGPURDJPUCBMVVVQGBTUPQHGMLRADECKMKQKGHJHBJUCCPSMSCHLADMRLTBKAAEUCQLBIKSNAATVVVMOGUBSAADUGGUUOJUGRAQAGBMSNTHPACCNLLTJLFIFUUKOHQEKFARMPMFVVVAUAIDMAUBTQQFEOEJHADNADKFUGPNPQHDRRPNDGFATBTQVVVLUHTERAFEAKAVVVFAUOBKBQDUJNCTMCUFKMONFLVVVJOUJTDSBPTHE",
+    "theoretical_pair_bound": null,
+    "pair_bound_attained": null
+  },
+  "comparison": {
+    "archived_official_fitness": -1.6686496133254014,
+    "same_official_fitness": false,
+    "official_fitness_difference": 0.20701963117192124,
+    "same_grid": false,
+    "same_decision_vector": false,
+    "public_best": -1.5960737656157051,
+    "better_than_public_best": false,
+    "matched_public_best": false
+  },
+  "note": "Official final solution, grid and bounds independently evaluated. Reported command and source provenance alone cannot establish historical execution."
+}

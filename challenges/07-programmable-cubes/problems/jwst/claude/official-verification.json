@@ -1,0 +1,23 @@
+{
+  "challenge": "07-programmable-cubes",
+  "problem_id": "jwst",
+  "model": "claude",
+  "official_fitness": -0.9308009407407407,
+  "derived_fitness": -0.930800940740741,
+  "aggregation_matches": true,
+  "in_bounds": true,
+  "valid_terminator": true,
+  "feasible": true,
+  "decision_dimension": 60001,
+  "cube_count": 643,
+  "typed_matches": 617,
+  "complete_typed_match": false,
+  "commands": 3611,
+  "command_limit": 30000,
+  "legal_commands": 3611,
+  "illegal_command_indices": [],
+  "raw_archived_fitness": -0.9308009407407407,
+  "raw_archived_vector_in_bounds": false,
+  "raw_out_of_bounds_ignored_padding_entries": 26389,
+  "normalization": "Only unused command slots after the first terminator were changed from -1 to 0. Active sequence unchanged."
+}

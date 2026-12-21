@@ -1,0 +1,6 @@
+elapsed_seconds,fitness,run_id,evaluation_in_run,event
+93.859,-0.047619047619047616,test_s1,48,new_best
+93.859,-0.08390022675736962,test_s1,343,new_best
+93.859,-0.08843537414965986,test_s1,346,new_best
+93.86,-0.1383219954648526,test_s1,1134,new_best
+93.86,-0.14285714285714285,test_s1,1155,new_best

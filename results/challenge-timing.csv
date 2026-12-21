@@ -12,7 +12,9 @@ challenge,model,total_elapsed_seconds,source
 06-wormhole-transportation-network,chatgpt,852.07,problem metadata (single-problem challenge)
 06-wormhole-transportation-network,claude,19855,problem metadata (single-problem challenge)
 07-programmable-cubes,chatgpt,824.602,challenges/07-programmable-cubes/timing-chatgpt.json
+07-programmable-cubes,claude,12718,challenges/07-programmable-cubes/timing-claude.json
 08-interferometric-mission,chatgpt,920.479,challenges/08-interferometric-mission/timing-chatgpt.json
+08-interferometric-mission,claude,7081,"Original challenge timing, shared across three problems"
 09-torso-decompositions,chatgpt,1089.3,challenges/09-torso-decompositions/timing-chatgpt.json
 10-keplerian-tomato-traveling-salesperson,chatgpt,1289.633,challenges/10-keplerian-tomato-traveling-salesperson/timing-chatgpt.json
 11-luna-tomato-advertising,chatgpt,1300.93,problem metadata (single-problem challenge)

@@ -1,0 +1,23 @@
+{
+  "challenge": "07-programmable-cubes",
+  "problem_id": "enterprise",
+  "model": "claude",
+  "official_fitness": -0.9881142723004696,
+  "derived_fitness": -0.9881142723004696,
+  "aggregation_matches": true,
+  "in_bounds": true,
+  "valid_terminator": true,
+  "feasible": true,
+  "decision_dimension": 200001,
+  "cube_count": 1472,
+  "typed_matches": 1471,
+  "complete_typed_match": false,
+  "commands": 7644,
+  "command_limit": 100000,
+  "legal_commands": 7644,
+  "illegal_command_indices": [],
+  "raw_archived_fitness": -0.9881142723004696,
+  "raw_archived_vector_in_bounds": false,
+  "raw_out_of_bounds_ignored_padding_entries": 92356,
+  "normalization": "Only unused command slots after the first terminator were changed from -1 to 0. Active sequence unchanged."
+}

@@ -16,8 +16,8 @@ The study examines the capability demonstrated by each model rather than treatin
 | 04 Quantum Communications Constellations | 1 | [Problem description, methods and results](challenges/04-quantum-communications-constellations/problems/main/README.md) · [Web page](docs/challenges/04-quantum-communications-constellations/index.html) |
 | 05 Morphing Rovers | 1 | [Problem description, methods and results](challenges/05-morphing-rovers/problems/main/README.md) · [Web page](docs/challenges/05-morphing-rovers/index.html) |
 | 06 Wormhole Transportation Network | 1 | [Problem description, methods and results](challenges/06-wormhole-transportation-network/problems/main/README.md) · [Web page](docs/challenges/06-wormhole-transportation-network/index.html) |
-| 07 Programmable Cubes | 3 | [ChatGPT reports](challenges/07-programmable-cubes/README.md) · [Web page](docs/challenges/07-programmable-cubes/index.html) (Claude pending) |
-| 08 Interferometric Mission | 3 | [ChatGPT reports](challenges/08-interferometric-mission/README.md) · [Web page](docs/challenges/08-interferometric-mission/index.html) (Claude pending) |
+| 07 Programmable Cubes | 3 | [Problem reports](challenges/07-programmable-cubes/README.md) · [Web page](docs/challenges/07-programmable-cubes/index.html) |
+| 08 Interferometric Mission | 3 | [Both models](challenges/08-interferometric-mission/README.md) · [Web page](docs/challenges/08-interferometric-mission/index.html) |
 | 09 Torso Decompositions | 3 | [ChatGPT reports](challenges/09-torso-decompositions/README.md) · [Web page](docs/challenges/09-torso-decompositions/index.html) (Claude pending) |
 | 10 Keplerian Tomato Traveling Salesperson | 3 | [ChatGPT reports](challenges/10-keplerian-tomato-traveling-salesperson/README.md) · [Web page](docs/challenges/10-keplerian-tomato-traveling-salesperson/index.html) (Claude pending) |
 | 11 Luna Tomato Advertising | 1 | [ChatGPT report](challenges/11-luna-tomato-advertising/README.md) · [Web page](docs/challenges/11-luna-tomato-advertising/index.html) (Claude pending) |

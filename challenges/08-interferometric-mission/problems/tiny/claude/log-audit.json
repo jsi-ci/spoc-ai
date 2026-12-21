@@ -1,0 +1,49 @@
+{
+  "source_log_sha256": "dd2c63e131fab99a41d1b9373c189316dd83093cef02f692aa184622a74e8ebc",
+  "source_log": "data/08-interferometric-mission/original-claude/logs/tiny_evaluations_log.csv",
+  "rows": 29,
+  "event_counts": {
+    "new_best": 12,
+    "sample": 8,
+    "end": 3,
+    "init": 2,
+    "official_eval": 4
+  },
+  "chromosome_rows": 18,
+  "reported_accelerated_evaluations": 49810432,
+  "traced_runs": 3,
+  "runs_missing_trace": 0,
+  "maximum_rounded_count_score_difference": 4.648526008566023e-10,
+  "official_replays": [
+    {
+      "note": "checkpoint:work/tiny_test_s1.txt",
+      "recorded": -0.14285714285714285,
+      "recomputed": -0.14285714285714285,
+      "matches": true
+    },
+    {
+      "note": "verify.py",
+      "recorded": -0.14285714285714285,
+      "recomputed": -0.14285714285714285,
+      "matches": true
+    },
+    {
+      "note": "smoketest:tiny_smoketest_s3.txt",
+      "recorded": -0.14285714285714285,
+      "recomputed": -0.14285714285714285,
+      "matches": true
+    },
+    {
+      "note": "verify.py",
+      "recorded": -0.14285714285714285,
+      "recomputed": -0.14285714285714285,
+      "matches": true
+    }
+  ],
+  "official_replays_checked": 4,
+  "accelerated_vectors_sampled": 14,
+  "sample_disagreements": [],
+  "first_best_elapsed_seconds": 93.86,
+  "last_log_time_seconds": 6651.69,
+  "timestamp_semantics": "Original campaign clock; incumbent scores at trace events, including tuning; event timestamps are reconstructed by original archive assembler. Not every evaluated candidate was recorded."
+}

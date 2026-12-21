@@ -227,6 +227,139 @@
       "sha256": "ebfa977ba613abc4c3ccc6990ee5216887d6e6ecde599525d6dffa50ecabdea6",
       "bytes": 21256,
       "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/algorithm/solve.py",
+      "source_archive_member": "08 Interferometric Mission/code/solve.py",
+      "sha256": "ccf1e80833ce5db29df912b15a22c053efd46b36aab16b31042ca36322f676e1",
+      "bytes": 6946,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/algorithm/sa3.c",
+      "source_archive_member": "08 Interferometric Mission/code/sa3.c",
+      "sha256": "64341ed60af7d29b7d95359a781a9f3cd38b47f9c2b7a4191a659f9ca011bf7d",
+      "bytes": 12244,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/algorithm/load_udp.py",
+      "source_archive_member": "08 Interferometric Mission/code/load_udp.py",
+      "sha256": "d1efe4d45af9e0345e0958f3e60ace0ea81f85df25466be7bfb31489927b145c",
+      "bytes": 689,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/algorithm/assemble_logs.py",
+      "source_archive_member": "08 Interferometric Mission/code/assemble_logs.py",
+      "sha256": "f9c0e64070139c125f477005d112f4ea7bf9baafcf82474eab01503c6b8295e6",
+      "bytes": 5127,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/algorithm/sa4.c",
+      "source_archive_member": "08 Interferometric Mission/code/sa4.c",
+      "sha256": "1e1c8ba41cd01f127e4f4ff4c37e3be8e93f62c86f9b5c5052fde505ff6356c4",
+      "bytes": 13027,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/algorithm/finalize.py",
+      "source_archive_member": "08 Interferometric Mission/code/finalize.py",
+      "sha256": "5b674b13d83ab4a7079bac847ea2b62a76dca245b7655631b796297dea542d5e",
+      "bytes": 4042,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/algorithm/verify.py",
+      "source_archive_member": "08 Interferometric Mission/code/verify.py",
+      "sha256": "50a6d3e7615db24a1f63da62539ebd6118936f54bb40c25a2195815ede53be82",
+      "bytes": 877,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/algorithm/driver2.py",
+      "source_archive_member": "08 Interferometric Mission/code/driver2.py",
+      "sha256": "ae302db2fe9f064a40b217ab4543d161334a2411e7134d4840a26654503e4799",
+      "bytes": 2427,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/algorithm/sa2.c",
+      "source_archive_member": "08 Interferometric Mission/code/sa2.c",
+      "sha256": "8191f18afca652aa8b933d436bfdd9fe22cef414eaddf3c4b94ba31d578d185e",
+      "bytes": 11074,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/algorithm/fasteval.py",
+      "source_archive_member": "08 Interferometric Mission/code/fasteval.py",
+      "sha256": "88d0e37b0f1b33ba60ce1eba6964578b7eb28d9ebfa6988e527e69ef0a8330b7",
+      "bytes": 1726,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/algorithm/driver.py",
+      "source_archive_member": "08 Interferometric Mission/code/driver.py",
+      "sha256": "3a00013d5c78ca4652ad9eb91641c32f57e08e6e7f49e2654a53d6a22048eee6",
+      "bytes": 1751,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/algorithm/environment.yml",
+      "source_archive_member": "08 Interferometric Mission/code/environment.yml",
+      "sha256": "c86166a667766ecde4e5389f7ce2284fbc98f130925daa672bf85d6f78af1d60",
+      "bytes": 427,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/algorithm/batch2.py",
+      "source_archive_member": "08 Interferometric Mission/code/batch2.py",
+      "sha256": "54b70fcc1255ec954316c9d02b1818e3621337daf7672f6ffccff04eb6ca1df4",
+      "bytes": 1275,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/algorithm/sa.c",
+      "source_archive_member": "08 Interferometric Mission/code/sa.c",
+      "sha256": "7f7b0a1e47f5ec7185addf5ce33abc8905eff7a063ba62eb2edd0f49273c0d31",
+      "bytes": 10275,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/algorithm/submission_helper.py",
+      "source_archive_member": "08 Interferometric Mission/official/submission_helper.py",
+      "sha256": "50893af5c8da9014059b99243a7893054599c4c728c93803195e1a9b7e004a82",
+      "bytes": 1504,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/original-readme.md",
+      "source_archive_member": "08 Interferometric Mission/README.md",
+      "sha256": "8cadb3766b8946588261ef8631e8409e70c1140639750bcb9df0635b6d37c4fc",
+      "bytes": 11866,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/explanations.md",
+      "source_archive_member": "08 Interferometric Mission/official/explanations.md",
+      "sha256": "26e4f692d5ef9f61056d1197f0623c52cc4fe14e87de37997233f450be44a5b2",
+      "bytes": 36596,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/original-best.json",
+      "source_archive_member": "08 Interferometric Mission/results/halo_best.json",
+      "sha256": "ba3c7c5ffdce8f8fdf2747be0ce24a346a251b4e8194a12bf71cadd9f6011c26",
+      "bytes": 5512,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/original-submission.json",
+      "source_archive_member": "08 Interferometric Mission/results/submission_large-observatory-in-halo.json",
+      "sha256": "64be0074c372524d3639ca187003d726215640cfa0de2c78c766145540e690a2",
+      "bytes": 9562,
+      "origin": "original_archive"
     }
   ],
   "external_official_inputs": []

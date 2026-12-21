@@ -10,33 +10,51 @@
       "title": "Tiny observatory in DRO",
       "objective_type": "single_objective",
       "fitness_direction": "minimize",
-      "status": "partial",
+      "status": "audited",
       "adapter": "interferometric",
       "models_available": [
-        "chatgpt"
-      ]
+        "chatgpt",
+        "claude"
+      ],
+      "specification": {
+        "decision_variables": 30,
+        "explicit_equalities": 0,
+        "explicit_inequalities": 0
+      }
     },
     {
       "problem_id": "dro",
       "title": "Large observatory in DRO",
       "objective_type": "single_objective",
       "fitness_direction": "minimize",
-      "status": "partial",
+      "status": "audited",
       "adapter": "interferometric",
       "models_available": [
-        "chatgpt"
-      ]
+        "chatgpt",
+        "claude"
+      ],
+      "specification": {
+        "decision_variables": 240,
+        "explicit_equalities": 0,
+        "explicit_inequalities": 0
+      }
     },
     {
       "problem_id": "halo",
       "title": "Large observatory in HALO",
       "objective_type": "single_objective",
       "fitness_direction": "minimize",
-      "status": "partial",
+      "status": "audited",
       "adapter": "interferometric",
       "models_available": [
-        "chatgpt"
-      ]
+        "chatgpt",
+        "claude"
+      ],
+      "specification": {
+        "decision_variables": 240,
+        "explicit_equalities": 0,
+        "explicit_inequalities": 0
+      }
     }
   ]
 }

@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "model": "claude",
+  "challenge_id": "07-programmable-cubes",
+  "problem_id": "enterprise",
+  "objective_type": "single_objective",
+  "result": {
+    "official_fitness": -0.9881142723004696,
+    "derived_fitness": -0.9881142723004696,
+    "aggregation_matches": true,
+    "in_bounds": true,
+    "valid_terminator": true,
+    "feasible": true,
+    "decision_dimension": 200001,
+    "cube_count": 1472,
+    "typed_matches": 1471,
+    "complete_typed_match": false,
+    "commands": 7644,
+    "command_limit": 100000,
+    "legal_commands": 7644,
+    "illegal_command_indices": [],
+    "raw_archived_vector_in_bounds": false,
+    "raw_out_of_bounds_ignored_padding_entries": 92356,
+    "raw_archived_fitness": -0.9881142723004696,
+    "verification_status": "independently_verified_official_evaluator"
+  },
+  "leaderboard": {
+    "best_official_fitness": -0.986096338028169,
+    "checked_on": "2026-12-18",
+    "estimated_rank": 1,
+    "submitted": false,
+    "entries": 8
+  },
+  "timing": {
+    "challenge_timing_path": "challenges/07-programmable-cubes/timing-claude.json",
+    "best_logged_elapsed_seconds": 2642.0,
+    "best_timestamp_semantics": "Campaign-row times are completion times relative to the problem clock; stage rows record when logged, not necessarily when evaluated.",
+    "timing_scope": "problem search timestamps; overall timing recorded at challenge level"
+  },
+  "evaluation_log": {
+    "rows": 5,
+    "campaigns": {
+      "Enterprise_raw": 3,
+      "stage2_postprocessing": 2
+    },
+    "accelerated_campaign_rows": 3,
+    "reported_official_stage_rows": 2,
+    "score_arithmetic_matches_all_rows": true,
+    "max_rounded_fitness_error": 3.6619719478991897e-09,
+    "saved_vector_fnv64": "8cfb58976830b632",
+    "saved_vector_matching_fingerprint_rows": [],
+    "source_log": "data/07-programmable-cubes/original-claude/Enterprise_evaluations.csv",
+    "source_log_sha256": "5de0a50860d67768424251a7ad716f95253d83d6f4804e15faae4110028900bc",
+    "best_logged_elapsed_seconds": 2642.0,
+    "best_logged_row": 5,
+    "best_logged_score": -0.98811427,
+    "timestamp_semantics": "Campaign-row times are completion times relative to the problem clock; stage rows record when logged, not necessarily when evaluated.",
+    "coverage": "Campaign rows store the best prefix score, counts, parameters, and fingerprint, not the command sequence. Development runs, intermediate prefix evaluations, and most official calls are omitted. Stage rows are reported official checks."
+  },
+  "reproducibility": {
+    "delivered_program": "opt3 + original post-processing routines, per problem",
+    "fresh_data_entrypoint": true,
+    "historical_full_execution": "not_reconstructable",
+    "complete_delivered_execution": "pending",
+    "website_status": "Fresh execution pending",
+    "reason": "The ISS/Enterprise historical campaign used an earlier unpreserved planner header; the final delivered source cannot reproduce that exact binary. The original run_all.sh is an untested approximate launcher and omits final files for ISS/JWST and the second Enterprise postopt. The wrapper runs its documented opt3 configuration with original post-processing stages from the retrospective, without loading historical sequences.",
+    "local_validation": "Original C components built and official input export passed. Full timed execution remains pending."
+  },
+  "original_reported_search": {
+    "commands": 7644,
+    "typed": 1471,
+    "score": -0.9881142723004696,
+    "rank": 1
+  }
+}

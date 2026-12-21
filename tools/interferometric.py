@@ -66,9 +66,12 @@ def audit_vector(c,x,udp=None):
     # The simple n-choose-2 pair bound is informative and tight for Tiny only.
     return dict(official_fitness=score,derived_fitness=derived,aggregation_matches=math.isclose(score,derived,rel_tol=0,abs_tol=1e-14),in_bounds=True,feasible=True,satellites=n,decision_dimension=len(lo),grid_width=g,epochs=epochs,bottleneck_epochs=[e['epoch'] for e in epochs if math.isclose(e['sum_fill_factor'],-derived,rel_tol=0,abs_tol=1e-14)],grid=encode(cells),theoretical_pair_bound=bound if c.name=='tiny' else None,pair_bound_attained=math.isclose(score,bound,rel_tol=0,abs_tol=1e-14) if c.name=='tiny' else None)
 
-def comparison(c,r,x=None):
-    old=load_json(c/'chatgpt/original-best.json')
-    public=load_json(c/'chatgpt/metadata.json')['leaderboard']['best_official_fitness']
+def comparison(c,r,x=None,model='chatgpt'):
+    old=load_json(c/model/'original-best.json')
+    if model=='claude':
+        result=load_json(c/model/'official-verification.json')
+        old=dict(score=old['fitness'],decisionVector=old['x'],grid=result['grid'])
+    public=load_json(c/model/'metadata.json')['leaderboard']['best_official_fitness']
     return dict(archived_official_fitness=old['score'],same_official_fitness=math.isclose(r['official_fitness'],old['score'],abs_tol=1e-14,rel_tol=0),official_fitness_difference=r['official_fitness']-old['score'],same_grid=r['grid']==old['grid'],same_decision_vector=x==old['decisionVector'] if x is not None else None,public_best=public,better_than_public_best=r['official_fitness']<public-1e-14,matched_public_best=math.isclose(r['official_fitness'],public,rel_tol=0,abs_tol=1e-14))
 
 def array_hash(a):

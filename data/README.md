@@ -102,13 +102,24 @@ The [original archive manifest](../challenges/07-programmable-cubes/original-arc
 
 ```sh
 python tools/prepare_original_data.py 07-programmable-cubes chatgpt "path/to/chatgpt 07 Programmable Cubes.zip"
+python tools/prepare_original_data.py 07-programmable-cubes claude "path/to/claude 07 Programmable Cubes.zip"
 python tools/plot_cubes.py
+python tools/plot_cubes_claude.py
 python tools/build_website.py
 ```
 
 The faster simulator's search evaluations are matched to official replays by source file and row. Curves use the replay score at the original search completion time and exclude duplicate replay or milestone events. The layout figures use the official integer voxel arrays. All full logs remain in the separate ignored data directory.
 
 ## Interferometric Mission
+
+Claude’s [original archive manifest](../challenges/08-interferometric-mission/original-archive-manifest-claude.json) preserves the raw sparse traces and summary records. To rebuild plots in the reference environment:
+
+```sh
+python tools/prepare_original_data.py 08-interferometric-mission claude "path/to/claude 08 Interferometric Mission.zip"
+python tools/plot_interferometric_claude.py
+```
+
+The reported evaluated-candidate counters are not a full candidate-level log.
 
 The [original archive manifest](../challenges/08-interferometric-mission/original-archive-manifest-chatgpt.json) records every archived file, including the consolidated Tiny, DRO and HALO CSVs and replay records. The official evaluators, selected-chain source and final vectors are included in the repository. The large raw histories remain separate. From the repository root, in the challenge reference environment:
 

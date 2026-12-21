@@ -1,0 +1,49 @@
+{
+  "source_log_sha256": "bbac81d0a715885456ca2bce6d65799780c03ca6a1c47ae8630b2fb3a794e51a",
+  "source_log": "data/08-interferometric-mission/original-claude/logs/halo_evaluations_log.csv",
+  "rows": 10033,
+  "event_counts": {
+    "new_best": 7152,
+    "sample": 2849,
+    "end": 23,
+    "init": 5,
+    "official_eval": 4
+  },
+  "chromosome_rows": 7161,
+  "reported_accelerated_evaluations": 2452557568,
+  "traced_runs": 23,
+  "runs_missing_trace": 7,
+  "maximum_rounded_count_score_difference": 4.997027236441909e-10,
+  "official_replays": [
+    {
+      "note": "checkpoint:work/halo_ptlong1_j0_s61.txt",
+      "recorded": -1.660321237358715,
+      "recomputed": -1.660321237358715,
+      "matches": true
+    },
+    {
+      "note": "ptlong2:halo_ptlong2_s71.txt",
+      "recorded": -1.6686496133254014,
+      "recomputed": -1.6686496133254014,
+      "matches": true
+    },
+    {
+      "note": "verify.py",
+      "recorded": -1.6686496133254014,
+      "recomputed": -1.6686496133254014,
+      "matches": true
+    },
+    {
+      "note": "verify.py",
+      "recorded": -1.6686496133254014,
+      "recomputed": -1.6686496133254014,
+      "matches": true
+    }
+  ],
+  "official_replays_checked": 4,
+  "accelerated_vectors_sampled": 120,
+  "sample_disagreements": [],
+  "first_best_elapsed_seconds": 6058.337,
+  "last_log_time_seconds": 6651.864,
+  "timestamp_semantics": "Original campaign clock; incumbent scores at trace events, including tuning; event timestamps are reconstructed by original archive assembler. Not every evaluated candidate was recorded."
+}

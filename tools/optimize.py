@@ -52,7 +52,10 @@ def main():
         from torso_execute import main
         return main(sys.argv[1:])
     if len(sys.argv)>1 and sys.argv[1]=='08-interferometric-mission':
-        from interferometric_execute import main
+        if len(sys.argv)>2 and sys.argv[2]=='claude':
+            from interferometric_claude_execute import main
+        else:
+            from interferometric_execute import main
         return main(sys.argv[1:])
     if len(sys.argv)>1 and sys.argv[1]=='07-programmable-cubes':
         from cubes_execute import main

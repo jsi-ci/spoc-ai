@@ -76,16 +76,16 @@ def convergence(c):
     ax.grid(alpha=.22);ax.legend(frameon=False);ax.ticklabel_format(axis='y',style='plain',useOffset=False)
     fig.tight_layout();fig.savefig(m/'convergence.png',dpi=180);plt.close(fig)
 
-def coverage(c):
+def coverage(c,model='chatgpt'):
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
     from matplotlib.colors import ListedColormap
-    r=load_json(c/'chatgpt/official-verification.json')
+    r=load_json(c/model/'official-verification.json')
     g=r['grid_width'];dim=2*g-1
     cells=np.array([ord(x)-65 for x in r['grid']],dtype=int).reshape((-1,3,3)).transpose(1,0,2)
     fig,axs=plt.subplots(3,3,figsize=(8.5,8.5),layout='constrained')
-    planes=['XY','XZ','YZ'];colors=ListedColormap(['#ecf0f3','#1459a0'])
+    planes=['XY','XZ','YZ'];colors=ListedColormap(['#ecf0f3','#1459a0' if model=='chatgpt' else '#b85b29'])
     for j in range(3):
         e=r['epochs'][j];visible=(cells[j]!=21).all(axis=1);points=cells[j][visible]
         assert len(points)==e['visible_satellites']
@@ -99,7 +99,7 @@ def coverage(c):
             if k==0:ax.set_title(f'Observation {j+1}\n{e["visible_satellites"]} visible · {e["distinct_nonzero_baselines"]:,} baselines',fontsize=11,fontweight='bold')
             if j==0:ax.set_ylabel(planes[k],fontsize=12,fontweight='bold')
             for spine in ax.spines.values():spine.set_color('#c6d1d8')
-    fig.savefig(c/'chatgpt/baseline-coverage.png',dpi=180,bbox_inches='tight');plt.close(fig)
+    fig.savefig(c/model/'baseline-coverage.png',dpi=180,bbox_inches='tight');plt.close(fig)
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--problem',choices=IDS);a=p.parse_args()

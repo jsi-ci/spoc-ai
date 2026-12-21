@@ -64,8 +64,8 @@ def audit_vector(c,x):
         derived=-(.9*matched/n+.1*(1-end/2/max_cmds)-offset)/(1-offset)
         return dict(official_fitness=score,derived_fitness=derived,aggregation_matches=math.isclose(score,derived,rel_tol=0,abs_tol=1e-14),in_bounds=True,valid_terminator=True,feasible=not invalid,decision_dimension=len(lo),cube_count=n,typed_matches=int(matched),complete_typed_match=matched==n,commands=end//2,command_limit=max_cmds,legal_commands=end//2-len(invalid),illegal_command_indices=invalid)
 
-def comparison(c,r):
-    m=load_json(c/'chatgpt/metadata.json');old=m['result']['official_fitness'];commands=m['original_reported_search']['commands']
+def comparison(c,r,model='chatgpt'):
+    m=load_json(c/model/'metadata.json');old=m['result']['official_fitness'];commands=m['original_reported_search']['commands']
     public=m['leaderboard']['best_official_fitness']
     return dict(archived_official_fitness=old,same_official_fitness=math.isclose(r['official_fitness'],old,abs_tol=1e-14,rel_tol=0),official_fitness_difference=r['official_fitness']-old,archived_commands=commands,command_difference=r['commands']-commands,better_than_public_best=r['official_fitness']<public)
 

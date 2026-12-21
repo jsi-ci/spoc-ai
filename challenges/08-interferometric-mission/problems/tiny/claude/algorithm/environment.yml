@@ -1,0 +1,13 @@
+# conda / micromamba environment used for all runs (heyoka.py 3.2.0 is mandatory for the official UDP
+# and is only available from conda-forge; PyPI has heyoka >= 7.11 only)
+name: spoc3
+channels: [conda-forge]
+dependencies:
+  - python=3.11
+  - heyoka.py=3.2.0
+  - pygmo=2.19.7
+  - numpy=1.26.4
+  - scipy=1.17.1
+  - pillow
+  - matplotlib
+  # plus a C compiler (gcc) on PATH for the optimisation engines (code/sa3.c, code/sa4.c)

@@ -1,0 +1,23 @@
+{
+  "challenge": "07-programmable-cubes",
+  "problem_id": "iss",
+  "model": "claude",
+  "official_fitness": -0.9897766019988242,
+  "derived_fitness": -0.9897766019988244,
+  "aggregation_matches": true,
+  "in_bounds": true,
+  "valid_terminator": true,
+  "feasible": true,
+  "decision_dimension": 12001,
+  "cube_count": 148,
+  "typed_matches": 148,
+  "complete_typed_match": true,
+  "commands": 470,
+  "command_limit": 6000,
+  "legal_commands": 470,
+  "illegal_command_indices": [],
+  "raw_archived_fitness": -0.9897766019988242,
+  "raw_archived_vector_in_bounds": false,
+  "raw_out_of_bounds_ignored_padding_entries": 5530,
+  "normalization": "Only unused command slots after the first terminator were changed from -1 to 0. Active sequence unchanged."
+}

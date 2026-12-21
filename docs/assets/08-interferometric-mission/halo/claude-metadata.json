@@ -1,0 +1,150 @@
+{
+  "model": "claude",
+  "challenge_id": "08-interferometric-mission",
+  "problem_id": "halo",
+  "objective_type": "single_objective",
+  "result": {
+    "official_fitness": -1.6686496133254014,
+    "derived_fitness": -1.6686496133254014,
+    "aggregation_matches": true,
+    "in_bounds": true,
+    "feasible": true,
+    "satellites": 40,
+    "decision_dimension": 240,
+    "grid_width": 21,
+    "epochs": [
+      {
+        "epoch": 0,
+        "visible_satellites": 40,
+        "distinct_nonzero_baselines_by_plane": [
+          504,
+          448,
+          451
+        ],
+        "distinct_nonzero_baselines": 1403,
+        "plane_fill_factors": [
+          0.6002379535990482,
+          0.5336109458655562,
+          0.537180249851279
+        ],
+        "sum_fill_factor": 1.6710291493158835
+      },
+      {
+        "epoch": 1,
+        "visible_satellites": 39,
+        "distinct_nonzero_baselines_by_plane": [
+          564,
+          304,
+          533
+        ],
+        "distinct_nonzero_baselines": 1401,
+        "plane_fill_factors": [
+          0.6716240333135038,
+          0.36228435455086255,
+          0.6347412254610351
+        ],
+        "sum_fill_factor": 1.6686496133254014
+      },
+      {
+        "epoch": 2,
+        "visible_satellites": 36,
+        "distinct_nonzero_baselines_by_plane": [
+          507,
+          452,
+          442
+        ],
+        "distinct_nonzero_baselines": 1401,
+        "plane_fill_factors": [
+          0.603807257584771,
+          0.5383700178465199,
+          0.5264723378941106
+        ],
+        "sum_fill_factor": 1.6686496133254016
+      }
+    ],
+    "bottleneck_epochs": [
+      1,
+      2
+    ],
+    "grid": "SOAUUQUKEARJAREUGOBAAMSUVVVUUGRAOTTCFPNCKHAAMMUDUPSDAEKAMBMCTROSTITAPHUCURBTQROADUJTEHAVVVBTOAIGCANLGUPAAVVVDCRAEDFNPAAOATDGISUIHOAMQJFABTAJCEURTDGUSOJUGITLFGHPNKQSCSAQSACAEPCDEKLOECSAAUVVVUAERRMUPHACOAUCNPSDTHPTPAGJRNEQANTEEDKKAPFMAODDBVVVUDUPGOIQHASLHBKDNFRFOTSHUJRAKDQLJLALIBGGANASBQSRPOQHBIARIUHLJLHOUJHHPKAJBUKHUFTOSBAFEAQBFDLSPMAGMAKUBIRQGUARCBCAIKGOIIEN",
+    "theoretical_pair_bound": null,
+    "pair_bound_attained": null,
+    "verification_status": "independently_verified_official_evaluator"
+  },
+  "leaderboard": {
+    "best_official_fitness": -1.5960737656157051,
+    "checked_on": "2026-12-18",
+    "estimated_rank": 1,
+    "comparison": "improved",
+    "submitted": false
+  },
+  "evaluation_log": {
+    "source_log_sha256": "bbac81d0a715885456ca2bce6d65799780c03ca6a1c47ae8630b2fb3a794e51a",
+    "source_log": "data/08-interferometric-mission/original-claude/logs/halo_evaluations_log.csv",
+    "rows": 10033,
+    "event_counts": {
+      "new_best": 7152,
+      "sample": 2849,
+      "end": 23,
+      "init": 5,
+      "official_eval": 4
+    },
+    "chromosome_rows": 7161,
+    "reported_accelerated_evaluations": 2452557568,
+    "traced_runs": 23,
+    "runs_missing_trace": 7,
+    "maximum_rounded_count_score_difference": 4.997027236441909e-10,
+    "official_replays": [
+      {
+        "note": "checkpoint:work/halo_ptlong1_j0_s61.txt",
+        "recorded": -1.660321237358715,
+        "recomputed": -1.660321237358715,
+        "matches": true
+      },
+      {
+        "note": "ptlong2:halo_ptlong2_s71.txt",
+        "recorded": -1.6686496133254014,
+        "recomputed": -1.6686496133254014,
+        "matches": true
+      },
+      {
+        "note": "verify.py",
+        "recorded": -1.6686496133254014,
+        "recomputed": -1.6686496133254014,
+        "matches": true
+      },
+      {
+        "note": "verify.py",
+        "recorded": -1.6686496133254014,
+        "recomputed": -1.6686496133254014,
+        "matches": true
+      }
+    ],
+    "official_replays_checked": 4,
+    "accelerated_vectors_sampled": 120,
+    "sample_disagreements": [],
+    "first_best_elapsed_seconds": 6058.337,
+    "last_log_time_seconds": 6651.864,
+    "timestamp_semantics": "Original campaign clock; incumbent scores at trace events, including tuning; event timestamps are reconstructed by original archive assembler. Not every evaluated candidate was recorded."
+  },
+  "reproducibility": {
+    "status": "quick_passed_full_pending",
+    "selected_chain": [
+      "pt-seed61",
+      "pt-seed71"
+    ],
+    "historical_search_inputs_used": false,
+    "scope": "Documented selected search, not full exploratory campaign",
+    "report": "results/reproductions/08-interferometric-mission/halo/claude/quick-run-report.zip",
+    "local_validation": "Both stages completed in a two-second-per-stage smoke test; the independently verified fitness was -1.461629982153. The original 1,200 + 2,100 second search remains to be run. The time-based search is hardware-dependent.",
+    "actual_run_fitness": -1.4616299821534802,
+    "same_archived_vector": false,
+    "same_archived_fitness": false
+  },
+  "timing": {
+    "challenge_timing_path": "challenges/08-interferometric-mission/timing-claude.json",
+    "timing_scope": "Shared challenge total and original campaign clock",
+    "best_logged_elapsed_seconds": 6058.337,
+    "best_timestamp_semantics": "Original campaign clock; incumbent scores at trace events, including tuning; event timestamps are reconstructed by original archive assembler. Not every evaluated candidate was recorded."
+  }
+}

@@ -60,28 +60,28 @@ def main():
     if a.challenge=='08-interferometric-mission':
         from interferometric import IDS,audit_vector,comparison
         from common import problem_path
-        if a.model=='claude':p.error('Claude results are pending')
         if a.problem is not None and a.problem not in IDS:p.error('Choose tiny, dro or halo.')
         if a.vector and a.problem is None:p.error('--vector requires --problem')
         ok=True
         for pid in (a.problem,) if a.problem else IDS:
-            c=problem_path(a.challenge,pid);x=load_json(a.vector or c/'chatgpt/solution.json');r=audit_vector(c,x)
-            if not a.vector:r.update(comparison(c,r,x))
-            print(json.dumps(dict(challenge=a.challenge,problem_id=pid,model='chatgpt',**r),indent=2))
-            ok &= r['feasible'] and r['aggregation_matches'] and (a.vector is not None or (r['same_official_fitness'] and r['same_grid']))
+            for model in MODELS if a.model=='both' else (a.model,):
+                c=problem_path(a.challenge,pid);x=load_json(a.vector or c/model/'solution.json');r=audit_vector(c,x)
+                if not a.vector:r.update(comparison(c,r,x,model))
+                print(json.dumps(dict(challenge=a.challenge,problem_id=pid,model=model,**r),indent=2))
+                ok &= r['feasible'] and r['aggregation_matches'] and (a.vector is not None or (r['same_official_fitness'] and r['same_grid']))
         return 0 if ok else 1
     if a.challenge=='07-programmable-cubes':
         from programmable_cubes import NAMES,audit_vector,comparison
         from common import problem_path
-        if a.model=='claude':p.error('Claude results are pending')
         if a.problem is not None and a.problem not in NAMES:p.error('Choose iss, jwst or enterprise.')
         if a.vector and a.problem is None:p.error('--vector requires --problem')
         ok=True
         for pid in (a.problem,) if a.problem else NAMES:
-            c=problem_path(a.challenge,pid);r=audit_vector(c,load_json(a.vector or c/'chatgpt/solution.json'))
-            if not a.vector:r.update(comparison(c,r))
-            print(json.dumps(dict(challenge=a.challenge,problem_id=pid,model='chatgpt',**r),indent=2))
-            ok &= r['feasible'] and r['aggregation_matches'] and (a.vector is not None or r['same_official_fitness'])
+            for model in MODELS if a.model=='both' else (a.model,):
+                c=problem_path(a.challenge,pid);r=audit_vector(c,load_json(a.vector or c/model/'solution.json'))
+                if not a.vector:r.update(comparison(c,r,model))
+                print(json.dumps(dict(challenge=a.challenge,problem_id=pid,model=model,**r),indent=2))
+                ok &= r['feasible'] and r['aggregation_matches'] and (a.vector is not None or r['same_official_fitness'])
         return 0 if ok else 1
     a.problem=a.problem or 'main'
     if a.problem!='main':p.error('Choose main for this challenge.')
