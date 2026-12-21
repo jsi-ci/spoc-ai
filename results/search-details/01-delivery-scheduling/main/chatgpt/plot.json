@@ -1,0 +1,5 @@
+{
+  "status": "missing_source",
+  "source": "data/01-delivery-scheduling/main/chatgpt/raw/evaluations.csv",
+  "warm_start": "Complete-schedule logging begins after LP-ranked window proposals."
+}

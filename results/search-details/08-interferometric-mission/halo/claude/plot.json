@@ -1,0 +1,8 @@
+{
+  "points": 10029,
+  "source": "Derived from SHA-256-checked original log: data/08-interferometric-mission/original-claude/logs/halo_evaluations_log.csv",
+  "status": "available",
+  "warm_start": null,
+  "evaluation_count_plot": false,
+  "plot_points_sha256": "ea998ae707fbe6e3e9862d42b90a0e2b9b72ab164f262be8e276a2bfdea969af"
+}

@@ -1,0 +1,8 @@
+{
+  "points": 25,
+  "source": "Derived from SHA-256-checked original log: data/08-interferometric-mission/original-claude/logs/tiny_evaluations_log.csv",
+  "status": "available",
+  "warm_start": null,
+  "evaluation_count_plot": false,
+  "plot_points_sha256": "fa0d20c1cbc8c426ab60c335fde581064d8c97f98a5e872114dee5aed293a6ca"
+}

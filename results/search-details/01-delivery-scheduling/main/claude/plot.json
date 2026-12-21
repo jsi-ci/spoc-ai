@@ -1,0 +1,5 @@
+{
+  "status": "missing_source",
+  "source": "data/01-delivery-scheduling/main/claude/raw/solutions_log.csv",
+  "warm_start": "Retained integer-run results start after optimized window exploration."
+}

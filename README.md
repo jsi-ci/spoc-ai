@@ -74,7 +74,17 @@ Extract each model's complete original result ZIP into `results_all/chatgpt/` or
 
 ### Large data and plots
 
-The large evaluation logs and intermediate files are retained in an external data archive. See [data/README.md](data/README.md) for assembly and use instructions. Small derived convergence tables and figures are included in the repository. All official fitness plots use the competition's fitness convention.
+The large evaluation logs and intermediate files are retained in an external data archive. See [data/README.md](data/README.md) for assembly and use instructions. Small derived convergence tables, figures and plot-ready coordinates are included in the repository; the latter are losslessly compressed CSVs in [results/search-details/](results/search-details/README.md). All official fitness plots use the competition's fitness convention. Original evaluation logs (including decision vectors, internal search records and auxiliary fields) remain in the external archive.
+
+For convergence we retain the recorded elapsed time and indicate warm-started search scopes by a star at their first logged scored point. The time spent constructing an inherited state may not be included in the recorded clock. Detailed plots show individual recorded scores or, for multi-objective problems, recorded objective-space points and verified final sets. Dense records are represented as hexbin counts. Evaluation counts are used only when a cold start and a complete, meaningful evaluation ledger are established. The original timing and hardware do not constitute a controlled performance benchmark.
+
+    # Redraw figures from the bundled lossless numeric tables
+    python tools/plot_search_details.py
+    # Also extract any restored original logs; missing logs are reported, not invented
+    python tools/plot_search_details.py --extract
+    python tools/build_website.py
+
+See the [plotting data guide](results/search-details/README.md) for coverage, source restoration and interpretation.
 
 ## Website
 

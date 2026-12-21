@@ -24,6 +24,9 @@ def main():
     for ax in axes:
         ax.step(x,y,where='post',color=color,linewidth=1.8,label=f'{name} new execution')
         ax.scatter(x,y,s=13,color=color)
+        if d.get('historical_search_inputs_used') is True or d.get('historical_optimized_inputs_used') is True or d.get('original_solution_used_as_search_input') is True:
+            from plot_search_details import warm_marker
+            warm_marker(ax,x[0],y[0],color)
         ax.axhline(old,ls='--',color='#555555',linewidth=1,label='Original delivered fitness')
         ax.set_xlabel('Elapsed execution time (min)');ax.grid(alpha=.22);ax.set_xlim(0,max(x)*1.03)
         ax.set_ylabel('Official fitness (lower is better)' if ax==axes[0] else 'Official fitness')

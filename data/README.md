@@ -195,3 +195,7 @@ python tools/build_website.py
 ```
 
 Plots preserve official negative delivered weight and each problem's original elapsed clock. Trajectory points show completed official calls; the flight diagnostic uses the independently verified winning vector. The optional Matching I conditional replay takes only the pre-diversification prefix of the verified external log. No full historical log is required for normal fresh executions or archived-solution verification.
+
+## Detailed plots and archival structure
+
+See [the plot-data guide](../results/search-details/README.md) for the recorded-point figures and their losslessly compressed coordinates. After restoring one or more original logs using the commands above, run **python tools/plot_search_details.py --extract** (or add **--challenge 7** to update only one challenge), followed by **python tools/build_website.py**. Existing compact data remain available without downloading large original logs. Missing originals are reported explicitly. No internal solver evaluations are inferred from log row counts.

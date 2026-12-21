@@ -1,0 +1,8 @@
+{
+  "points": 110,
+  "source": "Derived from SHA-256-checked original log: data/07-programmable-cubes/original-chatgpt/results/Enterprise_evaluations.csv",
+  "status": "available",
+  "warm_start": null,
+  "evaluation_count_plot": false,
+  "plot_points_sha256": "0b43cd52040be92bc2f297adba124820e3ce39942713f831112af1fa3165f677"
+}

@@ -1,0 +1,5 @@
+{
+  "status": "missing_source",
+  "source": "data/06-wormhole-transportation-network/original-claude/results/evaluations.csv",
+  "warm_start": "Final-run search used the previously generated cut pool."
+}

@@ -1,0 +1,8 @@
+{
+  "points": 1448,
+  "source": "Derived from SHA-256-checked original log: data/09-torso-decompositions/original-claude/small/evaluations_small.csv",
+  "status": "available",
+  "warm_start": null,
+  "evaluation_count_plot": false,
+  "plot_points_sha256": "3315c9428a1ca7d3c6d82896d24829712e5448dd2a9b7a9c2c5e929d0103f37d"
+}

@@ -36,6 +36,9 @@ def main(argv=None):
         end=meta[model]['timing'].get('driver_elapsed_seconds') if model=='claude' else None
         if end and end>times[-1]:times.append(end);values.append(values[-1])
         ax.step(times,values,where='post',color=colors[model],lw=2,label=names[model]);ax.scatter([times[0],curve[-1][0]],[values[0],curve[-1][1]],color=colors[model],s=22,zorder=3)
+        if model=='claude':
+            from plot_search_details import warm_marker
+            warm_marker(ax,times[0],values[0],colors[model])
         ax.axhline(benchmark,ls='--',color='#777',label='Public best (Dec 18)')
         ax.set(title=names[model],xlabel='Original optimization clock (s)',ylabel='Official fitness (lower is better)');ax.grid(alpha=.2);ax.legend(fontsize=8)
         ax.margins(x=.06,y=.15)

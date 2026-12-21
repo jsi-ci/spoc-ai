@@ -1,0 +1,8 @@
+{
+  "points": 6387,
+  "source": "Derived from SHA-256-checked original log: data/07-programmable-cubes/original-claude/ISS_evaluations.csv",
+  "status": "available",
+  "warm_start": null,
+  "evaluation_count_plot": false,
+  "plot_points_sha256": "ce39df8d70a4defb643cb0c14b56921318fd375b873440726d2e9cd207691cbb"
+}

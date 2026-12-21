@@ -1,0 +1,8 @@
+{
+  "points": 54705,
+  "source": "Derived from SHA-256-checked original log: data/11-luna-tomato-advertising/original-claude/evaluations.csv",
+  "status": "available",
+  "warm_start": null,
+  "evaluation_count_plot": false,
+  "plot_points_sha256": "6507e9f0500a07c17bb3411a66d3a385326fa7cab0f847a525bef22db061369f"
+}

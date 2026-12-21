@@ -1,0 +1,8 @@
+{
+  "points": 7,
+  "source": "Derived from SHA-256-checked original log: data/08-interferometric-mission/original-chatgpt/logs/tiny.csv",
+  "status": "available",
+  "warm_start": null,
+  "evaluation_count_plot": true,
+  "plot_points_sha256": "a63b6c1125802a1b105a0375da192783fcb6d87ca5735614052890d1e55ca345"
+}

@@ -1,0 +1,8 @@
+{
+  "points": 3933,
+  "source": "Derived from SHA-256-checked original log: data/07-programmable-cubes/original-chatgpt/results/ISS_evaluations.csv",
+  "status": "available",
+  "warm_start": null,
+  "evaluation_count_plot": false,
+  "plot_points_sha256": "d16c7efe1b15beb14efe0df59823dade57798939d38d7a9b55710f4fdbe0b18a"
+}

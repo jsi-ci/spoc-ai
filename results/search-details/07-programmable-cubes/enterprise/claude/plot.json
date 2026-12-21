@@ -1,0 +1,8 @@
+{
+  "points": 5,
+  "source": "Derived from SHA-256-checked original log: data/07-programmable-cubes/original-claude/Enterprise_evaluations.csv",
+  "status": "available",
+  "warm_start": null,
+  "evaluation_count_plot": false,
+  "plot_points_sha256": "fd5fe22991288f4fbda1b649ecc6d6652a79822fa6d03eb0e77bdbc30de114a6"
+}

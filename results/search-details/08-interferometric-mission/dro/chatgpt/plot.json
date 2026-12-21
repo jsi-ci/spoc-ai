@@ -1,0 +1,8 @@
+{
+  "points": 228092,
+  "source": "Derived from SHA-256-checked original log: data/08-interferometric-mission/original-chatgpt/logs/dro.csv",
+  "status": "available",
+  "warm_start": null,
+  "evaluation_count_plot": false,
+  "plot_points_sha256": "4eefed391927ccd0ce1c17f156bbd13d33cbea3703e347e045d29f41e400068a"
+}
