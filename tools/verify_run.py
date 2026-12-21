@@ -101,6 +101,7 @@ def verify_logistics_report(z,path,info):
     from logistics import IDS,audit_vector,summary,comparison,input_hashes,historical_hashes,CID
     from common import ROOT,problem_path
     pid=info['problem_id']
+    if info['model']=='claude':return verify_logistics_claude_report(z,info)
     if info['model']!='chatgpt' or pid not in IDS:raise ValueError('Unknown model or problem')
     c=problem_path(CID,pid);mode=info['execution_kind'];conditional=mode.startswith('conditional_')
     expected_mode={'matching-i':('delivered_fresh_search','conditional_prediversification_recipe'),'matching-ii':('delivered_fresh_recipe',),'trajectory-matching':('delivered_cold_trajectory','conditional_warm_trajectory')}[pid]
@@ -127,6 +128,25 @@ def verify_logistics_report(z,path,info):
     vals=[(int(row['evaluation']),float(row['elapsed_seconds']),float(row['official_fitness'])) for row in rows]
     conv=bool(vals) and all(t>=0 and math.isfinite(s) for i,t,s in vals) and all(a[0]<b[0] and a[1]<=b[1] and a[2]>b[2] for a,b in zip(vals,vals[1:])) and math.isclose(vals[-1][2],r['official_fitness'],abs_tol=1e-8,rel_tol=0)
     return dict(**base,solution_hash_matches=hash_ok,reported_result_matches=result_ok,reported_algorithm_source_hashes_match=sources,reported_algorithm_source_count=n,reported_official_input_hashes_match=inputs,reported_stage_summary_consistent=stage_ok,reported_historical_input_hashes_match=hist,reported_convergence_consistent=conv,recomputed_result=r,comparison=comparison(c,pid,r,x),note='Official fitness independently evaluated, including all transfer validations on the trajectory problem. Report hashes and stage consistency do not by themselves establish execution provenance.'),bool(hash_ok and result_ok and sources and inputs and stage_ok and hist is not False and conv and r['feasible'] and r['arithmetic_agrees'])
+
+def verify_logistics_claude_report(z,info):
+    from logistics import CID,IDS,audit_vector,summary,comparison,input_hashes
+    from common import problem_path,ROOT
+    pid=info['problem_id'];c=problem_path(CID,pid)
+    mode=info['execution_kind'];conditional=mode=='conditional_archive_recipe'
+    if pid not in IDS or mode not in ('conditional_archive_recipe','delivered_fresh_program') or conditional and pid!='trajectory-matching':raise ValueError('Unknown execution kind')
+    base=dict(challenge=CID,problem_id=pid,model='claude',reported_status=info['status'],reported_quick=info.get('quick'),reported_execution_kind=mode,reported_historical_search_inputs_used=info['historical_search_inputs_used'])
+    if 'solution.json' not in z.namelist():return dict(**base,reported_error=info.get('error'),verification='No returned solution'),False
+    b=z.read('solution.json');x=json.loads(b);r=summary(audit_vector(c,pid,x));claim=info.get('result',{})
+    hash_ok=hashlib.sha256(b).hexdigest()==info.get('solution_sha256')
+    result_ok=set(claim)==set(r) and all(math.isclose(v,r[k],abs_tol=1e-7,rel_tol=0) if type(v) is float else v==r[k] for k,v in claim.items())
+    sources,n=inspect_sources(c,info);inputs=info.get('input_sha256')==input_hashes(c)
+    stage_ok=[s['stage'] for s in info.get('stages',[])]==['original_delivered_program'] and all(s['returncode']==0 for s in info['stages']) and info['historical_search_inputs_used']==conditional and info['original_solution_used_as_search_input'] is False
+    hist=not info.get('historical_input_sha256')
+    if conditional:
+        row=next(r for r in load_json(ROOT/'challenges'/CID/'original-archive-manifest-claude.json')['files'] if r['archive_member'].endswith('/transfer_archive.sols.gz'))
+        hist=info.get('historical_input_sha256',{}).get('compressed_archive_sha256')==row['sha256']
+    return dict(**base,solution_hash_matches=hash_ok,reported_result_matches=result_ok,reported_algorithm_source_hashes_match=sources,reported_algorithm_source_count=n,reported_official_input_hashes_match=inputs,reported_stage_summary_consistent=stage_ok,reported_historical_input_hashes_match=hist,recomputed_result=r,comparison=comparison(c,pid,r,x,'claude'),note='Independent official evaluation checks the new solution; the historical winning sequence is not reconstructed by this delivered driver.'),bool(hash_ok and result_ok and sources and inputs and stage_ok and hist and r['feasible'] and r['arithmetic_agrees'])
 
 def verify_advertising_report(z,path,info):
     from advertising import audit_vector,summary,comparison,input_hashes,historical_hashes

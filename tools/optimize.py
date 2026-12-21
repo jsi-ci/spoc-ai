@@ -40,7 +40,10 @@ def receipt(out,d):
 
 def main():
     if len(sys.argv)>1 and sys.argv[1]=='12-luna-tomato-logistics':
-        from logistics_execute import main
+        if len(sys.argv)>2 and sys.argv[2]=='claude':
+            from logistics_claude_execute import main
+        else:
+            from logistics_execute import main
         return main(sys.argv[1:])
     if len(sys.argv)>1 and sys.argv[1]=='11-luna-tomato-advertising':
         if len(sys.argv)>2 and sys.argv[2]=='claude':

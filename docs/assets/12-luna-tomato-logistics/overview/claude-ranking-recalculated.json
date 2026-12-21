@@ -1,0 +1,32 @@
+{
+  "checked_on": "2026-12-18",
+  "matches_original_ranking_calculation": false,
+  "original_current_leader_points": 36.0,
+  "cases": [
+    {
+      "tie_policy": "after_existing_tie",
+      "problem_ranks": {
+        "trajectory-matching": 2,
+        "matching-i": 2,
+        "matching-ii": 1
+      },
+      "combined_rank": 1,
+      "local_points": 35.0,
+      "local_points_exact": "35",
+      "best_existing_after_insertion": 33.22222222222222
+    },
+    {
+      "tie_policy": "before_existing_tie",
+      "problem_ranks": {
+        "trajectory-matching": 2,
+        "matching-i": 1,
+        "matching-ii": 1
+      },
+      "combined_rank": 1,
+      "local_points": 36.0,
+      "local_points_exact": "36",
+      "best_existing_after_insertion": 32.22222222222222
+    }
+  ],
+  "submitted": false
+}

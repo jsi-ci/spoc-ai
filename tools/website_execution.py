@@ -61,11 +61,11 @@ STATUS = {
   ('Full run: no feasible solution','The fresh selected branch regenerated the LP, but its subset starts and parent proposals differ from the historical ones. Conditional refinement from the saved optimized LP and three parent files recovered the archived winner.'),
   ('Quick test: feasible 29','The delivered optimizer starts from official data, regenerates the columns and LP pools, and polishes newly found fleets. The 120-second quick execution returned a feasible 29; full 2,700-second-budget execution pending. No archived optimized starting state is needed.')),
  ('12','matching-i'): (
-  ('Full run: different fitness','Fresh search recovered an earlier incumbent, 1.575 fitness units worse than the archived best. Conditional replay starts from an already-optimized population and recovered the archived winner.'), None),
+  ('Full run: different fitness','Fresh search recovered an earlier incumbent, 1.575 fitness units worse than the archived best. Conditional replay starts from an already-optimized population and recovered the archived winner.'), ('Delivered fresh program; test pending','The winning biased-BP development scripts, optimized pools and exact sequence are unavailable. The consolidated fresh driver is supplied unchanged.')),
  ('12','matching-ii'): (
-  ('Exact solution and fitness','The complete recorded 110-evaluation recipe was repeated from official input.'), None),
+  ('Exact solution and fitness','The complete recorded 110-evaluation recipe was repeated from official input.'), ('Quick fresh run: improved public best','The original 100-second-budget driver returned feasible fitness −73,846.003 in 115 s. Independent run-report verification passed; the result is 19.751 worse than the archived winner. Full 1,800-second execution is pending, and historical source revisions and pools are missing.')),
  ('12','trajectory-matching'): (
-  ('Bounded run: no complete fleet','Fresh pairing and direct-arc libraries matched, but the 420-second test ended before a complete fleet. Conditional final-stage replay from nine historical optimized arc/state files recovered the archived winner. Full fresh execution pending.'), None),
+  ('Bounded run: no complete fleet','Fresh pairing and direct-arc libraries matched, but the 420-second test ended before a complete fleet. Conditional final-stage replay from nine historical optimized arc/state files recovered the archived winner. Full fresh execution pending.'), ('Delivered fresh program; test pending','The original winner used multiple passes, source revisions and intermediate libraries. A separate conditional recipe starts from the delivered optimized transfer archive.')),
 }
 MODELS=('chatgpt','claude')
 def statuses(c,p):
@@ -175,10 +175,13 @@ def execution_section(c,p,root):
         note={'matching-i':'The fresh procedure runs the documented search (50 trials, seed 41). It recovered an earlier incumbent in the independent test.',
               'matching-ii':'The fresh driver executes the complete recorded 110-evaluation recipe, including preliminary searches, two supported searches, crossover and exchanges.',
               'trajectory-matching':'The fresh driver reconstructs the pairing and direct-arc libraries, then executes the original cold serial trajectory driver with 11 polishing iterations. The full command has no default time limit; the bounded test ended before a complete fleet.'}[pid]
+        note+=' Claude runs the documented delivered driver with a 1,800-second matching budget or 900 seconds per trajectory search class and three passes on two workers. Exact historical reconstruction is not established.'
+        quick=['claude']
         if pid=='matching-i':
             conditional.append(('ChatGPT — decisive-stage replay','Uses the original pre-diversification population. First extract the original archive into the external data directory (replace the example ZIP path with your local path).',f'python tools/prepare_original_data.py {cid} chatgpt "path/to/chatgpt 12 Luna Tomato Logistics.zip"\n'+run('chatgpt')+' --conditional'))
         elif pid=='trajectory-matching':
             conditional.append(('ChatGPT — warm final stage','Starts from nine saved optimized arc/state files and repeats the final polishing and assignment.',run('chatgpt')+' --conditional'))
+            conditional.append(('Claude — archive-based replay','Starts from the archived optimized transfer library. Extract it from the original ZIP first.',f'python tools/prepare_original_data.py {cid} claude "path/to/claude 12 Luna Tomato Logistics.zip"\n'+run('claude')+' --conditional'))
     status='<h3 id="starting-inputs">Starting inputs and reproduction status</h3><div class="scroll"><table class="reproduction-status"><thead><tr><th>Model</th><th>Fresh execution and historical inputs</th></tr></thead><tbody>'+''.join('<tr><th scope="row">'+label(m)+'</th><td>'+cell(e,esc)+'</td></tr>' for m,e in zip(MODELS,entries))+'</tbody></table></div>'
     body=status+f'<p>See the <a href="{guide}#protocol">reproduction protocol</a> for the distinction between verifying a solution, executing a fresh algorithm, and replaying a stage from optimized historical inputs.</p>'
     body+='<h3>1. Set up the environment</h3><p>Open a terminal in the spoc-ai repository root. Create each required environment only once. Keep the indicated environment active when running the commands below.</p>'+setup

@@ -21,9 +21,9 @@ The study examines the capability demonstrated by each model rather than treatin
 | 09 Torso Decompositions | 3 | [Both models](challenges/09-torso-decompositions/README.md) · [Web page](docs/challenges/09-torso-decompositions/index.html) |
 | 10 Keplerian Tomato Traveling Salesperson | 3 | [Reports](challenges/10-keplerian-tomato-traveling-salesperson/README.md) · [Web page](docs/challenges/10-keplerian-tomato-traveling-salesperson/index.html) |
 | 11 Luna Tomato Advertising | 1 | [Reports](challenges/11-luna-tomato-advertising/README.md) · [Web page](docs/challenges/11-luna-tomato-advertising/index.html) |
-| 12 Luna Tomato Logistics | 3 | [ChatGPT reports](challenges/12-luna-tomato-logistics/README.md) · [Web page](docs/challenges/12-luna-tomato-logistics/index.html) (Claude pending) |
+| 12 Luna Tomato Logistics | 3 | [Both models](challenges/12-luna-tomato-logistics/README.md) · [Web page](docs/challenges/12-luna-tomato-logistics/index.html) |
 
-Outstanding model results will be added after audit. Problem-level original results are recorded in [results/summary.csv](results/summary.csv), with session wall times in [results/challenge-timing.csv](results/challenge-timing.csv). The repository reports concise reproducibility assessments; all new execution outputs and diagnostic reports remain local under the Git-ignored runs/ folder.
+All 44 delivered model–problem results (22 problems across 12 challenges) have been independently evaluated with the official code. Thirty-one improve the public best, and at least one model matches or improves it on 21 of the 22 problems. Problem-level original results are recorded in [results/summary.csv](results/summary.csv), with session wall times in [results/challenge-timing.csv](results/challenge-timing.csv). The repository reports concise reproducibility assessments; all new execution outputs and diagnostic reports remain local under the Git-ignored runs/ folder.
 
 ## Verify the reported fitness
 

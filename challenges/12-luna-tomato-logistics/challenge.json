@@ -11,11 +11,17 @@
       "official_problem_id": "matching-i",
       "objective_type": "single_objective",
       "fitness_direction": "minimize",
-      "status": "partial",
+      "status": "audited",
       "adapter": "logistics",
       "models_available": [
-        "chatgpt"
-      ]
+        "chatgpt",
+        "claude"
+      ],
+      "specification": {
+        "decision_variables": 25000,
+        "explicit_equalities": 0,
+        "explicit_inequalities": 0
+      }
     },
     {
       "problem_id": "matching-ii",
@@ -23,11 +29,17 @@
       "official_problem_id": "matching-ii",
       "objective_type": "single_objective",
       "fitness_direction": "minimize",
-      "status": "partial",
+      "status": "audited",
       "adapter": "logistics",
       "models_available": [
-        "chatgpt"
-      ]
+        "chatgpt",
+        "claude"
+      ],
+      "specification": {
+        "decision_variables": 92103,
+        "explicit_equalities": 0,
+        "explicit_inequalities": 0
+      }
     },
     {
       "problem_id": "trajectory-matching",
@@ -35,11 +47,17 @@
       "official_problem_id": "trajectory-matching",
       "objective_type": "single_objective",
       "fitness_direction": "minimize",
-      "status": "partial",
+      "status": "audited",
       "adapter": "logistics",
       "models_available": [
-        "chatgpt"
-      ]
+        "chatgpt",
+        "claude"
+      ],
+      "specification": {
+        "decision_variables": 8400,
+        "explicit_equalities": 0,
+        "explicit_inequalities": 0
+      }
     }
   ]
 }

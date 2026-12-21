@@ -26,7 +26,7 @@ from batch_environments import recipes, INTERFEROMETRIC, LOGISTICS, KTTSP_INSTAL
 LINUX_X86 = platform.system() == 'Linux' and platform.machine() in ('x86_64','AMD64')
 QUICK = {('01','chatgpt'),('01','claude'),('02','chatgpt'),('02','claude'),
          ('03','chatgpt'),('03','claude'),('04','claude'),('05','claude'),
-         ('07','claude'),('08','claude'),('09','claude'),('11','claude')}
+         ('07','claude'),('08','claude'),('09','claude'),('11','claude'),('12','claude')}
 
 def now():
     return datetime.now(timezone.utc).isoformat()

@@ -20,15 +20,16 @@ def main():
     if a.challenge=='12-luna-tomato-logistics':
         from logistics import IDS,audit_vector,summary,comparison
         from common import problem_path
-        if a.model=='claude':p.error('Claude results are pending')
         if a.problem is not None and a.problem not in IDS:p.error('Choose one of: '+', '.join(IDS))
         if a.vector and a.problem is None:p.error('--vector requires --problem')
         results=[];ok=True
         for pid in (IDS if a.problem is None else (a.problem,)):
-            c=problem_path(a.challenge,pid);x=load_json(a.vector or c/'chatgpt/solution.json');r=summary(audit_vector(c,pid,x))
-            if not a.vector:r.update(comparison(c,pid,r,x))
-            ok=ok and r['feasible'] and r['arithmetic_agrees'] and (a.vector is not None or r['fitness_within_1e_8'])
-            results.append(record(pid,'chatgpt',r))
+            c=problem_path(a.challenge,pid)
+            for model in MODELS if a.model=='both' else (a.model,):
+                x=load_json(a.vector or c/model/'solution.json');r=summary(audit_vector(c,pid,x))
+                if not a.vector:r.update(comparison(c,pid,r,x,model))
+                ok=ok and r['feasible'] and r['arithmetic_agrees'] and (a.vector is not None or r['fitness_within_1e_8'] is not False)
+                results.append(record(pid,model,r))
         print(json.dumps(results[0] if len(results)==1 else results,indent=2))
         return 0 if ok else 1
     if a.challenge=='11-luna-tomato-advertising':

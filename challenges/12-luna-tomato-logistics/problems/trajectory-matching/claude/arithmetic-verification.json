@@ -1,0 +1,21 @@
+{
+  "arithmetic_fitness": -509964.1328788789,
+  "decision_dimension": 8400,
+  "selected": 400,
+  "unique_ids": [
+    400,
+    400,
+    400
+  ],
+  "in_bounds": true,
+  "positive_coasts": true,
+  "coasts_over_15_days": 324,
+  "capacity_limited_transfers": 52,
+  "duration_days_min": 1.6262934043007822,
+  "duration_days_max": 175.0741584810596,
+  "duration_days_median": 122.33066667873945,
+  "delta_v_m_s_min": 813.1468997033704,
+  "delta_v_m_s_max": 4381.712234212725,
+  "total_delivered_mass_kg": 509964.1328788789,
+  "all_nonnegative_delivery": true
+}

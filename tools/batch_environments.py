@@ -67,10 +67,14 @@ def recipes(cid, pid, model, phase, linux=True):
         if verify or model=='chatgpt':
             return Recipe('advertising',requirements=(f'{c}/problems/main/chatgpt/algorithm/requirements.txt',))
         return Recipe('advertising-claude',python='3.13',requirements=('requirements-advertising-claude.txt',))
-    if n=='12' and model=='chatgpt':
+    if n=='12':
+        if model=='claude' and not verify:
+            if pid!='trajectory-matching':
+                return Recipe('logistics-claude-matching',requirements=(f'{a}/matching/requirements.txt',),linux_only=True)
+            return Recipe('logistics-claude-trajectory',requirements=(f'{c}/problems/trajectory-matching/chatgpt/algorithm/requirements.txt',),conda_packages=('eigen',),special='logistics',linux_only=True)
         if pid!='trajectory-matching':
-            return Recipe('logistics-matching',requirements=(f'{a}/matching/requirements.txt',))
-        return Recipe('logistics-trajectory',requirements=(f'{a}/requirements.txt',),special='logistics',linux_only=True)
+            return Recipe('logistics-matching',requirements=(f'{c}/problems/{pid}/chatgpt/algorithm/matching/requirements.txt',))
+        return Recipe('logistics-trajectory',requirements=(f'{c}/problems/trajectory-matching/chatgpt/algorithm/requirements.txt',),special='logistics',linux_only=True)
     raise ValueError(f'No batch environment for {cid}/{pid}/{model}')
 
 INTERFEROMETRIC=Path('challenges/08-interferometric-mission/problems/tiny/chatgpt/algorithm/repro')

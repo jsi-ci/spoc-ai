@@ -1,0 +1,48 @@
+{
+  "archive": "claude 12 Luna Tomato Logistics.zip",
+  "sha256": "4bed8f5c3d16fed9079adfb8964cd8d83d247613bbee03c49c8437d88a2d01d2",
+  "files": [
+    {
+      "archive_member": "12 Luna Tomato Logistics/evaluations_matching-i.csv",
+      "repository_path": "data/12-luna-tomato-logistics/original-claude/evaluations_matching-i.csv",
+      "sha256": "4227ded2ee5d7d2f72f40d7a31af19bc630e42ab0957d298b43f883d83217e00",
+      "bytes": 3396382
+    },
+    {
+      "archive_member": "12 Luna Tomato Logistics/evaluations_trajectory-matching.csv",
+      "repository_path": "data/12-luna-tomato-logistics/original-claude/evaluations_trajectory-matching.csv",
+      "sha256": "93258a9b7ae4c3bfa9372d6c0070ff375d8e26a555b1cb7b52f13151b0af5296",
+      "bytes": 272666
+    },
+    {
+      "archive_member": "12 Luna Tomato Logistics/evaluations_matching-ii.csv",
+      "repository_path": "data/12-luna-tomato-logistics/original-claude/evaluations_matching-ii.csv",
+      "sha256": "59093c5d584db566b0b1f6644d1143f7ed6c00959a0ab8be14a27f5fff3ab746",
+      "bytes": 46818
+    },
+    {
+      "archive_member": "12 Luna Tomato Logistics/results/evaluations_matching-i.csv",
+      "repository_path": "data/12-luna-tomato-logistics/original-claude/results/evaluations_matching-i.csv",
+      "sha256": "4227ded2ee5d7d2f72f40d7a31af19bc630e42ab0957d298b43f883d83217e00",
+      "bytes": 3396382
+    },
+    {
+      "archive_member": "12 Luna Tomato Logistics/results/evaluations_trajectory-matching.csv",
+      "repository_path": "data/12-luna-tomato-logistics/original-claude/results/evaluations_trajectory-matching.csv",
+      "sha256": "93258a9b7ae4c3bfa9372d6c0070ff375d8e26a555b1cb7b52f13151b0af5296",
+      "bytes": 272666
+    },
+    {
+      "archive_member": "12 Luna Tomato Logistics/results/evaluations_matching-ii.csv",
+      "repository_path": "data/12-luna-tomato-logistics/original-claude/results/evaluations_matching-ii.csv",
+      "sha256": "59093c5d584db566b0b1f6644d1143f7ed6c00959a0ab8be14a27f5fff3ab746",
+      "bytes": 46818
+    },
+    {
+      "archive_member": "12 Luna Tomato Logistics/trajectory/archive/transfer_archive.sols.gz",
+      "repository_path": "data/12-luna-tomato-logistics/original-claude/trajectory/archive/transfer_archive.sols.gz",
+      "sha256": "ddb7b1c9751bfa51e1d1c8ca99d5ff2494c0b5d39b98b60c8a385923f5bfd0a1",
+      "bytes": 4738544
+    }
+  ]
+}

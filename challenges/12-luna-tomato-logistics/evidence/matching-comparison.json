@@ -1,0 +1,16 @@
+{
+  "matching-i": {
+    "identical_vectors": true,
+    "shared_selected": 4483,
+    "different_bits": 0,
+    "claude_selected": 4483,
+    "chatgpt_selected": 4483
+  },
+  "matching-ii": {
+    "identical_vectors": false,
+    "shared_selected": 6747,
+    "different_bits": 4905,
+    "claude_selected": 9215,
+    "chatgpt_selected": 9184
+  }
+}

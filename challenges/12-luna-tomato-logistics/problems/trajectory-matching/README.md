@@ -4,7 +4,7 @@
 
 Design 400 validated Earth-to-Moon flights and destination assignments. The delivered mass is capped by the available spacecraft payload and the lunar route capacity over the time remaining in the 200-day mission.
 
-Original official fitness: **-526,064.320449313**; public best (December 18): -522,821.534733308. The independently evaluated original vector is stored in `chatgpt/solution.json`.
+ChatGPT original official fitness: **-526,064.320449313**; public best (December 18): -522,821.534733308. The independently evaluated original vector is stored in `chatgpt/solution.json`.
 
 ## Reference environment
 
@@ -53,3 +53,29 @@ The original log is external. The small derived convergence plot and the verific
 ## Observed reproduction outcome
 
 The fresh cold driver regenerated the original orbital pairing and both short-flight libraries byte for byte (73 short and 39 express arcs). Two reverse-propagation batches completed; the third reached at least 150,000 sampled initial conditions before the seven-minute assessment limit. No complete fleet was returned by this bounded run. The unbounded cold execution remains to be tested end to end. The separate original 11-iteration warm driver, using nine archived optimized arc/state files, returned the exact 8,400-value winning vector and score. Its 400 transfers were independently validated. See the the local stage comparison and actual execution reports.
+
+## Claude
+
+Claude's independent official fitness is **-509,964.132878879** (400 selected transfers). See the [original approach](claude/original-approach.md), [retrospective](claude/explanations.md) and [verification record](claude/official-verification.json).
+
+The delivered fresh program is preserved unchanged; the historical winner involved several versions of development scripts and previously optimized intermediate states that are not all available. The fresh command does not claim exact historical reconstruction.
+
+For Claude's trajectory optimizer, install Eigen in the above Conda environment (conda install -c conda-forge eigen). All 400 saved flights passed the official evaluator. A separate SciPy DOP853 check with tight tolerances exceeded the official endpoint tolerances on 13 flights; this is a numerical-sensitivity diagnostic, not a failed official evaluation.
+
+Run from the repository root. Verification itself does not require AVX-512, but Claude's original optimization requires a Linux x86-64 host with GNU C++, glibc libmvec and AVX-512 support (remote host if necessary on Apple Silicon).
+
+```sh
+python tools/verify.py 12-luna-tomato-logistics --model claude --problem trajectory-matching
+python tools/optimize.py 12-luna-tomato-logistics claude --problem trajectory-matching
+```
+
+For a shorter smoke test, append --quick. To verify the new result, copy the complete command printed after the run. The original algorithm's historical evaluation log is not complete; the plot uses only clearly identified records and preserves their original score convention.
+
+Optional conditional replay from the original optimized transfer archive (first replace the example ZIP path):
+
+```sh
+python tools/prepare_original_data.py 12-luna-tomato-logistics claude "path/to/claude 12 Luna Tomato Logistics.zip"
+python tools/optimize.py 12-luna-tomato-logistics claude --problem trajectory-matching --conditional
+```
+
+This checks the delivered archive-based algorithm, not a fresh search.

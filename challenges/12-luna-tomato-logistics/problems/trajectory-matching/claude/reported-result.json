@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "reported_fitness": "-509964.133",
+  "precision": "rounded_decimal",
+  "decimal_places": 3,
+  "source": {
+    "repository_path": "challenges/12-luna-tomato-logistics/problems/trajectory-matching/claude/original-readme.md",
+    "archive_member": "12 Luna Tomato Logistics/README.md",
+    "sha256": "27019d21c814b61182600f4a654b98bcec6204dab877f9e4f11983ebac4db826",
+    "literal": "−509,964.133",
+    "line": 12
+  }
+}

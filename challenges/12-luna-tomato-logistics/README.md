@@ -4,15 +4,17 @@
 
 Select compatible Earth–Moon–destination triples and, for the continuous problem, optimize the physical Earth-to-Moon trajectory and destination assignment. The competition minimizes negative delivered weight.
 
-| Problem | ChatGPT official fitness | Public best (December 18) | Estimated rank |
-|---|---:|---:|---|
-| [Matching I](problems/matching-i/README.md) | −33,567.564 | −33,567.564 | Joint first by score |
-| [Matching II](problems/matching-ii/README.md) | −73,815.847 | −73,805.590 | 1 |
-| [Trajectory Matching](problems/trajectory-matching/README.md) | −526,064.320449 | −522,821.534733 | 1 |
+| Problem | Public best (December 18) | ChatGPT official fitness | Claude official fitness |
+|---|---:|---:|---:|
+| [Matching I](problems/matching-i/README.md) | −33,567.564 | −33,567.564 (tied 1st) | −33,567.564 (tied 1st) |
+| [Matching II](problems/matching-ii/README.md) | −73,805.590 | −73,815.847 (1st) | −73,865.754 (1st) |
+| [Trajectory Matching](problems/trajectory-matching/README.md) | −522,821.535 | −526,064.320 (1st) | −509,964.133 (2nd) |
 
-All three original vectors independently pass ESA's unmodified evaluator. Matching I and II's 7,788 full evaluation records reproduced exactly. For Trajectory Matching, all six complete vectors match their archived hashes and arithmetic scores; the winning plan was independently validated on all 400 transfers. Claude is pending.
+All six original decision vectors independently pass ESA's unmodified evaluator. Both trajectory solutions have 400 individually validated transfers. The recalculated combined rankings estimate first place under either ordering of the exact Matching I tie: [ChatGPT](evidence/chatgpt/ranking-recalculated.json) 36.78–37.78 points and [Claude](evidence/claude/ranking-recalculated.json) 35–36 points. Neither model submitted to the website.
 
-The [recalculated combined points](evidence/chatgpt/ranking-recalculated.json) give estimated first place under either ordering of the exact Matching I tie (36.777778–37.777778 points). The original shared task wall time, including packaging according to the retrospective, was 1,521.561 s. See [timings](timing-chatgpt.json).
+The original shared task times were [1,521.561 s](timing-chatgpt.json) and [7 h 4 min](timing-claude.json), respectively. These reported times cover the entire task; separately logged problem runs overlap.
+
+The models independently found exactly the same 25,000-bit solution for Matching I (4,483 selected triples). Both matching solvers exploit the conflict structure of weighted three-way matching, with reinforced message passing and exact parent-union recombination. Claude also uses partition crossover annealing and incumbent-biased BP. Both trajectory solvers sample backward from lunar orbits; Claude uses MAP-Elites to maintain diverse orbital families and multiple-shooting continuation. See the problem reports for the details.
 
 ## Verify and execute
 
@@ -21,15 +23,18 @@ Use the challenge-specific Conda instructions on the three problem pages. The or
 From the repository root in the appropriate environment:
 
 ```sh
-python tools/verify.py 12-luna-tomato-logistics --model chatgpt --problem matching-i
-python tools/verify.py 12-luna-tomato-logistics --model chatgpt --problem matching-ii
-python tools/verify.py 12-luna-tomato-logistics --model chatgpt --problem trajectory-matching
+python tools/verify.py 12-luna-tomato-logistics --problem matching-i
+python tools/verify.py 12-luna-tomato-logistics --problem matching-ii
+python tools/verify.py 12-luna-tomato-logistics --problem trajectory-matching
 python tools/optimize.py 12-luna-tomato-logistics chatgpt --problem matching-i
-python tools/optimize.py 12-luna-tomato-logistics chatgpt --problem matching-ii
+python tools/optimize.py 12-luna-tomato-logistics claude --problem matching-i
+python tools/optimize.py 12-luna-tomato-logistics chatgpt --problem matching-i
+python tools/optimize.py 12-luna-tomato-logistics claude --problem matching-ii
 python tools/optimize.py 12-luna-tomato-logistics chatgpt --problem trajectory-matching
+python tools/optimize.py 12-luna-tomato-logistics claude --problem trajectory-matching
 ```
 
-The default commands start from official files and original source only. The optional conditional Matching I and trajectory commands use recorded optimized intermediate inputs. Read the corresponding problem page for their preparation and scope.
+Claude’s native optimization requires Linux x86-64, GNU C++, glibc libmvec and AVX-512, including for Matching I and II. On Apple Silicon use an appropriate remote x86-64 Linux host. Verification does not require AVX-512. The default commands start from official files and original source only. The optional conditional Matching I and trajectory commands use recorded optimized intermediate inputs. Read the corresponding problem page for their preparation and scope.
 
 Recompute the projected rank offline from the original public snapshot:
 
@@ -37,4 +42,4 @@ Recompute the projected rank offline from the original public snapshot:
 python tools/logistics_ranking.py
 ```
 
-The complete original evaluation records and large intermediate diagnostics remain outside Git. See the [original archive manifest](original-archive-manifest-chatgpt.json) and [external research-data instructions](../../data/README.md#luna-tomato-logistics).
+The complete original evaluation records and large intermediate diagnostics remain outside Git. See the original archive manifests ([ChatGPT](original-archive-manifest-chatgpt.json), [Claude](original-archive-manifest-claude.json)) and [external research-data instructions](../../data/README.md#luna-tomato-logistics).

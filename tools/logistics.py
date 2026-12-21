@@ -48,7 +48,10 @@ def unpack(c,pid,x):
         if not np.all((a==0)|(a==1)):raise ValueError('Expected binary decisions')
         return a.astype(np.uint8)
     a=np.asarray(x,float).reshape(400,21)
-    if not all(np.array_equal(np.sort(a[:,i]),np.arange(400)) for i in range(3)):raise ValueError('Expected three permutations of IDs 0–399')
+    active=a[:,0]>=0
+    if not active[0] or np.any(a[~active]!=-1):raise ValueError('Expected active transfers followed by original all-minus-one unused rows')
+    a=a[active]
+    if not all(np.all((a[:,i]>=0)&(a[:,i]<400)&(a[:,i]==np.floor(a[:,i]))) and len(set(a[:,i]))==len(a) for i in range(3)):raise ValueError('Expected unique integer IDs 0–399 in each active column')
     if not np.all(np.abs(a)<=sys.maxsize/2):raise ValueError('Outside official continuous bounds')
     if not np.all(a[:,19:]>0):raise ValueError('Expected strictly positive coast durations')
     return a
@@ -70,7 +73,7 @@ def trajectory_arithmetic(c,x):
     mass=np.exp(-delta/311/9.80665)*5000-500
     rate=mat[tuple(y[:,1:3].astype(int).T)];limit=(200-days)*rate;delivery=np.minimum(mass,limit)
     records=[dict(earth_id=int(r[0]),moon_id=int(r[1]),destination_id=int(r[2]),duration_days=float(t),delta_v_m_s=float(dv),available_mass_kg=float(m),rate_kg_per_day=float(q),capacity_kg=float(l),delivered_mass_kg=float(w),capacity_limited=bool(l<m),max_destination_rate_kg_per_day=float(mat[:,int(r[2])].max())) for r,t,dv,m,q,l,w in zip(y,days,delta,mass,rate,limit,delivery)]
-    return dict(arithmetic_fitness=-float(delivery.sum()),decision_dimension=8400,selected=400,unique_ids=[400,400,400],in_bounds=True,positive_coasts=True,coasts_over_15_days=int(sum(days>15)),capacity_limited_transfers=int(sum(limit<mass)),duration_days_min=float(days.min()),duration_days_max=float(days.max()),duration_days_median=float(np.median(days)),delta_v_m_s_min=float(delta.min()),delta_v_m_s_max=float(delta.max()),total_delivered_mass_kg=float(delivery.sum()),all_nonnegative_delivery=bool(np.all(delivery>=0)),transfers=records)
+    return dict(arithmetic_fitness=-float(delivery.sum()),decision_dimension=8400,selected=len(y),unique_ids=[len(y)]*3,in_bounds=True,positive_coasts=True,coasts_over_15_days=int(sum(days>15)),capacity_limited_transfers=int(sum(limit<mass)),duration_days_min=float(days.min()),duration_days_max=float(days.max()),duration_days_median=float(np.median(days)),delta_v_m_s_min=float(delta.min()),delta_v_m_s_max=float(delta.max()),total_delivered_mass_kg=float(delivery.sum()),all_nonnegative_delivery=bool(np.all(delivery>=0)),transfers=records)
 
 def audit_vector(c,pid,x):
     if pid!='trajectory-matching':
@@ -83,7 +86,7 @@ def audit_vector(c,pid,x):
         udp._validate_transfer=record
         try:score=float(udp.fitness(x)[0])
         finally:udp._validate_transfer=validate
-        valid=len(observed)==400 and all(t is not False for t in observed)
+        valid=len(observed)==r['selected'] and all(t is not False for t in observed)
         n=sum(t is not False for t in observed)
         official_sum=0.
         for rec,res in zip(records,observed):
@@ -96,9 +99,9 @@ def audit_vector(c,pid,x):
     return r
 
 def summary(r):return {k:v for k,v in r.items() if k!='transfers'}
-def comparison(c,pid,r,x):
-    old=load_json(c/'chatgpt/metadata.json');ref=load_json(c/'chatgpt/solution.json');best=old['leaderboard']['best_official_fitness'];s=r['official_fitness'];a=old['result']['official_fitness']
-    ans=dict(archived_official_fitness=a,public_best=best,same_official_fitness=s==a,fitness_within_1e_8=math.isclose(s,a,abs_tol=1e-8,rel_tol=0),official_fitness_difference=s-a,same_decision_vector=x==ref,better_than_public_best=s<best-1e-8,matched_public_best=math.isclose(s,best,abs_tol=1e-8,rel_tol=0))
+def comparison(c,pid,r,x,model='chatgpt'):
+    old=load_json(c/model/'metadata.json');ref=load_json(c/model/'solution.json');best=old['leaderboard']['best_official_fitness'];s=r['official_fitness'];a=old['result']['official_fitness']
+    ans=dict(archived_official_fitness=a,public_best=best,same_official_fitness=s==a if a is not None else None,fitness_within_1e_8=math.isclose(s,a,abs_tol=1e-8,rel_tol=0) if a is not None else None,official_fitness_difference=s-a if a is not None else None,same_decision_vector=x==ref,better_than_public_best=s<best-1e-8,matched_public_best=math.isclose(s,best,abs_tol=1e-8,rel_tol=0))
     if pid!='trajectory-matching':ans['different_bits']=int(np.count_nonzero(np.array(x)!=np.array(ref)))
     else:
         z=np.asarray(x).reshape(-1,21);w=np.asarray(ref).reshape(-1,21);ans['same_assignment']=bool(np.array_equal(z[:,:3],w[:,:3]));ans['max_absolute_vector_difference']=float(np.max(np.abs(z-w)))

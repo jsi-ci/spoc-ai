@@ -1,0 +1,25 @@
+{
+  "files": [
+    {
+      "repository_path": "evidence/claude/README.md",
+      "source_archive_member": "12 Luna Tomato Logistics/README.md",
+      "sha256": "27019d21c814b61182600f4a654b98bcec6204dab877f9e4f11983ebac4db826",
+      "bytes": 6060,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "evidence/claude/explanations.md",
+      "source_archive_member": "12 Luna Tomato Logistics/explanations.md",
+      "sha256": "3d2c14108af071fe1c5781e166bb3ed1843bd2f8f72f0ada51f8d7378363ea97",
+      "bytes": 57562,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "evidence/claude/verify_submissions.py",
+      "source_archive_member": "12 Luna Tomato Logistics/verify_submissions.py",
+      "sha256": "e3934acf66bcfc60ca382e241c538e950463df8ccc145cf0d89196f2697e30cd",
+      "bytes": 1393,
+      "origin": "original_archive"
+    }
+  ]
+}

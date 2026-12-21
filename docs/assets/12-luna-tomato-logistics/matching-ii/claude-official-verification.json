@@ -1,0 +1,17 @@
+{
+  "official_fitness": -73865.7540000002,
+  "feasible": true,
+  "in_bounds": true,
+  "decision_dimension": 92103,
+  "selected": 9215,
+  "unique_ids": [
+    9215,
+    9215,
+    9215
+  ],
+  "exact_weight_thousandths": 73865754,
+  "exact_delivered_weight": 73865.754,
+  "arithmetic_agrees": true,
+  "verification_status": "independently_verified_official_evaluator",
+  "solution_count": 1
+}

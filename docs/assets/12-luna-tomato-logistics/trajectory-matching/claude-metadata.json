@@ -1,0 +1,81 @@
+{
+  "model": "claude",
+  "challenge_id": "12-luna-tomato-logistics",
+  "problem_id": "trajectory-matching",
+  "objective_type": "single_objective",
+  "result": {
+    "arithmetic_fitness": -509964.1328788789,
+    "decision_dimension": 8400,
+    "selected": 400,
+    "unique_ids": [
+      400,
+      400,
+      400
+    ],
+    "in_bounds": true,
+    "positive_coasts": true,
+    "coasts_over_15_days": 324,
+    "capacity_limited_transfers": 52,
+    "duration_days_min": 1.6262934043007822,
+    "duration_days_max": 175.0741584810596,
+    "duration_days_median": 122.33066667873945,
+    "delta_v_m_s_min": 813.1468997033704,
+    "delta_v_m_s_max": 4381.712234212725,
+    "total_delivered_mass_kg": 509964.1328788789,
+    "all_nonnegative_delivery": true,
+    "official_fitness": -509964.1328788792,
+    "derived_fitness": -509964.1328788789,
+    "feasible": true,
+    "verification_status": "independently_verified_official_evaluator",
+    "solution_count": 1,
+    "official_validated_transfers": 400,
+    "official_calls": 1,
+    "arithmetic_agrees": true,
+    "per_transfer_sum_agrees": true,
+    "secondary_numerical_check": "All 400 official Heyoka/PyKEP validations passed. Alternative SciPy DOP853 propagation exceeded the official endpoint tolerance on 13 transfers despite tight integration tolerances; this is a numerical-sensitivity diagnostic, not official fitness."
+  },
+  "leaderboard": {
+    "best_official_fitness": -522821.53473330825,
+    "checked_on": "2026-12-18",
+    "estimated_rank": 2,
+    "conservative_rank": 2,
+    "score_tie": false,
+    "entries": 12,
+    "submitted": false
+  },
+  "timing": {
+    "problem_elapsed_seconds": null,
+    "best_logged_elapsed_seconds": null,
+    "best_timestamp_semantics": "Per-run clocks reset; final official result has no measured elapsed timestamp on a common problem clock."
+  },
+  "evaluation_log": {
+    "total_rows": 1813,
+    "full_official_rows": 4,
+    "runs": {
+      "runs/tr/p5.sols.csv": 551,
+      "runs/tr/p1.out": 240,
+      "runs/tr/p1b.out": 133,
+      "runs/tr/p2.out": 369,
+      "runs/tr/p3.out": 399,
+      "runs/tr/p5.out": 117,
+      "assemble final0 (partial archive)": 1,
+      "assemble final1": 1,
+      "assemble final2": 1,
+      "assemble final3 = submitted": 1
+    },
+    "methods": {
+      "NLP transfer (pair e,l)": 551,
+      "pair best of seeds": 1258,
+      "OFFICIAL evaluator, full 8400-dim vector": 4
+    },
+    "source_log": "data/12-luna-tomato-logistics/original-claude/evaluations_trajectory-matching.csv",
+    "source_log_sha256": "93258a9b7ae4c3bfa9372d6c0070ff375d8e26a555b1cb7b52f13151b0af5296",
+    "duplicate_results_log_byte_identical": true,
+    "original_log_scope": "Individual transfer records and four complete fleet evaluations. No common elapsed clock; full calls appended with placeholder zero timestamps. Raw trajectories and inner solver evaluations omitted."
+  },
+  "reproducibility": {
+    "historical_winning_run_reconstruction": "not_established",
+    "heading": "Delivered fresh program; historical winning chain incomplete",
+    "description": "Original development scripts, pools and exact sequence not delivered. The consolidated driver is preserved; no independent long run performed."
+  }
+}

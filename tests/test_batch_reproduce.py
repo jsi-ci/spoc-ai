@@ -10,8 +10,8 @@ class BatchTests(unittest.TestCase):
     def test_inventory_and_recipes(self):
         jobs=b.jobs()
         self.assertEqual(len(jobs),44)
-        self.assertEqual(sum(j['available'] for j in jobs),41)
-        self.assertEqual([(j['challenge'][:2],j['model']) for j in jobs if not j['available']],[('12','claude')]*3)
+        self.assertEqual(sum(j['available'] for j in jobs),44)
+        self.assertEqual([(j['challenge'][:2],j['model']) for j in jobs if not j['available']],[])
         for j in jobs:
             if not j['available']:continue
             for phase in ('verify','execute'):

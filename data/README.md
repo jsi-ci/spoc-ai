@@ -202,3 +202,14 @@ Plots preserve official negative delivered weight and each problem's original el
 ## Detailed plots and archival structure
 
 See [the plot-data guide](../results/search-details/README.md) for the recorded-point figures and their losslessly compressed coordinates. After restoring one or more original logs using the commands above, run **python tools/plot_search_details.py --extract** (or add **--challenge 7** to update only one challenge), followed by **python tools/build_website.py**. Existing compact data remain available without downloading large original logs. Missing originals are reported explicitly. No internal solver evaluations are inferred from log row counts.
+
+
+Claude's consolidated logs and optimized transfer archive are listed in the [original archive manifest](../challenges/12-luna-tomato-logistics/original-archive-manifest-claude.json). The duplicate root and results CSVs are byte-identical. The public repository includes the compact plot inputs, not the complete histories. To extract the original files into ignored storage and regenerate the Claude plots:
+
+```sh
+python tools/prepare_original_data.py 12-luna-tomato-logistics claude "path/to/claude 12 Luna Tomato Logistics.zip"
+python tools/plot_logistics_claude.py
+python tools/build_website.py
+```
+
+The two matching plots show explicitly labeled per-run incumbent-biased search records. The trajectory plot contains four assembled-fleet evaluations, not all trajectory trials. The compressed transfer archive is also required for the optional conditional trajectory execution.

@@ -44,6 +44,8 @@ prose(11,'main','chatgpt','original-approach.md',3,'28')
 machine(11,'main','claude','evidence/best_solution.json','/score')
 for p in ('matching-i','matching-ii','trajectory-matching'):
     machine(12,p,'chatgpt','@evidence/chatgpt/comparison.json',f'/problems/{p}/score')
+for p,line,value in [('matching-i',10,'−33,567.564'),('matching-ii',11,'−73,865.754'),('trajectory-matching',12,'−509,964.133')]:
+    prose(12,p,'claude','original-readme.md',line,value,3)
 
 
 def extract(c, m, f, locator, literal, places):

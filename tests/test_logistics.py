@@ -68,11 +68,29 @@ class TestLogistics(unittest.TestCase):
         for k in ('short.txt','rush.txt'):self.assertTrue(st['direct_short_comparisons'][k]['same_array'])
         self.assertEqual(load_json(ROOT/'runs/archived-evidence/v37'/problem_path(CID,'matching-ii').relative_to(ROOT)/'chatgpt/stage-content-audit.json')['exact_matching_vector_rows'],110)
         self.assertEqual(load_json(ROOT/'runs/archived-evidence/v37'/problem_path(CID,'matching-i').relative_to(ROOT)/'chatgpt/stage-content-audit.json')['first_matching_original_evaluation'],623)
+    def test_claude_saved_and_staged(self):
+        from logistics_claude_execute import stage as claude_stage
+        for pid,score in zip(IDS,(-33567.56399999998,-73865.7540000002,-509964.1328788792)):
+            c=problem_path(CID,pid);m=c/'claude';x=load_json(m/'solution.json')
+            self.assertEqual(x,load_json(m/'original-submission.json')[0]['decisionVector'])
+            r=load_json(m/'official-verification.json');self.assertEqual(r['official_fitness'],score);self.assertTrue(r['feasible'] and r['arithmetic_agrees'])
+            if pid.startswith('matching'):
+                self.assertEqual(audit_vector(c,pid,x)['official_fitness'],score)
+            else:
+                self.assertEqual(r['official_validated_transfers'],400)
+                self.assertAlmostEqual(trajectory_arithmetic(c,x)['arithmetic_fitness'],score,places=7)
+            with tempfile.TemporaryDirectory(dir=ROOT) as td:
+                work,sources,historical=claude_stage(c,Path(td),False)
+                self.assertFalse(historical);self.assertFalse(list(work.rglob('*.sols*')))
+                self.assertFalse(list(work.rglob('submission_*.json')))
+                self.assertTrue(sources)
+                for row in sources:self.assertEqual(sha256(work/row['path']),row['sha256'])
+        self.assertEqual([x['combined_rank'] for x in calculate('claude')['cases']],[1,1])
     def test_rank_and_total_timing(self):
         self.assertEqual(calculate(),load_json(ROOT/'challenges'/CID/'evidence/chatgpt/ranking-recalculated.json'))
         self.assertEqual([x['combined_rank'] for x in calculate()['cases']],[1,1])
         self.assertEqual(load_json(ROOT/'challenges'/CID/'timing-chatgpt.json')['total_elapsed_seconds'],1521.561)
         with (ROOT/'results/summary.csv').open() as f:r=[row for row in csv.DictReader(f) if row['challenge']==CID]
-        self.assertEqual([row['comparison'] for row in r],['matched','improved','improved'])
+        self.assertEqual([row['comparison'] for row in r],['matched','improved','improved','matched','improved','worse'])
         self.assertTrue(all(not row['total_elapsed_seconds'] for row in r))
 if __name__=='__main__':unittest.main()

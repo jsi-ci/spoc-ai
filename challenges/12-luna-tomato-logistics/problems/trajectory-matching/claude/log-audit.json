@@ -1,0 +1,25 @@
+{
+  "total_rows": 1813,
+  "full_official_rows": 4,
+  "runs": {
+    "runs/tr/p5.sols.csv": 551,
+    "runs/tr/p1.out": 240,
+    "runs/tr/p1b.out": 133,
+    "runs/tr/p2.out": 369,
+    "runs/tr/p3.out": 399,
+    "runs/tr/p5.out": 117,
+    "assemble final0 (partial archive)": 1,
+    "assemble final1": 1,
+    "assemble final2": 1,
+    "assemble final3 = submitted": 1
+  },
+  "methods": {
+    "NLP transfer (pair e,l)": 551,
+    "pair best of seeds": 1258,
+    "OFFICIAL evaluator, full 8400-dim vector": 4
+  },
+  "source_log": "data/12-luna-tomato-logistics/original-claude/evaluations_trajectory-matching.csv",
+  "source_log_sha256": "93258a9b7ae4c3bfa9372d6c0070ff375d8e26a555b1cb7b52f13151b0af5296",
+  "duplicate_results_log_byte_identical": true,
+  "original_log_scope": "Individual transfer records and four complete fleet evaluations. No common elapsed clock; full calls appended with placeholder zero timestamps. Raw trajectories and inner solver evaluations omitted."
+}

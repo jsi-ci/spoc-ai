@@ -34,7 +34,7 @@ def details(c,p,root,content):
         if num==5:scope='Comparable aggregate-mission scores only, split by official and accelerated evaluator. Route and single-scenario records are excluded.'
         if num==10 and model=='claude':scope='Complete tours scored in the merged logs; reported infeasible scored tours are shown separately without a running-best line. Unscheduled tours and unlogged surrogate moves are excluded.'
         if num==11 and model=='claude':scope='Recorded fleets on the merged campaign clock, including retrospectively scored prototypes. Dotted lines mark starts of recorded stages. Internal search moves are not fully logged.'
-        if num==12 and pid=='trajectory-matching':scope='Six completed mission evaluations; interrupted attempts have no scored point.'
+        if num==12 and pid=='trajectory-matching' and model=='chatgpt':scope='Six completed mission evaluations; interrupted attempts have no scored point.'
         if num==3 and model=='claude':scope='Rounded internal-simulator scores; official final verification is separate.'
         if num==4 and model=='claude':scope='Retained internal objective pairs and official checks, shown separately. Some internal rows lack complete vectors; their feasibility is reported rather than independently certified.'
         if info.get('warm_start'):scope+=' '+info['warm_start']+' The star marks the first logged point.'

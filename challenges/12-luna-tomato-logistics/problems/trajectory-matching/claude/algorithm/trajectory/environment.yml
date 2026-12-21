@@ -1,0 +1,9 @@
+name: spoc4-traj
+channels: [conda-forge]
+dependencies:
+  - python
+  - pykep=2.6
+  - heyoka.py
+  - numpy
+  - scipy
+  - eigen
