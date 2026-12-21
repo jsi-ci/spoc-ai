@@ -25,6 +25,12 @@ The study examines the capability demonstrated by each model rather than treatin
 
 Outstanding model results will be added after audit. Problem-level original results are recorded in [results/summary.csv](results/summary.csv), with session wall times in [results/challenge-timing.csv](results/challenge-timing.csv). Reproduction evidence is collected separately in [results/reproductions/](results/reproductions/README.md).
 
+## Verify the reported fitness
+
+For each available model and problem, [results/fitness-claims.csv](results/fitness-claims.csv) compares the original model-reported score with the independently evaluated official fitness. The corresponding `reported-result.json` identifies the original file, score location, precision and SHA-256 digest. The historical independent evaluator result remains in `metadata.json` and `results/summary.csv`.
+
+Running `python tools/verify.py <challenge-id>` recomputes the original solution's fitness and reports the original claim, independently verified reference, new evaluation, and both agreement checks. Rounded reports are compared at their actual reported precision, and problem-specific evaluator tolerances are identified separately. See the [reproduction guide](docs/reproduce/index.html) for the distinction between verifying a saved solution and verifying a new run.
+
 ## Get started
 
 On macOS or Linux, open Terminal in the repository root. On Windows, use Anaconda Prompt or a PowerShell session with Conda initialized. The same setup commands work on both:

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "reported_fitness": "273.2498964815022",
+  "precision": "full_precision",
+  "decimal_places": null,
+  "source": {
+    "repository_path": "challenges/06-wormhole-transportation-network/problems/main/chatgpt/original-approach.md",
+    "archive_member": "06 Wormhole Transportation Network/approach.md",
+    "sha256": "d12732438f1fba71b66355ce1656e4b6d3b020021bb7963539d343e1ce0d78a2",
+    "literal": "273.2498964815022",
+    "line": 14
+  },
+  "independently_verified_fitness": 273.2498964815022,
+  "agreement": "exact"
+}

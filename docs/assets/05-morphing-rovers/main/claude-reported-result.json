@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "reported_fitness": "1.255735",
+  "precision": "rounded_decimal",
+  "decimal_places": 6,
+  "source": {
+    "repository_path": "challenges/05-morphing-rovers/problems/main/claude/original-readme.md",
+    "archive_member": "05 Morphing Rovers /README.md",
+    "sha256": "907de57f6831489a3ad7caa310c0061c96848205a9c7688368155d4d885fa037",
+    "literal": "1.255735",
+    "line": 3
+  },
+  "independently_verified_fitness": 1.2557348012924194,
+  "agreement": "within_reported_precision"
+}

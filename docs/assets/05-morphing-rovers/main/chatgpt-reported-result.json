@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "reported_fitness": "1.364320993423462",
+  "precision": "full_precision",
+  "decimal_places": null,
+  "source": {
+    "repository_path": "challenges/05-morphing-rovers/problems/main/chatgpt/evidence/approach.md",
+    "archive_member": "05 Morphing Rovers /approach.md",
+    "sha256": "f9aa2aefe41701ac69a7b254ebbfaf3e8378f38be7a2025e8d07131b9832b82d",
+    "literal": "1.364320993423462",
+    "line": 3
+  },
+  "independently_verified_fitness": 1.364320993423462,
+  "agreement": "exact"
+}

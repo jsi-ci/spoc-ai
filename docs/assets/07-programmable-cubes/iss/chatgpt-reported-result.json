@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "reported_fitness": "-0.9924520870076426",
+  "precision": "full_precision",
+  "decimal_places": null,
+  "source": {
+    "repository_path": "challenges/07-programmable-cubes/problems/iss/chatgpt/evidence/scores.json",
+    "archive_member": "07 Programmable Cubes/results/scores.json",
+    "sha256": "b1181a4747172786d7a35ed6ebd7e694ec16db0a8ce10611b70d351ff8656c8e",
+    "literal": "-0.9924520870076426",
+    "json_pointer": "/problems/ISS/score"
+  },
+  "independently_verified_fitness": -0.9924520870076426,
+  "agreement": "exact"
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "reported_fitness": "-5907097.769",
+  "precision": "rounded_decimal",
+  "decimal_places": 3,
+  "source": {
+    "repository_path": "challenges/02-trappist-tour/problems/main/claude/original-readme.md",
+    "archive_member": "02 Trappist Tour/README.md",
+    "sha256": "3bbe9aae7947a7b49cf4fb0a2316b800fc150d6198c3492885667f436094a62a",
+    "literal": "−5,907,097.769",
+    "line": 3
+  },
+  "independently_verified_fitness": -5907097.769045892,
+  "agreement": "within_reported_precision"
+}

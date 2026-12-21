@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "reported_fitness": "-5503437.0",
+  "precision": "integer",
+  "decimal_places": null,
+  "source": {
+    "repository_path": "challenges/09-torso-decompositions/problems/large/chatgpt/original-best.json",
+    "archive_member": "09 Torso Decompositions/results/large/verification.json",
+    "sha256": "c313bc35ee0d89fee05e8594c0b99038708b0918607bf6d8b0d450504d8ff51d",
+    "literal": "-5503437.0",
+    "json_pointer": "/score"
+  },
+  "independently_verified_fitness": -5503437.0,
+  "agreement": "exact"
+}

@@ -34,7 +34,7 @@ def compare_allocations(original,new):
         newly_unassigned=sum(a[i][0]!=0 and b[i][0]==0 for i in a),
         identical_window_count=sum(w['identical'] for w in windows),station_windows=windows)
 
-def verify_report(path):
+def _verify_report(path):
     with zipfile.ZipFile(path) as z:
         names=z.namelist()
         if len(set(names))!=len(names) or 'run.json' not in names:
@@ -348,6 +348,30 @@ def verify_morphing_report(z,path,info):
     sources_ok,n=inspect_sources(c,info);input_ok=info.get('input_sha256')==input_hashes(c)
     result.update(solution_hash_matches=hash_ok,reported_objective_matches=objective_ok,reported_algorithm_source_hashes_match=sources_ok,reported_algorithm_source_count=n,reported_official_input_hashes_match=input_ok,recomputed_result=summary(r),comparison=comparison(r,load_json(c/m/'metadata.json'),v,load_json(c/m/'solution.json')),note='Independent score and feasibility check; the report alone cannot establish historical execution provenance.')
     return result,hash_ok and objective_ok and r['feasible'] and r['aggregation_matches'] and input_ok and sources_ok is True
+
+def verify_report(path):
+    """Validate a new report; compare its result to historical evidence separately."""
+    from fitness_claims import comparison_fields, agreement, matches, TOLERANCES
+    result,ok=_verify_report(path)
+    with zipfile.ZipFile(path) as z:
+        info=json.loads(z.read('run.json'))
+    recomputed=(result.get('recomputed_result') or {}).get('official_fitness')
+    new_claim=(info.get('result') or {}).get('official_fitness')
+    historical=comparison_fields(info['challenge'],info.get('problem_id','main'),info['model'],recomputed)
+    status=agreement(recomputed,new_claim,tolerance='0.0000001' if info['challenge'].startswith('12-') else TOLERANCES[info['challenge'][:2]])
+    result.update(
+        new_run_reported_fitness=new_claim,
+        recomputed_fitness=recomputed,
+        matches_new_run_reported_fitness=matches(status),
+        historical_reported_fitness=historical['reported_fitness'],
+        historical_reported_fitness_text=historical['reported_fitness_text'],
+        historical_reported_fitness_source=historical['reported_fitness_source'],
+        independently_verified_historical_fitness=historical['independently_verified_fitness'],
+        historical_reported_fitness_agreement=historical['reported_fitness_agreement'],
+        matches_historical_reported_fitness=historical['matches_reported_fitness'],
+        matches_independently_verified_historical_fitness=historical['matches_independently_verified_fitness'],
+    )
+    return result,ok
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)

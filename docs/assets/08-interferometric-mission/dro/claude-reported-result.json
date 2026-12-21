@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "reported_fitness": "-1.972040452111838",
+  "precision": "full_precision",
+  "decimal_places": null,
+  "source": {
+    "repository_path": "challenges/08-interferometric-mission/problems/dro/claude/original-best.json",
+    "archive_member": "08 Interferometric Mission/results/dro_best.json",
+    "sha256": "8d6a30f7302216326be74ff27e5b304341aa83f68975571dc595ec2c246c04ad",
+    "literal": "-1.972040452111838",
+    "json_pointer": "/fitness"
+  },
+  "independently_verified_fitness": -1.972040452111838,
+  "agreement": "exact"
+}

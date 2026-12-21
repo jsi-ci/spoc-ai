@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "reported_fitness": "-5501442.0",
+  "precision": "integer",
+  "decimal_places": null,
+  "source": {
+    "repository_path": "challenges/09-torso-decompositions/problems/large/claude/original-best.json",
+    "archive_member": "09 Torso Decompositions/large/official_scores.json",
+    "sha256": "122e7d982979f8f1d947db2b9c4fa2974cb9119500761f917d6b03a965e9f050",
+    "literal": "-5501442.0",
+    "json_pointer": "/official_score"
+  }
+}

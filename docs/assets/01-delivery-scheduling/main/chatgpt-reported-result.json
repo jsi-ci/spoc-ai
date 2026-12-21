@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "reported_fitness": "-9.593937873840332",
+  "precision": "full_precision",
+  "decimal_places": null,
+  "source": {
+    "repository_path": "challenges/01-delivery-scheduling/problems/main/chatgpt/provenance/original-approach.md",
+    "archive_member": "01 Delivery Scheduling/approach.md",
+    "sha256": "bf850502244f419cba4fc3b07e9e4cf4e2502d164c6add51a0ec62b100f14f08",
+    "literal": "−9.593937873840332",
+    "line": 7
+  },
+  "independently_verified_fitness": -9.593937873840332,
+  "agreement": "exact"
+}

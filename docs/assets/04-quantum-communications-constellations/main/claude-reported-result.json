@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "reported_fitness": "-6533.463",
+  "precision": "rounded_decimal",
+  "decimal_places": 3,
+  "source": {
+    "repository_path": "challenges/04-quantum-communications-constellations/problems/main/claude/original-readme.md",
+    "archive_member": "04 Quantum Communications Constellations/APPROACH.md",
+    "sha256": "0897f0ae21f37bbb6e023c80b628c246edc30a9c2a560874b61d1a0e7801a321",
+    "literal": "−6533.463",
+    "line": 5
+  },
+  "independently_verified_fitness": -6533.462978377465,
+  "agreement": "within_reported_precision"
+}

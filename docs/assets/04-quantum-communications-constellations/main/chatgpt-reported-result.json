@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "reported_fitness": "-6484.75753784174",
+  "precision": "full_precision",
+  "decimal_places": null,
+  "source": {
+    "repository_path": "challenges/04-quantum-communications-constellations/problems/main/chatgpt/original-readme.md",
+    "archive_member": "04 Quantum Communications Constellations/README.md",
+    "sha256": "9ed1dab0465f2a3c057dc5c2a27ec84c9fe0c9c15c55dceecc6b539f5efcea8e",
+    "literal": "−6484.75753784174",
+    "line": 24
+  },
+  "independently_verified_fitness": -6484.75753784174,
+  "agreement": "exact"
+}

@@ -15,6 +15,12 @@ A challenge report on the website links to individual problem reports when there
 - `data-manifest.json`: expected bytes/hashes of full logs and the recovered pool ZIP; pool entry digests and winning pattern. The source archives remain immutable.
 - `results/summary.csv`: one row per model and problem (challenge ID and problem ID). Separate measured official fitness from exact physical value, and recorded elapsed time from total elapsed time. For multi-problem challenges the per-problem total is blank; use the challenge-level timing record and `results/challenge-timing.csv` (one row per challenge and model) to avoid double counting.
 
+## Original fitness claims
+
+Each available model/problem has a `reported-result.json` containing a normalized decimal string `reported_fitness`, its precision (`full_precision`, `rounded_decimal`, or `integer`), decimal places when rounded, and a source record. The source record identifies the preserved original file, original archive member, SHA-256, literal and line number or JSON pointer. It does not derive the claim from independently evaluated metadata. `results/fitness-claims.csv` joins these claims to the independent score in `metadata.json` and records the comparison status. `results/summary.csv` continues to use the independently verified official fitness, not the original report.
+
+`python tools/build_fitness_claims.py` extracts the claims from the declared evidence locations and checks each source digest against its provenance manifest. When adding a model/problem, include the original source and its declared provenance.
+
 ## Normalized complete-schedule logs
 
 External `data/<challenge>/<problem>/<model>/normalized/complete_schedules.csv.gz` holds the fields below. The source CSVs remain intact in `raw/`.

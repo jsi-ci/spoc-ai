@@ -1,5 +1,19 @@
 # Running and verifying spoc-ai
 
+## Interpreting verification
+
+The saved-solution verifier `tools/verify.py` independently evaluates the archived solution(s) and checks feasibility and consistency. It displays:
+
+- `reported_fitness` and `reported_fitness_text`: the original model-reported score (the text preserves the numeric precision), backed by the source recorded in `reported_fitness_source`.
+- `independently_verified_fitness`: the historical independent evaluation in the repository.
+- `recomputed_fitness`: the score from the current invocation of the official evaluator.
+- `matches_reported_fitness` and `reported_fitness_agreement`: agreement with the original claim, distinguishing exact equality, agreement within half a unit of the last reported decimal place, and problem-specific absolute numerical tolerance.
+- `matches_independently_verified_fitness`: separate agreement with the previously verified reference.
+
+Successful archived-solution verification requires both comparisons and the existing problem-specific checks to succeed. A replacement supplied via `--vector` is checked for feasibility and evaluator consistency, not for agreement with an unrelated historical solution; comparison flags are null.
+
+The new-run verifier `tools/verify_run.py` distinguishes the new run's reported and recomputed fitness from `historical_reported_fitness` and `independently_verified_historical_fitness`. Its historical agreement flags assess the result relative to the historical winner; they do not make a valid new run fail merely because it achieved a different score. The original source- and solution-integrity checks still apply.
+
 ## Environment setup
 
 Use the problem-specific installation instructions in the [website reproduction guide](docs/reproduce/index.html). Most environments use Conda with Python 3.12, but some require separate versions or pinned native libraries. The following base commands are for Delivery Scheduling and work where the pinned dependencies are available:

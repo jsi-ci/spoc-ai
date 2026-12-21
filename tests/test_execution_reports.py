@@ -29,7 +29,11 @@ class ExecutionReportTests(unittest.TestCase):
   self.assertEqual(result['comparison']['identical_asteroid_triples'],294)
   self.assertTrue(result['comparison']['same_station_order'])
   self.assertEqual(result['convergence']['records'],14)
-  self.assertEqual(result,json.loads(REPORT.with_name('audit.json').read_text()))
+  historical=json.loads(REPORT.with_name('audit.json').read_text())
+  self.assertEqual({key:result[key] for key in historical},historical)
+  self.assertTrue(result['matches_new_run_reported_fitness'])
+  self.assertFalse(result['matches_historical_reported_fitness'])
+  self.assertFalse(result['matches_independently_verified_historical_fitness'])
  def test_report_hash_does_not_substitute_for_source_check(self):
   with tempfile.TemporaryDirectory(dir=ROOT) as td:
    path=Path(td)/'altered.zip'

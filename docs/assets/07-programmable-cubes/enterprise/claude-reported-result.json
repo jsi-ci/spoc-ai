@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "reported_fitness": "-0.9881142723004696",
+  "precision": "full_precision",
+  "decimal_places": null,
+  "source": {
+    "repository_path": "challenges/07-programmable-cubes/problems/enterprise/claude/original-best.json",
+    "archive_member": "07 Programmable Cubes/Enterprise_solution.json",
+    "sha256": "5cfb51ab1498c50c31725d6a1dbab44a4f76528b80630ad33a0e26bb7455151c",
+    "literal": "-0.9881142723004696",
+    "json_pointer": "/official_fitness"
+  },
+  "independently_verified_fitness": -0.9881142723004696,
+  "agreement": "exact"
+}

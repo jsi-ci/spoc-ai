@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "reported_fitness": "-1.9851279000594886",
+  "precision": "full_precision",
+  "decimal_places": null,
+  "source": {
+    "repository_path": "challenges/08-interferometric-mission/problems/dro/chatgpt/original-best.json",
+    "archive_member": "08 Interferometric Mission/results/dro.json",
+    "sha256": "a2679ddb1bf7b4fb8934e17be3ea736f2371f5c34ea7f38a579bdf482dc98540",
+    "literal": "-1.9851279000594886",
+    "json_pointer": "/score"
+  }
+}

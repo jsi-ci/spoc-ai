@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "reported_fitness": "240.95926798181318",
+  "precision": "full_precision",
+  "decimal_places": null,
+  "source": {
+    "repository_path": "challenges/10-keplerian-tomato-traveling-salesperson/problems/large/chatgpt/original-best.json",
+    "archive_member": "10 Keplerian Tomato Traveling Salesperson/results/large.json",
+    "sha256": "648f74ffd80d7fd683470dd8220c51c3bb47bd926b99b95e7fc563c8bf4b0f44",
+    "literal": "240.95926798181318",
+    "json_pointer": "/score"
+  },
+  "independently_verified_fitness": 240.95926798181318,
+  "agreement": "exact"
+}

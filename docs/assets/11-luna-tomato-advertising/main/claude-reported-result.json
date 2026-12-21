@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "reported_fitness": "28.0",
+  "precision": "integer",
+  "decimal_places": null,
+  "source": {
+    "repository_path": "challenges/11-luna-tomato-advertising/problems/main/claude/evidence/best_solution.json",
+    "archive_member": "11 Luna Tomato Advertising/best_solution.json",
+    "sha256": "174398c7f199579517c0b413065184842928a0a4808dea4a81c6c585dd16d8c4",
+    "literal": "28.0",
+    "json_pointer": "/score"
+  },
+  "independently_verified_fitness": 28.0,
+  "agreement": "exact"
+}

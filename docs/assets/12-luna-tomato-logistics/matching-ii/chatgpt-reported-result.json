@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "reported_fitness": "-73815.84700000014",
+  "precision": "full_precision",
+  "decimal_places": null,
+  "source": {
+    "repository_path": "challenges/12-luna-tomato-logistics/evidence/chatgpt/comparison.json",
+    "archive_member": "12 Luna Tomato Logistics/comparison.json",
+    "sha256": "ddf1b6757dd5fef393c89f5b546402c1710f65bcf007ad122f19cc39e7a37ce3",
+    "literal": "-73815.84700000014",
+    "json_pointer": "/problems/matching-ii/score"
+  },
+  "independently_verified_fitness": -73815.84700000014,
+  "agreement": "exact"
+}

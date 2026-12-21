@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "reported_fitness": "-9.593932",
+  "precision": "rounded_decimal",
+  "decimal_places": 6,
+  "source": {
+    "repository_path": "challenges/01-delivery-scheduling/problems/main/claude/provenance/original-report.md",
+    "archive_member": "01 Delivery Scheduling/REPORT.md",
+    "sha256": "cffb5651842269f4c90b4970c8e38a04f0543bfe1224139731b3f66d39fe36e3",
+    "literal": "-9.593932",
+    "line": 8
+  }
+}

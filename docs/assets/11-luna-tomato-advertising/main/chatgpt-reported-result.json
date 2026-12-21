@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "reported_fitness": "28",
+  "precision": "integer",
+  "decimal_places": null,
+  "source": {
+    "repository_path": "challenges/11-luna-tomato-advertising/problems/main/chatgpt/original-approach.md",
+    "archive_member": "11 Luna Tomato Advertising/Approach.md",
+    "sha256": "f34f8dc867ce440185511db6013e8ff1b4a33708d2b2f5ef59279967ae6405f2",
+    "literal": "28",
+    "line": 3
+  },
+  "independently_verified_fitness": 28.0,
+  "agreement": "exact"
+}

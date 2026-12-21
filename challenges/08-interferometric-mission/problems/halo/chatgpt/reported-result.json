@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "reported_fitness": "-1.7209994051160025",
+  "precision": "full_precision",
+  "decimal_places": null,
+  "source": {
+    "repository_path": "challenges/08-interferometric-mission/problems/halo/chatgpt/original-best.json",
+    "archive_member": "08 Interferometric Mission/results/halo.json",
+    "sha256": "9bb7478d56dd62b42d38bde1d11fe6be7cc2afb7cddbbfe91fa93619bae2fdf8",
+    "literal": "-1.7209994051160025",
+    "json_pointer": "/score"
+  }
+}

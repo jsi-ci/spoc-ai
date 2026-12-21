@@ -92,7 +92,7 @@ def summary_sections(manifests, results=None, timing=None):
         f'<p class="eyebrow summary-scope">{len(challenge_ids)} challenges with results available for both models</p>',
         improvement_note,
         f'<div class="bigstats study-stats"><div><b>{len(pairs)}</b><span>Problems compared</span></div><div><b>{feasible}/{total}</b><span>Feasible model results</span></div><div><b>{improved}</b><span>Improvements over the public best</span></div></div>',
-        '<p>Official fitness (lower is better). Public benchmark checked on December 18. Negative hypervolume is the official fitness for the two-objective problems.</p>',
+        '<p>Independently verified official fitness (lower is better). Public benchmark checked on December 18. Negative hypervolume is the official fitness for the two-objective problems.</p>',
         '<div class="scroll" tabindex="0" role="region" aria-label="Verified fitness comparison"><table class="study-results"><thead><tr><th scope="col">Problem</th><th scope="col">Variables</th><th scope="col">Objectives</th><th scope="col">Explicit<br>constraints</th><th scope="col">Public best</th><th scope="col" class="gpt-heading">ChatGPT</th><th scope="col" class="claude-heading">Claude</th></tr></thead><tbody>',
         ''.join(rows),'</tbody></table></div>',
         precision_note,

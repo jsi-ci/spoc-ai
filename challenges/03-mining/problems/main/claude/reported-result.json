@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "reported_fitness": "-11.396779",
+  "precision": "rounded_decimal",
+  "decimal_places": 6,
+  "source": {
+    "repository_path": "challenges/03-mining/problems/main/claude/original-readme.md",
+    "archive_member": "03 Mining/README.md",
+    "sha256": "c7196740a026049a344af62ee17821490fc704a90280394eb6b97d7aa7b711ec",
+    "literal": "-11.396779",
+    "line": 3
+  }
+}

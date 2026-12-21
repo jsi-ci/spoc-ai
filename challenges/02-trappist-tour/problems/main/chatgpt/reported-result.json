@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "reported_fitness": "-5906932.47783245",
+  "precision": "full_precision",
+  "decimal_places": null,
+  "source": {
+    "repository_path": "challenges/02-trappist-tour/problems/main/chatgpt/evidence/summary.json",
+    "archive_member": "02 Trappist Tour/summary.json",
+    "sha256": "f8dcf3b743e375fb0b91001a4d642115683ba237e1c244bfa00b0a60d97f7a9c",
+    "literal": "-5906932.47783245",
+    "json_pointer": "/official_score"
+  }
+}
