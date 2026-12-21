@@ -1,0 +1,264 @@
+{
+  "archive": "claude 09 Torso Decompositions.zip",
+  "sha256": "6cf41d2f5a148aae487f98103cb0bc5f22c975fb23781314cf1a7337736deebc",
+  "files": [
+    {
+      "archive_member": "09 Torso Decompositions/requirements.txt",
+      "repository_path": "data/09-torso-decompositions/original-claude/requirements.txt",
+      "sha256": "612ed2ba7f44a698a8f20c5628d66354c7f1ac2c51b9c8418cbcf1664ffc40ae",
+      "bytes": 115
+    },
+    {
+      "archive_member": "09 Torso Decompositions/REPORT.md",
+      "repository_path": "data/09-torso-decompositions/original-claude/REPORT.md",
+      "sha256": "dea731ebabd88b0e2608f3a4469e4684ebeb364957a3a8f31135ef6df4739e9f",
+      "bytes": 6785
+    },
+    {
+      "archive_member": "09 Torso Decompositions/explanations.md",
+      "repository_path": "data/09-torso-decompositions/original-claude/explanations.md",
+      "sha256": "40daa7d9230e8aed7403e7ea348357a76042f7090a9a52929efa10690cfc38aa",
+      "bytes": 22275
+    },
+    {
+      "archive_member": "09 Torso Decompositions/large/official_scores.json",
+      "repository_path": "data/09-torso-decompositions/original-claude/large/official_scores.json",
+      "sha256": "122e7d982979f8f1d947db2b9c4fa2974cb9119500761f917d6b03a965e9f050",
+      "bytes": 608
+    },
+    {
+      "archive_member": "09 Torso Decompositions/large/submission_large-graph.json",
+      "repository_path": "data/09-torso-decompositions/original-claude/large/submission_large-graph.json",
+      "sha256": "7698169d5a827904574d6848aa41150f6401818dc9d416c0103ddfd6fa7546a3",
+      "bytes": 269155
+    },
+    {
+      "archive_member": "09 Torso Decompositions/large/evaluated_orders_large.npz",
+      "repository_path": "data/09-torso-decompositions/original-claude/large/evaluated_orders_large.npz",
+      "sha256": "19e3ba64bd041d44d4c940198f83a330c894fab7e8dca6a1095b12c9c994821c",
+      "bytes": 338363
+    },
+    {
+      "archive_member": "09 Torso Decompositions/large/evaluations_large.csv",
+      "repository_path": "data/09-torso-decompositions/original-claude/large/evaluations_large.csv",
+      "sha256": "b19e1150b4732e1279dbf5ceec822f05c75cffc113059c3769a3b90d6148dfac",
+      "bytes": 27320
+    },
+    {
+      "archive_member": "09 Torso Decompositions/medium/evaluations_medium.csv",
+      "repository_path": "data/09-torso-decompositions/original-claude/medium/evaluations_medium.csv",
+      "sha256": "ac6a164fa21b4b999a625dafc53c7a7a434f7ec9ceccc66aae89dd2854eff4a3",
+      "bytes": 44419
+    },
+    {
+      "archive_member": "09 Torso Decompositions/medium/submission_medium-graph.json",
+      "repository_path": "data/09-torso-decompositions/original-claude/medium/submission_medium-graph.json",
+      "sha256": "b134867e331d36488050c134ef61eee49e96cc08479b9d18a5636b8cb368daf1",
+      "bytes": 145919
+    },
+    {
+      "archive_member": "09 Torso Decompositions/medium/evaluated_orders_medium.npz",
+      "repository_path": "data/09-torso-decompositions/original-claude/medium/evaluated_orders_medium.npz",
+      "sha256": "eea141dc47fb3866c7cdaa740e473fc16216f44a7146c37109c8266e8c9b8f2d",
+      "bytes": 304274
+    },
+    {
+      "archive_member": "09 Torso Decompositions/medium/official_scores.json",
+      "repository_path": "data/09-torso-decompositions/original-claude/medium/official_scores.json",
+      "sha256": "75588ecbc83aea67315320380dc62518dc980d1918e01be61d5ccf1ede22a917",
+      "bytes": 607
+    },
+    {
+      "archive_member": "09 Torso Decompositions/small/block_search_log.txt",
+      "repository_path": "data/09-torso-decompositions/original-claude/small/block_search_log.txt",
+      "sha256": "4f1f0f9f09ccb4bcfbd7429738dced89b32bc3b1ba601a199cef727644965e8b",
+      "bytes": 1820
+    },
+    {
+      "archive_member": "09 Torso Decompositions/small/official_scores.json",
+      "repository_path": "data/09-torso-decompositions/original-claude/small/official_scores.json",
+      "sha256": "08edf50157ef1ddfd054dd76197629a3444984498fa807571f5f06c45db4a8a0",
+      "bytes": 490
+    },
+    {
+      "archive_member": "09 Torso Decompositions/small/evaluations_small.csv",
+      "repository_path": "data/09-torso-decompositions/original-claude/small/evaluations_small.csv",
+      "sha256": "077e427362a9ca72eea0d56d64aba9507f048945331403f108c02ef873f0a6f9",
+      "bytes": 24505
+    },
+    {
+      "archive_member": "09 Torso Decompositions/small/submission_small-graph.json",
+      "repository_path": "data/09-torso-decompositions/original-claude/small/submission_small-graph.json",
+      "sha256": "20d9a7b17807238211a3ff23beb44fb3da37b8c32f1cb56446cdaa0163fddadb",
+      "bytes": 112719
+    },
+    {
+      "archive_member": "09 Torso Decompositions/small/evaluated_orders_small.npz",
+      "repository_path": "data/09-torso-decompositions/original-claude/small/evaluated_orders_small.npz",
+      "sha256": "96461e36b80464a3ea94f1a04c972b791a77a4f08eab32fed4d774e1c2f9e659",
+      "bytes": 206125
+    },
+    {
+      "archive_member": "09 Torso Decompositions/official_eval/evaluator_medium.py",
+      "repository_path": "data/09-torso-decompositions/original-claude/official_eval/evaluator_medium.py",
+      "sha256": "cccfb1c19c794ce6d786b25bbee9a9830fc34ee8c4dcdffbeeec5119d6aa9b56",
+      "bytes": 17608
+    },
+    {
+      "archive_member": "09 Torso Decompositions/official_eval/LICENSE_SpOC3",
+      "repository_path": "data/09-torso-decompositions/original-claude/official_eval/LICENSE_SpOC3",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "bytes": 35149
+    },
+    {
+      "archive_member": "09 Torso Decompositions/official_eval/evaluator_small.py",
+      "repository_path": "data/09-torso-decompositions/original-claude/official_eval/evaluator_small.py",
+      "sha256": "5d64ac5d67c003d96675ce8e85c02cb9d6aefa85ba3c51f55e4a16530b9163e6",
+      "bytes": 17576
+    },
+    {
+      "archive_member": "09 Torso Decompositions/official_eval/evaluator_large.py",
+      "repository_path": "data/09-torso-decompositions/original-claude/official_eval/evaluator_large.py",
+      "sha256": "5839d2e5acce5bd0c719946375acc16fb05d4ce67fcbc7f81d9a4a26dab3a782",
+      "bytes": 17577
+    },
+    {
+      "archive_member": "09 Torso Decompositions/src/optimize.py",
+      "repository_path": "data/09-torso-decompositions/original-claude/src/optimize.py",
+      "sha256": "ecb7f2546755a3359a9a218db11261110d208ac1955ceceed251cf9b7fcedb46",
+      "bytes": 5222
+    },
+    {
+      "archive_member": "09 Torso Decompositions/src/small_blocks.py",
+      "repository_path": "data/09-torso-decompositions/original-claude/src/small_blocks.py",
+      "sha256": "4a355b8098e2d5182fc9a3f76774ede506d9f4c67b0602b787d9e4f9d288fc33",
+      "bytes": 3984
+    },
+    {
+      "archive_member": "09 Torso Decompositions/src/merge.py",
+      "repository_path": "data/09-torso-decompositions/original-claude/src/merge.py",
+      "sha256": "43a48ac6103e4998f308a94227491faf42a76c7cff0708ebb73dc66d4394a733",
+      "bytes": 607
+    },
+    {
+      "archive_member": "09 Torso Decompositions/src/verify_small.py",
+      "repository_path": "data/09-torso-decompositions/original-claude/src/verify_small.py",
+      "sha256": "c5e8de819e1864a0a6abfd7540e90c83174c0f6e80adbbeb990480ce149acc72",
+      "bytes": 1509
+    },
+    {
+      "archive_member": "09 Torso Decompositions/src/torso_core.py",
+      "repository_path": "data/09-torso-decompositions/original-claude/src/torso_core.py",
+      "sha256": "c5e09cf164294699d9ecb898ca2bc30be91af4fbdfd8f6b38f6c62dc496fe732",
+      "bytes": 19949
+    },
+    {
+      "archive_member": "09 Torso Decompositions/src/run_small.py",
+      "repository_path": "data/09-torso-decompositions/original-claude/src/run_small.py",
+      "sha256": "841b85fbba2e3dbd07ada59f0c31055b1546b9e8049489577e25a23bc674e521",
+      "bytes": 1692
+    },
+    {
+      "archive_member": "09 Torso Decompositions/src/twin_analysis.py",
+      "repository_path": "data/09-torso-decompositions/original-claude/src/twin_analysis.py",
+      "sha256": "70a49a92cee667ed67785f238493590ad2f7b366ad21cba00f396bf86d990fad",
+      "bytes": 1763
+    },
+    {
+      "archive_member": "09 Torso Decompositions/src/common.py",
+      "repository_path": "data/09-torso-decompositions/original-claude/src/common.py",
+      "sha256": "c3df1554e5fa310f830e93152b86158eb39484c7fef90aeeee472b9181a1e80b",
+      "bytes": 1421
+    },
+    {
+      "archive_member": "09 Torso Decompositions/src/archive.py",
+      "repository_path": "data/09-torso-decompositions/original-claude/src/archive.py",
+      "sha256": "ede0109900c7c2a1cb44c6aae1f7658f5089147c9f55279d87133a3754402be7",
+      "bytes": 4312
+    },
+    {
+      "archive_member": "09 Torso Decompositions/src/official_check.py",
+      "repository_path": "data/09-torso-decompositions/original-claude/src/official_check.py",
+      "sha256": "248ed81bd4562ecad8886fcdd0b99b4c789cd35e508718783c0cba07c7a08f41",
+      "bytes": 1938
+    },
+    {
+      "archive_member": "09 Torso Decompositions/src/wsa.py",
+      "repository_path": "data/09-torso-decompositions/original-claude/src/wsa.py",
+      "sha256": "b990a560d97e41eadd90d044c6dc78631bbf8b18fdfd3fb464afb44dfde9ed4c",
+      "bytes": 18875
+    },
+    {
+      "archive_member": "09 Torso Decompositions/runs/large/evaluations.csv",
+      "repository_path": "data/09-torso-decompositions/original-claude/runs/large/evaluations.csv",
+      "sha256": "83ac8cf1c0feaf5311ceb67c0c2f653763b3967369d818acd4c4df3e1fd05d79",
+      "bytes": 22950
+    },
+    {
+      "archive_member": "09 Torso Decompositions/runs/large/archive.npz",
+      "repository_path": "data/09-torso-decompositions/original-claude/runs/large/archive.npz",
+      "sha256": "ed9bee40e792698671bf6f8f134688b8683a51259dd5f8ace49090026dd3888e",
+      "bytes": 319287
+    },
+    {
+      "archive_member": "09 Torso Decompositions/runs/large/t0.txt",
+      "repository_path": "data/09-torso-decompositions/original-claude/runs/large/t0.txt",
+      "sha256": "e375bf2778b1f7eb31ede2969e214750a9f8719efa5ed08a61b383d63c5dedb7",
+      "bytes": 18
+    },
+    {
+      "archive_member": "09 Torso Decompositions/runs/medium/evaluations.csv",
+      "repository_path": "data/09-torso-decompositions/original-claude/runs/medium/evaluations.csv",
+      "sha256": "1a89032c9b2e63a1a9e103998c5311e7b46d4e1d13eca51e7579af5526701349",
+      "bytes": 34849
+    },
+    {
+      "archive_member": "09 Torso Decompositions/runs/medium/archive.npz",
+      "repository_path": "data/09-torso-decompositions/original-claude/runs/medium/archive.npz",
+      "sha256": "2392e748d906557be56cfb2c22437f4414de221ed36148ae0f2e96dc5b9f89ae",
+      "bytes": 109393
+    },
+    {
+      "archive_member": "09 Torso Decompositions/runs/medium/t0.txt",
+      "repository_path": "data/09-torso-decompositions/original-claude/runs/medium/t0.txt",
+      "sha256": "13400cf9ad258723383f8f874b9a36f120238158bdf91fbbdcc3e9647907c476",
+      "bytes": 18
+    },
+    {
+      "archive_member": "09 Torso Decompositions/runs/small/evaluations.csv",
+      "repository_path": "data/09-torso-decompositions/original-claude/runs/small/evaluations.csv",
+      "sha256": "63ab6fd704952215f89fe23e92c6fa8063e4e1946efc57f58217e65ef4668fbe",
+      "bytes": 22565
+    },
+    {
+      "archive_member": "09 Torso Decompositions/runs/small/archive.npz",
+      "repository_path": "data/09-torso-decompositions/original-claude/runs/small/archive.npz",
+      "sha256": "6dd2ac67045e401bf3884cfb34d73819e577caf7aef34d4c03181c83b051f2f6",
+      "bytes": 9914
+    },
+    {
+      "archive_member": "09 Torso Decompositions/runs/small/t0.txt",
+      "repository_path": "data/09-torso-decompositions/original-claude/runs/small/t0.txt",
+      "sha256": "4954897666a9287255d037580459bd56e655dc3631e4f28d3b08eac2655fe8b2",
+      "bytes": 18
+    },
+    {
+      "archive_member": "09 Torso Decompositions/official_eval/data/spoc3/torso/hard.gr",
+      "repository_path": "data/09-torso-decompositions/original-claude/official_eval/data/spoc3/torso/hard.gr",
+      "sha256": "d657ddc5e84d6e90837233d26ccf8c9b2fce57d3f7c381341f8313f8afa0aa89",
+      "bytes": 2312152
+    },
+    {
+      "archive_member": "09 Torso Decompositions/official_eval/data/spoc3/torso/medium.gr",
+      "repository_path": "data/09-torso-decompositions/original-claude/official_eval/data/spoc3/torso/medium.gr",
+      "sha256": "5efe9a480cc11ab6ccd2406423f2fcdb38913f3fc924990a0cbca2e2f7ff8345",
+      "bytes": 115389
+    },
+    {
+      "archive_member": "09 Torso Decompositions/official_eval/data/spoc3/torso/easy.gr",
+      "repository_path": "data/09-torso-decompositions/original-claude/official_eval/data/spoc3/torso/easy.gr",
+      "sha256": "1013552d860d1f54b2658979aa9276aab01999bd0fd74551f7ffc00030f46030",
+      "bytes": 19137
+    }
+  ]
+}

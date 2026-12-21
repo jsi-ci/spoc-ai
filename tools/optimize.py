@@ -49,7 +49,10 @@ def main():
         from kttsp_execute import main
         return main(sys.argv[1:])
     if len(sys.argv)>1 and sys.argv[1]=='09-torso-decompositions':
-        from torso_execute import main
+        if len(sys.argv)>2 and sys.argv[2]=='claude':
+            from torso_claude_execute import main
+        else:
+            from torso_execute import main
         return main(sys.argv[1:])
     if len(sys.argv)>1 and sys.argv[1]=='08-interferometric-mission':
         if len(sys.argv)>2 and sys.argv[2]=='claude':

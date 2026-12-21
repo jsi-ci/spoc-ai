@@ -1,0 +1,118 @@
+{
+  "challenge": "09-torso-decompositions",
+  "problem_id": "large",
+  "model": "claude",
+  "reported_status": "completed_full",
+  "reported_through": "full",
+  "reported_execution_kind": "delivered_entrypoint",
+  "reported_quick": true,
+  "reported_historical_search_inputs_used": false,
+  "solution_hash_matches": true,
+  "reported_result_matches": true,
+  "reported_algorithm_source_hashes_match": true,
+  "reported_algorithm_source_count": 12,
+  "reported_official_input_hashes_match": true,
+  "reported_stage_summary_consistent": true,
+  "recomputed_result": {
+    "official_fitness": -5494989.0,
+    "derived_fitness": -5494989,
+    "aggregation_matches": true,
+    "in_bounds": true,
+    "feasible": true,
+    "vertices": 2426,
+    "solution_count": 20,
+    "fitness_pairs": [
+      [
+        19,
+        2279
+      ],
+      [
+        30,
+        2199
+      ],
+      [
+        53,
+        2002
+      ],
+      [
+        76,
+        1714
+      ],
+      [
+        81,
+        1640
+      ],
+      [
+        96,
+        1497
+      ],
+      [
+        111,
+        1270
+      ],
+      [
+        135,
+        954
+      ],
+      [
+        161,
+        824
+      ],
+      [
+        182,
+        729
+      ],
+      [
+        203,
+        637
+      ],
+      [
+        226,
+        546
+      ],
+      [
+        249,
+        464
+      ],
+      [
+        275,
+        378
+      ],
+      [
+        299,
+        300
+      ],
+      [
+        332,
+        234
+      ],
+      [
+        365,
+        168
+      ],
+      [
+        399,
+        100
+      ],
+      [
+        449,
+        50
+      ],
+      [
+        499,
+        0
+      ]
+    ]
+  },
+  "comparison": {
+    "archived_official_fitness": -5501442.0,
+    "same_official_fitness": false,
+    "same_ordered_fitness_pairs": false,
+    "same_fitness_pair_set": false,
+    "same_decision_vector_set": false,
+    "official_fitness_difference": 6453.0,
+    "public_best": -5493062.0,
+    "better_than_public_best": true
+  },
+  "note": "All members and negative hypervolume independently evaluated; the receipt cannot establish historical execution provenance."
+}

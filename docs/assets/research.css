@@ -58,3 +58,20 @@ body{font-size:16px;line-height:1.75}nav .brand{font-size:1.05rem;letter-spacing
  .time-ticks span:not(:first-child):not(:last-child){visibility:hidden}
  .time-ticks span:first-child,.time-ticks span:last-child{white-space:nowrap}
 }
+
+/* Shared command presentation on every report, including collapsed details. */
+.code-block{position:relative;margin:12px 0 18px;min-width:0;max-width:100%}
+.code-block pre,details .code-block pre,article .code-block pre{margin:0;padding:40px 16px 16px;background:#172b36;color:#f1f5f8;white-space:pre;overflow-x:auto;border-radius:8px;line-height:1.55}
+.code-block pre code{background:transparent;color:inherit;padding:0;white-space:inherit}
+.copy-code{position:absolute;top:7px;right:9px;font:inherit;font-size:.78rem;line-height:1.35;border:1px solid #6c8493;background:#233e4d;color:white;border-radius:5px;padding:4px 10px;cursor:pointer}
+.copy-code:hover,.copy-code:focus-visible{background:#36576a}
+.copy-code[hidden]{display:none}
+.reproduction-status{min-width:650px;font-size:.9rem}
+.reproduction-status th[scope="row"]{background:#fff;text-align:left;width:20%;font-weight:600}
+.reproduction-status td{vertical-align:top}
+.reproduction-status td small{display:block;color:var(--muted);font-size:.84rem;line-height:1.5;margin-top:5px}
+.reproduction-status td strong{display:block}
+#execution h3{margin-top:28px}
+#execution h4{margin:18px 0 6px;font-size:.95rem}
+footer .authors{font-size:.82rem;margin:6px 0 0;line-height:1.5}
+footer .authors strong{font-weight:600}

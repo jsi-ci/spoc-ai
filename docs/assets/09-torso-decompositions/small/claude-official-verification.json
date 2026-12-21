@@ -1,0 +1,76 @@
+{
+  "official_fitness": -1829923.0,
+  "derived_fitness": -1829923,
+  "aggregation_matches": true,
+  "in_bounds": true,
+  "feasible": true,
+  "vertices": 1357,
+  "solution_count": 16,
+  "fitness_pairs": [
+    [
+      0,
+      1356
+    ],
+    [
+      1,
+      1084
+    ],
+    [
+      2,
+      1068
+    ],
+    [
+      3,
+      1044
+    ],
+    [
+      4,
+      1012
+    ],
+    [
+      5,
+      972
+    ],
+    [
+      6,
+      924
+    ],
+    [
+      7,
+      867
+    ],
+    [
+      8,
+      776
+    ],
+    [
+      9,
+      678
+    ],
+    [
+      10,
+      574
+    ],
+    [
+      11,
+      465
+    ],
+    [
+      12,
+      352
+    ],
+    [
+      13,
+      236
+    ],
+    [
+      14,
+      118
+    ],
+    [
+      15,
+      0
+    ]
+  ],
+  "verification_status": "independently_verified_official_evaluator"
+}

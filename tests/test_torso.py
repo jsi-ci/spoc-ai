@@ -53,9 +53,9 @@ class TestTorso(unittest.TestCase):
         self.assertEqual(sum(r['record_types']['search'] for r in primary),214230)
         self.assertEqual(sum(r['distinct_search_decision_vectors'] for r in primary),198143)
         with (ROOT/'results/challenge-timing.csv').open() as f:
-            rows=[r for r in csv.DictReader(f) if r['challenge']==CID]
+            rows=[r for r in csv.DictReader(f) if r['challenge']==CID and r['model']=='chatgpt']
         self.assertEqual(len(rows),1);self.assertEqual(float(rows[0]['total_elapsed_seconds']),1089.300)
         with (ROOT/'results/summary.csv').open() as f:
-            rows=[r for r in csv.DictReader(f) if r['challenge']==CID]
+            rows=[r for r in csv.DictReader(f) if r['challenge']==CID and r['model']=='chatgpt']
         self.assertEqual(len(rows),3);self.assertTrue(all(not r['total_elapsed_seconds'] for r in rows))
 if __name__=='__main__':unittest.main()

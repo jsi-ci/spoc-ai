@@ -18,7 +18,7 @@ The study examines the capability demonstrated by each model rather than treatin
 | 06 Wormhole Transportation Network | 1 | [Problem description, methods and results](challenges/06-wormhole-transportation-network/problems/main/README.md) · [Web page](docs/challenges/06-wormhole-transportation-network/index.html) |
 | 07 Programmable Cubes | 3 | [Problem reports](challenges/07-programmable-cubes/README.md) · [Web page](docs/challenges/07-programmable-cubes/index.html) |
 | 08 Interferometric Mission | 3 | [Both models](challenges/08-interferometric-mission/README.md) · [Web page](docs/challenges/08-interferometric-mission/index.html) |
-| 09 Torso Decompositions | 3 | [ChatGPT reports](challenges/09-torso-decompositions/README.md) · [Web page](docs/challenges/09-torso-decompositions/index.html) (Claude pending) |
+| 09 Torso Decompositions | 3 | [Both models](challenges/09-torso-decompositions/README.md) · [Web page](docs/challenges/09-torso-decompositions/index.html) |
 | 10 Keplerian Tomato Traveling Salesperson | 3 | [ChatGPT reports](challenges/10-keplerian-tomato-traveling-salesperson/README.md) · [Web page](docs/challenges/10-keplerian-tomato-traveling-salesperson/index.html) (Claude pending) |
 | 11 Luna Tomato Advertising | 1 | [ChatGPT report](challenges/11-luna-tomato-advertising/README.md) · [Web page](docs/challenges/11-luna-tomato-advertising/index.html) (Claude pending) |
 | 12 Luna Tomato Logistics | 3 | [ChatGPT reports](challenges/12-luna-tomato-logistics/README.md) · [Web page](docs/challenges/12-luna-tomato-logistics/index.html) (Claude pending) |
@@ -83,5 +83,7 @@ Open [docs/index.html](docs/index.html) locally to browse the site. Configure Gi
 ```sh
 python tools/build_website.py
 ```
+
+When adding a model result or validating another execution, update the corresponding starting-input and fresh-execution assessment in `tools/website_execution.py` so the problem page and the study-wide reproduction overview remain consistent.
 
 The publication will include the refactored algorithm code and final solutions, a separate archive of original model output, and a separate archive of large data needed for analyses. Archive locations and citation details will be added once assigned. Confirm redistribution permissions for third-party materials before publishing.

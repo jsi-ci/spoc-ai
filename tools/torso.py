@@ -51,7 +51,8 @@ def audit_set(c,payload):
     # 501 is the official penalty (global elimination degree > 500).
     return dict(official_fitness=official,derived_fitness=derived,aggregation_matches=official==derived,in_bounds=True,feasible=all(w<=500 for w,t in pairs),vertices=n,solution_count=len(vectors),fitness_pairs=pairs)
 
-def comparison(c,r,payload=None):
-    old=load_json(c/'chatgpt/original-best.json');original=load_json(c/'chatgpt/solutions.json')
+def comparison(c,r,payload=None,model='chatgpt'):
+    old=load_json(c/model/'original-best.json');original=load_json(c/model/'solutions.json')
+    if model=='claude':old=dict(score=old['official_score'],fitness=old['width_threshold_pairs'])
     public=load_json(c/'chatgpt/metadata.json')['leaderboard']['best_official_fitness']
     return dict(archived_official_fitness=old['score'],same_official_fitness=r['official_fitness']==old['score'],same_ordered_fitness_pairs=r['fitness_pairs']==old['fitness'],same_fitness_pair_set=sorted(r['fitness_pairs'])==sorted(old['fitness']),same_decision_vector_set=sorted(payload[0]['decisionVector'])==sorted(original[0]['decisionVector']) if payload is not None else None,official_fitness_difference=r['official_fitness']-old['score'],public_best=public,better_than_public_best=r['official_fitness']<public)

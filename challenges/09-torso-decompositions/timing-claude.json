@@ -1,0 +1,11 @@
+{
+  "model": "claude",
+  "challenge_id": "09-torso-decompositions",
+  "timing_scope": "challenge session, shared across all three problems",
+  "total_elapsed_seconds": 10804,
+  "research_seconds": 364,
+  "implementation_seconds": 1048,
+  "optimization_and_development_seconds": 9260,
+  "verification_packaging_delivery_seconds": 132,
+  "source": "Original REPORT.md measured wall-clock phase table; first logged search began during implementation. Optimization and further development overlapped."
+}

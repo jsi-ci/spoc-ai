@@ -10,33 +10,51 @@
       "title": "Small graph",
       "objective_type": "multi_objective",
       "fitness_direction": "minimize",
-      "status": "partial",
+      "status": "audited",
       "adapter": "torso",
       "models_available": [
-        "chatgpt"
-      ]
+        "chatgpt",
+        "claude"
+      ],
+      "specification": {
+        "decision_variables": 1358,
+        "explicit_equalities": 0,
+        "explicit_inequalities": 0
+      }
     },
     {
       "problem_id": "medium",
       "title": "Medium graph",
       "objective_type": "multi_objective",
       "fitness_direction": "minimize",
-      "status": "partial",
+      "status": "audited",
       "adapter": "torso",
       "models_available": [
-        "chatgpt"
-      ]
+        "chatgpt",
+        "claude"
+      ],
+      "specification": {
+        "decision_variables": 1400,
+        "explicit_equalities": 0,
+        "explicit_inequalities": 0
+      }
     },
     {
       "problem_id": "large",
       "title": "Large graph",
       "objective_type": "multi_objective",
       "fitness_direction": "minimize",
-      "status": "partial",
+      "status": "audited",
       "adapter": "torso",
       "models_available": [
-        "chatgpt"
-      ]
+        "chatgpt",
+        "claude"
+      ],
+      "specification": {
+        "decision_variables": 2427,
+        "explicit_equalities": 0,
+        "explicit_inequalities": 0
+      }
     }
   ]
 }

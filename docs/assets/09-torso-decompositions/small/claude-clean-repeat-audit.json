@@ -1,0 +1,53 @@
+{
+  "original_reference": "First four rows of original clean-copy lineage (lineage 2)",
+  "matches": 4,
+  "all_orders_scores_match": true,
+  "records": [
+    {
+      "local_evaluation": 1,
+      "original_evaluation": 84,
+      "original_ref": "L2-small-000001",
+      "regenerated_order_sha256": "3d9dbcc3cef92965907ba2186a72157f030065c0c2030877510f3b63622f0bdb",
+      "original_order_sha256": "3d9dbcc3cef92965907ba2186a72157f030065c0c2030877510f3b63622f0bdb",
+      "order_matches": true,
+      "single_order_score_matches": true,
+      "archive_score_matches": true,
+      "reported_moves_match": true
+    },
+    {
+      "local_evaluation": 2,
+      "original_evaluation": 85,
+      "original_ref": "L2-small-000002",
+      "regenerated_order_sha256": "17cc19fa25795fddbd757cea0b6b81c92705668096726a15a401f96c2494a957",
+      "original_order_sha256": "17cc19fa25795fddbd757cea0b6b81c92705668096726a15a401f96c2494a957",
+      "order_matches": true,
+      "single_order_score_matches": true,
+      "archive_score_matches": true,
+      "reported_moves_match": true
+    },
+    {
+      "local_evaluation": 3,
+      "original_evaluation": 86,
+      "original_ref": "L2-small-000003",
+      "regenerated_order_sha256": "9df0fd0d10d1e347c270cddbf52b1389691ef6cd4cc2020b4883f22a65415565",
+      "original_order_sha256": "9df0fd0d10d1e347c270cddbf52b1389691ef6cd4cc2020b4883f22a65415565",
+      "order_matches": true,
+      "single_order_score_matches": true,
+      "archive_score_matches": true,
+      "reported_moves_match": true
+    },
+    {
+      "local_evaluation": 4,
+      "original_evaluation": 87,
+      "original_ref": "L2-small-000004",
+      "regenerated_order_sha256": "4f190962bdfcaff362cbb0023f098be09f11ebe7aa7b9bdb48ff9dbdcbf0d2e2",
+      "original_order_sha256": "4f190962bdfcaff362cbb0023f098be09f11ebe7aa7b9bdb48ff9dbdcbf0d2e2",
+      "order_matches": true,
+      "single_order_score_matches": true,
+      "archive_score_matches": true,
+      "reported_moves_match": true
+    }
+  ],
+  "wall_clock_budget_seconds": 60,
+  "actual_driver_seconds": 75.01623519299756
+}

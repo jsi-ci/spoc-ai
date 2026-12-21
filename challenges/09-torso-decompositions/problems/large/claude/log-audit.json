@@ -1,0 +1,251 @@
+{
+  "rows": 80,
+  "distinct_orders": 68,
+  "lineage_counts": {
+    "1": 70,
+    "2": 10
+  },
+  "merge_re_evaluations": 6,
+  "reported_forward_rotations": 8027408928,
+  "unlogged_reroot_candidates": 620,
+  "all_logged_order_profiles_and_scores_match": true,
+  "all_logged_archive_transitions_match": true,
+  "final_archive_matches": true,
+  "first_below_public_best_seconds": 2424.806,
+  "best_logged_elapsed_seconds": 8823.876,
+  "last_elapsed_seconds": 9825.4,
+  "convergence": [
+    [
+      1,
+      0.348,
+      -4804272,
+      "1",
+      "min-degree"
+    ],
+    [
+      2,
+      1.355,
+      -5426132,
+      "1",
+      "reroot-MCS"
+    ],
+    [
+      3,
+      46.933,
+      -5434221,
+      "1",
+      "SA-multi"
+    ],
+    [
+      4,
+      51.774,
+      -5436383,
+      "1",
+      "SA-multi"
+    ],
+    [
+      5,
+      64.552,
+      -5462479,
+      "1",
+      "SA-multi"
+    ],
+    [
+      6,
+      111.502,
+      -5469939,
+      "1",
+      "SA-multi"
+    ],
+    [
+      7,
+      309.246,
+      -5470633,
+      "1",
+      "wSA-multi"
+    ],
+    [
+      8,
+      318.885,
+      -5471473,
+      "1",
+      "wSA-multi"
+    ],
+    [
+      9,
+      327.102,
+      -5473278,
+      "1",
+      "wSA-multi"
+    ],
+    [
+      10,
+      332.7,
+      -5474751,
+      "1",
+      "wSA-multi"
+    ],
+    [
+      11,
+      342.955,
+      -5474758,
+      "1",
+      "wSA-multi"
+    ],
+    [
+      12,
+      365.3,
+      -5476271,
+      "1",
+      "wSA-multi"
+    ],
+    [
+      14,
+      1504.156,
+      -5476289,
+      "1",
+      "wSA-focus"
+    ],
+    [
+      17,
+      1706.118,
+      -5490813,
+      "1",
+      "wSA-global"
+    ],
+    [
+      18,
+      1873.036,
+      -5491384,
+      "1",
+      "wSA-global"
+    ],
+    [
+      24,
+      2424.806,
+      -5493085,
+      "1",
+      "reroot-MCS"
+    ],
+    [
+      25,
+      2513.445,
+      -5494736,
+      "1",
+      "wSA-global"
+    ],
+    [
+      26,
+      2632.041,
+      -5496900,
+      "1",
+      "wSA-focus"
+    ],
+    [
+      27,
+      2829.161,
+      -5497492,
+      "1",
+      "wSA-global"
+    ],
+    [
+      29,
+      3026.145,
+      -5498356,
+      "1",
+      "wSA-focus"
+    ],
+    [
+      34,
+      3223.717,
+      -5498601,
+      "1",
+      "wSA-global"
+    ],
+    [
+      35,
+      3309.788,
+      -5498620,
+      "1",
+      "wSA-focus"
+    ],
+    [
+      36,
+      3523.307,
+      -5499848,
+      "1",
+      "wSA-global"
+    ],
+    [
+      37,
+      3569.232,
+      -5500184,
+      "1",
+      "wSA-band"
+    ],
+    [
+      38,
+      3954.799,
+      -5500524,
+      "1",
+      "wSA-global"
+    ],
+    [
+      43,
+      4188.357,
+      -5500546,
+      "1",
+      "wSA-global"
+    ],
+    [
+      55,
+      5648.467,
+      -5500726,
+      "1",
+      "wSA-focus"
+    ],
+    [
+      56,
+      6042.546,
+      -5501419,
+      "1",
+      "wSA-global"
+    ],
+    [
+      69,
+      8823.243,
+      -5501425,
+      "1",
+      "merge-lineage"
+    ],
+    [
+      73,
+      8823.748,
+      -5501439,
+      "1",
+      "merge-lineage"
+    ],
+    [
+      74,
+      8823.876,
+      -5501442,
+      "1",
+      "merge-lineage"
+    ]
+  ],
+  "timestamp_semantics": "Elapsed since first logged order for this problem; separate lineage archives, best recorded archive across both, merged only at the recorded merge events. Rows are full orders, not individual rotations.",
+  "source_files": {
+    "log": {
+      "path": "data/09-torso-decompositions/original-claude/large/evaluations_large.csv",
+      "sha256": "b19e1150b4732e1279dbf5ceec822f05c75cffc113059c3769a3b90d6148dfac"
+    },
+    "orders": {
+      "path": "data/09-torso-decompositions/original-claude/large/evaluated_orders_large.npz",
+      "sha256": "19e3ba64bd041d44d4c940198f83a330c894fab7e8dca6a1095b12c9c994821c"
+    },
+    "archive": {
+      "path": "data/09-torso-decompositions/original-claude/runs/large/archive.npz",
+      "sha256": "ed9bee40e792698671bf6f8f134688b8683a51259dd5f8ace49090026dd3888e"
+    }
+  }
+}

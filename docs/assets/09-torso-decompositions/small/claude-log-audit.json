@@ -1,0 +1,62 @@
+{
+  "rows": 87,
+  "distinct_orders": 12,
+  "lineage_counts": {
+    "1": 83,
+    "2": 4
+  },
+  "merge_re_evaluations": 0,
+  "reported_forward_rotations": 5361373410,
+  "unlogged_reroot_candidates": 5428,
+  "all_logged_order_profiles_and_scores_match": true,
+  "all_logged_archive_transitions_match": true,
+  "final_archive_matches": true,
+  "first_below_public_best_seconds": 75.979,
+  "best_logged_elapsed_seconds": 75.979,
+  "last_elapsed_seconds": 6987.601,
+  "convergence": [
+    [
+      1,
+      0.422,
+      -1810662,
+      "1",
+      "min-degree"
+    ],
+    [
+      2,
+      7.018,
+      -1820749,
+      "1",
+      "SA-global"
+    ],
+    [
+      3,
+      13.435,
+      -1823445,
+      "1",
+      "reroot-MCS"
+    ],
+    [
+      4,
+      75.979,
+      -1829923,
+      "1",
+      "SA-all-widths"
+    ]
+  ],
+  "timestamp_semantics": "Elapsed since first logged order for this problem; separate lineage archives, best recorded archive across both, merged only at the recorded merge events. Rows are full orders, not individual rotations.",
+  "source_files": {
+    "log": {
+      "path": "data/09-torso-decompositions/original-claude/small/evaluations_small.csv",
+      "sha256": "077e427362a9ca72eea0d56d64aba9507f048945331403f108c02ef873f0a6f9"
+    },
+    "orders": {
+      "path": "data/09-torso-decompositions/original-claude/small/evaluated_orders_small.npz",
+      "sha256": "96461e36b80464a3ea94f1a04c972b791a77a4f08eab32fed4d774e1c2f9e659"
+    },
+    "archive": {
+      "path": "data/09-torso-decompositions/original-claude/runs/small/archive.npz",
+      "sha256": "6dd2ac67045e401bf3884cfb34d73819e577caf7aef34d4c03181c83b051f2f6"
+    }
+  }
+}

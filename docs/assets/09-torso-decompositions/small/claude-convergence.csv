@@ -1,0 +1,5 @@
+evaluation,elapsed_seconds,fitness,lineage,method
+1,0.422,-1810662,1,min-degree
+2,7.018,-1820749,1,SA-global
+3,13.435,-1823445,1,reroot-MCS
+4,75.979,-1829923,1,SA-all-widths

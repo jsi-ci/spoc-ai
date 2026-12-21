@@ -1,0 +1,53 @@
+{
+  "original_reference": "First four rows of original clean-copy lineage (lineage 2)",
+  "matches": 4,
+  "all_orders_scores_match": true,
+  "records": [
+    {
+      "local_evaluation": 1,
+      "original_evaluation": 82,
+      "original_ref": "L2-medium-000001",
+      "regenerated_order_sha256": "249db4d2ec40879f27387c995cf1b1199e95d0668fcbfecc022776cc53ba51ae",
+      "original_order_sha256": "249db4d2ec40879f27387c995cf1b1199e95d0668fcbfecc022776cc53ba51ae",
+      "order_matches": true,
+      "single_order_score_matches": true,
+      "archive_score_matches": true,
+      "reported_moves_match": true
+    },
+    {
+      "local_evaluation": 2,
+      "original_evaluation": 83,
+      "original_ref": "L2-medium-000002",
+      "regenerated_order_sha256": "d59d08fe46ad3c83a0abf06283396454515a95dd50667d29a6a901a900cbe541",
+      "original_order_sha256": "d59d08fe46ad3c83a0abf06283396454515a95dd50667d29a6a901a900cbe541",
+      "order_matches": true,
+      "single_order_score_matches": true,
+      "archive_score_matches": true,
+      "reported_moves_match": true
+    },
+    {
+      "local_evaluation": 3,
+      "original_evaluation": 84,
+      "original_ref": "L2-medium-000003",
+      "regenerated_order_sha256": "cceb74b84cbac446fbaac734c686cedf7fb5de80283e948d0e6dfee6416131a0",
+      "original_order_sha256": "cceb74b84cbac446fbaac734c686cedf7fb5de80283e948d0e6dfee6416131a0",
+      "order_matches": true,
+      "single_order_score_matches": true,
+      "archive_score_matches": true,
+      "reported_moves_match": true
+    },
+    {
+      "local_evaluation": 4,
+      "original_evaluation": 86,
+      "original_ref": "L2-medium-000004",
+      "regenerated_order_sha256": "b1a03a0af36c53323e9d7aa57506b75bcfcca15413b88c3c96bb84be42373178",
+      "original_order_sha256": "b1a03a0af36c53323e9d7aa57506b75bcfcca15413b88c3c96bb84be42373178",
+      "order_matches": true,
+      "single_order_score_matches": true,
+      "archive_score_matches": true,
+      "reported_moves_match": true
+    }
+  ],
+  "wall_clock_budget_seconds": 60,
+  "actual_driver_seconds": 119.04301973499969
+}

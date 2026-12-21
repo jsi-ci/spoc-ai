@@ -2,7 +2,7 @@
 
 ## Environment setup
 
-Use Conda with Python 3.12. Install the packages for the tasks you intend to run. The same commands work in macOS/Linux terminals, Windows Anaconda Prompt, and an initialized Windows PowerShell session:
+Use the problem-specific installation instructions in the [website reproduction guide](docs/reproduce/index.html). Most environments use Conda with Python 3.12, but some require separate versions or pinned native libraries. The following base commands are for Delivery Scheduling and work where the pinned dependencies are available:
 
 ```sh
 conda create -n spoc-ai python=3.12 pip -y
@@ -38,7 +38,7 @@ sudo apt install build-essential zlib1g-dev
 
 ### Windows
 
-Independent Python evaluation, report verification, data assembly and plotting can run from a native Conda environment. In Anaconda Prompt, navigate to the repository, for example:
+Delivery Scheduling evaluation and report verification can run from a native Conda environment. Other challenges may require legacy libraries and Linux even for verification; use the problem-specific platform notes. In Anaconda Prompt, navigate to the repository, for example:
 
 ```bat
 cd /d C:\path\to\spoc-ai
@@ -103,9 +103,9 @@ Windows Anaconda Prompt:
 python tools\verify_run.py "C:\path\to\generated\run-report.zip"
 ```
 
-The report comparison includes independently calculated feasibility, official fitness and relevant physical objective values. Keep newly generated results separate from the original experiment.
+The report comparison includes independently calculated feasibility, official fitness and relevant physical objective values. A successful run-report verification (exit code 0) means the returned solution passes its independent score, feasibility and report consistency checks. It does **not** require the newly achieved fitness to equal the historical winner. Read `comparison` for archived-score agreement and differences. Where available, `reported_execution_kind` and `reported_historical_search_inputs_used` identify conditional executions. A missing solution, infeasible result, or failed consistency check yields exit code 2. A receipt does not establish that all historical intermediate stages were performed. Keep newly generated results separate from the original experiment.
 
-**4. Optional decisive-stage replay.** For additional diagnostic checks, a saved intermediate state can be used to repeat the final solver stage. See the [Delivery Scheduling problem report](challenges/01-delivery-scheduling/problems/main/README.md) for the specific inputs and commands.
+**4. Optional decisive-stage replay.** For additional diagnostic checks, a saved optimized intermediate state (such as a pool, cache, route or cut pool) can be used to repeat the final solver stage. Exact conditional replay is not evidence that the earlier search was reproduced. Conversely, a fresh driver that regenerates the same intermediate state from official data is a fresh execution. The [status overview](docs/reproduce/index.html#status) identifies the conditions and independent reproduction results for every problem. See the [Delivery Scheduling problem report](challenges/01-delivery-scheduling/problems/main/README.md) for the specific inputs and commands.
 
 Independent rediscovery by a fresh LLM session is beyond the scope of the study.
 
@@ -174,6 +174,8 @@ See the [challenge overview](challenges/08-interferometric-mission/README.md) an
 
 
 ## Torso Decompositions (09)
+
+Claude’s 56 delivered vectors and all three set scores independently verify. All 292 logged order profiles, lineage archive hypervolumes, and final archives were independently reconstructed. Small’s original documented 60-second clean command returned all 16 winning vectors exactly. Medium and Large reproduced all four original clean-copy trial orders and scores, but not the winning campaign. Full 3,600-second delivered-driver runs remain pending; earlier source revisions, precise parameters and concurrent starting states are missing. Actual 60-second trial execution times may exceed the requested budget. Source-only staging copies the original files unchanged.
 
 See the [challenge overview](challenges/09-torso-decompositions/README.md) and [individual web reports](docs/challenges/09-torso-decompositions/index.html#problems) for the Conda environment and commands. The reference platform is Linux x86-64 (Windows: WSL 2). All 56 original vectors independently reproduce their official objective pairs and set fitness. A fresh Small execution exactly reproduced its population. The original Medium rebuild scripts regenerated all 102 regional cache files byte for byte, and the subsequently assembled population matched all 20 original vectors and official fitness. The Large fresh execution matched all 20 objective pairs and the exact population score (19 vectors identical). An explicit cached Medium run is a conditional assembly diagnostic. The full adaptive development campaign is not reconstructed.
 

@@ -1,0 +1,102 @@
+{
+  "challenge": "09-torso-decompositions",
+  "problem_id": "small",
+  "model": "claude",
+  "reported_status": "completed_full",
+  "reported_through": "full",
+  "reported_execution_kind": "delivered_entrypoint",
+  "reported_quick": false,
+  "reported_historical_search_inputs_used": false,
+  "solution_hash_matches": true,
+  "reported_result_matches": true,
+  "reported_algorithm_source_hashes_match": true,
+  "reported_algorithm_source_count": 12,
+  "reported_official_input_hashes_match": true,
+  "reported_stage_summary_consistent": true,
+  "recomputed_result": {
+    "official_fitness": -1829923.0,
+    "derived_fitness": -1829923,
+    "aggregation_matches": true,
+    "in_bounds": true,
+    "feasible": true,
+    "vertices": 1357,
+    "solution_count": 16,
+    "fitness_pairs": [
+      [
+        0,
+        1356
+      ],
+      [
+        1,
+        1084
+      ],
+      [
+        2,
+        1068
+      ],
+      [
+        3,
+        1044
+      ],
+      [
+        4,
+        1012
+      ],
+      [
+        5,
+        972
+      ],
+      [
+        6,
+        924
+      ],
+      [
+        7,
+        867
+      ],
+      [
+        8,
+        776
+      ],
+      [
+        9,
+        678
+      ],
+      [
+        10,
+        574
+      ],
+      [
+        11,
+        465
+      ],
+      [
+        12,
+        352
+      ],
+      [
+        13,
+        236
+      ],
+      [
+        14,
+        118
+      ],
+      [
+        15,
+        0
+      ]
+    ]
+  },
+  "comparison": {
+    "archived_official_fitness": -1829923.0,
+    "same_official_fitness": true,
+    "same_ordered_fitness_pairs": true,
+    "same_fitness_pair_set": true,
+    "same_decision_vector_set": true,
+    "official_fitness_difference": 0.0,
+    "public_best": -1829919.0,
+    "better_than_public_best": true
+  },
+  "note": "All members and negative hypervolume independently evaluated; the receipt cannot establish historical execution provenance."
+}

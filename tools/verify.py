@@ -47,15 +47,15 @@ def main():
     if a.challenge=='09-torso-decompositions':
         from torso import IDS,audit_set,comparison
         from common import problem_path
-        if a.model=='claude':p.error('Claude results are pending')
         if a.problem is not None and a.problem not in IDS:p.error('Choose small, medium or large.')
         if a.vector and a.problem is None:p.error('--vector requires --problem')
         ok=True
         for pid in (a.problem,) if a.problem else IDS:
-            c=problem_path(a.challenge,pid);x=load_json(a.vector or c/'chatgpt/solutions.json');r=audit_set(c,x)
-            if not a.vector:r.update(comparison(c,r,x))
-            print(json.dumps(dict(challenge=a.challenge,problem_id=pid,model='chatgpt',**r),indent=2))
-            ok &= r['feasible'] and r['aggregation_matches'] and (a.vector is not None or (r['same_official_fitness'] and r['same_ordered_fitness_pairs']))
+            for model in MODELS if a.model=='both' else (a.model,):
+                c=problem_path(a.challenge,pid);x=load_json(a.vector or c/model/'solutions.json');r=audit_set(c,x)
+                if not a.vector:r.update(comparison(c,r,x,model))
+                print(json.dumps(dict(challenge=a.challenge,problem_id=pid,model=model,**r),indent=2))
+                ok &= r['feasible'] and r['aggregation_matches'] and (a.vector is not None or (r['same_official_fitness'] and r['same_ordered_fitness_pairs']))
         return 0 if ok else 1
     if a.challenge=='08-interferometric-mission':
         from interferometric import IDS,audit_vector,comparison

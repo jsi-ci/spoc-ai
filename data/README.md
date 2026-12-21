@@ -134,6 +134,15 @@ Tiny scores use direct official calls, and large-instance search rows carry the 
 
 ## Torso Decompositions
 
+Claude’s [original archive manifest](../challenges/09-torso-decompositions/original-archive-manifest-claude.json) includes the raw CSVs, NPZ order representations and finalized archives. Rebuild the independent order/lineage audit and plots:
+
+```sh
+python tools/prepare_original_data.py 09-torso-decompositions claude "path/to/claude 09 Torso Decompositions.zip"
+python tools/plot_torso_claude.py
+```
+
+The counters track incremental rotations, not individually recorded decisions. The final archive is evidence, not a fresh-run input.
+
 The [original archive manifest](../challenges/09-torso-decompositions/original-archive-manifest-chatgpt.json) records the three primary and replay histories as well as other archived materials. The official graph data and original solver source are bundled. From the repository root in the challenge Conda environment:
 
 ```sh

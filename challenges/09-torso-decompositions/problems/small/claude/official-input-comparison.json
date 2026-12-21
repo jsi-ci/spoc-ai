@@ -1,0 +1,20 @@
+{
+  "all_identical": true,
+  "files": [
+    {
+      "claude_member": "09 Torso Decompositions/official_eval/evaluator_small.py",
+      "shared_path": "official/small.py",
+      "sha256": "5d64ac5d67c003d96675ce8e85c02cb9d6aefa85ba3c51f55e4a16530b9163e6"
+    },
+    {
+      "claude_member": "09 Torso Decompositions/official_eval/data/spoc3/torso/easy.gr",
+      "shared_path": "official/data/spoc3/torso/easy.gr",
+      "sha256": "1013552d860d1f54b2658979aa9276aab01999bd0fd74551f7ffc00030f46030"
+    },
+    {
+      "claude_member": "09 Torso Decompositions/official_eval/LICENSE_SpOC3",
+      "shared_path": "official/LICENSE",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    }
+  ]
+}

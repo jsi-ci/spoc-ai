@@ -177,7 +177,7 @@ def verify_kttsp_report(z,path,info):
 def verify_torso_report(z,path,info):
     from torso import audit_set,comparison,input_hashes,cache_hashes
     from common import problem_path
-    if info['model']!='chatgpt':raise ValueError('Unknown model')
+    if info['model'] not in MODELS:raise ValueError('Unknown model')
     c=problem_path(info['challenge'],info['problem_id']);pid=info['problem_id']
     base=dict(challenge=info['challenge'],problem_id=pid,model=info['model'],reported_status=info['status'],reported_through=info['through'],reported_execution_kind=info.get('execution_kind'),reported_quick=info.get('quick'),reported_historical_search_inputs_used=info.get('historical_search_inputs_used'))
     if 'solution.json' not in z.namelist():return dict(**base,reported_error=info.get('error'),verification='No solution present'),False
@@ -185,6 +185,11 @@ def verify_torso_report(z,path,info):
     hashes=hashlib.sha256(b).hexdigest()==info.get('solution_sha256')
     result_ok=r==info.get('result')
     sources,n=inspect_sources(c,info);inputs=info.get('input_sha256')==input_hashes(c)
+    if info['model']=='claude':
+        from torso_claude_execute import settings
+        stages=info.get('stages',[]);expected=[('search',settings(pid,info.get('quick',False))),('assemble',['src/official_check.py',pid])]
+        stage_ok=[(s['stage'],s['command']) for s in stages]==expected and all(s['returncode']==0 for s in stages)
+        return dict(**base,solution_hash_matches=hashes,reported_result_matches=result_ok,reported_algorithm_source_hashes_match=sources,reported_algorithm_source_count=n,reported_official_input_hashes_match=inputs,reported_stage_summary_consistent=stage_ok,recomputed_result=r,comparison=comparison(c,r,x,model='claude'),note='All members and negative hypervolume independently evaluated; the receipt cannot establish historical execution provenance.'),bool(hashes and result_ok and sources and inputs and stage_ok and info.get('historical_search_inputs_used') is False and r['feasible'] and r['aggregation_matches'])
     cache_ok=None;cached=info.get('historical_search_inputs_used')
     if pid=='medium':
         actual=info.get('cache_summary',{});expected=cache_hashes(c)

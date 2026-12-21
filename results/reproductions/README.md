@@ -19,3 +19,5 @@ For Luna Tomato Logistics, Matching I’s full report records the unchanged orig
 For Wormhole Transportation Network, ChatGPT’s full report records exact fresh-data reproduction. Claude’s `bounded-fresh-preflight.json` records the separately staged fresh and conditional modes and the two exact matching baseline fleets from a cold test stopped at 110 seconds. Complete one-hour executions remain pending. The historical final configuration uses original development-generated cuts.
 
 Claude Interferometric Mission reports: Tiny full documented 10-second SA command reached the optimal fitness; Large DRO and Large HALO quick two-stage reports verify the path, not the full result.
+
+Claude Torso Decompositions reports: all three fresh documented 60-second commands reproduced the first four original clean-copy orders and scores (see clean-repeat-audit.json); Small additionally reproduced the complete winning set. Medium/Large quick reports are the original clean-copy trials, not full production runs.

@@ -906,6 +906,118 @@
       "sha256": "3cf72dcaa8cc136cf8dcfd60df712d6d711308d0e0961f49b087da23d13631b8",
       "bytes": 19,
       "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/algorithm/src/run_small.py",
+      "source_archive_member": "09 Torso Decompositions/src/run_small.py",
+      "sha256": "841b85fbba2e3dbd07ada59f0c31055b1546b9e8049489577e25a23bc674e521",
+      "bytes": 1692,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/algorithm/src/torso_core.py",
+      "source_archive_member": "09 Torso Decompositions/src/torso_core.py",
+      "sha256": "c5e09cf164294699d9ecb898ca2bc30be91af4fbdfd8f6b38f6c62dc496fe732",
+      "bytes": 19949,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/algorithm/src/verify_small.py",
+      "source_archive_member": "09 Torso Decompositions/src/verify_small.py",
+      "sha256": "c5e8de819e1864a0a6abfd7540e90c83174c0f6e80adbbeb990480ce149acc72",
+      "bytes": 1509,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/algorithm/src/optimize.py",
+      "source_archive_member": "09 Torso Decompositions/src/optimize.py",
+      "sha256": "ecb7f2546755a3359a9a218db11261110d208ac1955ceceed251cf9b7fcedb46",
+      "bytes": 5222,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/algorithm/src/small_blocks.py",
+      "source_archive_member": "09 Torso Decompositions/src/small_blocks.py",
+      "sha256": "4a355b8098e2d5182fc9a3f76774ede506d9f4c67b0602b787d9e4f9d288fc33",
+      "bytes": 3984,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/algorithm/src/official_check.py",
+      "source_archive_member": "09 Torso Decompositions/src/official_check.py",
+      "sha256": "248ed81bd4562ecad8886fcdd0b99b4c789cd35e508718783c0cba07c7a08f41",
+      "bytes": 1938,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/algorithm/src/wsa.py",
+      "source_archive_member": "09 Torso Decompositions/src/wsa.py",
+      "sha256": "b990a560d97e41eadd90d044c6dc78631bbf8b18fdfd3fb464afb44dfde9ed4c",
+      "bytes": 18875,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/algorithm/src/merge.py",
+      "source_archive_member": "09 Torso Decompositions/src/merge.py",
+      "sha256": "43a48ac6103e4998f308a94227491faf42a76c7cff0708ebb73dc66d4394a733",
+      "bytes": 607,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/algorithm/src/common.py",
+      "source_archive_member": "09 Torso Decompositions/src/common.py",
+      "sha256": "c3df1554e5fa310f830e93152b86158eb39484c7fef90aeeee472b9181a1e80b",
+      "bytes": 1421,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/algorithm/src/twin_analysis.py",
+      "source_archive_member": "09 Torso Decompositions/src/twin_analysis.py",
+      "sha256": "70a49a92cee667ed67785f238493590ad2f7b366ad21cba00f396bf86d990fad",
+      "bytes": 1763,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/algorithm/src/archive.py",
+      "source_archive_member": "09 Torso Decompositions/src/archive.py",
+      "sha256": "ede0109900c7c2a1cb44c6aae1f7658f5089147c9f55279d87133a3754402be7",
+      "bytes": 4312,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/algorithm/requirements.txt",
+      "source_archive_member": "09 Torso Decompositions/requirements.txt",
+      "sha256": "612ed2ba7f44a698a8f20c5628d66354c7f1ac2c51b9c8418cbcf1664ffc40ae",
+      "bytes": 115,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/original-readme.md",
+      "source_archive_member": "09 Torso Decompositions/REPORT.md",
+      "sha256": "dea731ebabd88b0e2608f3a4469e4684ebeb364957a3a8f31135ef6df4739e9f",
+      "bytes": 6785,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/explanations.md",
+      "source_archive_member": "09 Torso Decompositions/explanations.md",
+      "sha256": "40daa7d9230e8aed7403e7ea348357a76042f7090a9a52929efa10690cfc38aa",
+      "bytes": 22275,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/original-best.json",
+      "source_archive_member": "09 Torso Decompositions/medium/official_scores.json",
+      "sha256": "75588ecbc83aea67315320380dc62518dc980d1918e01be61d5ccf1ede22a917",
+      "bytes": 607,
+      "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/solutions.json",
+      "source_archive_member": "09 Torso Decompositions/medium/submission_medium-graph.json",
+      "sha256": "b134867e331d36488050c134ef61eee49e96cc08479b9d18a5636b8cb368daf1",
+      "bytes": 145919,
+      "origin": "original_archive"
     }
   ]
 }

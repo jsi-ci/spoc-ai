@@ -9,3 +9,6 @@ loguru==0.8.0
 pygmo==2.20.0
 networkx==3.7
 igraph==1.0.0
+# Claude's delivered Numba annealer, verified in this Python 3.12 environment.
+numba==0.63.1
+llvmlite==0.46.0
