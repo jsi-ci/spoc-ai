@@ -1,0 +1,67 @@
+"""Conda recipes for the batch reproduction runner; no changes to solver settings."""
+from dataclasses import dataclass
+from pathlib import Path
+from common import ROOT
+
+@dataclass(frozen=True)
+class Recipe:
+    name: str
+    python: str = '3.12'
+    yaml: str = ''
+    requirements: tuple = ()
+    packages: tuple = ()
+    conda_packages: tuple = ()
+    special: str = ''
+    linux_only: bool = False
+
+def recipes(cid, pid, model, phase, linux=True):
+    """Use the documented model execution and evaluator environments separately."""
+    n=cid[:2]; c=f'challenges/{cid}'; a=f'{c}/problems/{pid}/{model}/algorithm'
+    verify=phase=='verify'
+    if n=='01':
+        return Recipe('delivery-verify' if verify else f'delivery-{model}',
+                      requirements=('requirements.txt',) if verify else ('requirements.txt',f'requirements-{model}.txt'))
+    if n=='02':
+        return Recipe('trappist',yaml=f'{c}/environment.yml')
+    if n in ('03','04','05'):
+        key='verify' if verify else model
+        name={'03':'mining','04':'qcc','05':'rovers'}[n]+'-'+key
+        if n=='05' and verify and not linux:
+            return Recipe(name+'-native',packages=('torch==2.6.0','torchvision==0.21.0','numpy==1.26.4','imageio==2.38.2','matplotlib==3.10.8','pillow==13.0.0'))
+        return Recipe(name,yaml=f'{c}/environment-{key}.yml',
+                      linux_only=(n=='05' or (n in ('03','04') and key=='chatgpt')))
+    if n=='06':
+        return Recipe(f'wormhole-{model}',python='3.13' if model=='claude' else '3.12',
+                      requirements=(f'{a}/requirements.txt',))
+    if n=='07':
+        return Recipe('cubes',requirements=(f'{c}/problems/iss/chatgpt/algorithm/requirements.txt',))
+    if n=='08':
+        return Recipe('interferometric',special='interferometric',linux_only=True)
+    if n=='09':
+        return Recipe('torso',requirements=('requirements-torso.txt',),linux_only=True)
+    if n=='10':
+        # The same official evaluator is used for both models. The Claude pipeline
+        # has its own Python/Numba pins but they are not needed to evaluate a vector.
+        if verify or model=='chatgpt':
+            if linux:
+                # The documented SHA-pinned minimal installation was the
+                # environment used for the previous independent KTTSP tests.
+                return Recipe('kttsp-minimal',packages=('zstandard==0.25.0',),
+                              conda_packages=('numpy=2.3.5','scipy=1.17.0','matplotlib=3.10.8','curl','make'),
+                              special='kttsp',linux_only=True)
+            return Recipe('kttsp',yaml=f'{c}/problems/small/chatgpt/algorithm/environment.yml')
+        return Recipe('kttsp-claude',yaml=f'{c}/environment-claude.yml')
+    if n=='11':
+        if verify or model=='chatgpt':
+            return Recipe('advertising',requirements=(f'{c}/problems/main/chatgpt/algorithm/requirements.txt',))
+        return Recipe('advertising-claude',python='3.13',requirements=('requirements-advertising-claude.txt',))
+    if n=='12' and model=='chatgpt':
+        if pid!='trajectory-matching':
+            return Recipe('logistics-matching',requirements=(f'{a}/matching/requirements.txt',))
+        return Recipe('logistics-trajectory',requirements=(f'{a}/requirements.txt',),special='logistics',linux_only=True)
+    raise ValueError(f'No batch environment for {cid}/{pid}/{model}')
+
+INTERFEROMETRIC=Path('challenges/08-interferometric-mission/problems/tiny/chatgpt/algorithm/repro')
+LOGISTICS=Path('challenges/12-luna-tomato-logistics/problems/trajectory-matching/chatgpt/algorithm')
+
+KTTSP_INSTALLER=Path('challenges/10-keplerian-tomato-traveling-salesperson/problems/small/official/setup_pk.py')

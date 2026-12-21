@@ -14,6 +14,96 @@ Successful archived-solution verification requires the original-score comparison
 
 The new-run verifier `tools/verify_run.py` distinguishes the new run's reported and recomputed fitness from `historical_reported_fitness` and `independently_verified_historical_fitness`. Its historical agreement flags assess the result relative to the historical winner; they do not make a valid new run fail merely because it achieved a different score. The original source- and solution-integrity checks still apply.
 
+## Batch verification and reproduction
+
+Use the batch controller if you want to test many problems without manually
+creating and activating every Conda environment. From the repository root, in
+a Conda-enabled terminal (Python 3.10 or later for the controller):
+
+```sh
+python tools/batch_reproduce.py --plan --mode full
+python tools/batch_reproduce.py --mode verify
+```
+
+The first command lists jobs and environments without installing anything. The
+second creates/reuses isolated dependency environments, prepares needed official
+data and verifies all available archived solutions. To execute the original
+delivered fresh-data entry points and verify their new run reports:
+
+```sh
+python tools/batch_reproduce.py --mode full
+```
+
+**Full execution can take days and substantial disk space.** The controller
+runs jobs sequentially and uses the original documented settings, which may
+themselves launch several workers. You can select a challenge, model or problem,
+or use the shorter documented smoke-test configurations:
+
+```sh
+python tools/batch_reproduce.py --mode full --challenge 01 02 --model chatgpt claude
+python tools/batch_reproduce.py --mode verify --challenge 10 --model claude
+python tools/batch_reproduce.py --mode quick --challenge 07 08
+python tools/batch_reproduce.py --mode full --challenge 12 --problem matching-ii
+```
+
+Quick mode skips jobs without a documented quick option. An optional
+`--timeout-hours 2` imposes an external limit per optimization; timed-out runs
+are not complete reproductions. Conditional historical-state replays are not
+included in the batch; their individual commands are still available.
+
+The reference platform is Linux x86-64 (including WSL 2). Install Conda and
+the system compiler and utilities first; on Ubuntu/Debian:
+
+```sh
+sudo apt install build-essential zlib1g-dev curl unzip zstd
+```
+
+On macOS, install the Xcode Command Line Tools if necessary. The controller
+can attempt compatible Conda recipes natively, but skips recipes requiring
+Linux x86-64 binaries; other native dependency/build failures are recorded.
+For complete coverage use a Linux x86-64 machine or VM. On Apple Silicon,
+x86-64 emulation can be much slower than native Linux. No administrator access
+is requested by the controller itself.
+
+The controller creates separate environments under `runs/batch-environments/`
+and reuses successful setups with the same dependency specification. It
+does not install into the currently active environment or replace existing
+manually created environments. Package installation and Wormhole data retrieval
+require network access; unavailable pins or data are recorded as setup failures
+rather than silently replacing dependencies. The Linux KTTSP verification recipe
+uses the delivered SHA-pinned minimal PyKEP installer; the Interferometric and
+Logistics installers are likewise reused. No historical optimized input is
+supplied to the new search. Claude's unavailable Logistics results are skipped.
+
+Every batch produces `runs/batches/<batch-id>/batch-report.zip`. It includes:
+
+- `batch.json`: selected jobs, requested mode, repository tool hashes, environment
+  specifications and actual package versions, execution/verification exit codes,
+  measured command times, and failures/skips.
+- Individual archived-solution verification dictionaries and new-run verification
+  dictionaries with their original reported-fitness comparisons.
+- Unmodified compact `run-report.zip` files from the original-program wrappers,
+  including the returned solutions and available convergence records, plus bounded
+  diagnostic log tails. Full logs and environments stay local under `runs/`.
+
+Upload **only the final batch-report ZIP** for review, or send individual run
+reports if preferred. The batch manifest records whether verification passed;
+a valid new result can legitimately differ from the historical winner. Review
+log tails before sharing if they contain private local path names.
+
+Press Ctrl+C once to interrupt the current batch and generate a partial report.
+Resume unfinished jobs without repeating completed steps by using the exact
+batch directory printed previously:
+
+```sh
+python tools/batch_reproduce.py --resume runs/batches/<batch-id>
+```
+
+Replace the placeholder with the actual directory name. Resume requires the
+same repository tool versions and retains failed outcomes; start a new filtered
+batch to retry failures. Interruption may leave partial optimization work on
+disk; an interrupted optimization restarts in a new directory on resume.
+
 ## Environment setup
 
 Use the problem-specific installation instructions in the [website reproduction guide](docs/reproduce/index.html). Most environments use Conda with Python 3.12, but some require separate versions or pinned native libraries. The following base commands are for Delivery Scheduling and work where the pinned dependencies are available:
@@ -125,7 +215,7 @@ Independent rediscovery by a fresh LLM session is beyond the scope of the study.
 
 ## Local original results
 
-The repository ZIP includes empty `results_all/chatgpt/` and `results_all/claude/` directories. They are ignored by Git. For a fresh Git clone, recreate them if needed.
+The repository ZIP does not include `results_all/`. If needed, create these Git-ignored local directories:
 
 macOS/Linux:
 

@@ -29,6 +29,8 @@ Outstanding model results will be added after audit. Problem-level original resu
 
 For each available model and problem, [results/fitness-claims.csv](results/fitness-claims.csv) compares the original model-reported score with the independently evaluated official fitness. The corresponding `reported-result.json` identifies the original file, score location, precision and SHA-256 digest. The historical independent evaluator result remains in `metadata.json` and `results/summary.csv`.
 
+**Batch tests:** `python tools/batch_reproduce.py --mode verify` installs/reuses the required isolated Conda environments and verifies every available archived solution. Use `--mode full` for original fresh-data executions and new-run verification, or filter by challenge/model/problem. See the [batch reproduction instructions](REPRODUCIBILITY.md#batch-verification-and-reproduction) for platform requirements, smoke tests, resumable execution and compact report export.
+
 Running `python tools/verify.py <challenge-id>` recomputes the original solution's fitness and reports the original claim, independently verified reference, new evaluation, and both agreement checks. Rounded reports are compared at their actual reported precision, and problem-specific evaluator tolerances are identified separately. See the [reproduction guide](docs/reproduce/index.html) for the distinction between verifying a saved solution and verifying a new run.
 
 ## Get started
