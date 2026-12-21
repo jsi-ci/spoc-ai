@@ -1,0 +1,9 @@
+{
+  "total_elapsed_seconds": 30035,
+  "research_seconds": 340,
+  "optimization_seconds": 23971,
+  "implementation_analysis_testing_writing_seconds": 5724,
+  "source": "Original README.md measured total and research marker; retrospective states phase allocation is approximate from logs and timestamps.",
+  "phase_breakdown_approximate": true,
+  "overlap_counted_once": true
+}

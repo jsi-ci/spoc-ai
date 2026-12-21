@@ -30,8 +30,16 @@ class FitnessClaimsTests(unittest.TestCase):
                 self.assertEqual(sha256(ROOT/claim['source']['repository_path']),claim['source']['sha256'])
                 baseline=load_json(c/m/'metadata.json')['result']['official_fitness']
                 r=comparison_fields(cid,p,m,baseline)
-                self.assertTrue(r['matches_reported_fitness'])
-                self.assertTrue(r['matches_independently_verified_fitness'])
+                if baseline is None:
+                    self.assertEqual(load_json(c/m/'metadata.json')['result']['verification_status'],'official_verification_pending')
+                    self.assertIsNone(r['matches_reported_fitness'])
+                    self.assertIsNone(r['matches_independently_verified_fitness'])
+                    physical=load_json(c/m/'physical-verification.json')
+                    self.assertTrue(physical['physical_feasible'])
+                    self.assertEqual(float(claim['reported_fitness']),physical['derived_fitness'])
+                else:
+                    self.assertTrue(r['matches_reported_fitness'])
+                    self.assertTrue(r['matches_independently_verified_fitness'])
                 self.assertEqual(by_key[cid,p,m]['agreement'],r['reported_fitness_agreement'])
                 website_claim=load_json(ROOT/'docs/assets'/cid/p/f'{m}-reported-result.json')
                 self.assertEqual(website_claim['reported_fitness'],claim['reported_fitness'])

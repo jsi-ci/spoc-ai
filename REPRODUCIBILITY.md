@@ -10,7 +10,7 @@ The saved-solution verifier `tools/verify.py` independently evaluates the archiv
 - `matches_reported_fitness` and `reported_fitness_agreement`: agreement with the original claim, distinguishing exact equality, agreement within half a unit of the last reported decimal place, and problem-specific absolute numerical tolerance.
 - `matches_independently_verified_fitness`: separate agreement with the previously verified reference.
 
-Successful archived-solution verification requires both comparisons and the existing problem-specific checks to succeed. A replacement supplied via `--vector` is checked for feasibility and evaluator consistency, not for agreement with an unrelated historical solution; comparison flags are null.
+Successful archived-solution verification requires the original-score comparison, any available independent reference comparison, and the existing problem-specific checks to succeed. When the prior official check is pending, the reference and its match flag are null. A replacement supplied via `--vector` is checked for feasibility and evaluator consistency, not for agreement with an unrelated historical solution; comparison flags are null.
 
 The new-run verifier `tools/verify_run.py` distinguishes the new run's reported and recomputed fitness from `historical_reported_fitness` and `independently_verified_historical_fitness`. Its historical agreement flags assess the result relative to the historical winner; they do not make a valid new run fail merely because it achieved a different score. The original source- and solution-integrity checks still apply.
 
@@ -196,8 +196,9 @@ See the [challenge overview](challenges/09-torso-decompositions/README.md) and [
 
 ## Keplerian Tomato Traveling Salesperson (10)
 
-See the [challenge overview](challenges/10-keplerian-tomato-traveling-salesperson/README.md) and [individual web reports](docs/challenges/10-keplerian-tomato-traveling-salesperson/index.html#problems) for the Conda environment and commands. The reference platform is Linux x86-64 (Windows: WSL 2), using PyKEP 2.6.4. Every original vector passed both unmodified ESA datasets, including the stricter flight-time limits and independently evaluated transfers. The complete fresh tuned launcher reproduced the exact Medium and Large vectors and scores. Small reproduced the same visit order and a numerically identical score, with small differences in individual transfer times. The broader adaptive campaign is not reconstructed.
+See the [challenge overview](challenges/10-keplerian-tomato-traveling-salesperson/README.md) and [individual web reports](docs/challenges/10-keplerian-tomato-traveling-salesperson/index.html#problems) for the Conda environment and commands. The reference platform is Linux x86-64 (Windows: WSL 2), using PyKEP 2.6.4. Every ChatGPT original vector passed both unmodified ESA datasets, including the stricter flight-time limits and independently evaluated transfers. The complete fresh tuned launcher reproduced the exact Medium and Large vectors and scores. Small reproduced the same visit order and a numerically identical score, with small differences in individual transfer times. The broader adaptive campaign is not reconstructed.
 
+Claude's original full pipelines are staged unchanged. The six tours pass a separate independent bracketed Lambert and numerical propagation check; Claude's official check is pending. The Small pipeline is reported deterministic; the delivered Medium table cap differs from the historical winner and the Large winning chain splice and later states are missing. Only preparation was exercised in this revision.
 
 ## Luna Tomato Advertising (11)
 

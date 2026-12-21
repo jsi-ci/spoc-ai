@@ -184,7 +184,8 @@ def verify_advertising_claude_report(z,info):
 def verify_kttsp_report(z,path,info):
     from kttsp import audit_vector,summary,comparison,input_hashes
     from common import problem_path
-    if info['model']!='chatgpt':raise ValueError('Unknown model')
+    model=info['model']
+    if model not in MODELS:raise ValueError('Unknown model')
     c=problem_path(info['challenge'],info['problem_id']);pid=info['problem_id']
     base=dict(challenge=info['challenge'],problem_id=pid,model=info['model'],reported_status=info['status'],reported_through=info['through'],reported_execution_kind=info.get('execution_kind'),reported_quick=info.get('quick'),reported_historical_search_inputs_used=info.get('historical_search_inputs_used'))
     if 'solution.json' not in z.namelist():return dict(**base,reported_error=info.get('error'),verification='No solution present'),False
@@ -195,6 +196,16 @@ def verify_kttsp_report(z,path,info):
         (math.isclose(r[k],claim[k],abs_tol=1e-5,rel_tol=1e-10) if k in dv_keys and r[k] is not None and claim[k] is not None else r[k]==claim[k]) for k in r)
     sources,n=inspect_sources(c,info);inputs=info.get('input_sha256')==input_hashes(c)
     stages=info.get('stages',[]);stage_ok=[s['stage'] for s in stages]==['build','search'] and all(s['returncode']==0 for s in stages)
+    if model=='claude':
+        from kttsp_physical import audit
+        phys=audit(c,x);phys.pop('transfers')
+        reported=info.get('physical_verification',{})
+        physical_ok=phys['physical_feasible'] and reported.get('physical_feasible') is True and reported.get('derived_fitness')==phys['derived_fitness'] and reported.get('exception_count')==phys['exception_count']
+        stage_ok=len(stages)==1 and stages[0]['stage']=='original_pipeline' and stages[0]['command']==['sh','run_'+pid+'.sh'] and stages[0]['returncode']==0 and info.get('historical_search_inputs_used') is False
+        curve=list(csv.DictReader(io.StringIO(z.read('convergence.csv').decode()))) if 'convergence.csv' in z.namelist() else []
+        logs=info.get('logged_evaluations',{})
+        curve_ok=bool(curve) and all(float(a['official_fitness'])>float(b['official_fitness']) and float(a['elapsed_seconds'])<=float(b['elapsed_seconds']) for a,b in zip(curve,curve[1:])) and abs(float(curve[-1]['official_fitness'])-r['official_fitness'])<=5.1e-10 and float(curve[-1]['official_fitness'])==logs.get('best')
+        return dict(**base,solution_hash_matches=hashes,reported_result_matches=result_ok,reported_algorithm_source_hashes_match=sources,reported_algorithm_source_count=n,reported_official_input_hashes_match=inputs,reported_stage_summary_consistent=stage_ok,reported_convergence_consistent=curve_ok,recomputed_result=r,physical_verification=phys,reported_physical_verification_agrees=physical_ok,comparison=comparison(c,r,x,model),note='Official fitness and physical feasibility independently checked; historical reproduction is separate.'),bool(hashes and result_ok and sources and inputs and stage_ok and curve_ok and physical_ok and r['feasible'])
     return dict(**base,solution_hash_matches=hashes,reported_result_matches=result_ok,reported_algorithm_source_hashes_match=sources,reported_algorithm_source_count=n,reported_official_input_hashes_match=inputs,reported_stage_summary_consistent=stage_ok,recomputed_result=r,comparison=comparison(c,r,x),note='Both official instance copies and each transfer were independently evaluated. Reported hashes and stage consistency were checked; a receipt alone cannot establish intermediate evaluation or execution provenance.'),bool(hashes and result_ok and sources and inputs and stage_ok and r['feasible'])
 
 def verify_torso_report(z,path,info):

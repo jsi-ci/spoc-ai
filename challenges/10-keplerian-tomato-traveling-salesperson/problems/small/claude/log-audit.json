@@ -1,0 +1,29 @@
+{
+  "total_rows": 17,
+  "original_search_rows": 17,
+  "officially_scored": 17,
+  "valid_rows": 17,
+  "not_schedulable": 0,
+  "distinct_orders_and_exception_sets": 17,
+  "best_logged_elapsed_seconds": 23199.8,
+  "selected_evaluation": 4,
+  "original_search_end_seconds": 23206.1,
+  "source_log": "data/10-keplerian-tomato-traveling-salesperson/original-claude/small/evaluations.csv",
+  "source_log_sha256": "4cd363bd7e376605cf659efd91c6b3948ca534e8344b06282fc3569eaa0755f7",
+  "convergence": [
+    [
+      1,
+      7.9,
+      114.915008208,
+      "label_setting+exact_polish"
+    ],
+    [
+      4,
+      23199.8,
+      111.756014773,
+      "label_setting+exact_polish"
+    ]
+  ],
+  "scope": "Merged per-problem log clock; elapsed times include work on other instances. Original scores reported to nine decimals; vectors in CSV reconstructed retrospectively. Internal surrogate moves, early deleted logs, some official calls and most non-improving Large tours are absent.",
+  "warm_start": false
+}

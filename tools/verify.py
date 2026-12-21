@@ -2,7 +2,7 @@
 """Verify stored solutions using byte-identical official evaluator and candidate database."""
 import argparse, json, sys
 from pathlib import Path
-from common import CHALLENGE, MODELS, challenge_path, load_json
+from common import CHALLENGE, MODELS, challenge_path, load_json, problem_path as get_problem_path
 from delivery_scheduling import audit_vector as delivery_audit
 from fitness_claims import comparison_fields
 
@@ -13,7 +13,8 @@ def main():
         nonlocal ok
         fields=comparison_fields(a.challenge,pid,model,r['official_fitness'],replacement=bool(a.vector))
         if not a.vector:
-            ok &= fields['matches_reported_fitness'] is True and fields['matches_independently_verified_fitness'] is True
+            pending = fields['independently_verified_fitness'] is None and load_json(get_problem_path(a.challenge,pid)/model/'metadata.json')['result'].get('verification_status')=='official_verification_pending'
+            ok &= fields['matches_reported_fitness'] is True and (fields['matches_independently_verified_fitness'] is True or pending)
         return dict(challenge=a.challenge,problem_id=pid,model=model,**fields,**r)
 
     if a.challenge=='12-luna-tomato-logistics':
@@ -44,16 +45,21 @@ def main():
         return 0 if ok else 1
     if a.challenge=='10-keplerian-tomato-traveling-salesperson':
         from kttsp import IDS,audit_vector,summary,comparison
+        from kttsp_physical import audit as physical_audit
         from common import problem_path
-        if a.model=='claude':p.error('Claude results are pending')
         if a.problem is not None and a.problem not in IDS:p.error('Choose small, medium or large.')
         if a.vector and a.problem is None:p.error('--vector requires --problem')
-        ok=True
+        ok=True;results=[]
         for pid in (a.problem,) if a.problem else IDS:
-            c=problem_path(a.challenge,pid);x=load_json(a.vector or c/'chatgpt/solution.json');r=summary(audit_vector(c,x))
-            if not a.vector:r.update(comparison(c,r,x))
-            print(json.dumps(record(pid,'chatgpt',r),indent=2))
-            ok &= r['feasible'] and (a.vector is not None or r['same_official_fitness'])
+            for model in MODELS if a.model=='both' else (a.model,):
+                c=problem_path(a.challenge,pid);x=load_json(a.vector or c/model/'solution.json')
+                try:r=summary(audit_vector(c,x))
+                except ImportError as e:p.exit(2,'Use the KTTSP PyKEP 2.6.4 Conda environment: '+str(e)+'\n')
+                phys=physical_audit(c,x);phys.pop('transfers');r['physical_verification']=phys
+                if not a.vector:r.update(comparison(c,r,x,model))
+                results.append(record(pid,model,r))
+                ok &= r['feasible'] and phys['physical_feasible'] and (a.vector is not None or r['same_official_fitness'])
+        print(json.dumps(results[0] if len(results)==1 else results,indent=2))
         return 0 if ok else 1
     if a.challenge=='09-torso-decompositions':
         from torso import IDS,audit_set,comparison

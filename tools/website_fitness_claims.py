@@ -20,7 +20,7 @@ def details(c,p,root,content):
     rows=[]
     for model,name in [('chatgpt','ChatGPT'),('claude','Claude')]:
         if not (folder/model/'metadata.json').is_file():continue
-        baseline=load_json(folder/model/'metadata.json')['result']['official_fitness']
+        meta=load_json(folder/model/'metadata.json')['result'];baseline=meta['official_fitness']
         claim=load_claim(cid,pid,model)
         fields=comparison_fields(cid,pid,model,baseline)
         status=fields['reported_fitness_agreement']
@@ -33,7 +33,10 @@ def details(c,p,root,content):
             write_json(target,dict(**claim,independently_verified_fitness=baseline,agreement=status))
             loc=f'line {src["line"]}' if 'line' in src else src['json_pointer']
             source=f'<a href="{root}assets/{cid}/{pid}/{filename}">{escape(Path(src["archive_member"] or src["repository_path"]).name)}</a><small class="muted">{escape(loc)}</small>'
-        rows.append(f'<tr><th scope="row">{name}</th><td class="summary-score">{escape(fields["reported_fitness_text"] or "—")}</td><td class="summary-score">{escape(str(baseline))}</td><td>{LABELS[status]}</td><td>{source}</td></tr>')
+        # Pending official evaluations must not be presented as independently verified.
+        display='Pending official check' if baseline is None else str(baseline)
+        outcome='Physical objective agrees; official check pending' if baseline is None and claim and meta.get('physical_feasible') and float(claim['reported_fitness'])==meta.get('derived_fitness') else LABELS[status]
+        rows.append(f'<tr><th scope="row">{name}</th><td class="summary-score">{escape(fields["reported_fitness_text"] or "—")}</td><td class="summary-score">{escape(display)}</td><td>{outcome}</td><td>{source}</td></tr>')
     if not rows:return content
     table='<h3 id="fitness-validation">Reported versus independently verified fitness</h3><p>We compare the score in each model’s original deliverables with our independent evaluation of its delivered solution or solution set. The source links identify the exact original file and score location.</p><div class="scroll"><table><thead><tr><th>Model</th><th>Original reported fitness</th><th>Independently verified fitness</th><th>Agreement</th><th>Original source</th></tr></thead><tbody>'+''.join(rows)+'</tbody></table></div><p class="muted">A rounded report agrees when the independently evaluated value is within half a unit of its last reported decimal place. The saved-solution verification command below recomputes fitness and checks both values.</p>'
     match=re.search(r'<section[^>]*id="results"[^>]*><h2>[^<]+</h2>',content)
@@ -44,5 +47,5 @@ def details(c,p,root,content):
 def hub_details(content):
     match=re.search(r'<section[^>]*id="results"[^>]*><h2>[^<]+</h2>',content)
     if not match:return content
-    note='<p>Fitness values in this overview are independently verified. Each linked problem report compares them directly with the corresponding original reported scores.</p>'
+    note='<p>Each linked problem report distinguishes the original model-reported score from the independent evaluation, including any pending official checks.</p>'
     return content[:match.end()]+note+content[match.end():]

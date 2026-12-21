@@ -27,7 +27,8 @@ MO = {2: ('Total velocity change Δv (m/s)', 'Mission duration (days)'),
 FIELDS = ['x', 'y', 'phase', 'scope']
 WARM = {(1, 'main', 'chatgpt'): 'Complete-schedule logging begins after LP-ranked window proposals.',
         (1, 'main', 'claude'): 'Retained integer-run results start after optimized window exploration.',
-        (6, 'main', 'claude'): 'Final-run search used the previously generated cut pool.'}
+        (6, 'main', 'claude'): 'Final-run search used the previously generated cut pool.',
+        (10, 'large', 'claude'): 'The first logged complete tour follows staged construction of optimized partial routes.'}
 
 def paths(c, m, n):
     """Return original log path, SHA256 (if applicable), and source scope."""
@@ -171,7 +172,11 @@ def points(c, m, n, rows):
             if m=='chatgpt' and r['stage'] in ('search','official'):
                 yield int(r['threshold']),int(r['width']),phase,'Logged objective pairs' if r['stage']=='search' else 'Official checks'
         elif n == 10:
-            if int(r['valid']):yield float(r['elapsed_seconds']),float(r['score_days']),r['method'],'Valid complete mission evaluations'
+            if m=='claude':
+                if r['score_days']!='not_schedulable':
+                    feasible=r['feasible_official']=='1' and r['physically_valid']=='1'
+                    yield float(r['elapsed_s']),float(r['score_days']),r['run'],'Reported feasible complete tours' if feasible else 'Reported infeasible complete tours'
+            elif int(r['valid']):yield float(r['elapsed_seconds']),float(r['score_days']),r['method'],'Valid complete mission evaluations'
         elif n == 11:
             yield float(pick(r,'elapsed_seconds','elapsed_s')),float(pick(r,'official_score','score')),r.get('stage',r.get('label',phase)), 'Original campaign (includes rescored prototypes)' if m=='claude' else 'Recorded official calls'
         elif n == 12:
@@ -281,8 +286,9 @@ def draw(c,m,n,table,folder, warm):
             ax.set_xlabel(MO[n][0]);ax.set_ylabel(MO[n][1])
         else:
             order=np.argsort(x,kind='stable'); xx=x[order];yy=y[order]
-            ax.step(xx,np.minimum.accumulate(yy),where='post',color=col,lw=1.8,label='Best within recorded scope')
-            if warm: warm_marker(ax,xx[0],yy[0],col)
+            if not (n==10 and m=='claude' and scope=='Reported infeasible complete tours'):
+                ax.step(xx,np.minimum.accumulate(yy),where='post',color=col,lw=1.8,label='Best within recorded scope')
+                if warm: warm_marker(ax,xx[0],yy[0],col)
             # Known warm restarts inside the original campaign. The marker is
             # placed at the first scored candidate, never at an invented t=0.
             warm_phases=set()

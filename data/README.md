@@ -160,11 +160,14 @@ The [original archive manifest](../challenges/10-keplerian-tomato-traveling-sale
 
 ```sh
 python tools/prepare_original_data.py 10-keplerian-tomato-traveling-salesperson chatgpt "path/to/chatgpt 10 Keplerian Tomato Traveling Salesperson.zip"
+python tools/prepare_original_data.py 10-keplerian-tomato-traveling-salesperson claude "path/to/claude 10 Keplerian Tomato Traveling Salesperson.zip"
 python tools/plot_kttsp.py
+python tools/plot_kttsp_claude.py
+python tools/plot_search_details.py --extract --challenge 10
 python tools/build_website.py
 ```
 
-Convergence plots use complete original search and retiming evaluations on the shared original optimization clock; subsequent verification and packaged search tests are retained in the raw logs but not plotted. Route-structure plots use the independently verified final visits. Connecting lines represent the visit sequence, not a physical-space plot of the orbit.
+ChatGPT convergence plots use complete original search and retiming evaluations on the shared original optimization clock; subsequent verification and packaged search tests are retained in the raw logs but not plotted. Claude’s merged per-problem clock includes work on other instances. A compact scored-candidate table retains feasible and infeasible scored tours and the original rounded score; unscheduled tours and unlogged surrogate moves are not plotted. The Large first complete candidate follows staged construction and is marked with a star. Route-structure plots use the independently checked final visits. Connecting lines represent the visit sequence, not a physical-space plot of the orbit.
 
 ## Luna Tomato Advertising
 

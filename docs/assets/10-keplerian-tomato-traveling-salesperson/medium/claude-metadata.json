@@ -1,0 +1,99 @@
+{
+  "model": "claude",
+  "challenge_id": "10-keplerian-tomato-traveling-salesperson",
+  "problem_id": "medium",
+  "objective_type": "single_objective",
+  "result": {
+    "official_fitness": null,
+    "reported_fitness": 144.70555893882027,
+    "derived_fitness": 144.70555893882027,
+    "feasible": null,
+    "physical_feasible": true,
+    "targets": 181,
+    "decision_dimension": 541,
+    "solution_count": 1,
+    "exception_count": 5,
+    "max_delta_v_m_s": 599.9999997976522,
+    "verification_status": "official_verification_pending"
+  },
+  "leaderboard": {
+    "best_official_fitness": 146.402,
+    "checked_on": "2026-12-18",
+    "estimated_rank": 1,
+    "entries": 15,
+    "submitted": false
+  },
+  "timing": {
+    "challenge_timing_path": "challenges/10-keplerian-tomato-traveling-salesperson/timing-claude.json",
+    "best_logged_elapsed_seconds": 2769.8,
+    "best_timestamp_semantics": "First retained best score on the merged per-problem log clock (seconds), rounded log score; includes other problem work."
+  },
+  "evaluation_log": {
+    "total_rows": 191,
+    "original_search_rows": 191,
+    "officially_scored": 185,
+    "valid_rows": 164,
+    "not_schedulable": 6,
+    "distinct_orders_and_exception_sets": 154,
+    "best_logged_elapsed_seconds": 2769.8,
+    "selected_evaluation": 104,
+    "original_search_end_seconds": 23181.8,
+    "source_log": "data/10-keplerian-tomato-traveling-salesperson/original-claude/medium/evaluations.csv",
+    "source_log_sha256": "bb8c8f2f7461833a86dfdf05eac9729cab2e881f119725adc2db0ee6a40e5310",
+    "convergence": [
+      [
+        10,
+        511.9,
+        160.374070749,
+        "beam(W=20000,sgn=1,alpha=0.56,win=6.5)"
+      ],
+      [
+        15,
+        576.5,
+        157.120884918,
+        "beam(W=60000,sgn=1,alpha=0.89,win=9.5)"
+      ],
+      [
+        30,
+        676.3,
+        152.441912789,
+        "beam(W=60000,sgn=1,alpha=0.96,win=9.5)"
+      ],
+      [
+        41,
+        800.2,
+        148.412911623,
+        "anneal_from_beam(Ta=0.05,it=12000000,seed=100)"
+      ],
+      [
+        42,
+        801.3,
+        148.347593838,
+        "anneal_from_beam(Ta=0.3,it=12000000,seed=200)"
+      ],
+      [
+        98,
+        2365.0,
+        146.466115767,
+        "beam(W=300000,sgn=1,alpha=0.53,win=8.9,noise=0.6)+anneal(Ta=0.1)"
+      ],
+      [
+        104,
+        2769.8,
+        144.705558939,
+        "elite_restart+anneal(Ta=0.1)"
+      ]
+    ],
+    "scope": "Merged per-problem log clock; elapsed times include work on other instances. Original scores reported to nine decimals; vectors in CSV reconstructed retrospectively. Internal surrogate moves, early deleted logs, some official calls and most non-improving Large tours are absent.",
+    "warm_start": false
+  },
+  "reproducibility": {
+    "status": "pending",
+    "heading": "Fresh delivered program; historical winning configuration differs",
+    "description": "The delivered run_medium.sh builds 12-day regular-flight tables, whereas the winning seed-2 campaign used 5-day tables and a 25-minute limit. The later LNS used generated incumbents. Exact winning-run reconstruction is not established; no historical inputs are supplied to this wrapper.",
+    "reports": []
+  },
+  "independent_physics": "physical-verification.json",
+  "official_evaluator_source_matches": true,
+  "github_instance_matches": true
+}

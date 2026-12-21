@@ -1,0 +1,46 @@
+problem,rank,name,score_days
+small,1,anonymous2248,101.209
+small,2,anonymous9632,101.328
+small,3,anonymous2905,101.653
+small,4,anonymous5133,108.772
+small,5,anonymous3651,110.878
+small,6,anonymous2954,111.756
+small,6,anonymous4198,111.756
+small,6,anonymous6293,111.756
+small,6,anonymous9252,111.756
+small,6,"THIS WORK (estimated, not submitted)",111.756
+small,11,anonymous1664,116.652
+small,11,anonymous3849,116.652
+small,13,anonymous5263,116.911
+small,14,anonymous8934,130.547
+small,15,anonymous2267,144.2
+small,16,anonymous8921,148.991
+small,17,anonymous2557,187.858
+medium,1,"THIS WORK (estimated, not submitted)",144.706
+medium,2,anonymous4695,146.402
+medium,3,anonymous1561,146.467
+medium,4,anonymous2248,147.945
+medium,5,anonymous9632,154.555
+medium,6,anonymous6293,155.995
+medium,7,anonymous5884,160.566
+medium,8,anonymous2905,161.54
+medium,9,anonymous9252,168.275
+medium,10,anonymous4198,173.14
+medium,11,anonymous3651,184.69
+medium,12,anonymous3849,191.317
+medium,13,anonymous5263,234.929
+medium,14,anonymous8934,283.236
+medium,15,anonymous5133,298.21
+medium,16,anonymous2267,497.55
+large,1,"THIS WORK (estimated, not submitted)",238.096
+large,2,anonymous1561,272.712
+large,3,anonymous4695,316.421
+large,4,anonymous9632,323.671
+large,5,anonymous4198,337.646
+large,6,anonymous9252,337.7
+large,7,anonymous5263,393.229
+large,8,anonymous3651,436.015
+large,9,anonymous2905,526.078
+large,10,anonymous6293,587.05
+large,11,anonymous3849,613.794
+large,12,anonymous5133,1965.276

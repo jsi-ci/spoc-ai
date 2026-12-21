@@ -1,0 +1,8 @@
+{
+  "points": 37,
+  "source": "Derived from SHA-256-checked original log: data/10-keplerian-tomato-traveling-salesperson/original-claude/large/evaluations.csv",
+  "status": "available",
+  "plot_points_sha256": "f709c1007673de485e1c40a36e8c23184e6f71b472edb07fa69fc48bcff0a471",
+  "warm_start": "The first logged complete tour follows staged construction of optimized partial routes.",
+  "evaluation_count_plot": false
+}

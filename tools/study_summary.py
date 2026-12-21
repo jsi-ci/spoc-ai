@@ -98,11 +98,30 @@ def summary_sections(manifests, results=None, timing=None):
         precision_note,
         '<p class="muted">Displayed fitness is rounded for readability; the linked reports contain full-precision values. Counts of explicit constraints exclude variable bounds and requirements encoded inside the evaluator. Results are included here once both models have been independently assessed; the remaining challenge reports are accessible below.</p>'
     ]),'results')
+    pending=[r for r in results if r.get('verification_status')=='official_verification_pending']
+    if pending:
+        pending_cids=list(dict.fromkeys(r['challenge'] for r in pending))
+        pending_links='; '.join(f'<a href="challenges/{escape(cid)}/index.html">{escape(next(c["title"] for c in manifests if c["challenge_id"]==cid))}</a>' for cid in pending_cids if any(c['challenge_id']==cid for c in manifests))
+        if pending_links:
+            # Keep these outside the independently verified paired result totals.
+            from common import problem_path,load_json
+            pending_rows=[]
+            for row in pending:
+                c=next((c for c in manifests if c['challenge_id']==row['challenge']),None)
+                if c is None:continue
+                pid=row['problem_id'];m=row['model'];folder=problem_path(row['challenge'],pid)
+                claim=load_json(folder/m/'reported-result.json')
+                other=next((v for v in results if v['challenge']==row['challenge'] and v['problem_id']==pid and v['model']!=m and v['verification_status']==VERIFIED),None)
+                if other is None:continue
+                href=f'challenges/{row["challenge"]}/'+(f'problems/{pid}/' if len(c['problems'])>1 else '')+'index.html'
+                title=c['title']+' — '+pid.title()
+                pending_rows.append(f'<tr><th scope="row"><a href="{escape(href)}">{escape(title)}</a></th><td>{scoreformat(other["official_fitness"],6)}</td><td>{scoreformat(claim["reported_fitness"],6)}</td><td>{scoreformat(row["archived_public_best"],6)}</td></tr>')
+            if pending_rows:
+                results_html+=sect('Additional reported results','<p>Official-evaluator confirmation is pending for the Claude scores below. They agree with the separate physical audit; these results are not counted in the verified comparison above.</p><div class="scroll"><table><thead><tr><th>Problem</th><th>ChatGPT verified</th><th>Claude reported</th><th>Public best</th></tr></thead><tbody>'+''.join(pending_rows)+'</tbody></table></div>','pending-results')
     time_by_key={(r['challenge'],r['model']):r for r in timing}
     time_rows=[]
     for c in manifests:
         cid=c['challenge_id']
-        if cid not in challenge_ids:continue
         ts=[time_by_key.get((cid,m)) for m in MODELS]
         if all(r and r['total_elapsed_seconds'] for r in ts):
             time_rows.append((c,*[r['total_elapsed_seconds'] for r in ts]))

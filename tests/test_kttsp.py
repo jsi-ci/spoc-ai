@@ -55,14 +55,15 @@ class TestKTTSP(unittest.TestCase):
         self.assertEqual(sum(r['distinct_vectors'] for r in logs),268)
         self.assertEqual(sum(r['distinct_orders'] for r in logs),150)
         with (ROOT/'results/challenge-timing.csv').open() as f:rows=[r for r in csv.DictReader(f) if r['challenge']==CID]
-        self.assertEqual(len(rows),1);self.assertEqual(float(rows[0]['total_elapsed_seconds']),1289.633)
+        self.assertEqual({r['model']:float(r['total_elapsed_seconds']) for r in rows},{'chatgpt':1289.633,'claude':30035.0})
         with (ROOT/'results/summary.csv').open() as f:rows=[r for r in csv.DictReader(f) if r['challenge']==CID]
-        self.assertEqual(len(rows),3);self.assertTrue(all(not r['total_elapsed_seconds'] for r in rows))
-        self.assertEqual([r['comparison'] for r in rows],['not_improved','improved','improved'])
+        self.assertEqual(len(rows),6);self.assertTrue(all(not r['total_elapsed_seconds'] for r in rows))
+        self.assertEqual([r['comparison'] for r in rows if r['model']=='chatgpt'],['not_improved','improved','improved'])
     def test_hypothetical_combined_ranking(self):
         r=calculate();self.assertEqual([x['problem_ranks']['small'] for x in r['cases']],list(range(6,11)))
         self.assertTrue(all(x['combined_rank']==1 for x in r['cases']))
         self.assertEqual(r,load_json(ROOT/'challenges'/CID/'evidence/chatgpt/ranking-recalculated.json'))
+        self.assertEqual(calculate('claude'),load_json(ROOT/'challenges'/CID/'evidence/claude/ranking-recalculated.json'))
     @unittest.skipUnless(importlib.util.find_spec('pykep') is not None,'PyKEP environment not present')
     def test_independent_official_verification(self):
         from kttsp import audit_vector,summary

@@ -32,6 +32,7 @@ def details(c,p,root,content):
         if num==7 and model=='chatgpt':scope='Complete search candidates with matched official replay scores; verification-only records excluded. Stars mark first logged candidates of seeded final runs.'
         if num==8 and model=='chatgpt' and pid!='tiny':scope='Complete formations with matched ESA replay fitness. Stars mark the first logged candidates in runs initialized from earlier grids.'
         if num==5:scope='Comparable aggregate-mission scores only, split by official and accelerated evaluator. Route and single-scenario records are excluded.'
+        if num==10 and model=='claude':scope='Complete tours scored in the merged logs; reported infeasible scored tours are shown separately without a running-best line. Unscheduled tours and unlogged surrogate moves are excluded.'
         if num==11 and model=='claude':scope='Recorded fleets on the merged campaign clock, including retrospectively scored prototypes. Dotted lines mark starts of recorded stages. Internal search moves are not fully logged.'
         if num==12 and pid=='trajectory-matching':scope='Six completed mission evaluations; interrupted attempts have no scored point.'
         if num==3 and model=='claude':scope='Rounded internal-simulator scores; official final verification is separate.'

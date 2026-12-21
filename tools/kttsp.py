@@ -53,8 +53,8 @@ def audit_vector(c,x):
 
 def summary(r):return {k:v for k,v in r.items() if k!='transfers'}
 
-def comparison(c,r,x):
-    old=load_json(c/'chatgpt/original-best.json');historical=old['x'];public=load_json(c/'chatgpt/metadata.json')['leaderboard']['best_official_fitness']
+def comparison(c,r,x,model='chatgpt'):
+    old=load_json(c/model/'original-best.json');historical=old.get('x',old.get('decisionVector'));public=load_json(c/model/'metadata.json')['leaderboard']['best_official_fitness']
     a,b,i=decompose(c,x);u,v,j=decompose(c,historical)
     difference=r['official_fitness']-old['score']
     return dict(archived_official_fitness=old['score'],official_fitness_difference=difference,same_official_fitness=r['official_fitness']==old['score'],fitness_within_1e_8_days=abs(difference)<=1e-8,same_visit_order=i==j,same_decision_vector=x==historical,public_best=public,better_than_public_best=r['official_fitness']<public)

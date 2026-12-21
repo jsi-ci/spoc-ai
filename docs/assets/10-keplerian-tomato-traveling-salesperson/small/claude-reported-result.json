@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "reported_fitness": "111.75601477259173",
+  "precision": "full_precision",
+  "decimal_places": null,
+  "source": {
+    "repository_path": "challenges/10-keplerian-tomato-traveling-salesperson/problems/small/claude/original-best.json",
+    "archive_member": "10 Keplerian Tomato Traveling Salesperson/small/solution.json",
+    "sha256": "0f0cda5ebec5bbcdbba4bb90c7894028a7ba4c2290f3959e4f1161638266cb0a",
+    "literal": "111.75601477259173",
+    "json_pointer": "/score"
+  },
+  "independently_verified_fitness": null,
+  "agreement": "unavailable"
+}

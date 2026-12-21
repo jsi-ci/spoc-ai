@@ -52,11 +52,11 @@ STATUS = {
   ('Exact fitness and objective pairs','Fresh generator starts from official graph data; 19 of 20 vectors match exactly.'),
   ('Clean-copy trial reproduced','The clean-copy trial matched all four orders. Earlier winning-campaign starting trees, source revisions and lineage are missing; full delivered 3,600-second run pending.')),
  ('10','small'): (
-  ('Same route, equivalent fitness','The tuned search regenerates its intermediate routes. Numerical fitness difference is about 4.26 × 10⁻¹⁴ days; vector is not byte-identical.'), None),
+  ('Same route, equivalent fitness','The tuned search regenerates its intermediate routes. Numerical fitness difference is about 4.26 × 10⁻¹⁴ days; vector is not byte-identical.'), ('Source preflight passed','Claude reports a deterministic clean-copy repeat; independent full execution is pending. Tables are regenerated from official input.')),
  ('10','medium'): (
-  ('Exact route and fitness','The tuned search regenerates its intermediate routes and schedules.'), None),
+  ('Exact route and fitness','The tuned search regenerates its intermediate routes and schedules.'), ('Source preflight passed','Delivered fresh program uses 12-day rather than the historical 5-day regular flight tables, so the historical winner is not faithfully reconstructed.')),
  ('10','large'): (
-  ('Exact route and fitness','The tuned search regenerates its intermediate routes and schedules.'), None),
+  ('Exact route and fitness','The tuned search regenerates its intermediate routes and schedules.'), ('Source preflight passed','Historical splice script, source revisions and later search states are missing. The cleaned-up fresh entrypoint is available; complete historical reconstruction is not established.')),
  ('11','main'): (
   ('Full run: no feasible solution','The fresh selected branch regenerated the LP, but its subset starts and parent proposals differ from the historical ones. Conditional refinement from the saved optimized LP and three parent files recovered the archived winner.'),
   ('Quick test: feasible 29','The delivered optimizer starts from official data, regenerates the columns and LP pools, and polishes newly found fleets. The 120-second quick execution returned a feasible 29; full 2,700-second-budget execution pending. No archived optimized starting state is needed.')),
@@ -92,7 +92,7 @@ def status_table(manifests,root,*,overview=False,hub=False):
     return '<div class="scroll"><table class="reproduction-status"><thead><tr><th scope="col">Problem</th><th scope="col" class="gpt-heading">ChatGPT</th><th scope="col" class="claude-heading">Claude</th></tr></thead><tbody>'+''.join(rows)+'</tbody></table></div>'
 def overview(manifests,root='../'):
     from build_website import sect
-    return sect('Reproduction status across the study','<p>These are the results of independent executions performed so far. The archived solutions for every processed model/problem have already been independently evaluated. An exact fitness is not necessarily an identical solution or a recreation of the entire historical development campaign. A full delivered-program run may differ from the winning historical run when the latter used earlier optimized inputs or missing source revisions.</p>'+status_table(manifests,root,overview=True),'status')
+    return sect('Reproduction status across the study','<p>These are the results of independent executions performed so far. The problem reports distinguish independently verified official results from any pending evaluator checks. An exact fitness is not necessarily an identical solution or a recreation of the entire historical development campaign. A full delivered-program run may differ from the winning historical run when the latter used earlier optimized inputs or missing source revisions.</p>'+status_table(manifests,root,overview=True),'status')
 
 def execution_section(c,p,root):
     from build_website import esc,code,sect
@@ -161,7 +161,9 @@ def execution_section(c,p,root):
         if pid=='medium':conditional.append(('ChatGPT — cached assembly','Starts from the archived optimized regional orders instead of rebuilding them.',activate(venv)+run('chatgpt')+' --cached'))
     elif num=='10':
         from kttsp_website import setup as kttsp_setup
-        setup=kttsp_setup(code);note='The run builds the delivered native kernels and regenerates intermediate routes and schedules. The original search enforces the stricter minimum flight-time limits where official input copies differ.'
+        setup=kttsp_setup(code);env={'chatgpt':'kttsp','claude':'kttsp-claude'}
+        setup+='<h4>Claude environment</h4><p>Use a separate environment with the reported package versions (Linux or WSL 2; not independently installed in this revision). If using the minimal PyKEP setup above, clear its PYTHONPATH override before activating this environment.</p>'+code(named_environment('kttsp-claude',f'challenges/{cid}/environment-claude.yml'))
+        note='Both fresh launchers regenerate their search inputs. ChatGPT uses native C++ kernels; Claude uses Numba and the original shell pipeline, including its original table sizes and time budgets. The complete historical winning sequence cannot be reconstructed for Claude Medium or Large.'
     elif num=='11':
         from advertising_website import setup as advertising_setup
         setup=advertising_setup(code);venv='spoc-ai-advertising';env={'chatgpt':venv,'claude':'spoc-ai-advertising-claude'}
@@ -181,7 +183,7 @@ def execution_section(c,p,root):
     body=status+f'<p>See the <a href="{guide}#protocol">reproduction protocol</a> for the distinction between verifying a solution, executing a fresh algorithm, and replaying a stage from optimized historical inputs.</p>'
     body+='<h3>1. Set up the environment</h3><p>Open a terminal in the spoc-ai repository root. Create each required environment only once. Keep the indicated environment active when running the commands below.</p>'+setup
     body+='<h3>2. Verify the archived solution(s)</h3><p>Independently evaluate the original delivered solution or set without running optimization.</p>'
-    if num=='06':
+    if num in ('06','10'):
         body+=''.join('<h4>'+label(m)+'</h4>'+code(activate(env[m])+verify(m)) for m in models)
     else:body+=code(activate(venv)+verify('both' if len(models)==2 else models[0]))
     body+='<h3>3. Execute from fresh official data</h3><p>Run the documented delivered algorithm, starting without saved optimized search inputs. Depending on the problem, this may reproduce an earlier incumbent or a different result instead of the archived winner.</p>'
@@ -192,7 +194,7 @@ def execution_section(c,p,root):
     if quick:
         body+='<details><summary>Optional reduced-budget smoke test</summary><p>Use these shorter runs to test the pipeline; they do not establish full reproduction.</p>'+''.join('<h4>'+label(m)+'</h4>'+code(activate(env.get(m,''))+run(m)+' --quick') for m in quick)+'</details>'
     body+='<h3>4. Verify the generated run report</h3>'
-    if num=='06':body+='<p>Activate the environment for the model whose run you want to verify.</p>'+''.join('<h4>'+label(m)+'</h4>'+code(activate(env[m])) for m in models)
+    if num in ('06','10'):body+='<p>Activate the environment for the model whose run you want to verify.</p>'+''.join('<h4>'+label(m)+'</h4>'+code(activate(env[m])) for m in models)
     elif venv:body+=code(activate(venv))
     else:body+='<p>Keep the environment from step 1 active, including any required library-path exports.</p>'
     body+=f'<p>Copy and paste the complete verification command printed at the end of the run. To find the exact commands for previous runs, use:</p>{code("python tools/list_runs.py")}<p>A successful check validates the returned solution; it does not require the historical best fitness to be reproduced. See <a href="{guide}#reports">how to interpret the verification output</a>.</p>'

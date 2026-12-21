@@ -1,0 +1,26 @@
+{
+  "derived_fitness": 240.95926798181318,
+  "physical_feasible": true,
+  "schedule_and_permutation_valid": true,
+  "targets": 1051,
+  "decision_dimension": 3151,
+  "minimum_flight_days": 0.002589529423884271,
+  "minimum_flight_limit_days": 0.001,
+  "minimum_wait_days": -1.4162282457874653e-14,
+  "total_wait_days": 9.194055558700287,
+  "total_flight_days": 231.7652124231129,
+  "exception_count": 5,
+  "exception_legs": [
+    150,
+    531,
+    681,
+    731,
+    901
+  ],
+  "max_delta_v_m_s": 599.999950000006,
+  "max_flown_delta_v_m_s": 599.9999500002366,
+  "max_position_miss_m": 7.07204230415082e-05,
+  "max_regular_delta_v_m_s": 99.99996001142881,
+  "dv_tolerance_m_s": 0.001,
+  "position_tolerance_m": 1.0
+}

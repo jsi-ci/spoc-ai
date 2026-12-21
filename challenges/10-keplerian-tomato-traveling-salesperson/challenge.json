@@ -10,10 +10,11 @@
       "title": "Small instance",
       "objective_type": "single_objective",
       "fitness_direction": "minimize",
-      "status": "partial",
+      "status": "audited",
       "adapter": "kttsp",
       "models_available": [
-        "chatgpt"
+        "chatgpt",
+        "claude"
       ]
     },
     {
@@ -21,10 +22,11 @@
       "title": "Medium instance",
       "objective_type": "single_objective",
       "fitness_direction": "minimize",
-      "status": "partial",
+      "status": "audited",
       "adapter": "kttsp",
       "models_available": [
-        "chatgpt"
+        "chatgpt",
+        "claude"
       ]
     },
     {
@@ -32,10 +34,11 @@
       "title": "Large instance",
       "objective_type": "single_objective",
       "fitness_direction": "minimize",
-      "status": "partial",
+      "status": "audited",
       "adapter": "kttsp",
       "models_available": [
-        "chatgpt"
+        "chatgpt",
+        "claude"
       ]
     }
   ]

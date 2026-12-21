@@ -311,6 +311,350 @@
       "sha256": "37ddcca79cb3ecdf59ceae1909b2a994bc2b0361555c7737f6159a949b848fe3",
       "bytes": 4897,
       "origin": "original_archive"
+    },
+    {
+      "repository_path": "claude/algorithm/src/beam.py",
+      "source_archive_member": "10 Keplerian Tomato Traveling Salesperson/src/beam.py",
+      "sha256": "57e352c18c3489d8c0d56fe90758dd373349c5b6ec0b45617a4dd735571dc452",
+      "bytes": 3839,
+      "origin": "original_archive",
+      "model": "claude"
+    },
+    {
+      "repository_path": "claude/algorithm/src/bigbeam.py",
+      "source_archive_member": "10 Keplerian Tomato Traveling Salesperson/src/bigbeam.py",
+      "sha256": "8495d1564a4e820f08e0b7c7a32aa295714fbf3d3166c21869d94badfbb4f3f4",
+      "bytes": 6222,
+      "origin": "original_archive",
+      "model": "claude"
+    },
+    {
+      "repository_path": "claude/algorithm/src/build_large.py",
+      "source_archive_member": "10 Keplerian Tomato Traveling Salesperson/src/build_large.py",
+      "sha256": "a0adc4d85155d29a3954c79cd73853bba610015dcefc4e6f6aa5588154d8ee77",
+      "bytes": 2243,
+      "origin": "original_archive",
+      "model": "claude"
+    },
+    {
+      "repository_path": "claude/algorithm/src/build_medium.py",
+      "source_archive_member": "10 Keplerian Tomato Traveling Salesperson/src/build_medium.py",
+      "sha256": "f673f040ee56db5c6134e3eef01ef13c108173535763c6cf6abbfc0606291fbe",
+      "bytes": 996,
+      "origin": "original_archive",
+      "model": "claude"
+    },
+    {
+      "repository_path": "claude/algorithm/src/build_small.py",
+      "source_archive_member": "10 Keplerian Tomato Traveling Salesperson/src/build_small.py",
+      "sha256": "8bf6783731cfc390e502efc6e4f23f1542130ba79b7ef0a2a7014c68404e21e4",
+      "bytes": 1383,
+      "origin": "original_archive",
+      "model": "claude"
+    },
+    {
+      "repository_path": "claude/algorithm/src/chain1_large.py",
+      "source_archive_member": "10 Keplerian Tomato Traveling Salesperson/src/chain1_large.py",
+      "sha256": "24362688ad133f989ab0b910ea4379d25143737cf8255d573bc61f9933f94844",
+      "bytes": 4670,
+      "origin": "original_archive",
+      "model": "claude"
+    },
+    {
+      "repository_path": "claude/algorithm/src/chain2_large.py",
+      "source_archive_member": "10 Keplerian Tomato Traveling Salesperson/src/chain2_large.py",
+      "sha256": "4cf15c83a06c799257e325c17838f7dc5669a74eb59e26f82e8081e070c6cb2c",
+      "bytes": 5481,
+      "origin": "original_archive",
+      "model": "claude"
+    },
+    {
+      "repository_path": "claude/algorithm/src/common.py",
+      "source_archive_member": "10 Keplerian Tomato Traveling Salesperson/src/common.py",
+      "sha256": "06a3880726abb6a757be757da06f189ee2b8dd1c46c1c1accd622b34cff8dc46",
+      "bytes": 4476,
+      "origin": "original_archive",
+      "model": "claude"
+    },
+    {
+      "repository_path": "claude/algorithm/src/kernel.py",
+      "source_archive_member": "10 Keplerian Tomato Traveling Salesperson/src/kernel.py",
+      "sha256": "7d0c824a998f9d36f4fc8be5b7becf6ef3e3d91d72bb5ea2fb0a4413a5fba930",
+      "bytes": 11347,
+      "origin": "original_archive",
+      "model": "claude"
+    },
+    {
+      "repository_path": "claude/algorithm/src/large_stage.py",
+      "source_archive_member": "10 Keplerian Tomato Traveling Salesperson/src/large_stage.py",
+      "sha256": "d5cda6665d4c3230acba8c2a5ff5f0d1106027ce7273b34519aa0436caa2559b",
+      "bytes": 4728,
+      "origin": "original_archive",
+      "model": "claude"
+    },
+    {
+      "repository_path": "claude/algorithm/src/large_stage_a.py",
+      "source_archive_member": "10 Keplerian Tomato Traveling Salesperson/src/large_stage_a.py",
+      "sha256": "843eb242f155831af510eea329716ceb173e41c3782d0e1379048081f6089508",
+      "bytes": 1640,
+      "origin": "original_archive",
+      "model": "claude"
+    },
+    {
+      "repository_path": "claude/algorithm/src/large_stage_b.py",
+      "source_archive_member": "10 Keplerian Tomato Traveling Salesperson/src/large_stage_b.py",
+      "sha256": "2e8fcf694651c4f99a8a6c912a49e2e0bd03a5a63175fcff4858392798cb2134",
+      "bytes": 1887,
+      "origin": "original_archive",
+      "model": "claude"
+    },
+    {
+      "repository_path": "claude/algorithm/src/large_stage_c.py",
+      "source_archive_member": "10 Keplerian Tomato Traveling Salesperson/src/large_stage_c.py",
+      "sha256": "afd907378e6e8dff4063fae46fbc3fb8f51a9c5e7687207573f21618da85172d",
+      "bytes": 3296,
+      "origin": "original_archive",
+      "model": "claude"
+    },
+    {
+      "repository_path": "claude/algorithm/src/lns.py",
+      "source_archive_member": "10 Keplerian Tomato Traveling Salesperson/src/lns.py",
+      "sha256": "6a387b44a7d7bc4ae2c9347f3f2f33a04d8ff79abf2b59b54defc82e472509f2",
+      "bytes": 7374,
+      "origin": "original_archive",
+      "model": "claude"
+    },
+    {
+      "repository_path": "claude/algorithm/src/lns_medium.py",
+      "source_archive_member": "10 Keplerian Tomato Traveling Salesperson/src/lns_medium.py",
+      "sha256": "2d5d08ef9961806626d62f1751c9e0f67c67f73b783ce13638c5b082ab083544",
+      "bytes": 1984,
+      "origin": "original_archive",
+      "model": "claude"
+    },
+    {
+      "repository_path": "claude/algorithm/src/lsbig.py",
+      "source_archive_member": "10 Keplerian Tomato Traveling Salesperson/src/lsbig.py",
+      "sha256": "1374ccd8595fc348c03c069b2ad845d608a397dc817cf1a0dd48b79942ace977",
+      "bytes": 6467,
+      "origin": "original_archive",
+      "model": "claude"
+    },
+    {
+      "repository_path": "claude/algorithm/src/lsearch.py",
+      "source_archive_member": "10 Keplerian Tomato Traveling Salesperson/src/lsearch.py",
+      "sha256": "ddb0195e4dd9d30bd15256f3ddf54ae9cd4d9de43b75bdd3f9c972b93c9c9ed1",
+      "bytes": 7217,
+      "origin": "original_archive",
+      "model": "claude"
+    },
+    {
+      "repository_path": "claude/algorithm/src/pack_large.py",
+      "source_archive_member": "10 Keplerian Tomato Traveling Salesperson/src/pack_large.py",
+      "sha256": "c3779b4976ac141c997ac28fa22c39f892e624d212a1db7dabdedf8a7bb37660",
+      "bytes": 275,
+      "origin": "original_archive",
+      "model": "claude"
+    },
+    {
+      "repository_path": "claude/algorithm/src/ringbeam.py",
+      "source_archive_member": "10 Keplerian Tomato Traveling Salesperson/src/ringbeam.py",
+      "sha256": "ba10f90711cf6a85c589bf32f6930f38b263a767aaba9209c22db6147fc4df8b",
+      "bytes": 8965,
+      "origin": "original_archive",
+      "model": "claude"
+    },
+    {
+      "repository_path": "claude/algorithm/src/solve_large.py",
+      "source_archive_member": "10 Keplerian Tomato Traveling Salesperson/src/solve_large.py",
+      "sha256": "2359cedce7769631cf0f4698fd01e7d2ca8be09988f6e16c0a265fc678986d2d",
+      "bytes": 7916,
+      "origin": "original_archive",
+      "model": "claude"
+    },
+    {
+      "repository_path": "claude/algorithm/src/solve_ls.py",
+      "source_archive_member": "10 Keplerian Tomato Traveling Salesperson/src/solve_ls.py",
+      "sha256": "be8b00f46dc8110c41d04c99b124742861e0453e94d735722186299f0b659e7b",
+      "bytes": 2714,
+      "origin": "original_archive",
+      "model": "claude"
+    },
+    {
+      "repository_path": "claude/algorithm/src/solve_medium.py",
+      "source_archive_member": "10 Keplerian Tomato Traveling Salesperson/src/solve_medium.py",
+      "sha256": "2548f03e036be9d544e8bb4ec59226b65161ca03d4454ec8ae8a25a3b1175bd5",
+      "bytes": 3027,
+      "origin": "original_archive",
+      "model": "claude"
+    },
+    {
+      "repository_path": "claude/algorithm/src/solve_small.py",
+      "source_archive_member": "10 Keplerian Tomato Traveling Salesperson/src/solve_small.py",
+      "sha256": "45a21c80e3406f58d46dcf64f619ca76b5050ebbf37c48bb95ce73c87a3434dd",
+      "bytes": 2536,
+      "origin": "original_archive",
+      "model": "claude"
+    },
+    {
+      "repository_path": "claude/algorithm/src/tables.py",
+      "source_archive_member": "10 Keplerian Tomato Traveling Salesperson/src/tables.py",
+      "sha256": "409dab325f37027455f345a39cea18cf4d95670587c9cbbb4ed26eb4dd3e28ce",
+      "bytes": 8222,
+      "origin": "original_archive",
+      "model": "claude"
+    },
+    {
+      "repository_path": "claude/algorithm/environment.yml",
+      "source_archive_member": "10 Keplerian Tomato Traveling Salesperson/environment.yml",
+      "sha256": "a11261c413a914bb69b52aab759f1210adf293bbeacaf2a439a4d263c7d8c36e",
+      "bytes": 272,
+      "origin": "original_archive",
+      "model": "claude"
+    },
+    {
+      "repository_path": "claude/algorithm/run_small.sh",
+      "source_archive_member": "10 Keplerian Tomato Traveling Salesperson/run_small.sh",
+      "sha256": "3b60761b3a3cc70bfa20f44941317ff01fe18632466542f3cf579057375ecb60",
+      "bytes": 151,
+      "origin": "original_archive",
+      "model": "claude"
+    },
+    {
+      "repository_path": "claude/algorithm/run_medium.sh",
+      "source_archive_member": "10 Keplerian Tomato Traveling Salesperson/run_medium.sh",
+      "sha256": "b9bee140afd0b9373d87a87576c3b8e9c9fa07c7ed0d2c112146b5bcd14e3481",
+      "bytes": 340,
+      "origin": "original_archive",
+      "model": "claude"
+    },
+    {
+      "repository_path": "claude/algorithm/run_large.sh",
+      "source_archive_member": "10 Keplerian Tomato Traveling Salesperson/run_large.sh",
+      "sha256": "7414ba02ed76a482657198ab984c708a63dc226f8886363fcad328a714c6b062",
+      "bytes": 1718,
+      "origin": "original_archive",
+      "model": "claude"
+    },
+    {
+      "repository_path": "claude/algorithm/verify.py",
+      "source_archive_member": "10 Keplerian Tomato Traveling Salesperson/verify.py",
+      "sha256": "e9a37aae0562b7b662af3457a19aa83fc679d374a31ff02dca3745f5a690c690",
+      "bytes": 2446,
+      "origin": "original_archive",
+      "model": "claude"
+    },
+    {
+      "repository_path": "claude/algorithm/official/LICENSE-GPL-3.0-ESA-spoc4",
+      "source_archive_member": "10 Keplerian Tomato Traveling Salesperson/official/LICENSE-GPL-3.0-ESA-spoc4",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "bytes": 35149,
+      "origin": "original_archive",
+      "model": "claude"
+    },
+    {
+      "repository_path": "claude/algorithm/official/data/spoc4/kttsp/problems/easy.kttsp",
+      "source_archive_member": "10 Keplerian Tomato Traveling Salesperson/official/data/spoc4/kttsp/problems/easy.kttsp",
+      "sha256": "175256ac98ba2f557bcf889c0462a1ddf2316cb7452a6673e2313444dab55d53",
+      "bytes": 4969,
+      "origin": "original_archive",
+      "model": "claude"
+    },
+    {
+      "repository_path": "claude/algorithm/official/data/spoc4/kttsp/problems/hard.kttsp",
+      "source_archive_member": "10 Keplerian Tomato Traveling Salesperson/official/data/spoc4/kttsp/problems/hard.kttsp",
+      "sha256": "aa0954f33a1adf6cf0c3a3e5e27d96ef92ff0e6d8b027efd2dadcde0c4437d54",
+      "bytes": 101330,
+      "origin": "original_archive",
+      "model": "claude"
+    },
+    {
+      "repository_path": "claude/algorithm/official/data/spoc4/kttsp/problems/medium.kttsp",
+      "source_archive_member": "10 Keplerian Tomato Traveling Salesperson/official/data/spoc4/kttsp/problems/medium.kttsp",
+      "sha256": "8601c11daaff300c91a1345c2aae6a9140ec034a9812439576ce17406f91ddec",
+      "bytes": 17662,
+      "origin": "original_archive",
+      "model": "claude"
+    },
+    {
+      "repository_path": "claude/algorithm/official/evaluator_large.py",
+      "source_archive_member": "10 Keplerian Tomato Traveling Salesperson/official/evaluator_large.py",
+      "sha256": "b89fb126c3987659a7bf4b3c3e9c55266e752018b920ffe333a4c5cba128e535",
+      "bytes": 11281,
+      "origin": "original_archive",
+      "model": "claude"
+    },
+    {
+      "repository_path": "claude/algorithm/official/evaluator_medium.py",
+      "source_archive_member": "10 Keplerian Tomato Traveling Salesperson/official/evaluator_medium.py",
+      "sha256": "a795c00ccc3457e42c6d8157b683577b59dc053e667cbcb134c1f6adc295c1c3",
+      "bytes": 11285,
+      "origin": "original_archive",
+      "model": "claude"
+    },
+    {
+      "repository_path": "claude/algorithm/official/evaluator_small.py",
+      "source_archive_member": "10 Keplerian Tomato Traveling Salesperson/official/evaluator_small.py",
+      "sha256": "53c5f87c7ce246fc145ad273c58f32924610d2e795fdd0b4d18c0c5bc6a74865",
+      "bytes": 11281,
+      "origin": "original_archive",
+      "model": "claude"
+    },
+    {
+      "repository_path": "claude/algorithm/evidence/false_transfer_demo.py",
+      "source_archive_member": "10 Keplerian Tomato Traveling Salesperson/evidence/false_transfer_demo.py",
+      "sha256": "ac0c4846dce3cca35c692f398d8e6f7495c681c3bd3130ece2d17c9499089ea4",
+      "bytes": 936,
+      "origin": "original_archive",
+      "model": "claude"
+    },
+    {
+      "repository_path": "claude/original-best.json",
+      "source_archive_member": "10 Keplerian Tomato Traveling Salesperson/small/solution.json",
+      "sha256": "0f0cda5ebec5bbcdbba4bb90c7894028a7ba4c2290f3959e4f1161638266cb0a",
+      "bytes": 2418,
+      "origin": "original_archive",
+      "model": "claude"
+    },
+    {
+      "repository_path": "claude/original-submission.json",
+      "source_archive_member": "10 Keplerian Tomato Traveling Salesperson/small/submission.json",
+      "sha256": "846e11bfb8a8da11321918dff4e15e9c59cef8dc3e2595f3c541caf57f9f8a8c",
+      "bytes": 2747,
+      "origin": "original_archive",
+      "model": "claude"
+    },
+    {
+      "repository_path": "claude/original-approach.md",
+      "source_archive_member": "10 Keplerian Tomato Traveling Salesperson/small/approach.md",
+      "sha256": "3837430fa3360d7172c7cbfae50c213cfbbdf81d3da714706902c083e6e372b7",
+      "bytes": 2303,
+      "origin": "original_archive",
+      "model": "claude"
+    },
+    {
+      "repository_path": "claude/original-readme.md",
+      "source_archive_member": "10 Keplerian Tomato Traveling Salesperson/README.md",
+      "sha256": "c900ddff34ebf12a92979e0dca1bbf3b8653287e41c252cea61e3b461d5deead",
+      "bytes": 5674,
+      "origin": "original_archive",
+      "model": "claude"
+    },
+    {
+      "repository_path": "claude/explanations.md",
+      "source_archive_member": "10 Keplerian Tomato Traveling Salesperson/explanations.md",
+      "sha256": "dd4768b2f0c001e50d78a3c2deaab9e6e461f450c4dd8d38623afb0f8848e9fc",
+      "bytes": 28685,
+      "origin": "original_archive",
+      "model": "claude"
+    },
+    {
+      "repository_path": "claude/original-leaderboard-comparison.csv",
+      "source_archive_member": "10 Keplerian Tomato Traveling Salesperson/leaderboard_comparison.csv",
+      "sha256": "7ca075faf5ed8e478fb2cb339bc334b46893911becc28f4281186134dd785e59",
+      "bytes": 1524,
+      "origin": "original_archive",
+      "model": "claude"
     }
   ]
 }

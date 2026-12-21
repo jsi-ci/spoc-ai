@@ -1,0 +1,9 @@
+name: kttsp
+channels: [conda-forge]
+dependencies:
+  - python=3.11
+  - pykep=2.6        # the official evaluator needs pykep 2.x, not 3.x (2.x is not on PyPI for current Pythons)
+  - numba            # 0.68.1 used
+  - numpy            # 2.4.6 used
+  - scipy
+  - matplotlib

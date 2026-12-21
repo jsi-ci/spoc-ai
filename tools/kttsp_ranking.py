@@ -3,7 +3,7 @@ import csv,itertools,collections,json
 from common import ROOT,load_json
 from kttsp import CID,IDS
 
-def calculate():
+def calculate(model="chatgpt"):
     root=ROOT/'challenges'/CID
     with (root/'evidence/chatgpt/leaderboards.csv').open(newline='') as f:snapshot=list(csv.DictReader(f))
     boards=[[r for r in snapshot if r['board']==pid] for pid in IDS]
@@ -17,7 +17,7 @@ def calculate():
     assert [round(v/9,3) for v in original[:10]]==[float(r['score']) for r in snapshot if r['board']=='combined']
     ranges=[]
     for pid,board in zip(IDS,boards):
-        score=load_json(root/'problems'/pid/'chatgpt/original-best.json')['score']
+        score=load_json(root/'problems'/pid/model/'original-best.json')['score']
         ranges.append(range(1+sum(float(r['score'])+.0005<score for r in board),2+sum(float(r['score'])-.0005<=score for r in board)))
     cases=[]
     for ranks in itertools.product(*ranges):

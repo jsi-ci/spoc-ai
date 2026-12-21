@@ -1,0 +1,8 @@
+{
+  "points": 17,
+  "source": "Derived from SHA-256-checked original log: data/10-keplerian-tomato-traveling-salesperson/original-claude/small/evaluations.csv",
+  "status": "available",
+  "plot_points_sha256": "3eab08b8d7a559d718e58e5dfc53156b3e4af25154f26be20cdab5c1d15f53ab",
+  "warm_start": null,
+  "evaluation_count_plot": false
+}

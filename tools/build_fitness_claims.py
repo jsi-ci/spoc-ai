@@ -39,6 +39,7 @@ for p in ('small','medium','large'):
     machine(9,p,'chatgpt','original-best.json','/score')
     machine(9,p,'claude','original-best.json','/official_score')
     machine(10,p,'chatgpt','original-best.json','/score')
+    machine(10,p,'claude','original-best.json','/score')
 prose(11,'main','chatgpt','original-approach.md',3,'28')
 machine(11,'main','claude','evidence/best_solution.json','/score')
 for p in ('matching-i','matching-ii','trajectory-matching'):
