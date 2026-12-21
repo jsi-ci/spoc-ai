@@ -147,6 +147,7 @@ def main():
             ok &= r['feasible'] and r['aggregation_matches'] and (a.vector is not None or summary['same_official_fitness'])
             print(json.dumps({'challenge':a.challenge,'problem_id':a.problem,'model':model,**summary},indent=2))
         return 0 if ok else 1
+    from delivery_scheduling import audit_vector
     c=challenge_path(a.challenge,a.problem); ok=True
     for model in MODELS if a.model=='both' else (a.model,):
         x=load_json(a.vector or c/model/'solution.json'); r=audit_vector(c,x)
