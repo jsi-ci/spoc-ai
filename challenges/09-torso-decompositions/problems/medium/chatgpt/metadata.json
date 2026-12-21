@@ -156,41 +156,7 @@
     "scope": "Logged complete vector/threshold records; regional internal trials not recorded; only population and verified rows have comparable leaderboard fitness."
   },
   "reproducibility": {
-    "status": "completed",
-    "reports": [
-      {
-        "path": "results/reproductions/09-torso-decompositions/medium/chatgpt/fresh-execution-audit.json",
-        "name": "fresh-execution-audit.json",
-        "label": "Fresh execution audit"
-      },
-      {
-        "path": "results/reproductions/09-torso-decompositions/medium/chatgpt/cached-run-report.zip",
-        "name": "cached-run-report.zip",
-        "label": "Conditional cached assembly report"
-      }
-    ],
-    "comparison": {
-      "archived_official_fitness": -1755492.0,
-      "same_official_fitness": true,
-      "same_ordered_fitness_pairs": true,
-      "same_fitness_pair_set": true,
-      "same_decision_vector_set": true,
-      "official_fitness_difference": 0.0,
-      "public_best": -1745122.0,
-      "better_than_public_best": true
-    },
-    "logged_stage_counts": {
-      "search": 69790,
-      "population": 1,
-      "official": 20,
-      "verified": 1
-    },
-    "heading": "ChatGPT · Exact fresh reproduction",
-    "description": "In a clean staging directory, the original four regional-search programs rebuilt all 102 cached files byte for byte. The original population generator using those newly generated inputs recovered every one of the 20 archived decision vectors, and independent ESA evaluation confirmed the exact original score. The separate conditional assembly from the archived caches also recovered the entire set.",
-    "fresh_execution_audit": "results/reproductions/09-torso-decompositions/medium/chatgpt/fresh-execution-audit.json",
-    "cache_files_exact": 102,
-    "exact_vector_matches": 20,
-    "logged_search_evaluations": 69790,
-    "conditional_elapsed_seconds": 53.77560411100001
+    "heading": "Exact solution set",
+    "description": "All 102 optimized regional-cache orders are regenerated. Optional cached assembly starts with the archived orders."
   }
 }

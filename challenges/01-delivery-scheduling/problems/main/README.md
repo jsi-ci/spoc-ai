@@ -57,7 +57,7 @@ The recovered pool files contain 983,363 raw load rows and 959,032 distinct norm
 | Conditional replay of original window-search stage | Verified, all 320 rows byte-identical using original seed and saved ten-proposal pool | Not established |
 | Conditional replay of decisive solver stage | Prepared from archived winning windows, original solver seed/target; full solver execution pending | Prepared with recovered pools and winning pattern, using later delivered source; exact historical source unavailable |
 
-The ChatGPT retrospective describes several exploratory search streams that contributed to its final seed pool. All ten seed rows are present in the archived 411-row initial pool, but the complete upstream generation and selection procedure is not documented. The original `dual/three.py` with that saved starting pool and seed 712397 reproduced all 320 window proposals byte for byte, including the selected final row. See the [conditional replay audit](../../../../results/reproductions/01-delivery-scheduling/main/chatgpt/window-replay/README.md).
+The ChatGPT retrospective describes several exploratory search streams that contributed to its final seed pool. All ten seed rows are present in the archived 411-row initial pool, but the complete upstream generation and selection procedure is not documented. The original `dual/three.py` with that saved starting pool and seed 712397 reproduced all 320 window proposals byte for byte, including the selected final row. See the conditional replay audit.
 
 Claude's delivered `run.py` is a consolidated end-to-end optimizer created after the original result. Its retrospective reports a successful quick test, but no full-length run of that consolidated program. Its winning branch-and-price source revision was overwritten. The recovered load pools and pattern enable a conditional check with the delivered revision rather than verification of the exact winning execution.
 
@@ -76,7 +76,7 @@ python tools/optimize.py 01-delivery-scheduling claude
 
 ChatGPT's full invocation is the delivered `solve.py fresh` with its original defaults (12 rounds, 3 orders, seed 1100, 8-second MILP limits and 250 milliday flexible boundaries). Its reduced-budget smoke test uses the same program and explicit smaller original command options. Claude's full invocation is the original `run.py --procs 2` (two workers as in the original environment); quick mode delegates to the delivered `--quick` flag. These programs are genuine delivered fresh-data algorithms, but their use cannot establish reconstruction of the original winning runs.
 
-After an execution finishes, copy and paste the complete verification command printed on the final line. Use `python tools/list_runs.py` to locate the corresponding commands for earlier runs. The current independently checked results and limitations are summarized in the [validation record](../../../../results/01-delivery-scheduling-full-execution-validation.md).
+After an execution finishes, copy and paste the complete verification command printed on the final line. Use `python tools/list_runs.py` to locate the corresponding commands for earlier runs. The current independently checked results and limitations are summarized in the [validation record](../../../../docs/reproduce/index.html#status).
 
 ### Conditional stage replay
 

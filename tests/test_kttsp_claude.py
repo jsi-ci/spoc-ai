@@ -18,7 +18,11 @@ class ClaudeKTTSPTests(unittest.TestCase):
             self.assertAlmostEqual(min(float(r['reported_fitness']) for r in rows if r['reported_feasible']=='1'),orig['score'],places=8)
             self.assertEqual((m/'algorithm/official'/f'evaluator_{pid}.py').read_bytes(),(c/'official'/f'{pid}.py').read_bytes())
             self.assertEqual((m/'algorithm/official/data/spoc4/kttsp/problems'/f'{FILES[pid]}.kttsp').read_bytes(),(c/'official/github'/f'{FILES[pid]}.kttsp').read_bytes())
-            self.assertIsNone(load_json(m/'metadata.json')['result']['official_fitness'])
+            self.assertEqual(load_json(m/'metadata.json')['result']['official_fitness'],orig['score'])
+            receipt=load_json(m/'official-verification.json')
+            self.assertTrue(receipt['feasible'])
+            self.assertEqual(receipt['official_fitness'],orig['score'])
+            self.assertTrue(all(receipt['checks'].values()))
     def test_staged_launchers_exclude_historical_inputs(self):
         for pid in IDS:
             with tempfile.TemporaryDirectory(dir=ROOT) as td:

@@ -43,8 +43,9 @@ class TestAdvertising(unittest.TestCase):
         with (self.m/'signal.csv').open() as f:rows=list(csv.DictReader(f))
         self.assertEqual(len(rows),2710)
         self.assertAlmostEqual(sum(float(row['squared_error']) for row in rows)/len(rows),r['mse'],places=14)
+    @unittest.skipUnless((ROOT/"runs/archived-evidence/v37/results").is_dir(),"Optional local reproduction evidence not installed")
     def test_conditional_run(self):
-        d=ROOT/'results/reproductions'/CID/'main/chatgpt'
+        d=ROOT/'runs/archived-evidence/v37/results/reproductions'/CID/'main/chatgpt'
         with zipfile.ZipFile(d/'conditional-run-report.zip') as z:
             r=json.loads(z.read('run.json'));x=json.loads(z.read('solution.json'))
             self.assertEqual(x,load_json(self.m/'solution.json'))
@@ -53,8 +54,9 @@ class TestAdvertising(unittest.TestCase):
             self.assertFalse(r['original_solution_used_as_search_input'])
             self.assertEqual(r['regenerated_inputs_comparison']['refinement']['identical_proposal_rows'],10)
         self.assertTrue(load_json(d/'conditional-run-report.audit.json')['reported_historical_input_hashes_match'])
+    @unittest.skipUnless((ROOT/"runs/archived-evidence/v37/results").is_dir(),"Optional local reproduction evidence not installed")
     def test_completed_fresh_reconstruction(self):
-        directory=ROOT/'results/reproductions'/CID/'main/chatgpt'
+        directory=ROOT/'runs/archived-evidence/v37/results/reproductions'/CID/'main/chatgpt'
         with zipfile.ZipFile(directory/'full-run-report.zip') as z:
             r=json.loads(z.read('run.json'));x=json.loads(z.read('solution.json'))
             self.assertEqual(r['status'],'completed_no_feasible_solution')
@@ -70,7 +72,7 @@ class TestAdvertising(unittest.TestCase):
         self.assertTrue(a['reported_stage_summary_consistent'])
         self.assertTrue(a['reported_convergence_consistent'])
         self.assertFalse(a['recomputed_result']['feasible'])
-        stage=load_json(self.m/'fresh-stage-audit.json')
+        stage=load_json(ROOT/'runs/archived-evidence/v37'/self.m.relative_to(ROOT)/'fresh-stage-audit.json')
         self.assertEqual([stage[f'seed_{k}']['shared_columns'] for k in (13,14,16)],[3,11,4])
     @unittest.skipUnless(importlib.util.find_spec('heyoka') is not None,'Heyoka environment not present')
     def test_independent_official(self):

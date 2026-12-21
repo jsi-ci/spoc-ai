@@ -51,13 +51,8 @@
     "fresh_data_entrypoint": true,
     "historical_full_execution": "not_established",
     "reason": "The driver was assembled after the staged development; floating point and compilation may affect routes.",
-    "complete_delivered_execution": "exact_solution_and_fitness_reproduced",
-    "local_validation": "We executed the complete delivered search with seven threads from only original source and official data. The resulting 19,133-value file was byte-identical to the delivered vector and independently reproduced the official score, 1.364320993. The original driver clock measured 277.522 s to the new solution file. Separately, the archived compact policy rebuilt the same vector exactly.",
-    "archived_checkpoint_matches_final_vector": true,
-    "website_status": "Exact reproduction",
-    "report": "results/reproductions/05-morphing-rovers/main/chatgpt/full-run-report.zip",
-    "new_best_sha256": "09d8a71dac1afa231611a9b809ab5135c0bc80d7cd7d9f97a1da218ad8ca3f25",
-    "driver_elapsed_seconds": 277.52233794
+    "heading": "Exact decision vector",
+    "description": "Terrain masks, routes and controller are regenerated. Native macOS evaluation remained feasible but differed slightly from the Linux reference score; the cause is unknown. The archived compact policy is available for a separate rebuild check."
   },
   "evaluation_log": {
     "rows": 1000002,

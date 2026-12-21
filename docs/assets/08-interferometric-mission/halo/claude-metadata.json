@@ -128,18 +128,14 @@
     "timestamp_semantics": "Original campaign clock; incumbent scores at trace events, including tuning; event timestamps are reconstructed by original archive assembler. Not every evaluated candidate was recorded."
   },
   "reproducibility": {
-    "status": "quick_passed_full_pending",
     "selected_chain": [
       "pt-seed61",
       "pt-seed71"
     ],
     "historical_search_inputs_used": false,
     "scope": "Documented selected search, not full exploratory campaign",
-    "report": "results/reproductions/08-interferometric-mission/halo/claude/quick-run-report.zip",
-    "local_validation": "Both stages completed in a two-second-per-stage smoke test; the independently verified fitness was -1.461629982153. The original 1,200 + 2,100 second search remains to be run. The time-based search is hardware-dependent.",
-    "actual_run_fitness": -1.4616299821534802,
-    "same_archived_vector": false,
-    "same_archived_fitness": false
+    "heading": "Quick test passed",
+    "description": "The second stage starts with newly generated first-stage state. Full timed execution pending."
   },
   "timing": {
     "challenge_timing_path": "challenges/08-interferometric-mission/timing-claude.json",

@@ -61,9 +61,67 @@ sudo apt install build-essential zlib1g-dev curl unzip zstd
 On macOS, install the Xcode Command Line Tools if necessary. The controller
 can attempt compatible Conda recipes natively, but skips recipes requiring
 Linux x86-64 binaries; other native dependency/build failures are recorded.
-For complete coverage use a Linux x86-64 machine or VM. On Apple Silicon,
-x86-64 emulation can be much slower than native Linux. No administrator access
-is requested by the controller itself.
+
+### Native Apple Silicon verification
+
+The following command attempts the separate native saved-solution evaluation
+recipes for Quantum Communications Constellations, Torso Decompositions
+and Luna Tomato Advertising:
+
+```sh
+python tools/batch_reproduce.py --mode verify --challenge 04 09 11
+```
+
+QCC and Torso use conda-forge's PyGMO 2.19.7 instead of the Linux PyPI
+2.20.0 build. The Torso verifier uses native PyTorch 2.6.0. Advertising tries
+the exact Heyoka Python binding via conda-forge (`heyoka.py=7.15.0`),
+rather than compiling it and its C++ dependencies with pip.
+These are compatibility checks of the **saved solutions**, not replacement
+optimization environments. They are untested on Apple Silicon; in particular
+the pinned Heyoka Conda build may not exist. No version downgrade is made.
+The native recipe and imported versions are recorded in the batch manifest.
+If a setup fails or the result differs, use the reference recipe below.
+
+### Linux x86-64 in Docker (macOS, including Apple Silicon)
+
+Install and launch [Docker Desktop](https://docs.docker.com/desktop/setup/install/mac-install/)
+for your Mac, then run from the repository root:
+
+```sh
+bash tools/run_linux_batch.sh
+```
+
+This builds a small Linux amd64 Conda driver image and runs archived
+verification for challenges 04, 05, 08, 09, 11 and 12 (including the rover
+cross-platform discrepancy and the available Logistics problems).
+It installs the original pinned Linux environments, reuses successful
+setups on later invocations, and exports the usual `batch-report.zip`
+under the local repository's `runs/batches/` directory.
+Only the repository directory is mounted from the host, read/write so
+that the report and downloaded data can be retained. No Docker socket
+or additional host directories are mounted. The image ID and host
+architecture are recorded in new batch reports.
+
+To select only the Linux-specific verification jobs or to run one solver:
+
+```sh
+bash tools/run_linux_batch.sh --mode verify --challenge 08 09
+bash tools/run_linux_batch.sh --mode verify --challenge 12 --problem trajectory-matching
+bash tools/run_linux_batch.sh --mode full --challenge 08 --model chatgpt --problem tiny
+```
+
+The same launcher also accepts the batch controller's `--plan`, `--resume`,
+and other arguments, with paths relative to the repository root.
+A report produced in the container uses Linux paths internally; the archive
+is still accessible in the corresponding host directory.
+On Apple Silicon, the amd64 container uses CPU emulation/translation,
+which can be much slower and may expose instruction-set or dependency
+limitations. Prefer a real Linux x86-64 machine for long complete
+optimization runs and performance measurements. The Docker route is a
+reference-platform compatibility route, not a guarantee of matching
+historical wall-clock times. Docker must be installed separately, and
+the first run needs network access and enough disk space for the Conda
+environments.
 
 The controller creates separate environments under `runs/batch-environments/`
 and reuses successful setups with the same dependency specification. It
@@ -75,7 +133,7 @@ uses the delivered SHA-pinned minimal PyKEP installer; the Interferometric and
 Logistics installers are likewise reused. No historical optimized input is
 supplied to the new search. Claude's unavailable Logistics results are skipped.
 
-Every batch produces `runs/batches/<batch-id>/batch-report.zip`. It includes:
+Every batch produces `runs/batches/<batch-id>/batch-report.zip`. This and all other new reproduction outputs stay local in the Git-ignored runs/ folder. Use zenodo/ for local preparation of publication archives. The public repository records only concise reproduction assessments. The batch includes:
 
 - `batch.json`: selected jobs, requested mode, repository tool hashes, environment
   specifications and actual package versions, execution/verification exit codes,
@@ -240,7 +298,7 @@ Extract the complete original model outputs into the corresponding folders. The 
 
 ## Validation status
 
-The original Delivery Scheduling solutions are independently verified. ChatGPT's original window generator reproduced all 320 output rows byte for byte conditional on its saved seed pool. The original fresh-data entry points have been staged but not independently executed end-to-end using the revised wrapper; a faithful historical winning-run reconstruction is not established for either model. See [the validation record](results/01-delivery-scheduling-full-execution-validation.md).
+The original Delivery Scheduling solutions are independently verified. ChatGPT's original window generator reproduced all 320 output rows byte for byte conditional on its saved seed pool. The original fresh-data entry points have been staged but not independently executed end-to-end using the revised wrapper; a faithful historical winning-run reconstruction is not established for either model. See [the reproduction assessment](docs/reproduce/index.html#status).
 
 
 ## Trappist Tour (02)
@@ -260,7 +318,7 @@ Follow the [challenge-specific Conda and execution instructions](challenges/04-q
 
 ## Morphing Rovers (05)
 
-See the [challenge execution instructions](challenges/05-morphing-rovers/problems/main/README.md) for Conda setup, independent verification, complete original search and log/trajectory plots. Linux x86-64 (or Windows WSL 2) is required for the native code. Both original vectors reproduce their official scores. ChatGPT's complete original fresh-data search reproduced the original vector byte for byte. Claude's original build and terrain preparation passed; the full timed pipeline remains pending. The archived compact policy rebuild is a separate check, not a search.
+See the [challenge execution instructions](challenges/05-morphing-rovers/problems/main/README.md) for Conda setup, independent verification, complete original search and log/trajectory plots. Linux x86-64 (or Windows WSL 2) is required for the native code. Both original vectors reproduce their official scores in the Linux reference environment. Native macOS verification returned a slightly different feasible ChatGPT score, whereas Claude matched. The cause of the platform discrepancy is not established. ChatGPT's complete original fresh-data search reproduced the original vector byte for byte. Claude's original build and terrain preparation passed; the full timed pipeline remains pending. The archived compact policy rebuild is a separate check, not a search.
 
 ## Wormhole Transportation Network (06)
 
@@ -288,7 +346,7 @@ See the [challenge overview](challenges/09-torso-decompositions/README.md) and [
 
 See the [challenge overview](challenges/10-keplerian-tomato-traveling-salesperson/README.md) and [individual web reports](docs/challenges/10-keplerian-tomato-traveling-salesperson/index.html#problems) for the Conda environment and commands. The reference platform is Linux x86-64 (Windows: WSL 2), using PyKEP 2.6.4. Every ChatGPT original vector passed both unmodified ESA datasets, including the stricter flight-time limits and independently evaluated transfers. The complete fresh tuned launcher reproduced the exact Medium and Large vectors and scores. Small reproduced the same visit order and a numerically identical score, with small differences in individual transfer times. The broader adaptive campaign is not reconstructed.
 
-Claude's original full pipelines are staged unchanged. The six tours pass a separate independent bracketed Lambert and numerical propagation check; Claude's official check is pending. The Small pipeline is reported deterministic; the delivered Medium table cap differs from the historical winner and the Large winning chain splice and later states are missing. Only preparation was exercised in this revision.
+Claude's original full pipelines are staged unchanged. The six tours pass a separate independent bracketed Lambert and numerical propagation check, and official verification on both data copies. Claude's three exact official scores were confirmed on macOS. The Small pipeline is reported deterministic; the delivered Medium table cap differs from the historical winner and the Large winning chain splice and later states are missing. Only preparation was exercised in this revision.
 
 ## Luna Tomato Advertising (11)
 

@@ -15,11 +15,12 @@ class TestProgrammableCubes(unittest.TestCase):
             self.assertTrue(all(v==(-1 if i%2==0 else 0) for i,v in enumerate(x[2*n:])))
             for row in load_json(c/'provenance-manifest.json')['files']:
                 self.assertEqual(sha256(c/row['repository_path']),row['sha256'])
+    @unittest.skipUnless((ROOT/"runs/archived-evidence/v37/results").is_dir(),"Optional local reproduction evidence not installed")
     def test_execution_receipts_distinguish_provenance(self):
         for pid in ('iss','jwst','enterprise'):
             c=problem_path(CID,pid);x=load_json(c/'chatgpt/original-compact.json')
             for mode in ('full','decisive'):
-                with zipfile.ZipFile(ROOT/'results/reproductions'/CID/pid/'chatgpt'/f'{mode}-run-report.zip') as z:
+                with zipfile.ZipFile(ROOT/'runs/archived-evidence/v37/results/reproductions'/CID/pid/'chatgpt'/f'{mode}-run-report.zip') as z:
                     d=json.loads(z.read('run.json'));b=z.read('solution.json')
                     self.assertEqual(hashlib.sha256(b).hexdigest(),d['solution_sha256'])
                     self.assertEqual(d['historical_search_inputs_used'],mode=='decisive')

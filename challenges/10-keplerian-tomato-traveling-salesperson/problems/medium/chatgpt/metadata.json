@@ -234,31 +234,7 @@
     "original_search_end_seconds": 720.385678914
   },
   "reproducibility": {
-    "status": "completed",
-    "reports": [
-      {
-        "path": "results/reproductions/10-keplerian-tomato-traveling-salesperson/medium/chatgpt/full-run-report.zip",
-        "name": "full-run-report.zip",
-        "label": "Full execution report"
-      }
-    ],
-    "comparison": {
-      "archived_official_fitness": 146.06411871561562,
-      "official_fitness_difference": 0.0,
-      "same_official_fitness": true,
-      "fitness_within_1e_8_days": true,
-      "same_visit_order": true,
-      "same_decision_vector": true,
-      "public_best": 146.402,
-      "better_than_public_best": true
-    },
-    "logged_evaluations": {
-      "total": 12,
-      "valid": 12,
-      "best": 146.06411871561562
-    },
-    "elapsed_seconds": 40.45877463800002,
-    "heading": "ChatGPT · Exact fresh reproduction",
-    "description": "The unchanged tuned launcher reproduced the exact original order, every departure and flight duration, and identical official fitness (146.064118715616 days). It regenerated the route and all intermediate data using the official inputs. The fresh search recorded 12 complete mission evaluations."
+    "heading": "Exact route and fitness",
+    "description": "The tuned search regenerates its intermediate routes and schedules."
   }
 }

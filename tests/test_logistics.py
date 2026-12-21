@@ -48,9 +48,10 @@ class TestLogistics(unittest.TestCase):
         a=load_json(problem_path(CID,'trajectory-matching')/'chatgpt/log-audit.json')
         self.assertEqual(a['total_rows'],6);self.assertEqual(a['arithmetic_validated_rows'],6);self.assertEqual(a['original_interrupted_calls'],3);self.assertEqual(a['original_arithmetic_checks'],6)
         self.assertTrue(a['all_representation_hashes_match'])
+    @unittest.skipUnless((ROOT/"runs/archived-evidence/v37/results").is_dir(),"Optional local reproduction evidence not installed")
     def test_execution_receipts(self):
         for pid,kind,same,n in [('matching-i','full',False,97),('matching-i','conditional',True,4),('matching-ii','full',True,110),('trajectory-matching','conditional',True,1)]:
-            c=problem_path(CID,pid);directory=ROOT/'results/reproductions'/CID/pid/'chatgpt'
+            c=problem_path(CID,pid);directory=ROOT/'runs/archived-evidence/v37/results/reproductions'/CID/pid/'chatgpt'
             with zipfile.ZipFile(directory/(kind+'-run-report.zip')) as z:
                 d=json.loads(z.read('run.json'));b=z.read('solution.json')
                 self.assertEqual(d['comparison']['same_decision_vector'],same)
@@ -60,13 +61,13 @@ class TestLogistics(unittest.TestCase):
                 self.assertEqual(d['historical_search_inputs_used'],kind=='conditional')
             a=load_json(directory/(kind+'-run-report.audit.json'));self.assertTrue(a['reported_result_matches'])
             self.assertTrue(a['reported_stage_summary_consistent']);self.assertTrue(a['recomputed_result']['feasible'])
-        with zipfile.ZipFile(ROOT/'results/reproductions'/CID/'trajectory-matching/chatgpt/cold-bounded-run-report.zip') as z:
+        with zipfile.ZipFile(ROOT/'runs/archived-evidence/v37/results/reproductions'/CID/'trajectory-matching/chatgpt/cold-bounded-run-report.zip') as z:
             r=json.loads(z.read('run.json'));self.assertNotIn('solution.json',z.namelist());self.assertEqual(r['status'],'time_limit_reached')
             self.assertTrue(r['regenerated_pairing_matches']);self.assertFalse(r['historical_search_inputs_used'])
-        st=load_json(problem_path(CID,'trajectory-matching')/'chatgpt/stage-content-audit.json')['cold_assessment']
+        st=load_json(ROOT/'runs/archived-evidence/v37'/problem_path(CID,'trajectory-matching').relative_to(ROOT)/'chatgpt/stage-content-audit.json')['cold_assessment']
         for k in ('short.txt','rush.txt'):self.assertTrue(st['direct_short_comparisons'][k]['same_array'])
-        self.assertEqual(load_json(problem_path(CID,'matching-ii')/'chatgpt/stage-content-audit.json')['exact_matching_vector_rows'],110)
-        self.assertEqual(load_json(problem_path(CID,'matching-i')/'chatgpt/stage-content-audit.json')['first_matching_original_evaluation'],623)
+        self.assertEqual(load_json(ROOT/'runs/archived-evidence/v37'/problem_path(CID,'matching-ii').relative_to(ROOT)/'chatgpt/stage-content-audit.json')['exact_matching_vector_rows'],110)
+        self.assertEqual(load_json(ROOT/'runs/archived-evidence/v37'/problem_path(CID,'matching-i').relative_to(ROOT)/'chatgpt/stage-content-audit.json')['first_matching_original_evaluation'],623)
     def test_rank_and_total_timing(self):
         self.assertEqual(calculate(),load_json(ROOT/'challenges'/CID/'evidence/chatgpt/ranking-recalculated.json'))
         self.assertEqual([x['combined_rank'] for x in calculate()['cases']],[1,1])

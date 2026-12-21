@@ -23,7 +23,7 @@ The documented fresh 60-second command reproduced all four original clean-copy o
 
 Independent log audit: 80 orders, 68 distinct; all order profiles, per-lineage archive scores and final archive contents match.
 
-[Original report](claude/original-readme.md) · [Retrospective](claude/explanations.md) · [Official verification](claude/official-verification.json) · [Log audit](claude/log-audit.json) · [Clean-repeat comparison](claude/clean-repeat-audit.json).
+[Original report](claude/original-readme.md) · [Retrospective](claude/explanations.md) · [Official verification](claude/official-verification.json) · [Log audit](claude/log-audit.json).
 
 ```sh
 python tools/verify.py 09-torso-decompositions --model claude --problem large

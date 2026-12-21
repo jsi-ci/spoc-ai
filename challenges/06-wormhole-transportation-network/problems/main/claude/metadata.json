@@ -142,12 +142,10 @@
     "delivered_program": "wormhole_solver.py --out <new directory> --time 3600 --cut-pool subtour_cut_pool_from_development.pkl",
     "fresh_data_entrypoint": true,
     "historical_full_execution": "not_reconstructable",
-    "complete_delivered_execution": "pending",
-    "local_validation": "Original winning configuration uses 1,210 development-generated subtour cuts. No archived incumbent is supplied. The cut pool cannot be regenerated exactly from the retained development history. A fresh run omits the pool; the historical final driver can be repeated conditionally with the archived pool. Both variants staged successfully. A 110-second bounded cold preflight exactly matched both baseline fleets and their scores and reached root subtour cuts; the full one-hour runs remain pending.",
-    "website_status": "Full execution pending",
     "historical_cut_pool_sha256": "42bd8aff6ec6a0b124ba60b0bad8134b2aa92ac4406b0070a56aefc14cb62754",
     "historical_cut_count": 1210,
     "reported_root_lower_bound": 272.53622718239825,
-    "preflight_report": "results/reproductions/06-wormhole-transportation-network/main/claude/bounded-fresh-preflight.json"
+    "heading": "Bounded preflight passed",
+    "description": "Original final configuration uses 1,210 development-generated subtour cuts whose exact generation history is incomplete. Conditional replay is provided, but neither full variant has been completed independently."
   }
 }

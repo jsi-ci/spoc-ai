@@ -17,9 +17,10 @@ class TestClaudeTorso(unittest.TestCase):
             self.assertEqual(hypervolume_score(r['fitness_pairs'],NODES[pid]),score)
             self.assertEqual(a['rows'],rows);self.assertEqual(a['distinct_orders'],distinct)
             self.assertTrue(a['all_logged_order_profiles_and_scores_match']);self.assertTrue(a['all_logged_archive_transitions_match']);self.assertTrue(a['final_archive_matches'])
+    @unittest.skipUnless((ROOT/"runs/archived-evidence/v37/results").is_dir(),"Optional local reproduction evidence not installed")
     def test_clean_repeat_and_provenance(self):
         for pid in IDS:
-            target=ROOT/'results/reproductions'/CID/pid/'claude'
+            target=ROOT/'runs/archived-evidence/v37/results/reproductions'/CID/pid/'claude'
             with zipfile.ZipFile(target/('full-run-report.zip' if pid=='small' else 'quick-run-report.zip')) as z:
                 d=json.loads(z.read('run.json'));x=z.read('solution.json')
                 self.assertEqual(d['quick'],pid!='small');self.assertEqual(d['status'],'completed_full')

@@ -29,8 +29,9 @@ class TestClaudeAdvertising(unittest.TestCase):
         self.assertEqual(a['sample_same_feasible'],a['official_replay_sample_count'])
         self.assertEqual(a['arithmetic_disagreement_evaluations'],[])
         self.assertTrue(a['merged_final_rows_match']);self.assertEqual(b['same_feasible'],2916);self.assertEqual(b['rows_beyond_csv_rounding'],[])
+    @unittest.skipUnless((ROOT/"runs/archived-evidence/v37/results").is_dir(),"Optional local reproduction evidence not installed")
     def test_quick_receipt(self):
-        directory=ROOT/'results/reproductions'/CID/'main/claude'
+        directory=ROOT/'runs/archived-evidence/v37/results/reproductions'/CID/'main/claude'
         with zipfile.ZipFile(directory/'claude-quick-run-report.zip') as z:
             r=json.loads(z.read('run.json'));x=json.loads(z.read('solution.json'))
         self.assertTrue(r['quick']);self.assertFalse(r['historical_search_inputs_used']);self.assertEqual(len(active(x)),29)

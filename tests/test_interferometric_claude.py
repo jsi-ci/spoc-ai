@@ -14,9 +14,10 @@ class TestClaudeInterferometric(unittest.TestCase):
             self.assertEqual(a['reported_accelerated_evaluations'],count);self.assertEqual(len(a['official_replays']),4)
             self.assertTrue(all(v['matches'] for v in a['official_replays']));self.assertFalse(a['sample_disagreements'])
             self.assertLess(a['rows'],count)
+    @unittest.skipUnless((ROOT/"runs/archived-evidence/v37/results").is_dir(),"Optional local reproduction evidence not installed")
     def test_documented_run_receipts(self):
         for pid in ('tiny','dro','halo'):
-            target=ROOT/'results/reproductions'/CID/pid/'claude'
+            target=ROOT/'runs/archived-evidence/v37/results/reproductions'/CID/pid/'claude'
             with zipfile.ZipFile(target/('full-run-report.zip' if pid=='tiny' else 'quick-run-report.zip')) as z:
                 d=json.loads(z.read('run.json'));x=z.read('solution.json')
                 self.assertEqual(d['quick'],pid!='tiny');self.assertEqual(d['status'],'completed_full')

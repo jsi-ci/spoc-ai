@@ -1,0 +1,16 @@
+# Alternative saved-solution verification, not the reference solver environment.
+name: spoc-ai-qcc-verify-native
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pykep=2.6.4
+  - numpy=2.3.5
+  - scipy=1.17.0
+  - matplotlib-base=3.10.8
+  - seaborn-base=0.13.2
+  - pygmo=2.19.7
+  - pip
+  - pip:
+      - networkx==3.7
+      - sgp4==2.25

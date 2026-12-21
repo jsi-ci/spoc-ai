@@ -123,10 +123,7 @@
     "delivered_program": "optimize.py --output <new directory>",
     "fresh_data_entrypoint": true,
     "historical_full_execution": "not_established",
-    "complete_delivered_execution": "exact_solution_and_fitness_reproduced",
-    "local_validation": "The original final default search ran from official evaluator and database only, without an archived dual cache or route. It returned an identical 6,000-integer decision vector in 166.764 s on the driver clock, after three official full-fleet calls. The earlier exploratory workflow is not fully included.",
-    "report": "results/reproductions/06-wormhole-transportation-network/main/chatgpt/full-run-report.zip",
-    "website_status": "Exact reproduction",
-    "driver_elapsed_seconds": 166.764
+    "heading": "Exact fleet",
+    "description": "Fresh search regenerates its intermediates without the historical dual cache or routes."
   }
 }

@@ -40,11 +40,10 @@ def render(c,p,root):
     pid=p['problem_id'];title=p['title'];folder=problem_path(CID,pid);model=folder/'chatgpt'
     m=load_json(model/'metadata.json');r=m['result'];a=m['evaluation_log'];b=m['leaderboard'];rep=m['reproducibility']
     refs=ROOT/'docs/assets'/CID/pid;refs.mkdir(parents=True,exist_ok=True)
-    names=['explanations.md','original-readme.md','solution.json','metadata.json','official-verification.json','log-audit.json','stage-content-audit.json','convergence.csv','convergence.png']
+    names=['explanations.md','original-readme.md','solution.json','metadata.json','official-verification.json','log-audit.json','convergence.csv','convergence.png']
     if pid=='trajectory-matching':names+=['flight-tradeoff.png','transfers.csv','original-direct-readme.md']
     if pid=='matching-i':names+=['evidence/prefix-manifest.json']
     for name in names:shutil.copy2(model/name,refs/f'chatgpt-{PathName(name)}')
-    for entry in rep.get('reports',[]):shutil.copy2(ROOT/'results/reproductions'/CID/pid/'chatgpt'/entry['name'],refs/entry['name'])
     assets=f'{root}assets/{CID}/{pid}/'
     if pid.startswith('matching'):
         n=5000 if pid=='matching-i' else 10000
@@ -73,11 +72,9 @@ def render(c,p,root):
     body+=sect('Convergence and evaluation logs',f'''<p>{log} Internal search moves are not counted as complete official fitness evaluations.</p><figure><img src="{assets}chatgpt-convergence.png" alt="Best original official fitness versus elapsed optimization time"><figcaption>Best official fitness on the original problem-specific clock.{' Dots denote all six completed full-fleet calls; their completion order differs from design-creation order.' if pid=='trajectory-matching' else ' The full consolidated record includes repeats and original replay calls.'} <a href="{assets}chatgpt-convergence.csv">Plot data</a> · <a href="{assets}chatgpt-log-audit.json">Log audit</a>.</figcaption></figure>''','convergence')
     from website_execution import execution_section
     body+=execution_section(c,p,root)
-    links=' · '.join(f'<a href="{assets}{entry["name"]}">{esc(entry["label"])}</a>' for entry in rep.get('reports',[]))
-    body+=sect('Reproducibility assessment',f'''<article class="card gpt"><h3>{esc(rep.get('heading','Assessment in progress'))}</h3><p>{esc(rep.get('description','Independent solution verification is complete; fresh execution is underway.'))}</p><p>{links} · <a href="{assets}chatgpt-stage-content-audit.json">Stage comparison</a></p></article>''','reproduced-results')
     materials=' · '.join(f'<a href="{assets}chatgpt-{name}">{label}</a>' for name,label in [('explanations.md','Retrospective'),('original-readme.md','Original documentation'),('solution.json','Decision vector'),('metadata.json','Metadata'),('official-verification.json','Official verification')])
     body+=sect('Original experiment materials',f'<p>{materials}</p><p>Complete original logs and other substantial experiment data form part of the separate <a href="{root}data/index.html">research-data archive</a>.</p>','materials')
-    links=[('problem','Problem'),('results','Results')]+([('flights','Flights')] if pid=='trajectory-matching' else [])+[('methods','Methods'),('convergence','Convergence'),('execution','Execution'),('reproduced-results','Reproducibility'),('materials','Materials')]
+    links=[('problem','Problem'),('results','Results')]+([('flights','Flights')] if pid=='trajectory-matching' else [])+[('methods','Methods'),('convergence','Convergence'),('execution','Execution'),('materials','Materials')]
     nav='<nav class="section-nav" aria-label="Page contents">'+''.join(f'<a href="#{i}">{t}</a>' for i,t in links)+'</nav>'
     return page(title,root,hero(title,'Luna Tomato Logistics',f'<a href="{root}challenges/index.html">Challenges</a> / <a href="../../index.html">Luna Tomato Logistics</a> / {esc(title)}'),body,nav,active='challenges')
 

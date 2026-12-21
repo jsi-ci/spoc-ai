@@ -150,33 +150,7 @@
     "original_search_end_seconds": 722.129631396
   },
   "reproducibility": {
-    "status": "completed",
-    "reports": [
-      {
-        "path": "results/reproductions/10-keplerian-tomato-traveling-salesperson/small/chatgpt/full-run-report.zip",
-        "name": "full-run-report.zip",
-        "label": "Full execution report"
-      }
-    ],
-    "comparison": {
-      "archived_official_fitness": 111.75601477258442,
-      "official_fitness_difference": -4.263256414560601e-14,
-      "same_official_fitness": false,
-      "fitness_within_1e_8_days": true,
-      "same_visit_order": true,
-      "same_decision_vector": false,
-      "public_best": 101.209,
-      "better_than_public_best": false
-    },
-    "logged_evaluations": {
-      "total": 9,
-      "valid": 9,
-      "best": 111.75601477258438
-    },
-    "elapsed_seconds": 27.737410776000047,
-    "heading": "ChatGPT · Same order and numerically identical fitness",
-    "description": "The unchanged tuned launcher returned the exact archived target order and a feasible score of 111.75601477258438 days, differing from the original by 4.26e-14 days. Individual departure and flight times differ (maximum departure difference 75.6 seconds). The delivered launcher starts with a coarser subset search than the original winning branch; exact timing-vector reproduction is not established. The fresh search recorded 9 complete mission evaluations.",
-    "max_departure_difference_days": 0.0008754222504734344,
-    "max_flight_difference_days": 0.000872308709798153
+    "heading": "Same route, equivalent fitness",
+    "description": "The tuned search regenerates its intermediate routes. Numerical fitness difference is about 4.26 × 10⁻¹⁴ days; vector is not byte-identical."
   }
 }

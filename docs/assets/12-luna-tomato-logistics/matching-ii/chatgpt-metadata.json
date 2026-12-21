@@ -313,76 +313,8 @@
     "scope": "All completed official fitness calls in consolidated log, including original verification and replay. Internal cavity field iterations, partial MILP states and exchange moves are not complete evaluator calls."
   },
   "reproducibility": {
-    "status": "fresh_exact",
-    "heading": "Fresh recipe reproduced the exact winner",
-    "description": "The original fresh 110-call recipe recovered the entire archived decision vector and exact official fitness. All 110 vectors and scores also matched the original recorded recipe by evaluation order, including all 106 preliminary runs. No optimized historical input was supplied. The broader exploratory campaign is not reconstructed.",
-    "fresh_execution": {
-      "status": "completed_full",
-      "execution_kind": "delivered_fresh_recipe",
-      "elapsed_wall_seconds": 229.3993124509998,
-      "time_limit_seconds": null,
-      "historical_search_inputs_used": false,
-      "original_solution_used_as_search_input": false,
-      "stages": [
-        {
-          "stage": "original_matching_search",
-          "elapsed_seconds": 229.09118172599983,
-          "returncode": 0
-        }
-      ],
-      "logged_evaluations": {
-        "total": 110,
-        "best_score": -73815.84700000014,
-        "incumbent_records": 16
-      },
-      "result": {
-        "official_fitness": -73815.84700000014,
-        "feasible": true,
-        "in_bounds": true,
-        "decision_dimension": 92103,
-        "selected": 9184,
-        "unique_ids": [
-          9184,
-          9184,
-          9184
-        ],
-        "exact_weight_thousandths": 73815847,
-        "exact_delivered_weight": 73815.847,
-        "arithmetic_agrees": true
-      },
-      "comparison": {
-        "archived_official_fitness": -73815.84700000014,
-        "public_best": -73805.5900000003,
-        "same_official_fitness": true,
-        "fitness_within_1e_8": true,
-        "official_fitness_difference": 0.0,
-        "same_decision_vector": true,
-        "better_than_public_best": true,
-        "matched_public_best": false,
-        "different_bits": 0
-      }
-    },
-    "stage_comparison": {
-      "fresh_recipe_calls": 110,
-      "original_recipe_calls": 110,
-      "exact_matching_vector_rows": 110,
-      "exact_matching_score_rows": 110,
-      "original_recipe_label": "recipe",
-      "first_original_recipe_evaluation": 523,
-      "last_original_recipe_evaluation": 632,
-      "scope": "All 110 selected recipe evaluations matched by order; timestamps and run-label strings excluded."
-    },
-    "stage_comparison_file": "stage-content-audit.json",
-    "reports": [
-      {
-        "name": "full-run-report.zip",
-        "label": "Fresh execution report"
-      },
-      {
-        "name": "full-run-report.audit.json",
-        "label": "Independent full check"
-      }
-    ],
-    "historical_winning_run_reconstruction": "selected_recipe_exact"
+    "historical_winning_run_reconstruction": "selected_recipe_exact",
+    "heading": "Exact solution and fitness",
+    "description": "The complete recorded 110-evaluation recipe was repeated from official input."
   }
 }

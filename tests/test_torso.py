@@ -28,8 +28,9 @@ class TestTorso(unittest.TestCase):
             work,sources=stage(c,Path(td),True)
             self.assertEqual(len(list((work/'partial').glob('*.json'))),101)
             self.assertEqual(len(cache_hashes(c)),102)
+    @unittest.skipUnless((ROOT/"runs/archived-evidence/v37/results").is_dir(),"Optional local reproduction evidence not installed")
     def test_reproduction_evidence(self):
-        base=ROOT/'results/reproductions'/CID
+        base=ROOT/'runs/archived-evidence/v37/results/reproductions'/CID
         for pid in ('small','large'):
             with zipfile.ZipFile(base/pid/'chatgpt/full-run-report.zip') as z:
                 d=json.loads(z.read('run.json'));b=z.read('solution.json')

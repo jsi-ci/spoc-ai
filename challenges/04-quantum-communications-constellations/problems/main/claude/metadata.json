@@ -67,9 +67,8 @@
     "fresh_data_entrypoint": true,
     "historical_full_execution": "not_established",
     "reason": "Production ran from scratch; source matches delivered version except increased logger precision. Wall-clock time limits and asynchronous archive exchange prevent exact replay; historical development runs are not part of this driver.",
-    "complete_delivered_execution": "pending",
-    "quick_execution": "completed_feasible",
-    "local_validation": "Original two-minute, seed-5 configuration completed on Linux in 169.209 s including setup, scoring, merge and independent verification; all 100 designs feasible, official fitness \u22126474.640238159466. Full 70-minute execution remains pending."
+    "heading": "Quick test passed",
+    "description": "The full original time-limited configuration has not been independently completed."
   },
   "evaluation_log": {
     "rows": 147688,

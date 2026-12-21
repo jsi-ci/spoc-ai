@@ -76,16 +76,10 @@
     "original_time_limit_seconds": 140,
     "status": "input staging passed; subset DP from archived canonical vector reproduced exactly; decisive MILP not run (highspy unavailable)",
     "preflight_status": "passed",
-    "polish_substage_verification": {
-      "input": "archived canonical physical allocation, checked separately, not used as input to decisive MILP",
-      "exact_decision_vector_match": true,
-      "official_fitness": -9.593937873840332
-    },
     "classification": "optional_decisive_stage_replay",
     "window_generator_replay": {
       "status": "all 320 rows reproduced byte for byte",
-      "archived_starting_pool_used": true,
-      "audit_path": "results/reproductions/01-delivery-scheduling/main/chatgpt/window-replay/audit.json"
+      "archived_starting_pool_used": true
     }
   },
   "fresh_algorithm_execution": {
@@ -97,5 +91,9 @@
     "historical_winning_run_reconstruction": "not_established",
     "reason": "the initial LP-ranked pool and exact upstream search/selection history are not fully reproducible; the delivered fresh entry point is not the winning sequence"
   },
-  "problem_id": "main"
+  "problem_id": "main",
+  "reproducibility": {
+    "heading": "Full reconstruction unavailable",
+    "description": "The exact generation and selection of the ten optimized starting proposals is incomplete. Conditional window replay matched all 320 rows; the delivered fresh entry point was staged, not fully validated."
+  }
 }

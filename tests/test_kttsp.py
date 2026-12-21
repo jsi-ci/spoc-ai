@@ -33,10 +33,11 @@ class TestKTTSP(unittest.TestCase):
             self.assertTrue((work/'esa_sources/github/medium.kttsp').is_file())
             self.assertTrue((work/'esa_sources/data/spoc4/kttsp/problems/medium.kttsp').is_file())
             for row in sources:self.assertEqual(sha256(work/row['path']),row['sha256'])
+    @unittest.skipUnless((ROOT/"runs/archived-evidence/v37/results").is_dir(),"Optional local reproduction evidence not installed")
     def test_fresh_run_evidence(self):
         for pid,count in [('small',9),('medium',12),('large',6)]:
             c=problem_path(CID,pid);old=load_json(c/'chatgpt/solution.json')
-            directory=ROOT/'results/reproductions'/CID/pid/'chatgpt'
+            directory=ROOT/'runs/archived-evidence/v37/results/reproductions'/CID/pid/'chatgpt'
             with zipfile.ZipFile(directory/'full-run-report.zip') as z:
                 d=json.loads(z.read('run.json'));b=z.read('solution.json');x=json.loads(b)
                 self.assertEqual(d['status'],'completed_full')

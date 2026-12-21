@@ -186,33 +186,7 @@
     "scope": "Logged complete vector/threshold records; regional internal trials not recorded; only population and verified rows have comparable leaderboard fitness."
   },
   "reproducibility": {
-    "status": "completed",
-    "reports": [
-      {
-        "path": "results/reproductions/09-torso-decompositions/large/chatgpt/full-run-report.zip",
-        "name": "full-run-report.zip",
-        "label": "Full execution report"
-      }
-    ],
-    "comparison": {
-      "archived_official_fitness": -5503437.0,
-      "same_official_fitness": true,
-      "same_ordered_fitness_pairs": true,
-      "same_fitness_pair_set": true,
-      "same_decision_vector_set": false,
-      "official_fitness_difference": 0.0,
-      "public_best": -5493062.0,
-      "better_than_public_best": true
-    },
-    "logged_stage_counts": {
-      "search": 109108,
-      "population": 1,
-      "official": 20,
-      "verified": 1
-    },
-    "elapsed_seconds": 111.00622378899999,
-    "heading": "ChatGPT · Exact score and objective set",
-    "description": "The unchanged fresh generator returned all 20 original objective pairs and exactly the same negative hypervolume. Nineteen vectors matched exactly. The alternative order at width 449 and threshold 50 is equally scoring: the original retained a candidate from satellite_399, while the fresh generator retained one from satellite_449. Candidate selection keeps the first representative of a pair.",
-    "exact_vector_matches": 19
+    "heading": "Exact fitness and objective pairs",
+    "description": "Fresh generator starts from official graph data; 19 of 20 vectors match exactly."
   }
 }

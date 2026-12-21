@@ -146,23 +146,14 @@
     "delivered_program": "run.py solve dro --out <new directory>",
     "fresh_data_entrypoint": true,
     "historical_full_execution": "selected_winning_chain_reproduced",
-    "complete_delivered_execution": "exact_solution_and_fitness_reproduced",
-    "website_status": "Exact reproduction",
     "selected_chain": [
       "dro_1",
       "dro_5",
       "dro_19"
     ],
-    "logged_search_evaluations": 38354,
-    "driver_wall_seconds": 30.347483222001756,
-    "matrix_generation_seconds": 8.759589314002369,
-    "same_grid": true,
-    "same_decision_vector": true,
-    "same_official_fitness": true,
-    "all_selected_search_records_match": true,
-    "all_original_model_repeat_records_match": true,
-    "report": "results/reproductions/08-interferometric-mission/dro/chatgpt/full-run-report.zip",
-    "reason": "The delivered driver regenerates the selected successful search chain from the original random seed; it does not reconstruct all exploratory runs."
+    "reason": "The delivered driver regenerates the selected successful search chain from the original random seed; it does not reconstruct all exploratory runs.",
+    "heading": "Exact decision vector and fitness",
+    "description": "The propagation matrices and preceding grids are regenerated from official data."
   },
   "schema_version": 1
 }

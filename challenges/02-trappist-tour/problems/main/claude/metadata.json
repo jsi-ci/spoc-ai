@@ -59,7 +59,9 @@
       "No recorded historical seeds for basin hopping and crossover; delivered --seed default is 1.",
       "Early revisions used for sweeps 1 and 2, original job lists, development scripts and stored tours are not in the supplied archive."
     ],
-    "reported_beam_repetition": "The retrospective reports that two original smoke tests reproduced all 200 tours in each of two sweep-3 windows exactly. We could not independently compare the undistributed window archives."
+    "reported_beam_repetition": "The retrospective reports that two original smoke tests reproduced all 200 tours in each of two sweep-3 windows exactly. We could not independently compare the undistributed window archives.",
+    "heading": "Quick test passed",
+    "description": "The delivered fresh consolidation is available; earlier development history is incomplete. Full execution pending."
   },
   "evaluation_log": {
     "distinct_decision_vectors": 120104,

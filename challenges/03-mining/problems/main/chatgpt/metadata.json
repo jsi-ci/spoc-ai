@@ -138,8 +138,7 @@
     "historical_full_execution": "not_established",
     "reason": "Historical winning selected branch was replayed using previously built graphs; delivered driver rebuilds both graphs from official catalogue and uses the selected seeds and stage budgets. Exploratory parameter sweeps are excluded.",
     "explanation_status": "original retrospective received and inspected",
-    "complete_delivered_execution": "exact_active_schedule_and_fitness_reproduced",
-    "local_validation": "Full selected-branch execution from official catalogue completed in 138.652 s on Linux x86-64, building both graphs from scratch. Exact active schedule and official fitness match; all 26 staged source hashes and both official input hashes match.",
-    "report": "results/reproductions/03-mining/main/chatgpt/full-run-report.zip"
+    "heading": "Exact fitness and active schedule",
+    "description": "Both transfer graphs are regenerated from official data; no historical optimized starting state is needed."
   }
 }

@@ -47,4 +47,4 @@ The original log is external. The small derived convergence plot and the verific
 
 ## Observed reproduction outcome
 
-The original fresh 110-call recipe recovered the entire archived decision vector and exact official fitness. All 110 vectors and scores also matched the original recorded recipe by evaluation order, including all 106 preliminary runs. No optimized historical input was supplied. The broader exploratory campaign is not reconstructed. See the [stage comparison](chatgpt/stage-content-audit.json) and [actual execution reports](../../../../results/reproductions/12-luna-tomato-logistics/matching-ii/chatgpt/).
+The original fresh 110-call recipe recovered the entire archived decision vector and exact official fitness. All 110 vectors and scores also matched the original recorded recipe by evaluation order, including all 106 preliminary runs. No optimized historical input was supplied. The broader exploratory campaign is not reconstructed. See the the local stage comparison and actual execution reports.

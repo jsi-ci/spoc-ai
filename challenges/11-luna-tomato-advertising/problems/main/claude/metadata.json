@@ -141,48 +141,8 @@
     }
   },
   "reproducibility": {
-    "heading": "Claude · Reduced-budget fresh execution passed",
-    "description": "The delivered luna_opt.py begins with official orbit data. It regenerates the screened column universe and the LP-filtered pools for each fleet size; eight-temperature workers search fresh and polish newly generated fleets. No archived optimized starting state is needed. The 120-second quick execution returned a feasible 29-spacecraft fleet; the full 2,700-second configuration is provided but not independently completed. Time-based stopping and two-worker scheduling limit exact replay. The original winning fresh run took 1,322.4 seconds on the driver clock.",
-    "local_validation": "120-second run returned 29 spacecraft (MSE 0.04981549815498155) with 393 logged worker evaluations; independent verification passed all checks. The run regenerated 3,158,509 columns and the original LP pool sizes for each tested K.",
-    "quick_result": {
-      "official_fitness": 29.0,
-      "mse": 0.04981549815498155,
-      "derived_mse": 0.04981549815498155,
-      "squared_error": 135.0,
-      "error_limit": 0.05,
-      "squared_error_limit": 135.5,
-      "error_margin": 0.00018450184501845462,
-      "score_agrees": true,
-      "mse_agrees": true,
-      "in_bounds": true,
-      "feasible": true,
-      "spacecraft": 29,
-      "fleet_count_matches": true,
-      "unique_orbits": 25,
-      "max_per_orbit": 2,
-      "spacecraft_by_family": {
-        "dro": 1,
-        "lyapunov": 27,
-        "axial": 1
-      },
-      "target_samples": 2710,
-      "target_on_samples": 1260,
-      "decision_dimension": 4674
-    },
-    "quick_wall_seconds": 123.50022020899996,
-    "quick_run_seed": 1,
-    "reports": [
-      {
-        "name": "claude-quick-run-report.zip",
-        "label": "Independent quick-run report"
-      },
-      {
-        "name": "claude-quick-run-report.audit.json",
-        "label": "Independent verification receipt"
-      }
-    ],
-    "full_execution_pending": true,
-    "environment_note": "Original Python 3.13.18 and recorded package versions; quick test on Python 3.12.16 with NumPy 2.5.5, SciPy 1.17.0, matplotlib 3.10.8 and matching Heyoka, Numba, llvmlite, HiGHS versions."
+    "heading": "Quick test: feasible 29",
+    "description": "The delivered optimizer starts from official data, regenerates the columns and LP pools, and polishes newly found fleets. The 120-second quick execution returned a feasible 29; full 2,700-second-budget execution pending. No archived optimized starting state is needed."
   },
   "lower_bound": {
     "scope": "Restricted per-column false-on charging; excludes shared false-on and fractional-edge phases. Not an official global-optimality proof.",

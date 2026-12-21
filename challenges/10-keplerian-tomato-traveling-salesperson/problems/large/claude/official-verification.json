@@ -1,0 +1,52 @@
+{
+  "official_fitness": 238.09571809023458,
+  "github_data_fitness": 238.09571809023458,
+  "derived_fitness": 238.09571809023458,
+  "fitness_platform": [
+    238.09571809023458,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "fitness_github": [
+    238.09571809023458,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "feasible": true,
+  "checks": {
+    "both_official_bounds": true,
+    "permutation_valid": true,
+    "both_official_constraints": true,
+    "both_official_scores_agree": true,
+    "minimum_flight_respected": true,
+    "strict_chronology": true,
+    "within_mission_deadline": true,
+    "exception_budget": true,
+    "every_transfer_below_exception_limit": true
+  },
+  "targets": 1051,
+  "decision_dimension": 3151,
+  "solution_count": 1,
+  "minimum_flight_days": 0.0020519022993283897,
+  "minimum_flight_limit_days": 0.001,
+  "minimum_wait_days": 0.0,
+  "total_wait_days": 6.448038828344388,
+  "total_flight_days": 231.6476792618902,
+  "total_delta_v_m_s": 107499.59470599933,
+  "exception_count": 5,
+  "max_regular_delta_v_m_s": 99.99999983085524,
+  "max_delta_v_m_s": 599.9999997952323,
+  "exception_legs": [
+    150,
+    458,
+    608,
+    685,
+    901
+  ],
+  "start_target": 132,
+  "end_target": 291
+}

@@ -26,6 +26,11 @@ def recipes(cid, pid, model, phase, linux=True):
     if n in ('03','04','05'):
         key='verify' if verify else model
         name={'03':'mining','04':'qcc','05':'rovers'}[n]+'-'+key
+        if n=='04' and verify and not linux:
+            # Conda's 2.19.7 was available in the user's native Trappist setup.
+            # Use this separate evaluator-only compatibility recipe; Linux
+            # reference and original execution recipes retain pygmo 2.20.0.
+            return Recipe('qcc-verify-native',yaml=f'{c}/environment-verify-native.yml')
         if n=='05' and verify and not linux:
             return Recipe(name+'-native',packages=('torch==2.6.0','torchvision==0.21.0','numpy==1.26.4','imageio==2.38.2','matplotlib==3.10.8','pillow==13.0.0'))
         return Recipe(name,yaml=f'{c}/environment-{key}.yml',
@@ -38,6 +43,9 @@ def recipes(cid, pid, model, phase, linux=True):
     if n=='08':
         return Recipe('interferometric',special='interferometric',linux_only=True)
     if n=='09':
+        if verify and not linux:
+            return Recipe('torso-verify-native',conda_packages=('numpy=2.3.5','scipy=1.17.0','matplotlib-base=3.10.8','pygmo=2.19.7'),
+                          packages=('torch==2.6.0','loguru==0.8.0'))
         return Recipe('torso',requirements=('requirements-torso.txt',),linux_only=True)
     if n=='10':
         # The same official evaluator is used for both models. The Claude pipeline
@@ -52,6 +60,10 @@ def recipes(cid, pid, model, phase, linux=True):
             return Recipe('kttsp',yaml=f'{c}/problems/small/chatgpt/algorithm/environment.yml')
         return Recipe('kttsp-claude',yaml=f'{c}/environment-claude.yml')
     if n=='11':
+        if verify and not linux:
+            # Conda supplies the C++ runtime as well. If the exact binding
+            # version is unavailable, fail explicitly and use the Linux recipe.
+            return Recipe('advertising-verify-native',conda_packages=('numpy=2.3.5','scipy=1.17.0','matplotlib-base=3.10.8','heyoka.py=7.15.0','cloudpickle=3.1.3'))
         if verify or model=='chatgpt':
             return Recipe('advertising',requirements=(f'{c}/problems/main/chatgpt/algorithm/requirements.txt',))
         return Recipe('advertising-claude',python='3.13',requirements=('requirements-advertising-claude.txt',))

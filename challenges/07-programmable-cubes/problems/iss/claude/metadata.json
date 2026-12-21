@@ -210,16 +210,9 @@
     "delivered_program": "opt3 + original post-processing routines, per problem",
     "fresh_data_entrypoint": true,
     "historical_full_execution": "not_reconstructable",
-    "complete_delivered_execution": "pending",
-    "website_status": "Fresh execution pending",
     "reason": "The ISS/Enterprise historical campaign used an earlier unpreserved planner header; the final delivered source cannot reproduce that exact binary. The original run_all.sh is an untested approximate launcher and omits final files for ISS/JWST and the second Enterprise postopt. The wrapper runs its documented opt3 configuration with original post-processing stages from the retrospective, without loading historical sequences.",
-    "local_validation": "Original C components built and official input export passed. Full timed execution remains pending. Five-second planner smoke run plus postopt returned 596 legal commands and 143/148 matches.",
-    "quick_result": {
-      "official_fitness": -0.947353321575544,
-      "commands": 596,
-      "typed_matches": 143,
-      "report": "results/reproductions/07-programmable-cubes/iss/claude/quick-run-report.zip"
-    }
+    "heading": "Smoke test passed",
+    "description": "The historical winning planner revision is missing. Full delivered-stage execution pending."
   },
   "original_reported_search": {
     "commands": 470,

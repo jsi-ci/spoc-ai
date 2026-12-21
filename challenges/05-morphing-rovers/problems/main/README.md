@@ -97,3 +97,7 @@ python tools/plot_morphing_paths.py
 ```
 
 The two large raw CSVs are required for convergence only; the trajectory plot is regenerated using the official evaluator. Small archived checkpoints/configs are in each model's `evidence/`. The original decoder may be used in a separate audit directory with its original expected relative paths (`archive/`, `data/`, `evaluations.csv`); original archives remain the source of truth. Both large CSVs are excluded from Git.
+
+### Cross-platform saved-solution check
+
+Native macOS verification matched Claude’s reference fitness. ChatGPT’s controller remained feasible (30/30 samples), but the native evaluator returned 1.3660098314285278 instead of the Linux reference 1.364320993423462, with 480 rather than 464 moves on the longest mission. The reason is not established; the reference fitness and verification tolerance are unchanged.

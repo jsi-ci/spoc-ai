@@ -13,10 +13,11 @@ class TestInterferometric(unittest.TestCase):
             self.assertEqual(x,load_json(m/'original-best.json')['decisionVector'])
             for row in load_json(c/'provenance-manifest.json')['files']:
                 self.assertEqual(sha256(c/row['repository_path']),row['sha256'])
+    @unittest.skipUnless((ROOT/"runs/archived-evidence/v37/results").is_dir(),"Optional local reproduction evidence not installed")
     def test_full_execution_matches_original_selected_chain(self):
         for pid,count in [('tiny',7),('dro',38354),('halo',37633)]:
             c=problem_path(CID,pid);m=c/'chatgpt';original=load_json(m/'solution.json')
-            with zipfile.ZipFile(ROOT/'results/reproductions'/CID/pid/'chatgpt/full-run-report.zip') as z:
+            with zipfile.ZipFile(ROOT/'runs/archived-evidence/v37/results/reproductions'/CID/pid/'chatgpt/full-run-report.zip') as z:
                 d=json.loads(z.read('run.json'));b=z.read('solution.json')
                 self.assertEqual(d['status'],'completed_full')
                 self.assertEqual(hashlib.sha256(b).hexdigest(),d['solution_sha256'])
@@ -29,7 +30,7 @@ class TestInterferometric(unittest.TestCase):
                 if pid!='tiny':
                     self.assertTrue(d['stages'][0]['first_stage_initial_grid_absent'])
                     self.assertTrue(all(x['all_used_arrays_match'] for x in d['matrix_summary'].values()))
-                rows=load_json(m/'stage-content-audit.json')
+                rows=load_json(ROOT/'runs/archived-evidence/v37'/m.relative_to(ROOT)/'stage-content-audit.json')
                 self.assertEqual(sum(r['search_records'] for r in rows),count)
                 self.assertTrue(all(r['original_search_records_match'] and r['original_model_repeat_records_match'] for r in rows))
     def test_tiny_bound_and_shared_timing(self):

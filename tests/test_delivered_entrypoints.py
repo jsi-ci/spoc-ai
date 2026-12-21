@@ -9,8 +9,9 @@ class DeliveredEntrypointTests(unittest.TestCase):
   self.assertEqual(delivered_args('chatgpt',False,2),['fresh'])
   self.assertEqual(delivered_args('claude',False,2),['--procs','2'])
   self.assertEqual(delivered_args('claude',True,2),['--procs','2','--quick'])
+ @unittest.skipUnless((ROOT/"runs/archived-evidence/v37/results").is_dir(),"Optional local reproduction evidence not installed")
  def test_original_window_replay_evidence(self):
-  replay=ROOT/'results/reproductions/01-delivery-scheduling/main/chatgpt/window-replay'
+  replay=ROOT/'runs/archived-evidence/v37/results/reproductions/01-delivery-scheduling/main/chatgpt/window-replay'
   d=json.loads((replay/'audit.json').read_text())
   data=(replay/'window-stream.txt').read_bytes()
   orig=(ROOT/'challenges/01-delivery-scheduling/problems/main/chatgpt/algorithm/experiments/three_windows.txt').read_bytes()

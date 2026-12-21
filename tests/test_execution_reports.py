@@ -8,13 +8,14 @@ sys.path.insert(0,str(ROOT/'tools'))
 from common import execution_run_label, verification_command, print_run_report
 from verify_run import verify_report
 import list_runs
-REPORT=ROOT/'results/exploratory-reconstruction/01-delivery-scheduling/main/chatgpt/full-01/run-report.zip'
+REPORT=ROOT/'runs/archived-evidence/v37/results/exploratory-reconstruction/01-delivery-scheduling/main/chatgpt/full-01/run-report.zip'
 
 class ExecutionReportTests(unittest.TestCase):
  def test_budget_labels(self):
   self.assertEqual(execution_run_label('chatgpt',True),'chatgpt-quick')
   self.assertEqual(execution_run_label('chatgpt',False),'chatgpt-full')
   self.assertEqual(execution_run_label('claude',True,'integer'),'claude-quick-integer')
+ @unittest.skipUnless((ROOT/"runs/archived-evidence/v37/results").is_dir(),"Optional local reproduction evidence not installed")
  def test_archived_report(self):
   result,ok=verify_report(REPORT)
   self.assertTrue(ok)
@@ -34,6 +35,7 @@ class ExecutionReportTests(unittest.TestCase):
   self.assertTrue(result['matches_new_run_reported_fitness'])
   self.assertFalse(result['matches_historical_reported_fitness'])
   self.assertFalse(result['matches_independently_verified_historical_fitness'])
+ @unittest.skipUnless((ROOT/"runs/archived-evidence/v37/results").is_dir(),"Optional local reproduction evidence not installed")
  def test_report_hash_does_not_substitute_for_source_check(self):
   with tempfile.TemporaryDirectory(dir=ROOT) as td:
    path=Path(td)/'altered.zip'

@@ -84,7 +84,6 @@
     "wrapper_default_time_limit_seconds": 300,
     "status": "all pool hashes verified; winning pattern found; opportunity table generated; pricing kernel compiled and loaded 13,920 opportunities; branch-and-price LP solve not run (highspy unavailable)",
     "preflight_status": "passed",
-    "compiled_pricer_loaded_opportunities": 13920,
     "classification": "optional_decisive_stage_replay"
   },
   "fresh_algorithm_execution": {
@@ -96,5 +95,9 @@
     "historical_winning_run_reconstruction": "not_established",
     "reason": "the delivered run.py is a later consolidation; the original winning source revision was overwritten and the generation history of the saved load pools is incomplete"
   },
-  "problem_id": "main"
+  "problem_id": "main",
+  "reproducibility": {
+    "heading": "Full reconstruction unavailable",
+    "description": "Historical load pools are incomplete and the winning solver revision was overwritten. The delivered run.py was staged; exact winning-run reproduction is not established."
+  }
 }

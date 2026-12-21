@@ -45,8 +45,9 @@ class QuantumTest(unittest.TestCase):
         with tempfile.TemporaryDirectory(dir=ROOT) as td:
             w,_=stage(C,'chatgpt',Path(td),True)
             self.assertEqual(sha256(w/'geometry/high.log'),sha256(C/'chatgpt/evidence/geometry/high.log'))
+    @unittest.skipUnless((ROOT/"runs/archived-evidence/v37/results").is_dir(),"Optional local reproduction evidence not installed")
     def test_fresh_execution_evidence(self):
-        base=ROOT/'results/reproductions'/CHALLENGE/'main'
+        base=ROOT/'runs/archived-evidence/v37/results/reproductions'/CHALLENGE/'main'
         d=load_json(base/'chatgpt/geometry-and-output-verification.json')
         self.assertTrue(d['all_21_seed_parameter_tuples_match_exactly'])
         self.assertEqual(d['best_json_sha256'],d['new_best_json_sha256']);self.assertEqual(d['frontier_csv_sha256'],d['new_frontier_csv_sha256'])

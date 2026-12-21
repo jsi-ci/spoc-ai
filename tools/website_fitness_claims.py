@@ -32,7 +32,7 @@ def details(c,p,root,content):
             target.parent.mkdir(parents=True,exist_ok=True)
             write_json(target,dict(**claim,independently_verified_fitness=baseline,agreement=status))
             loc=f'line {src["line"]}' if 'line' in src else src['json_pointer']
-            source=f'<a href="{root}assets/{cid}/{pid}/{filename}">{escape(Path(src["archive_member"] or src["repository_path"]).name)}</a><small class="muted">{escape(loc)}</small>'
+            source=f'<a href="{root}assets/{cid}/{pid}/{filename}">{escape(Path(src["archive_member"] or src["repository_path"]).name)}</a><small class="muted fitness-source-location">{escape(loc)}</small>'
         # Pending official evaluations must not be presented as independently verified.
         display='Pending official check' if baseline is None else str(baseline)
         outcome='Physical objective agrees; official check pending' if baseline is None and claim and meta.get('physical_feasible') and float(claim['reported_fitness'])==meta.get('derived_fitness') else LABELS[status]

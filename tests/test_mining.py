@@ -53,10 +53,11 @@ class MiningTest(unittest.TestCase):
             self.assertAlmostEqual(r['official_fitness'],x,places=7)
             self.assertAlmostEqual(r['independent_full_route_fitness'],x,places=7)
             self.assertAlmostEqual(r['fitness_if_harvest_truncated_at_day_1827'],cut,places=7)
+    @unittest.skipUnless((ROOT/"runs/archived-evidence/v37/results").is_dir(),"Optional local reproduction evidence not installed")
     @unittest.skipUnless(importlib.util.find_spec('pykep'),'PyKEP environment not present')
     def test_full_execution_report(self):
         from verify_run import verify_report
-        p=ROOT/'results/reproductions/03-mining/main/chatgpt/full-run-report.zip'
+        p=ROOT/'runs/archived-evidence/v37/results/reproductions/03-mining/main/chatgpt/full-run-report.zip'
         result,ok=verify_report(p)
         self.assertTrue(ok)
         self.assertFalse(result['reported_quick'])

@@ -2,7 +2,7 @@
 
 [Web report](../../../../docs/challenges/10-keplerian-tomato-traveling-salesperson/problems/small/index.html) · [Challenge overview](../../README.md)
 
-ChatGPT's independently verified official fitness is **111.756014772584 days** (public best: 101.209 days, December 18; estimated rank 6–10; behind public best). The route visits 49 targets. All constraints pass on the two official data versions. Claude reported **111.756014772592 days**; the independent physical audit matches the final arrival time exactly and verifies every leg. Official PyKEP evaluation is pending.
+ChatGPT's independently verified official fitness is **111.756014772584 days** (public best: 101.209 days, December 18; estimated rank 6–10; behind public best). The route visits 49 targets. All constraints pass on the two official data versions. Claude reported **111.756014772592 days**; the independent physical audit matches the final arrival time exactly and verifies every leg. Official PyKEP evaluation on both data copies passed with the exact reported fitness in the December 21 macOS batch ([receipt](claude/official-verification.json)).
 
 [Original approach](chatgpt/original-approach.md) · [Retrospective](chatgpt/explanations.md) · [Official verification](chatgpt/official-verification.json) · [Log audit](chatgpt/log-audit.json)
 

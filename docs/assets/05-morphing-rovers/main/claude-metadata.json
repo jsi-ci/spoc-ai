@@ -51,10 +51,8 @@
     "fresh_data_entrypoint": true,
     "historical_full_execution": "not_established",
     "reason": "Source files were edited in place; first DAgger turn grid, SOAP beam settings, later reset/update cap and actual fin1 duration differ from original execution. Wall-time and multithreading also affect results.",
-    "complete_delivered_execution": "full_not_tested",
-    "local_validation": "Original build and map preparation passed in 42.047 s using the shared verification environment (Python 3.12, CPU Torch 2.6.0), not the original Claude Python 3.11/Torch 2.0.1 environment. No training was run. The model reported a 19-minute quick pipeline test, 1.542124; full run estimate 3.5 h on two cores.",
-    "archived_checkpoint_matches_final_vector": true,
-    "report": "results/reproductions/05-morphing-rovers/main/claude/preflight-run-report.zip"
+    "heading": "Build and map preflight passed",
+    "description": "The historical final checkpoint matches the delivered vector; original source settings differ from the historical run. Full fresh execution pending."
   },
   "evaluation_log": {
     "rows": 387303,

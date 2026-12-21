@@ -49,7 +49,9 @@
     "fresh_data_entrypoint": true,
     "historical_full_execution": "not_established",
     "reason": "Earlier generator snapshots and actual exploratory stage commands not in package; finalized schedule is a consolidation.",
-    "explanation_status": "original retrospective"
+    "explanation_status": "original retrospective",
+    "heading": "Quick test passed",
+    "description": "The delivered fresh entry point is available; earlier exploratory stages and exact historical settings are incomplete. Full execution pending."
   },
   "evaluation_log": {
     "distinct_decision_vectors": 192094,

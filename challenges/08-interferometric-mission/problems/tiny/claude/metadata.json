@@ -131,17 +131,13 @@
     "timestamp_semantics": "Original campaign clock; incumbent scores at trace events, including tuning; event timestamps are reconstructed by original archive assembler. Not every evaluated candidate was recorded."
   },
   "reproducibility": {
-    "status": "objective_reproduced",
     "selected_chain": [
       "sa-seed1"
     ],
     "historical_search_inputs_used": false,
     "scope": "Documented selected search, not full exploratory campaign",
-    "report": "results/reproductions/08-interferometric-mission/tiny/claude/full-run-report.zip",
-    "local_validation": "Fresh execution of the documented 10-second SA command reached the identical mathematical optimum and a different feasible state vector. The original winning trace used an earlier SA engine.",
-    "actual_run_fitness": -0.14285714285714285,
-    "same_archived_vector": false,
-    "same_archived_fitness": true
+    "heading": "Exact fitness, different vector",
+    "description": "The delivered later engine starts from fresh official data; it returned a different vector with the archived score."
   },
   "timing": {
     "challenge_timing_path": "challenges/08-interferometric-mission/timing-claude.json",

@@ -4,17 +4,17 @@
   "problem_id": "large",
   "objective_type": "single_objective",
   "result": {
-    "official_fitness": null,
+    "official_fitness": 238.09571809023458,
     "reported_fitness": 238.09571809023458,
     "derived_fitness": 238.09571809023458,
-    "feasible": null,
+    "feasible": true,
     "physical_feasible": true,
     "targets": 1051,
     "decision_dimension": 3151,
     "solution_count": 1,
     "exception_count": 5,
     "max_delta_v_m_s": 599.9999997952319,
-    "verification_status": "official_verification_pending"
+    "verification_status": "independently_verified_official_evaluator"
   },
   "leaderboard": {
     "best_official_fitness": 272.712,
@@ -184,12 +184,14 @@
     "warm_start": true
   },
   "reproducibility": {
-    "status": "pending",
-    "heading": "Fresh delivered pipeline; historical winning lineage incomplete",
-    "description": "The original campaign includes missing work/swap.py and intermediate chain states; later seeds 12–14 and their exchanges are not in the cleaned-up launcher. The delivered table limits also differ. Its original run_large.sh is provided unchanged, not a reconstruction of the historical winner.",
-    "reports": []
+    "heading": "Source preflight passed",
+    "description": "Historical splice script, source revisions and later search states are missing. The cleaned-up fresh entrypoint is available; complete historical reconstruction is not established."
   },
   "independent_physics": "physical-verification.json",
   "official_evaluator_source_matches": true,
-  "github_instance_matches": true
+  "github_instance_matches": true,
+  "verification_provenance": {
+    "source": "User-executed official archived-solution verification, macOS arm64, December 21, 2026; report checked against v35 tool hashes and original score source.",
+    "solution_sha256": "a27c35e95ddcb3221e88472decb8763a84ff9038eeea9ed23d9e532658a87801"
+  }
 }

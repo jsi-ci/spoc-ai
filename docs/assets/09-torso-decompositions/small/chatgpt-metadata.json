@@ -128,32 +128,7 @@
     "scope": "Logged complete vector/threshold records; regional internal trials not recorded; only population and verified rows have comparable leaderboard fitness."
   },
   "reproducibility": {
-    "status": "completed",
-    "reports": [
-      {
-        "path": "results/reproductions/09-torso-decompositions/small/chatgpt/full-run-report.zip",
-        "name": "full-run-report.zip",
-        "label": "Full execution report"
-      }
-    ],
-    "comparison": {
-      "archived_official_fitness": -1829923.0,
-      "same_official_fitness": true,
-      "same_ordered_fitness_pairs": true,
-      "same_fitness_pair_set": true,
-      "same_decision_vector_set": true,
-      "official_fitness_difference": 0.0,
-      "public_best": -1829919.0,
-      "better_than_public_best": true
-    },
-    "logged_stage_counts": {
-      "search": 16,
-      "population": 1,
-      "official": 16,
-      "verified": 1
-    },
-    "elapsed_seconds": 11.343007284999999,
-    "heading": "ChatGPT · Exact fresh reproduction",
-    "description": "The unchanged delivered generator reproduced every one of the 16 original decision vectors and the exact population score using only the official graph. Its full run recorded 16 vector–threshold evaluations."
+    "heading": "Exact solution set",
+    "description": "Fresh generator starts from official graph data."
   }
 }

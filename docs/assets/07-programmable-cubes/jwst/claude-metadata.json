@@ -62,10 +62,9 @@
     "delivered_program": "opt3 + original post-processing routines, per problem",
     "fresh_data_entrypoint": true,
     "historical_full_execution": "not_established",
-    "complete_delivered_execution": "pending",
-    "website_status": "Fresh execution pending",
     "reason": "The preserved opt3 source and seed reproduce the winning configuration in principle, but the campaign was manually stopped after four rows and exact determinism has not been tested. The original run_all.sh is an untested approximate launcher and omits final files for ISS/JWST and the second Enterprise postopt. The wrapper runs its documented opt3 configuration with original post-processing stages from the retrospective, without loading historical sequences.",
-    "local_validation": "Original C components built and official input export passed. Full timed execution remains pending."
+    "heading": "Build / preflight passed",
+    "description": "The documented seed is preserved, but the original manually stopped search has not been fully reproduced. Full delivered-stage execution pending."
   },
   "original_reported_search": {
     "commands": 3611,

@@ -167,9 +167,7 @@
     "historical_full_execution": "not_established",
     "reason": "Delivered solve.py consolidates a single population evolution instead of the two historical populations and their merge; versions, cached pools and raw snapshots are missing, search is wall-clock limited and asynchronous.",
     "explanation_status": "original retrospective received and inspected",
-    "complete_delivered_execution": "pending",
-    "local_validation": "The original quick pipeline completed on Linux in 537.409 s, returning a feasible, independently verified \u221210.862863466. The full delivered execution remains to be tested.",
-    "quick_execution": "completed_feasible",
-    "quick_report": "results/reproductions/03-mining/main/claude/quick-run-report.zip"
+    "heading": "Quick test passed",
+    "description": "The original two populations and merge history are incomplete. The fresh delivered workflow is available; full execution pending."
   }
 }

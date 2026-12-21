@@ -61,32 +61,9 @@
     "delivered_program": "optimize.py Enterprise <new output stem> --seed 1 --rounds 20",
     "fresh_data_entrypoint": true,
     "historical_full_execution": "not_established",
-    "complete_delivered_execution": "completed_valid_different_sequence",
-    "website_status": "Fresh execution completed; archived winner not recovered",
     "reason": "The winning final run started from an optimized intermediate sequence. The integrated fresh-data driver uses seed 1 and 20 refinement rounds. The historical development sequence, budgets and selection decisions were not assembled into a single fresh-data pipeline.",
-    "fresh_result": {
-      "official_fitness": -0.9940336776212834,
-      "commands": 4144,
-      "typed_matches": 1472,
-      "same_command_sequence": false,
-      "same_official_fitness": false,
-      "driver_wall_seconds": 102.95649814400167,
-      "logged_evaluations": 21,
-      "report": "results/reproductions/07-programmable-cubes/enterprise/chatgpt/full-run-report.zip",
-      "historical_search_inputs_used": false
-    },
-    "decisive_result": {
-      "official_fitness": -0.994376338028169,
-      "commands": 3906,
-      "typed_matches": 1472,
-      "same_command_sequence": true,
-      "same_official_fitness": true,
-      "driver_wall_seconds": 99.82791767199888,
-      "logged_evaluations": 29,
-      "report": "results/reproductions/07-programmable-cubes/enterprise/chatgpt/decisive-run-report.zip",
-      "historical_search_inputs_used": true
-    },
-    "local_validation": "The unchanged documented fresh program produced 4144 legal commands, score -0.9940336776212834, from official data only. It beat the public best but did not recover the archived winning sequence. The separate conditional final-stage run used an archived intermediate path and reproduced the original 3906 commands exactly."
+    "heading": "Full run: different fitness",
+    "description": "Historical final refinement started from an optimized path; the full preceding lineage is incomplete. Conditional final-stage replay recovered the archived fitness."
   },
   "original_reported_search": {
     "typed": 1472,

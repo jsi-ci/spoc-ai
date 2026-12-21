@@ -10,6 +10,6 @@
     "literal": "238.09571809023458",
     "json_pointer": "/score"
   },
-  "independently_verified_fitness": null,
-  "agreement": "unavailable"
+  "independently_verified_fitness": 238.09571809023458,
+  "agreement": "exact"
 }

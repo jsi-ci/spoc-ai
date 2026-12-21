@@ -4,17 +4,17 @@
   "problem_id": "medium",
   "objective_type": "single_objective",
   "result": {
-    "official_fitness": null,
+    "official_fitness": 144.70555893882027,
     "reported_fitness": 144.70555893882027,
     "derived_fitness": 144.70555893882027,
-    "feasible": null,
+    "feasible": true,
     "physical_feasible": true,
     "targets": 181,
     "decision_dimension": 541,
     "solution_count": 1,
     "exception_count": 5,
     "max_delta_v_m_s": 599.9999997976522,
-    "verification_status": "official_verification_pending"
+    "verification_status": "independently_verified_official_evaluator"
   },
   "leaderboard": {
     "best_official_fitness": 146.402,
@@ -88,12 +88,14 @@
     "warm_start": false
   },
   "reproducibility": {
-    "status": "pending",
-    "heading": "Fresh delivered program; historical winning configuration differs",
-    "description": "The delivered run_medium.sh builds 12-day regular-flight tables, whereas the winning seed-2 campaign used 5-day tables and a 25-minute limit. The later LNS used generated incumbents. Exact winning-run reconstruction is not established; no historical inputs are supplied to this wrapper.",
-    "reports": []
+    "heading": "Source preflight passed",
+    "description": "Delivered fresh program uses 12-day rather than the historical 5-day regular flight tables, so the historical winner is not faithfully reconstructed."
   },
   "independent_physics": "physical-verification.json",
   "official_evaluator_source_matches": true,
-  "github_instance_matches": true
+  "github_instance_matches": true,
+  "verification_provenance": {
+    "source": "User-executed official archived-solution verification, macOS arm64, December 21, 2026; report checked against v35 tool hashes and original score source.",
+    "solution_sha256": "a9e80de92050e8c157479565c719841efb38db958371dfa4d93224be0dd9240d"
+  }
 }

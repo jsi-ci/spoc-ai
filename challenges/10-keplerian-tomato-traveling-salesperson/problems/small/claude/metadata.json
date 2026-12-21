@@ -4,17 +4,17 @@
   "problem_id": "small",
   "objective_type": "single_objective",
   "result": {
-    "official_fitness": null,
+    "official_fitness": 111.75601477259173,
     "reported_fitness": 111.75601477259173,
     "derived_fitness": 111.75601477259173,
-    "feasible": null,
+    "feasible": true,
     "physical_feasible": true,
     "targets": 49,
     "decision_dimension": 145,
     "solution_count": 1,
     "exception_count": 5,
     "max_delta_v_m_s": 599.9999997994943,
-    "verification_status": "official_verification_pending"
+    "verification_status": "independently_verified_official_evaluator"
   },
   "leaderboard": {
     "best_official_fitness": 101.209,
@@ -58,12 +58,14 @@
     "warm_start": false
   },
   "reproducibility": {
-    "status": "pending",
-    "heading": "Delivered deterministic full pipeline; independent full execution pending",
-    "description": "Claude reports a clean-copy exact score repeat. The delivered small table generator and label-setting solver start from official data. Earlier short-flight tables were replaced; no historical optimized input is required.",
-    "reports": []
+    "heading": "Source preflight passed",
+    "description": "Claude reports a deterministic clean-copy repeat; independent full execution is pending. Tables are regenerated from official input."
   },
   "independent_physics": "physical-verification.json",
   "official_evaluator_source_matches": true,
-  "github_instance_matches": true
+  "github_instance_matches": true,
+  "verification_provenance": {
+    "source": "User-executed official archived-solution verification, macOS arm64, December 21, 2026; report checked against v35 tool hashes and original score source.",
+    "solution_sha256": "8ce15ba8dab568761ae7a1df06ac1f2aef8c91e8a7e662a72b9fdbb2a8d3350a"
+  }
 }

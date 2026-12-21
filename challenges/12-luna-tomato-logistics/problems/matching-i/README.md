@@ -57,4 +57,4 @@ The original log is external. The small derived convergence plot and the verific
 
 ## Observed reproduction outcome
 
-The original documented fresh search completed 97 official calls and reproduced the exact earlier historical incumbent at evaluation 623 (−33,565.989), 1.575 weight units behind the archived winner. The full historical adaptive population-building campaign is not reconstructed. The four-call decisive recipe used only historical evaluations 1–5,448 and recovered the exact winning vector and score. See the [stage comparison](chatgpt/stage-content-audit.json) and [actual execution reports](../../../../results/reproductions/12-luna-tomato-logistics/matching-i/chatgpt/).
+The original documented fresh search completed 97 official calls and reproduced the exact earlier historical incumbent at evaluation 623 (−33,565.989), 1.575 weight units behind the archived winner. The full historical adaptive population-building campaign is not reconstructed. The four-call decisive recipe used only historical evaluations 1–5,448 and recovered the exact winning vector and score. See the the local stage comparison and actual execution reports.

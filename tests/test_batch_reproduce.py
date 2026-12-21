@@ -27,6 +27,21 @@ class BatchTests(unittest.TestCase):
         self.assertEqual(len(b.jobs(['10'],['claude'])),3)
         self.assertEqual(len(b.jobs(['1'],['chatgpt'])),1)
 
+    def test_native_verification_compatibility_recipes(self):
+        for cid,num in [('04-quantum-communications-constellations','04'),('09-torso-decompositions','09'),('11-luna-tomato-advertising','11')]:
+            j=b.jobs([num],['chatgpt'])[0]
+            args=(cid,j['problem_id'],j['model'])
+            native=b.recipes(*args,'verify',False)
+            linux=b.recipes(*args,'verify',True)
+            execute=b.recipes(*args,'execute',False)
+            self.assertFalse(native.linux_only)
+            self.assertIn('verify-native',native.name)
+            self.assertNotEqual(native,linux)
+            self.assertNotEqual(native,execute)
+        for num in ('08','12'):
+            j=b.jobs([num],['chatgpt'],['trajectory-matching'] if num=='12' else None)[0]
+            self.assertTrue(b.recipes(j['challenge'],j['problem_id'],j['model'],'verify',False).linux_only)
+
     def test_json_identity(self):
         j=b.jobs(['01'],['chatgpt'])[0]
         v={k:j[k] for k in ('challenge','problem_id','model')}

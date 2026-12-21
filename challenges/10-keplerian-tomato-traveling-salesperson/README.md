@@ -4,13 +4,13 @@
 
 Plan the fastest feasible visit to every moving target on lunar Keplerian orbits, with a limited number of high-Δv transfers. Lower mission duration is better.
 
-| Problem | ChatGPT verified official fitness (days) | Claude reported fitness (days) | Public best (December 18) | Estimated ranks |
+| Problem | ChatGPT verified official fitness (days) | Claude verified official fitness (days) | Public best (December 18) | Estimated ranks |
 |---|---:|---:|---:|---|
 | [Small](problems/small/README.md) | 111.756014773 | 111.756014773 | 101.209 | 6–10 each |
 | [Medium](problems/medium/README.md) | 146.064118716 | 144.705558939 | 146.402 | 1 each |
 | [Large](problems/large/README.md) | 240.959267982 | 238.095718090 | 272.712 | 1 each |
 
-The independently calculated final arrival days agree exactly with all six original scores. An independent bracketed Lambert solver and numerical propagation also validate the physical transfers. For Claude, official PyKEP evaluation is pending because the pinned environment was unavailable during this audit; do not treat the reported scores as already independently evaluated by ESA's code. ChatGPT's previously verified official scores are retained.
+The independently calculated final arrival days agree exactly with all six original scores. An independent bracketed Lambert solver and numerical propagation also validate the physical transfers. The December 21 macOS batch confirmed Claude's three exact reported scores and feasibility on both official data copies, complementing ChatGPT's earlier official checks. See the batch assessment.
 
 Four public Small scores round to 111.756 days. The inferred combined ranking projects first place for either model considered separately, across every compatible Small placement ([ChatGPT](evidence/chatgpt/ranking-recalculated.json), [Claude](evidence/claude/ranking-recalculated.json)). The reported shared session times are [1,289.633 s for ChatGPT](timing-chatgpt.json) and [30,035 s for Claude](timing-claude.json).
 
@@ -25,7 +25,7 @@ conda env create -f challenges/10-keplerian-tomato-traveling-salesperson/problem
 conda activate kttsp
 ```
 
-On Windows use WSL 2 with Ubuntu and Conda installed inside WSL. Run the same Linux commands. On macOS use a Linux x86-64 VM or container for the pinned reference environment; native macOS and native Windows installations have not been tested.
+On Windows use WSL 2 with Ubuntu and Conda installed inside WSL. Run the same Linux commands. On macOS use a Linux x86-64 VM or container for the pinned reference environment. Native macOS saved-solution verification passed on Apple Silicon using the batch controller; native full optimization and native Windows installation remain untested.
 
 The original SHA-pinned minimal PyKEP installation (the setup used for independent verification and execution) is an alternative if the full environment is unavailable. Use Linux x86-64, GNU Make, g++, curl and the following commands:
 

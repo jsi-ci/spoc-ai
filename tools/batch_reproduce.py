@@ -225,6 +225,12 @@ class Batch:
                 snapshot+='import pykep; assert pykep.version=="2.6.4"; native["pykep"]=pykep.version; '
             if r.special=='interferometric':
                 snapshot+='import heyoka; assert heyoka.__version__=="3.2.0"; native["heyoka"]=heyoka.__version__; '
+            if r.name=='qcc-verify-native':
+                snapshot+='import pykep,pygmo; assert pykep.version=="2.6.4" and pygmo.__version__=="2.19.7"; native.update(pykep=pykep.version,pygmo=pygmo.__version__); '
+            if r.name=='torso-verify-native':
+                snapshot+='import pygmo,torch; assert pygmo.__version__=="2.19.7" and torch.__version__=="2.6.0"; native.update(pygmo=pygmo.__version__,torch=str(torch.__version__)); '
+            if r.name=='advertising-verify-native':
+                snapshot+='import heyoka; assert heyoka.__version__=="7.15.0"; native["heyoka"]=heyoka.__version__; '
             snapshot+='print(json.dumps(dict(python=sys.version,platform=platform.platform(),native_versions=native,packages=sorted([(d.metadata.get("Name") or "unknown",d.version) for d in m.distributions()]))))'
             ev=self.call(self.conda_command(prefix,['-c',snapshot],r.special),
                          self.path/'environments'/key/'versions.log',extra=self.extra_env(r,prefix))
@@ -378,6 +384,12 @@ def main(argv=None):
                    repository_tool_sha256={p.name:sha256(p) for p in sorted((ROOT/'tools').glob('*.py'))},
                    platform=platform.platform(),machine=platform.machine(),controller_python=sys.version,
                    jobs=selected,environments={},status='running')
+    if not a.resume and os.environ.get('SPOC_AI_CONTAINER_IMAGE'):
+        state['execution_context']={
+            'kind':'linux_x86_64_docker',
+            'image_id':os.environ['SPOC_AI_CONTAINER_IMAGE'],
+            'host_platform':os.environ.get('SPOC_AI_CONTAINER_HOST','unknown'),
+            'note':'Container CPU architecture may be emulated; wall-clock times are environment specific.'}
     state['status']='running'
     batch=Batch(path,conda,state)
     print('Batch directory:',path,flush=True)

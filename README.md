@@ -19,17 +19,17 @@ The study examines the capability demonstrated by each model rather than treatin
 | 07 Programmable Cubes | 3 | [Problem reports](challenges/07-programmable-cubes/README.md) · [Web page](docs/challenges/07-programmable-cubes/index.html) |
 | 08 Interferometric Mission | 3 | [Both models](challenges/08-interferometric-mission/README.md) · [Web page](docs/challenges/08-interferometric-mission/index.html) |
 | 09 Torso Decompositions | 3 | [Both models](challenges/09-torso-decompositions/README.md) · [Web page](docs/challenges/09-torso-decompositions/index.html) |
-| 10 Keplerian Tomato Traveling Salesperson | 3 | [Reports](challenges/10-keplerian-tomato-traveling-salesperson/README.md) · [Web page](docs/challenges/10-keplerian-tomato-traveling-salesperson/index.html) (Claude official check pending) |
+| 10 Keplerian Tomato Traveling Salesperson | 3 | [Reports](challenges/10-keplerian-tomato-traveling-salesperson/README.md) · [Web page](docs/challenges/10-keplerian-tomato-traveling-salesperson/index.html) |
 | 11 Luna Tomato Advertising | 1 | [Reports](challenges/11-luna-tomato-advertising/README.md) · [Web page](docs/challenges/11-luna-tomato-advertising/index.html) |
 | 12 Luna Tomato Logistics | 3 | [ChatGPT reports](challenges/12-luna-tomato-logistics/README.md) · [Web page](docs/challenges/12-luna-tomato-logistics/index.html) (Claude pending) |
 
-Outstanding model results will be added after audit. Problem-level original results are recorded in [results/summary.csv](results/summary.csv), with session wall times in [results/challenge-timing.csv](results/challenge-timing.csv). Reproduction evidence is collected separately in [results/reproductions/](results/reproductions/README.md).
+Outstanding model results will be added after audit. Problem-level original results are recorded in [results/summary.csv](results/summary.csv), with session wall times in [results/challenge-timing.csv](results/challenge-timing.csv). The repository reports concise reproducibility assessments; all new execution outputs and diagnostic reports remain local under the Git-ignored runs/ folder.
 
 ## Verify the reported fitness
 
 For each available model and problem, [results/fitness-claims.csv](results/fitness-claims.csv) compares the original model-reported score with the independently evaluated official fitness. The corresponding `reported-result.json` identifies the original file, score location, precision and SHA-256 digest. The historical independent evaluator result remains in `metadata.json` and `results/summary.csv`.
 
-**Batch tests:** `python tools/batch_reproduce.py --mode verify` installs/reuses the required isolated Conda environments and verifies every available archived solution. Use `--mode full` for original fresh-data executions and new-run verification, or filter by challenge/model/problem. See the [batch reproduction instructions](REPRODUCIBILITY.md#batch-verification-and-reproduction) for platform requirements, smoke tests, resumable execution and compact report export.
+**Batch tests:** `python tools/batch_reproduce.py --mode verify` installs/reuses the required isolated Conda environments and verifies every available archived solution. Use `--mode full` for original fresh-data executions and new-run verification, or filter by challenge/model/problem. For native macOS compatibility checks and Linux x86-64 containers, use the [platform-specific instructions](REPRODUCIBILITY.md#native-apple-silicon-verification). See the [batch reproduction instructions](REPRODUCIBILITY.md#batch-verification-and-reproduction) for platform requirements, smoke tests, resumable execution and compact report export.
 
 Running `python tools/verify.py <challenge-id>` recomputes the original solution's fitness and reports the original claim, independently verified reference, new evaluation, and both agreement checks. Rounded reports are compared at their actual reported precision, and problem-specific evaluator tolerances are identified separately. See the [reproduction guide](docs/reproduce/index.html) for the distinction between verifying a saved solution and verifying a new run.
 
@@ -63,7 +63,7 @@ spoc-ai/
           provenance-manifest.json
           data-manifest.json
   prompts/                         # Exact original prompts, where supplied
-  results/                         # Small derived result tables, plots and reproduction reports
+  results/                         # Original-result summaries and plot data
   tools/                           # Evaluation, execution, data and website tools
   tests/
   docs/                            # Website source (GitHub Pages)
@@ -71,7 +71,8 @@ spoc-ai/
     chatgpt/
     claude/
   data/                            # Large historical logs and intermediate data
-  runs/                            # New executions and their reports
+  runs/                            # Local, Git-ignored reproduction outputs
+  zenodo/                          # Local, Git-ignored publication preparation
 ```
 
 A challenge may contain several separate problems, each with its own evaluator, fitness, algorithms and solutions. A problem with multiple objectives may contain an approximation set rather than a single solution. The challenge manifest describes its problem list and links to the correct report. See [SCHEMA.md](SCHEMA.md) for the conventions.
