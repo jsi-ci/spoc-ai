@@ -1,4 +1,6 @@
-# spoc-ai website
+# AI finds better solutions to hard optimization problems
+
+## Website source
 
 The static website is served from `docs/`. Open `index.html` in a browser or configure GitHub Pages to publish from `docs/` on the chosen branch.
 

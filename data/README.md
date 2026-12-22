@@ -83,7 +83,7 @@ python tools/plot_morphing.py
 python tools/plot_morphing_paths.py
 ```
 
-Only the convergence plot requires the large logs. The trajectory plot is generated from official evaluation of the archived vectors. All-mission official and accelerated records are plotted separately; mixed-scope rows are not counted as complete evaluations.
+Only the convergence plot requires the large logs. The trajectory plot uses the bundled macOS validated path data in `results/05-morphing-rovers-paths.json.gz`; use `python tools/plot_morphing_paths.py --evaluate` to evaluate the saved vectors again in the rover validation environment. All-mission official and accelerated records are plotted separately; mixed-scope rows are not counted as complete evaluations.
 
 ## Wormhole Transportation Network
 

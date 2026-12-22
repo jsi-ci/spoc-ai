@@ -269,7 +269,7 @@
         },
         "result_note": "Both rovers reach all 30 samples. Each uses the same design and controller across all missions. The plotted paths are those executed by the controllers, not routes supplied to the evaluator.",
         "solution_figures": [
-          "<figure class=\"plot-wide\"><img src=\"@asset/paths.png\" alt=\"Six grayscale terrain maps with both rover trajectories, starts marked with circles and samples with diamonds.\"><figcaption>Actual ESA-evaluated rover paths on the six official heightmaps. <a href=\"@asset/chatgpt-scenarios.csv\">ChatGPT per-mission results</a> · <a href=\"@asset/claude-scenarios.csv\">Claude per-mission results</a>.</figcaption></figure>"
+          "<figure class=\"plot-wide\"><img src=\"@asset/paths.png\" alt=\"Six grayscale terrain maps with both rover trajectories, starts marked with circles and samples with diamonds.\"><figcaption>Paths executed on the six competition heightmaps during macOS validation. Both rovers reach all 30 samples. ChatGPT’s fitness on macOS is 1.366010 (Linux: 1.364321), while Claude’s matches the Linux value. <a href=\"@asset/paths.json.gz\">Plot data</a>. <a href=\"@asset/chatgpt-scenarios.csv\">ChatGPT reference per-mission results</a> · <a href=\"@asset/claude-scenarios.csv\">Claude reference per-mission results</a>.</figcaption></figure>"
         ],
         "history_note": "Separate curves distinguish ESA evaluations and accelerated all-mission estimates. Individual route and scenario records are not comparable aggregate scores. Most candidate weights were not saved, so the complete evaluation history cannot be independently replayed.",
         "history_figures": [
@@ -278,6 +278,7 @@
         ],
         "assets": {
           "paths.png": "results/05-morphing-rovers-paths.png",
+          "paths.json.gz": "results/05-morphing-rovers-paths.json.gz",
           "chatgpt-scenarios.csv": "challenges/05-morphing-rovers/problems/main/chatgpt/scenarios.csv",
           "claude-scenarios.csv": "challenges/05-morphing-rovers/problems/main/claude/scenarios.csv",
           "convergence.png": "results/05-morphing-rovers-convergence.png",

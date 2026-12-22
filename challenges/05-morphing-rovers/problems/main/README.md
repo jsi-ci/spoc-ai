@@ -96,7 +96,7 @@ python tools/plot_morphing.py
 python tools/plot_morphing_paths.py
 ```
 
-The two large raw CSVs are required for convergence only; the trajectory plot is regenerated using the official evaluator. Small archived checkpoints/configs are in each model's `evidence/`. The original decoder may be used in a separate audit directory with its original expected relative paths (`archive/`, `data/`, `evaluations.csv`); original archives remain the source of truth. Both large CSVs are excluded from Git.
+The two large raw CSVs are required for convergence only; the trajectory plot uses the bundled macOS validation export `results/05-morphing-rovers-paths.json.gz`. Use `python tools/plot_morphing_paths.py --evaluate` to reevaluate the saved vectors in the rover validation environment. Small archived checkpoints/configs are in each model's `evidence/`. The original decoder may be used in a separate audit directory with its original expected relative paths (`archive/`, `data/`, `evaluations.csv`); original archives remain the source of truth. Both large CSVs are excluded from Git.
 
 ### Cross-platform saved-solution check
 

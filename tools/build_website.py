@@ -5,6 +5,7 @@ import argparse, csv, html, json, shutil, zipfile
 from common import ROOT, challenge_manifest, problem_path
 
 DOCS=ROOT/'docs'
+STUDY_TITLE='AI finds better solutions to hard optimization problems'
 from website_materials import prune_generated_assets, materials
 from website_results import problem_results, hub_results, problem_href, problem_key, problem_label, MODELS, NAMES
 from website_search_details import details as search_details
@@ -16,9 +17,11 @@ def write(path,content):
 def code(commands):return '<div class="code-block"><button type="button" class="copy-code" hidden>Copy</button><pre><code>'+esc(commands.strip())+'</code></pre></div>'
 def page(title,root,hero,body,section_links='',active='study'):
     links=[('study','Study','index.html'),('challenges','Challenges','challenges/index.html'),('validate','Validate','validate/index.html'),('reproduce','Reproduce','reproduce/index.html'),('data','Data &amp; code','data/index.html')]
+    browser_title=STUDY_TITLE if active=='study' else title+' · spoc-ai'
+    social_title=f'<meta property="og:title" content="{esc(browser_title)}">' if active=='study' else ''
     nav=''.join(f'<a {"aria-current=page" if key==active else ""} href="{root+path}">{label}</a>' for key,label,path in links)
     return f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)} · spoc-ai</title><link rel="stylesheet" href="{root}assets/research.css"><script defer src="{root}assets/research.js"></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(browser_title)}</title>{social_title}<link rel="stylesheet" href="{root}assets/research.css"><script defer src="{root}assets/research.js"></script></head>
 <body id="top"><a class="skip" href="#main">Skip to content</a><header><nav><a class="brand" href="{root}index.html">spoc-ai <span>· Optimization with LLMs</span></a><div class="links">{nav}</div></nav><div class="hero">{hero}</div></header>
 <main id="main" class="container">{section_links}{body}</main>
 <footer><div><span>spoc-ai · ESA SpOC optimization study</span><p class="authors"><strong>Tea Tušar and Jordan N. Cork</strong><br>Department of Intelligent Systems, Jožef Stefan Institute, Ljubljana, Slovenia</p></div><a href="#top">Back to top ↑</a></footer></body></html>'''
@@ -66,7 +69,7 @@ def home(manifests):
     body+=sect('Challenge reports',catalog(manifests,''),'challenge-reports')
     links=[('question','Study aim'),('results','Results'),('timing','Timing'),('design','Experimental design'),('fitness-validation','Validation'),('algorithm-insights','Algorithm insights'),('challenge-reports','Challenge reports')]
     nav='<nav class="section-nav" aria-label="Study page contents">'+''.join(f'<a href="#{key}">{label}</a>' for key,label in links if f'id="{key}"' in body)+'</nav>'
-    return page('Study','',hero('AI finds better solutions to hard optimization problems',intro),body,nav,active='study')
+    return page('Study','',hero(STUDY_TITLE,intro),body,nav,active='study')
 
 
 # One content registry contains only problem-specific scientific prose and the

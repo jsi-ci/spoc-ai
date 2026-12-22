@@ -1,4 +1,4 @@
-# spoc-ai — Frontier LLMs as optimization researchers
+# AI finds better solutions to hard optimization problems
 
 Can a frontier LLM develop and execute a competitive optimization algorithm from a short description of a difficult problem? This study investigates that question across 12 challenges from ESA's Space Optimization Competition (SpOC), using ChatGPT 6.3 Astra Pro and Claude Opus 5.5 Extra (model labels as reported by the experimenter).
 
