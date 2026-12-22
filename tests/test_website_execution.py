@@ -1,6 +1,7 @@
 """Regression checks for the shared problem template and centralized guides."""
 import csv,json,re,sys,unittest
 from pathlib import Path
+from html import unescape
 from html.parser import HTMLParser
 from urllib.parse import urlsplit,unquote
 ROOT=Path(__file__).resolve().parents[1]
@@ -119,6 +120,15 @@ class WebsiteExecutionTests(unittest.TestCase):
         self.assertIn('https://zenodo.org/records/25509660',data)
         self.assertNotIn('TODO: insert Zenodo DOI',data)
         self.assertEqual((docs/'assets/public-best-evidence.json').read_bytes(),(ROOT/'results/public-best-evidence.json').read_bytes())
+    def test_homepage_optimization_prompt(self):
+        home=(ROOT/'docs/index.html').read_text(encoding='utf-8')
+        design=re.search(r'<section class="section" id="design">(.*?)</section>',home,re.S).group(1)
+        quote=re.search(r'<blockquote cite="assets/prompts.md">(.*?)</blockquote>',design,re.S).group(1)
+        actual='\n\n'.join(unescape(p) for p in re.findall(r'<p>(.*?)</p>',quote,re.S))
+        prompts=(ROOT/'prompts/PROMPTS.md').read_text(encoding='utf-8')
+        core=re.search(r'(?<=```text\n)Examine all official challenge materials.*?(?=\n\nDeliverables:)',prompts,re.S).group()
+        self.assertEqual(actual,"See ESA's Space Optimization Competition challenge <NAME>: <LINK>\n\n"+core)
+        self.assertIn('href="assets/prompts.md">complete experimental prompts</a>',design)
     def test_central_pages_and_selectors(self):
         for mode,html in [('verify',validate_page(self.manifests)),('full',reproduce_page(self.manifests))]:
             self.assertIn(f'data-command-mode="{mode}"',html)

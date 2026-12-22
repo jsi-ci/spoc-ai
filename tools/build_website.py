@@ -48,14 +48,28 @@ def catalog(manifests,root):
         cards.append(f'<article class="card catalog-card"><p class="muted">{desc}</p><h3><a href="{href}">{esc(c["title"])}</a></h3><a class="report-link" href="{href}">Challenge report →</a>'+('<div class="problem-links" aria-label="Problems">'+subs+'</div>' if subs else '')+'</article>')
     return '<div class="grid catalog-grid">'+''.join(cards)+'</div>'
 
+def optimization_prompt():
+    """Display the single-problem task instructions verbatim from the prompt archive."""
+    prompts=(ROOT/'prompts/PROMPTS.md').read_text(encoding='utf-8')
+    single=prompts.split('## OPT-SINGLE',1)[1].split('## OPT-MULTI',1)[0]
+    common=single.split('**Then use the following common instructions:**\n\n```text\n',1)[1]
+    core,_=common.split('\n\nDeliverables:',1)
+    opening="See ESA's Space Optimization Competition challenge <NAME>: <LINK>"
+    paragraphs=''.join(f'<p>{esc(p)}</p>' for p in (opening,*core.split('\n\n')))
+    return ('<div class="experiment-prompt"><h3>Core optimization prompt</h3>'
+            '<blockquote cite="assets/prompts.md">'+paragraphs+'</blockquote>'
+            '<p>For multi-problem challenges, the objective was to achieve first place on all current leaderboards. '
+            'The <a href="assets/prompts.md">complete experimental prompts</a> include the requested deliverables, '
+            'both optimization prompt variants and the retrospective explanation prompt.</p></div>')
+
 def home(manifests):
     intro='Given only a simple prompt, two frontier language models would have won all 12 challenges in ESA’s Space Optimization Competition (SpOC).'
     from study_summary import summary_sections
     body=sect('What we are investigating','''<p class="lede">Hard optimization problems often require a combination of mathematical insight, algorithm design, experimentation and substantial computing time. A language model that can perform these tasks with little guidance could change how researchers approach unfamiliar problems.</p><p>Our aim is to see what the models are capable of when they are given a clear objective and left to work out how to achieve it. The comparison between models offers useful context, but the main question is whether they can produce strong solutions independently.</p>
 <div class="grid"><article class="card gpt"><h3>ChatGPT</h3><p>ChatGPT 6.3 Astra Pro</p></article><article class="card claude"><h3>Claude</h3><p>Claude Opus 5.5 Extra</p></article></div><p class="muted" style="margin-top:12px">Model names are the labels used when the experiments were conducted.</p>''','question')
     body+=summary_sections(manifests)
-    body+=sect('Experimental design','''<div class="process"><article><h3>Independent sessions</h3><p>Each model was prompted separately for every challenge in a new chat, with memory disabled. Challenges with several problems were handled together in that challenge's session.</p></article><article><h3>A simple task</h3><p>The models examined the ESA challenge materials, designed and executed optimization algorithms, and were asked to improve upon the public leaderboard. They could choose their own algorithms, libraries and computational strategies.</p></article><article><h3>Deliverables</h3><p>Each model was asked for runnable Python code, a description of its approach, final solutions and scores, evaluation logs, and measured elapsed time. The exact prompts are provided on the data and code page.</p></article><article><h3>Independent assessment</h3><p>We validate the AI-reported solutions using the ESA evaluators and analyze the algorithms and recorded search histories. We also attempt to reproduce the solutions by running the AI-developed algorithms.</p></article></div>
-<p>The prompt instructed models to work without consulting competitors' solution descriptions or implementations, and to evaluate locally rather than submit. <a href="data/index.html#prompts">Read the prompts used in the experiments.</a> The public leaderboards were checked on December 18. At least one model would have placed first or shared first in every challenge, based on the December 18 standings and the estimated combined rankings for multi-problem challenges. Submissions were reported unavailable because of a <a href="https://github.com/esa/SpOC4/issues/14">competition website issue</a>.</p>''','design')
+    body+=sect('Experimental design','''<div class="process"><article><h3>Independent sessions</h3><p>Each model was prompted separately for every challenge in a new chat, with memory disabled. Challenges with several problems were handled together in that challenge's session.</p></article><article><h3>A simple task</h3><p>The models examined the ESA challenge materials, designed and executed optimization algorithms, and were asked to improve upon the public leaderboard. They could choose their own algorithms, libraries and computational strategies.</p></article><article><h3>Deliverables</h3><p>Each model was asked for runnable Python code, a description of its approach, final solutions and scores, evaluation logs, and measured elapsed time.</p></article><article><h3>Independent assessment</h3><p>We validate the AI-reported solutions using the ESA evaluators and analyze the algorithms and recorded search histories. We also attempt to reproduce the solutions by running the AI-developed algorithms.</p></article></div>'''+optimization_prompt()+'''
+<p>The public leaderboards were checked on December 18. At least one model would have placed first or shared first in every challenge, based on the December 18 standings and the estimated combined rankings for multi-problem challenges. Submissions were reported unavailable because of a <a href="https://github.com/esa/SpOC4/issues/14">competition website issue</a>.</p>''','design')
     with (ROOT/'results/fitness-claims.csv').open(newline='',encoding='utf-8') as f:
         claims=list(csv.DictReader(f))
     exact=sum(r['agreement']=='exact' for r in claims)
