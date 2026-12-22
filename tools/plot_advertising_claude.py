@@ -30,7 +30,7 @@ def main():
     for a0 in (ax,bx):a0.grid(alpha=.22)
     v=curves['campaign'];end=ends['campaign']
     ax.step([r[1] for r in v]+[end],[r[2] for r in v]+[v[-1][2]],where='post',color=orange,lw=2)
-    ax.set(xlim=(0,end),ylabel='Official fitness',xlabel='Elapsed time (s), merged campaign clock')
+    ax.set(xlim=(0,end),ylabel='Fitness',xlabel='Elapsed time (s), merged campaign clock')
     ax.set_title('Campaign: selected fleets, including retrospectively rescored prototypes',loc='left',weight='bold',fontsize=11)
     ax.axvline(2089.103,color='#667780',lw=1,ls='--');ax.text(2089.103+120,900,'First feasible 28',fontsize=9)
     v=[r for r in curves['final'] if r[2]<3895];end=ends['final']
@@ -53,4 +53,7 @@ def main():
         aa.set_ylim(-.12,1.14);aa.set_ylabel('Occultation');aa.set_xlabel('Days');aa.set_yticks([0,1]);aa.grid(alpha=.2)
     ax.set_xlim(t[0],t[-1]);ax.set_title('Claude: 28-spacecraft Morse-code advertisement',loc='left',weight='bold');ax.legend(loc='lower right',bbox_to_anchor=(1,1.02),ncol=2,frameon=False)
     bx.set_xlim(t[0],t[0]+(t[-1]-t[0])*.13);bx.set_title('Detail: start of the advertisement',loc='left',weight='bold');fig.tight_layout();fig.savefig(m/'signal.png',bbox_inches='tight');plt.close(fig)
-if __name__=='__main__':main()
+if __name__=='__main__':
+    main()
+    from plot_website import redraw
+    redraw(11)

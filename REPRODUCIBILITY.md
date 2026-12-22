@@ -51,8 +51,9 @@ Quick mode skips jobs without a documented quick option. An optional
 are not complete reproductions. Conditional historical-state replays are not
 included in the batch; their individual commands are still available.
 
-The reference platform is Linux x86-64 (including WSL 2). Install Conda and
-the system compiler and utilities first; on Ubuntu/Debian:
+The reference platform is Linux x86-64 (including WSL 2). Install Conda.
+For compiled optimization execution, install the system compiler and utilities
+on Ubuntu/Debian:
 
 ```sh
 sudo apt install build-essential zlib1g-dev curl unzip zstd
@@ -64,21 +65,40 @@ Linux x86-64 binaries; other native dependency/build failures are recorded.
 
 ### Native Apple Silicon verification
 
-The following command attempts the separate native saved-solution evaluation
-recipes for Quantum Communications Constellations, Torso Decompositions
-and Luna Tomato Advertising:
+Attempt the saved-solution checks first:
 
 ```sh
-python tools/batch_reproduce.py --mode verify --challenge 04 09 11
+python tools/batch_reproduce.py --mode verify
 ```
+
+All native-supported problems are attempted, and the Linux-only evaluator
+recipes are explicitly skipped. Both models of a problem share one evaluator
+environment; no model-specific optimization packages or compiler are needed.
+Conda must be able to install the pinned numerical libraries. The evaluator
+recipes are separate from optimization wherever their dependencies differ:
+
+| Challenge | Saved-solution evaluation |
+| --- | --- |
+| 01 Delivery Scheduling | NumPy and Matplotlib |
+| 02 Trappist Tour | PyKEP 2.6.4, PyGMO 2.19.7 and numerical/plotting dependencies |
+| 03 Mine the Belt | PyKEP 2.6.4 and numerical/plotting dependencies |
+| 04 Quantum Communications Constellations | PyKEP, SGP4, PyGMO and numerical/graph/plotting dependencies |
+| 05 Morphing Rovers | CPU PyTorch, TorchVision and terrain/plotting dependencies |
+| 06 Wormhole Transportation Network | NumPy, NetworkX, Matplotlib, Loguru; no HiGHS or optimizer-specific dependencies |
+| 07 Programmable Cubes | NumPy, Numba, llvmlite, Matplotlib; no C++ planner |
+| 08 Interferometric Mission | Pinned Heyoka 3.2.0 and PyGMO environment (Linux x86-64) |
+| 09 Torso Decompositions | CPU PyTorch, PyGMO, numerical/plotting and logging dependencies; no Numba or graph search packages |
+| 10 Keplerian Tomato Traveling Salesperson | PyKEP 2.6.4, NumPy, SciPy and Matplotlib; no Make or C++ compiler |
+| 11 Luna Tomato Advertising | Heyoka 7.15.0 and numerical/plotting dependencies |
+| 12 Luna Tomato Logistics | Matching I/II: NumPy only; Trajectory Matching: pinned Heyoka and PyKEP (Linux x86-64) |
 
 QCC and Torso use conda-forge's PyGMO 2.19.7 instead of the Linux PyPI
 2.20.0 build. The Torso verifier uses native PyTorch 2.6.0. Advertising tries
-the exact Heyoka Python binding via conda-forge (`heyoka.py=7.15.0`),
-rather than compiling it and its C++ dependencies with pip.
-These are compatibility checks of the **saved solutions**, not replacement
-optimization environments. They are untested on Apple Silicon; in particular
-the pinned Heyoka Conda build may not exist. No version downgrade is made.
+the exact Heyoka Python binding via conda-forge (`heyoka.py=7.15.0`).
+These compatibility recipes are not replacement optimization environments.
+Not all have been tested on Apple Silicon; in particular the pinned Heyoka
+Conda build may not exist. Native rover verification differed slightly from
+the Linux reference for ChatGPT. No version downgrade is made.
 The native recipe and imported versions are recorded in the batch manifest.
 If a setup fails or the result differs, use the reference recipe below.
 
@@ -92,8 +112,8 @@ bash tools/run_linux_batch.sh
 ```
 
 This builds a small Linux amd64 Conda driver image and runs archived
-verification for challenges 04, 05, 08, 09, 11 and 12 (including the rover
-cross-platform discrepancy and the available Logistics problems).
+verification for Interferometric Mission (all three problems) and Logistics
+Trajectory Matching only. The lightweight matching checks run natively.
 It installs the original pinned Linux environments, reuses successful
 setups on later invocations, and exports the usual `batch-report.zip`
 under the local repository's `runs/batches/` directory.
@@ -102,10 +122,11 @@ that the report and downloaded data can be retained. No Docker socket
 or additional host directories are mounted. The image ID and host
 architecture are recorded in new batch reports.
 
-To select only the Linux-specific verification jobs or to run one solver:
+To repeat other native failures in the reference environment, choose a subset,
+or run one solver:
 
 ```sh
-bash tools/run_linux_batch.sh --mode verify --challenge 08 09
+bash tools/run_linux_batch.sh --mode verify --challenge 04 05 09 11
 bash tools/run_linux_batch.sh --mode verify --challenge 12 --problem trajectory-matching
 bash tools/run_linux_batch.sh --mode full --challenge 08 --model chatgpt --problem tiny
 ```
@@ -135,6 +156,7 @@ supplied to the new search. Claude's unavailable Logistics results are skipped.
 
 Every batch produces `runs/batches/<batch-id>/batch-report.zip`. This and all other new reproduction outputs stay local in the Git-ignored runs/ folder. Use zenodo/ for local preparation of publication archives. The public repository records only concise reproduction assessments. The batch includes:
 
+- `summary.csv`: compact comparison of the public best, AI-reported fitness, validated reference fitness, new fitness, feasibility, agreement and status.
 - `batch.json`: selected jobs, requested mode, repository tool hashes, environment
   specifications and actual package versions, execution/verification exit codes,
   measured command times, and failures/skips.
@@ -322,7 +344,7 @@ See the [challenge execution instructions](challenges/05-morphing-rovers/problem
 
 ## Wormhole Transportation Network (06)
 
-See the [challenge commands and reproducibility assessment](docs/challenges/06-wormhole-transportation-network/index.html#execution). Separate Conda environments preserve each model’s package requirements. Both saved fleets independently reproduce their official scores. ChatGPT’s unchanged default program starts from SHA-pinned official data and recovers the identical winning vector. Claude’s original one-hour driver has a fresh-data mode and a separately labeled conditional mode using the 1,210 development-generated subtour cuts. The historical cut-generation sequence cannot be reconstructed exactly; neither Claude full execution has been completed independently.
+See the [challenge commands and reproducibility assessment](docs/reproduce/index.html#06-wormhole-transportation-network-main). Separate Conda environments preserve each model’s package requirements. Both saved fleets independently reproduce their official scores. ChatGPT’s unchanged default program starts from SHA-pinned official data and recovers the identical winning vector. Claude’s original one-hour driver has a fresh-data mode and a separately labeled conditional mode using the 1,210 development-generated subtour cuts. The historical cut-generation sequence cannot be reconstructed exactly; neither Claude full execution has been completed independently.
 
 ## Programmable Cubes (07)
 
@@ -350,10 +372,33 @@ Claude's original full pipelines are staged unchanged. The six tours pass a sepa
 
 ## Luna Tomato Advertising (11)
 
-See the [challenge execution instructions](challenges/11-luna-tomato-advertising/problems/main/README.md) and [website assessment](docs/challenges/11-luna-tomato-advertising/index.html#reproduced-results). Linux x86-64 is the reference platform (Windows: WSL 2). The archived vector and all 2,660 original ESA calls independently verify exactly. The fresh selected-branch execution did not find a feasible 28-spacecraft fleet: its best MSE was 0.0512915129148 (official penalty fitness 3897.86949883). The original winning vector was not recovered. All 293,888 patterns and LP arrays were regenerated, but the three LP-diving starts differed from the archived subsets, and none of the 72 parent proposal rows matched. The precise reason for this divergence is not established. The original final-stage launcher independently reproduced the exact archived vector, official score and MSE using the saved LP and optimized parent proposals. The selected branch runs the unchanged original algorithms with recorded settings; LP pricing and diving are separated into subprocesses to avoid the initial single-process failure. The original parallel exploratory campaign is not reconstructed.
+See the [challenge execution instructions](challenges/11-luna-tomato-advertising/problems/main/README.md) and [website assessment](docs/reproduce/index.html#11-luna-tomato-advertising-main). Linux x86-64 is the reference platform (Windows: WSL 2). The archived vector and all 2,660 original ESA calls independently verify exactly. The fresh selected-branch execution did not find a feasible 28-spacecraft fleet: its best MSE was 0.0512915129148 (official penalty fitness 3897.86949883). The original winning vector was not recovered. All 293,888 patterns and LP arrays were regenerated, but the three LP-diving starts differed from the archived subsets, and none of the 72 parent proposal rows matched. The precise reason for this divergence is not established. The original final-stage launcher independently reproduced the exact archived vector, official score and MSE using the saved LP and optimized parent proposals. The selected branch runs the unchanged original algorithms with recorded settings; LP pricing and diving are separated into subprocesses to avoid the initial single-process failure. The original parallel exploratory campaign is not reconstructed.
 
 
 ## Luna Tomato Logistics (12)
+
+### Verify existing solutions
+
+The matching evaluators need only NumPy through the independent adapter. Run these four checks directly on a Mac using the batch installer:
+
+```sh
+python tools/batch_reproduce.py --mode verify --challenge 12 --problem matching-i matching-ii
+```
+
+For the two trajectory checks, use a Linux x86-64 environment (a remote machine, or Docker on macOS if installed and working). The reference dependency installer pins Heyoka 7.15.0 and PyKEP 2.6.4.
+
+```sh
+bash tools/run_linux_batch.sh --mode verify --challenge 12 --problem trajectory-matching
+```
+
+On a Linux x86-64 host, one command verifies all six:
+
+```sh
+python tools/batch_reproduce.py --mode verify --challenge 12
+```
+
+No Zenodo files, compiler or AVX-512 instructions are required to evaluate the saved solutions. The trajectory check propagates each of the 400 flights per model. The two batch reports contain the six result dictionaries and environment details.
+
 
 See the [challenge overview](challenges/12-luna-tomato-logistics/README.md) and [individual web reports](docs/challenges/12-luna-tomato-logistics/index.html#problems) for the Conda environments, commands and Linux x86-64 reference platform (Windows: WSL 2). All three original vectors and all 7,788 matching evaluations independently verified exactly; trajectory verification includes all 400 flights of the archived winner.
 

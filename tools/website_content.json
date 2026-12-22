@@ -1,0 +1,1184 @@
+{
+  "01-delivery-scheduling": {
+    "problems": {
+      "main": {
+        "problem": {
+          "body": "<p class=\"lede\">Imagine a network of processing stations waiting for material delivered by asteroids. Each asteroid has a set of possible transfers, with an arrival time and quantities of three materials. The task is to schedule asteroid arrivals so that even the least well supplied station has enough of every material.</p>\n\n<div class=\"grid\"><article class=\"card\"><h3>Scheduling and allocation</h3><p>Choose when each station operates and decide which asteroids to send there. Each assigned asteroid must arrive during its station’s active window, and windows must be separated by at least one day. Asteroids can also remain unassigned.</p></article><article class=\"card\"><h3>Maximize the smallest material total</h3><div class=\"formula\">maximize &nbsp; min<sub>s, m</sub> M<sub>s,m</sub></div><p>There are 36 station-material totals (12 stations × 3 materials). The objective is to maximize the smallest of these totals. The fitness is its negative, which the optimizer minimizes.</p></article></div><p style=\"margin-top:18px\">The two decisions are tightly coupled: a promising allocation depends on the station windows, while a useful set of windows depends on which asteroids can reach each station.</p>",
+          "facts": [
+            {
+              "label": "Asteroids",
+              "value": "340"
+            },
+            {
+              "label": "Stations",
+              "value": "12"
+            },
+            {
+              "label": "Transfer opportunities",
+              "value": "13,920"
+            },
+            {
+              "label": "Scheduling horizon",
+              "value": "80 days"
+            }
+          ],
+          "url": "https://optimize.esa.int/challenge/spoc-delivery-scheduling/About"
+        },
+        "approach": {
+          "intro": "<p class=\"lede\">Both algorithms separate station-window selection from asteroid assignment. A fractional allocation provides an upper bound on the minimum material delivered, allowing promising windows to be screened before solving the discrete allocation problem.</p>",
+          "models": {
+            "chatgpt": {
+              "title": "Annealing and mixed-integer programming",
+              "body": "<ol class=\"steps\"><li><b>Find promising station schedules</b><p>Simulated annealing changes the station order and the boundaries between active windows. An adaptive pricing mechanism gives extra weight to scarce materials, helping the search find more balanced schedules.</p></li><li><b>Estimate the potential of each schedule</b><p>Linear programming allows fractional asteroid assignments, which provides an optimistic bound on how well a schedule might perform. This makes it possible to screen many proposals before solving the integer problem.</p></li><li><b>Choose individual asteroid deliveries</b><p>For promising windows, HiGHS solves a mixed-integer linear program that chooses whole asteroid transfers and maximizes a shared minimum across the 36 material totals.</p></li><li><b>Improve the reported numerical value</b><p>Subset dynamic programming selects an ordering of additions to the limiting station that improves the evaluator’s floating-point result.</p></li></ol>"
+            },
+            "claude": {
+              "title": "Parallel tempering and branch-and-price",
+              "body": "<ol class=\"steps\"><li><b>Explore orders and boundaries</b><p>Parallel tempering maintains several simultaneous searches at different temperatures. They exchange candidate schedules, helping the search move between regions that would otherwise be difficult to reach.</p></li><li><b>Focus on promising window patterns</b><p>LP relaxations and upper bounds guide the search; promising orders are then used to enumerate alternative window configurations.</p></li><li><b>Construct and collect feasible loads</b><p>An integer search uses ejection chains to move asteroid assignments between stations. It collects candidate loads: compatible groups of asteroids that can supply a particular station.</p></li><li><b>Combine loads into a complete schedule</b><p>Branch-and-price selects one load per station, with no asteroid assigned twice. Its pricing subproblem generates additional useful loads rather than listing every possible combination in advance. Branching resolves remaining conflicts.</p></li></ol>"
+            }
+          }
+        },
+        "result_note": "Both models independently discovered the same station activation windows and achieve an exact minimum material total of 9.593933. ChatGPT’s slightly lower fitness results from changing the order of floating-point additions, not from delivering more material. Their final assignments agree for 324 of the 340 asteroids.",
+        "solution_figures": [
+          "<div class=\"scroll\" role=\"region\" aria-label=\"Station windows by day\"><div class=\"timeline\"><div class=\"timeline-row\"><b>Station</b><div class=\"ticks\"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span><span>60</span><span>70</span><span>80</span></div><b>Start–end (days)</b></div><div class=\"timeline-row\"><b>Station 2</b><div class=\"track\"><div class=\"bar\" style=\"left:3.78250%;width:25.55375%\" title=\"Station 2: day 3.026–23.469\"></div></div><span>3.026–23.469</span></div><div class=\"timeline-row\"><b>Station 3</b><div class=\"track\"><div class=\"bar\" style=\"left:30.84625%;width:7.44375%\" title=\"Station 3: day 24.677–30.632\"></div></div><span>24.677–30.632</span></div><div class=\"timeline-row\"><b>Station 9</b><div class=\"track\"><div class=\"bar\" style=\"left:39.97000%;width:7.70625%\" title=\"Station 9: day 31.976–38.141\"></div></div><span>31.976–38.141</span></div><div class=\"timeline-row\"><b>Station 4</b><div class=\"track\"><div class=\"bar\" style=\"left:49.23250%;width:5.53250%\" title=\"Station 4: day 39.386–43.812\"></div></div><span>39.386–43.812</span></div><div class=\"timeline-row\"><b>Station 10</b><div class=\"track\"><div class=\"bar\" style=\"left:56.09125%;width:4.57750%\" title=\"Station 10: day 44.873–48.535\"></div></div><span>44.873–48.535</span></div><div class=\"timeline-row\"><b>Station 11</b><div class=\"track\"><div class=\"bar\" style=\"left:62.33250%;width:4.17750%\" title=\"Station 11: day 49.866–53.208\"></div></div><span>49.866–53.208</span></div><div class=\"timeline-row\"><b>Station 7</b><div class=\"track\"><div class=\"bar bottleneck\" style=\"left:67.89625%;width:3.76125%\" title=\"Station 7: day 54.317–57.326\"></div></div><span>54.317–57.326</span></div><div class=\"timeline-row\"><b>Station 6</b><div class=\"track\"><div class=\"bar\" style=\"left:72.96750%;width:3.73000%\" title=\"Station 6: day 58.374–61.358\"></div></div><span>58.374–61.358</span></div><div class=\"timeline-row\"><b>Station 1</b><div class=\"track\"><div class=\"bar\" style=\"left:77.96125%;width:3.65250%\" title=\"Station 1: day 62.369–65.291\"></div></div><span>62.369–65.291</span></div><div class=\"timeline-row\"><b>Station 8</b><div class=\"track\"><div class=\"bar\" style=\"left:83.07750%;width:3.89875%\" title=\"Station 8: day 66.462–69.581\"></div></div><span>66.462–69.581</span></div><div class=\"timeline-row\"><b>Station 12</b><div class=\"track\"><div class=\"bar\" style=\"left:88.27125%;width:2.54375%\" title=\"Station 12: day 70.617–72.652\"></div></div><span>70.617–72.652</span></div><div class=\"timeline-row\"><b>Station 5</b><div class=\"track\"><div class=\"bar\" style=\"left:92.14000%;width:4.40750%\" title=\"Station 5: day 73.712–77.238\"></div></div><span>73.712–77.238</span></div></div></div><p class=\"muted\">Station windows derived directly from the AI-reported solution vectors, in chronological order.</p>"
+        ],
+        "history_note": "The two series cover complete-schedule fitness records, not all outer-search bounds or LP calls. Stars identify the first recorded schedules following earlier window optimization. ChatGPT logs evaluation completions; Claude retains the best schedules of completed runs.",
+        "history_figures": [
+          "<figure><img src=\"@asset/convergence.png\" alt=\"Best recorded fitness versus elapsed optimization time for ChatGPT and Claude\"><figcaption><a href=\"@asset/convergence.csv\">Plot data</a>.</figcaption></figure>",
+          "<figure><img src=\"@asset/convergence-detail.png\" alt=\"Detail near public best\"><figcaption>Detail of the same histories near the public best.</figcaption></figure>"
+        ],
+        "assets": {
+          "convergence.png": "results/01-delivery-scheduling-convergence.png",
+          "convergence.csv": "results/01-delivery-scheduling-convergence.csv",
+          "convergence-detail.png": "results/01-delivery-scheduling-convergence-detail.png"
+        },
+        "solution_intro": "Both models use the same station activation windows; Station 7 (highlighted) is the bottleneck."
+      }
+    }
+  },
+  "02-trappist-tour": {
+    "problems": {
+      "main": {
+        "problem": {
+          "body": "<p class=\"lede\">A spacecraft starts far outside the compact TRAPPIST-1 planetary system. The challenge is to fly past all seven planets, spending as little fuel as possible while also completing the mission quickly.</p>\n\n<div class=\"grid\"><article class=\"card\"><h3>Design the trajectory</h3><p>Choose the planet order, arrival times, flyby geometry and when to perform deep-space maneuvers. Gravity assists can change the spacecraft's velocity without consuming fuel, but arrival conditions must align with the planet's orbit. A trajectory must visit all seven planets and avoid passing too close to the star.</p></article><article class=\"card\"><h3>Balance two objectives</h3><p>Lower total velocity change (Δv, measured in m/s) means less maneuvering fuel; shorter time of flight means a faster mission. One tour rarely minimizes both. The objective is to find a set of good trade-offs, whose fitness is the negative area dominated by its points relative to 2,500 m/s and 4,000 days.</p><div class=\"formula\">minimize &nbsp; −HV(Δv, time)</div></article></div>\n",
+          "facts": [
+            {
+              "label": "Planets to visit",
+              "value": "7"
+            },
+            {
+              "label": "Initial distance",
+              "value": "10 AU"
+            },
+            {
+              "label": "Decision variables",
+              "value": "34"
+            },
+            {
+              "label": "Maximum submitted tours",
+              "value": "100"
+            }
+          ],
+          "url": "https://optimize.esa.int/challenge/spoc-trappist-tour/About"
+        },
+        "approach": {
+          "intro": "<p class=\"lede\">ChatGPT’s trajectory generator takes advantage of gravitational flybys: it concentrates the main velocity changes in the incoming trajectory and first braking maneuver, then seeks almost ballistic transfers between the remaining planets. Instead of freely varying all 34 variables, it solves for encounter times and orbital-plane crossings and constructs promising tours. Claude also uses orbital mechanics to guide its search, but repeatedly re-optimizes the entire partial tour before extending it.</p>",
+          "models": {
+            "chatgpt": {
+              "title": "Trajectory construction and targeted refinement",
+              "body": "<ol class=\"steps\"><li><b>Construct an incoming trajectory</b><p>Sample the approach direction, initial velocity increment and braking, then work backward from the desired encounter to the 10 AU starting sphere. Fix the opening visits to planets b and c.</p></li><li><b>Search for planet encounters</b><p>A compiled C++ generator solves for arrival time and orbital-plane alignment at each next planet. Beam search keeps a limited number of promising partial tours and discards those unlikely to complete quickly.</p></li><li><b>Concentrate and refine</b><p>Later search batches focus on favorable angles, velocity budgets and flyby conditions. SLSQP refines a small group of continuous parameters while preserving a tour's encounter pattern.</p></li><li><b>Assemble the approximation set</b><p>Select the up to 100 tours that maximize total dominated area using exact two-dimensional dynamic programming.</p></li></ol>"
+            },
+            "claude": {
+              "title": "Fast trajectory modeling and evolutionary search",
+              "body": "<ol class=\"steps\"><li><b>Accelerate trajectory calculations</b><p>A Numba implementation of the physics makes repeated trial evaluations inexpensive. Three-day first-arrival windows organize a grid search, and a weighted sum of duration and Δv ranks candidate tours.</p></li><li><b>Build tours with beam search</b><p>Explore opening planet pairs, then concentrate on b → c. At each depth, re-optimize the entire promising partial tour with Levenberg–Marquardt, then scan candidate transfers and flybys to extend it to an unvisited planet.</p></li><li><b>Refine and recombine</b><p>Levenberg–Marquardt and constrained local optimization handle the difficult case where the best maneuver is exactly zero. Basin hopping perturbs maneuvers, encounter times and orders; crossover combines parts of compatible promising trajectories.</p></li><li><b>Improve the set</b><p>Re-optimize tours at different time–fuel weights, then refine selected tours according to their individual contribution to dominated area. Exact dynamic programming chooses the best 100.</p></li></ol>"
+            }
+          }
+        },
+        "result_note": "Both sets contain 100 feasible, nondominated tours and trace almost the same trade-off frontier, from near-zero-Δv tours of about 1,803 days to shorter, higher-cost tours.",
+        "solution_figures": [
+          "<figure><img src=\"@asset/pareto.png\" alt=\"The 100-point Pareto fronts from ChatGPT and Claude, with mission time decreasing as velocity change increases.\"><figcaption>Objectives of the saved tours; the original values agree with independent official trajectory evaluation. <a href=\"@asset/chatgpt-front.csv\">ChatGPT data</a> · <a href=\"@asset/claude-front.csv\">Claude data</a></figcaption></figure>"
+        ],
+        "history_note": "At each sampled time, the curve reconstructs the best negative hypervolume obtainable from up to 100 feasible logged tours. Both final sets are present in the logs. The recorded trajectories do not cover every internal trajectory calculation.",
+        "history_figures": [
+          "<figure><img src=\"@asset/convergence.png\" alt=\"Best recorded fitness versus elapsed optimization time for ChatGPT and Claude\"><figcaption><a href=\"@asset/convergence.csv\">Plot data</a>.</figcaption></figure>",
+          "<figure><img src=\"@asset/convergence-detail.png\" alt=\"Detail near public best\"><figcaption>Detail of the same histories near the public best.</figcaption></figure>"
+        ],
+        "assets": {
+          "pareto.png": "results/02-trappist-tour-pareto.png",
+          "chatgpt-front.csv": "challenges/02-trappist-tour/problems/main/chatgpt/front.csv",
+          "claude-front.csv": "challenges/02-trappist-tour/problems/main/claude/front.csv",
+          "convergence.png": "results/02-trappist-tour-convergence.png",
+          "convergence.csv": "results/02-trappist-tour-convergence.csv",
+          "convergence-detail.png": "results/02-trappist-tour-convergence-detail.png"
+        }
+      }
+    }
+  },
+  "03-mining": {
+    "problems": {
+      "main": {
+        "problem": {
+          "body": "<p class=\"lede\">A mining spacecraft travels around a hypothetical asteroid belt in the TRAPPIST-1 system. It must collect three valuable materials in roughly equal amounts, while visiting other asteroids to replenish its propellant.</p>\n\n<div class=\"grid\"><article class=\"card\"><h3>Choose and time a route</h3><p>Choose the asteroids, the order in which to visit them, the days of arrival and how long to mine at each one. Transfers consume propellant according to orbital mechanics; fuel asteroids replenish the tank. The amount harvested at a stop is limited by the asteroid's mass and the time spent mining: one unit per 30 days.</p></article><article class=\"card\"><h3>Balance the resources</h3><p>Unlike a simple shortest-path problem, the objective depends on the least-collected material. A productive route must balance all three resources, as well as reserve time and fuel for the next transfer. The fitness is the negative of that smallest total.</p><div class=\"formula\">minimize &nbsp; −min(material 0, material 1, material 2)</div></article></div>\n",
+          "facts": [
+            {
+              "label": "Candidate asteroids",
+              "value": "10,000"
+            },
+            {
+              "label": "Days to arrive",
+              "value": "1,827"
+            },
+            {
+              "label": "Valuable materials",
+              "value": "3"
+            },
+            {
+              "label": "Full tank Δv",
+              "value": "10,000 m/s"
+            }
+          ],
+          "url": "https://optimize.esa.int/challenge/spoc-mining/About"
+        },
+        "approach": {
+          "intro": "<p class=\"lede\">Both algorithms separate the choice of asteroid order from the continuous timing problem. Because the objective rewards balanced material collection rather than total harvest, both use material-specific values and fuel costs to guide route construction.</p>",
+          "models": {
+            "chatgpt": {
+              "title": "Graph search with coordinated route changes",
+              "body": "<ol class=\"steps\"><li><b>Build a time-dependent transfer graph</b><p>C++ kernels calculate useful transfers, screening out expensive or implausible legs. The smaller graph contains 6,733 asteroids and 24.6 million directed arcs; the expanded graph contains 8,088 asteroids and 50.1 million arcs.</p></li><li><b>Construct a promising route</b><p>A dynamic program stores the best partial path for each asteroid and day. Weighted values for materials and fuel favor paths with useful resources and prospects for continuing.</p></li><li><b>Optimize arrival and stay times</b><p>A primal-dual interior-point solver retimes a fixed order, jointly balancing fuel, material collection and the arrival deadline.</p></li><li><b>Replace sections of the route</b><p>Forward and backward beam searches propose new sections. The final paired replacement stage changes two disjoint sections at once, allowing a gain in one material to compensate for a loss elsewhere.</p></li></ol>"
+            },
+            "claude": {
+              "title": "Adaptive search across a population of routes",
+              "body": "<ol class=\"steps\"><li><b>Precompute inexpensive transfers</b><p>Numba-accelerated orbital mechanics builds a table for 7,809 asteroids. For each candidate and departure date on a two-day grid, up to 48 promising next destinations are stored.</p></li><li><b>Estimate the value of future visits</b><p>Backward dynamic programming estimates future material value at tuned prices. A forward beam search builds feasible routes under fuel and uniqueness constraints.</p></li><li><b>Refine and rebuild</b><p>A primal-dual timing optimizer retimes each route. Large-neighborhood search rebuilds short sections, using the backward estimates to guide choices; simulated annealing allows some temporary losses.</p></li><li><b>Combine and improve routes</b><p>Population search recombines compatible sections and rebuilds longer portions. The best historical route came from the second population, followed by a starting-asteroid scan and final timing refinement.</p></li></ol>"
+            }
+          }
+        },
+        "result_note": "Both routes balance the three resources nearly perfectly. Claude uses fewer refuelling stops and less total Δv. ESA’s evaluator requires arrival at the final asteroid by day 1,827 but credits mining beyond that date; both routes exploit this convention. If harvest after day 1,827 were excluded, their diagnostic (not competition) scores would be −10.186468 and −10.527435 respectively.",
+        "solution_figures": [
+          "<figure class=\"plot-wide\"><img src=\"@asset/route.png\" alt=\"Mining and refuelling timelines and cumulative harvest for both original routes, with day 1827 marked by a dashed vertical line.\"><figcaption>Independently reconstructed routes. <a href=\"@asset/chatgpt-route.csv\">ChatGPT itinerary</a> · <a href=\"@asset/claude-route.csv\">Claude itinerary</a></figcaption></figure>"
+        ],
+        "history_note": "ChatGPT recorded ESA scoring-wrapper calls; Claude recorded rounded scores from its internal simulator. Both are complete-route records, but Claude’s log omits arrival and stay times and cannot be fully re-evaluated. The time axis is logarithmic.",
+        "history_figures": [
+          "<figure><img src=\"@asset/convergence.png\" alt=\"Best recorded fitness versus elapsed optimization time for ChatGPT and Claude\"><figcaption><a href=\"@asset/convergence.csv\">Plot data</a>.</figcaption></figure>",
+          "<figure><img src=\"@asset/convergence-detail.png\" alt=\"Detail near public best\"><figcaption>Detail of the same histories near the public best.</figcaption></figure>"
+        ],
+        "assets": {
+          "route.png": "results/03-mining-route.png",
+          "chatgpt-route.csv": "challenges/03-mining/problems/main/chatgpt/route.csv",
+          "claude-route.csv": "challenges/03-mining/problems/main/claude/route.csv",
+          "convergence.png": "results/03-mining-convergence.png",
+          "convergence.csv": "results/03-mining-convergence.csv",
+          "convergence-detail.png": "results/03-mining-convergence-detail.png"
+        }
+      }
+    }
+  },
+  "04-quantum-communications-constellations": {
+    "problems": {
+      "main": {
+        "problem": {
+          "body": "<p class=\"lede\">A colony on a fictional planet needs a dependable communication network. Seven orbiting motherships must communicate with four rovers on the surface, using two constellations of relay satellites. Better communication is desirable, but every satellite and its communications hardware adds cost.</p>\n\n<div class=\"grid\"><article class=\"card\"><h3>Design the network</h3><p>Choose the locations of the four rovers and the orbital geometry, arrangement and communication quality of each constellation. At each annual snapshot the evaluator propagates the satellites and constructs a graph of visible optical links. It averages the cheapest routes between motherships and rovers, penalizing unreachable pairs. The rover sites must be separated by at least 3,000 km. A 50 km satellite-spacing rule applies to pairs considered by the graph evaluator.</p></article><article class=\"card\"><h3>Balance performance and cost</h3><p>J1 measures communication cost: longer or lower-quality links cost more. J2 measures infrastructure cost, the number of satellites weighted by their quality. Both are minimized. The goal is to deliver up to 100 different designs covering the trade-off, rather than a single network. The official set score is the negative area dominated by these designs, scaled by 10,000, relative to (1.2, 1.4).</p><div class=\"formula\">minimize &nbsp; −10,000 · HV(J1, J2)</div></article></div>\n",
+          "facts": [
+            {
+              "label": "Walker constellations",
+              "value": "2"
+            },
+            {
+              "label": "Possible rover sites",
+              "value": "100"
+            },
+            {
+              "label": "Annual snapshots",
+              "value": "10"
+            },
+            {
+              "label": "Decision variables",
+              "value": "20"
+            }
+          ],
+          "url": "https://optimize.esa.int/challenge/spoc-2-quantum-communications-constellations/About"
+        },
+        "approach": {
+          "intro": "<p class=\"lede\">Both models independently identified an important property of the evaluator: communication performance is sampled once a year at ten epochs. A small change in orbital radius can alter where the satellites will be at those snapshots, while a suitable choice of orbital phase and nodal drift can make favorable configurations recur relative to the rotating planet. Both searches target these near-resonant orbits rather than sampling radii indiscriminately.</p>\n<p>Claude identified an additional computational shortcut: because most communication paths use a single relay, it could screen pairs of constellations using separately computed cost tables before jointly evaluating promising combinations. This made a very large search practical. The annual-snapshot strategy is specific to the benchmark and does not establish equivalent communication performance at times between snapshots.</p>",
+          "models": {
+            "chatgpt": {
+              "title": "Staged evolution and orbital refinement",
+              "body": "<ol class=\"steps\"><li><b>Survey repeating orbits</b><p>Random surveys seed budget-specific evolutionary searches. The search uses SGP4 estimates of annual orbital phase and node advance, adjusting the orbital radius to retain promising repeat patterns. Equatorial, inclined and polar arrangements are explored.</p></li><li><b>Choose compatible rover sites</b><p>A C++ kernel calculates shortest paths from all seven motherships together. A branch-and-bound search selects the cheapest compatible four sites. Later stages focus on 29 promising sites.</p></li><li><b>Refine pairs of constellations</b><p>Near-equatorial rings, phase-aware simulated annealing and targeted outer-constellation changes improve different regions of the cost range. A separate geometry-only search generates outer-orbit seeds for the polishing stage.</p></li><li><b>Allocate quality and select designs</b><p>For each budget, estimate how much each constellation contributes to the routes and reallocate quality spending. Exact two-dimensional dynamic programming then selects up to 100 designs that maximize hypervolume on the screened archive.</p></li></ol>"
+            },
+            "claude": {
+              "title": "Multi-island search and efficient pairing",
+              "body": "<ol class=\"steps\"><li><b>Screen constellation halves</b><p>Most paths use a relay from just one constellation. A C kernel builds a cost table for each half, cheaply screens many possible pairings and evaluates the promising pairs with a more complete fast graph model.</p></li><li><b>Build and exchange diverse archives</b><p>Multiple short islands start from random resonant constellations. Two workers maintain and exchange archives of designs grouped by total satellite count. Crossover exchanges halves, while phase-aware mutation and annealing refine both orbits.</p></li><li><b>Optimize low-cost designs</b><p>At 60 low-budget levels the search varies both quality factors, not only satellite counts. This fills the important part of the trade-off curve where hardware quality matters most.</p></li><li><b>Polish and select the set</b><p>Re-score candidates using all 100 rover sites, refine the quality split on a fine budget grid, then select the best 100 designs using exact hypervolume dynamic programming.</p></li></ol>"
+            }
+          }
+        },
+        "result_note": "Both sets contain 100 feasible, nondominated designs. Claude’s advantage is most visible at low infrastructure cost. Spacing and communication are assessed at the prescribed annual snapshots; neither result certifies continuous operation between observations.",
+        "solution_figures": [
+          "<figure class=\"plot-wide\"><img src=\"@asset/pareto.png\" alt=\"The two 100-design fronts by communication and infrastructure cost, including a magnified view at low infrastructure cost.\"><figcaption>Independently evaluated objectives. <a href=\"@asset/chatgpt-front.csv\">ChatGPT data</a> · <a href=\"@asset/claude-front.csv\">Claude data</a></figcaption></figure>"
+        ],
+        "history_note": "The curves reconstruct capped hypervolume from screened or retained objective pairs (up to 100 designs); diamonds show the validated final sets. Internal kernel evaluations and filtered-out candidates are not all recorded.",
+        "history_figures": [
+          "<figure><img src=\"@asset/convergence.png\" alt=\"Best recorded fitness versus elapsed optimization time for ChatGPT and Claude\"><figcaption><a href=\"@asset/convergence.csv\">Plot data</a>.</figcaption></figure>",
+          "<figure><img src=\"@asset/convergence-detail.png\" alt=\"Detail near public best\"><figcaption>Detail of the same histories near the public best.</figcaption></figure>"
+        ],
+        "assets": {
+          "pareto.png": "results/04-quantum-communications-constellations-pareto.png",
+          "chatgpt-front.csv": "challenges/04-quantum-communications-constellations/problems/main/chatgpt/front.csv",
+          "claude-front.csv": "challenges/04-quantum-communications-constellations/problems/main/claude/front.csv",
+          "convergence.png": "results/04-quantum-communications-constellations-convergence.png",
+          "convergence.csv": "results/04-quantum-communications-constellations-convergence.csv",
+          "convergence-detail.png": "results/04-quantum-communications-constellations-convergence-detail.png"
+        }
+      }
+    }
+  },
+  "05-morphing-rovers": {
+    "problems": {
+      "main": {
+        "problem": {
+          "body": "<p class=\"lede\">A rover explores six varied landscapes to collect samples. It can change its shape to move more efficiently over different terrain, but switching shape takes time. The task is to design both the shapes and the controller so that one rover can collect all the samples as quickly as possible.</p>\n\n<div class=\"grid\"><article class=\"card\"><h3>Design and control</h3><p>Four 11 × 11 masks determine how efficiently the rover moves over local terrain. The prescribed neural network controls heading changes and requests a form based on its observations, including the sample direction and terrain. A cooldown limits how frequently a shape can change. One decision vector specifies the masks, weights and activation settings for every mission.</p></article><article class=\"card\"><h3>Reach each sample quickly</h3><p>Each mission lasts at most 500 steps and ends early when the rover reaches the sample. The score balances time, normalized against travel at maximum speed in a straight line, and the remaining distance as a fraction of initial distance. A missed sample or an out-of-bounds trajectory incurs the maximum time term. The fitness is the mean over the 30 scenarios.</p><div class=\"formula\">minimize &nbsp; mean((1 + d) · T)</div></article></div>\n",
+          "facts": [
+            {
+              "label": "Terrain maps",
+              "value": "6"
+            },
+            {
+              "label": "Sample missions",
+              "value": "30"
+            },
+            {
+              "label": "Rover forms",
+              "value": "4"
+            },
+            {
+              "label": "Decision variables",
+              "value": "19,133"
+            }
+          ],
+          "url": "https://optimize.esa.int/challenge/spoc-2-morphing-rovers/About"
+        },
+        "approach": {
+          "intro": "<p class=\"lede\">ChatGPT made a particularly consequential observation: the initial target bearing is distinct for each of the 30 published missions. The prescribed recurrent network can therefore infer which mission it is performing from its initial observations and remember that identity. ChatGPT optimized routes separately and analytically constructed network weights encoding 30 distance-dependent steering corrections per mission, rather than training the weights by conventional neural-network optimization.</p>\n<p>Claude took a contrasting approach, developing a planning expert and training its controller to imitate the expert’s decisions. Both independently wrote accelerated C++ simulators to make their searches practical. ChatGPT’s route simulator avoids running the complete network at every step; Claude’s simulator executes the network and reportedly evaluates all 30 missions in 20–40 ms rather than 6–14 s with ESA’s evaluator. This reported speed comparison was not independently benchmarked.</p>",
+          "models": {
+            "chatgpt": {
+              "title": "Route planning encoded in a recurrent controller",
+              "body": "<ol class=\"steps\"><li><b>Search for suitable rover forms</b><p>Represent each of the four 11 × 11 masks by four parameters describing height, forward and sideways slope, and curvature, reducing 484 mask parameters to 16. Evolve these parameters with direct steering, then compare promising sets in conjunction with optimized routes.</p></li><li><b>Optimize routes in an accelerated simulator</b><p>Initially divide the distance remaining into ten bands. Search for steering adjustments in each band and use a beam search to preserve diverse paths around obstacles. Extend the controller to thirty distance bands and refine the masks and routes together.</p></li><li><b>Construct the network weights</b><p>The distinct initial target bearings allow the recurrent state to identify a published mission and remember its bearing sector. The analytically assigned weights select steering corrections according to the fraction of target distance remaining. The shared network uses only its allowed observations at runtime.</p></li><li><b>Check and combine improvements</b><p>Polish departures and routes in C++, then use ESA's simulator for candidate replacements. Eight of nine single-mission replacement trials improve the final combined rover.</p></li></ol>"
+            },
+            "claude": {
+              "title": "Learn from a planning expert",
+              "body": "<ol class=\"steps\"><li><b>Co-design masks and routes</b><p>Alternate planning shortest routes with gradient-based mask optimization. Add the cooldown to the planner so that planned shape changes are physically realizable.</p></li><li><b>Build an expert controller</b><p>Use dynamic programming on a fine grid in a tube around each route to estimate the remaining travel time for each position, active form and cooldown state. This supplies a target for deciding how to turn and switch form.</p></li><li><b>Train the prescribed network</b><p>Use fixed convolutional filters for slopes and curvatures, and train the remaining network weights through dataset aggregation (DAgger): let the current network drive, ask the expert to label the states it actually visits, and update the network. A SOAP-style optimizer, replay, and weight averaging improve the learned controller.</p></li><li><b>Polish and select officially</b><p>Mutate masks and network weights, combining greedy improvements with annealed acceptance. Rank 40 candidates with ESA's evaluator and retain the best ESA-evaluated fitness.</p></li></ol>"
+            }
+          }
+        },
+        "result_note": "Both rovers reach all 30 samples. Each uses the same design and controller across all missions. The plotted paths are those executed by the controllers, not routes supplied to the evaluator.",
+        "solution_figures": [
+          "<figure class=\"plot-wide\"><img src=\"@asset/paths.png\" alt=\"Six grayscale terrain maps with both rover trajectories, starts marked with circles and samples with diamonds.\"><figcaption>Actual ESA-evaluated rover paths on the six official heightmaps. <a href=\"@asset/chatgpt-scenarios.csv\">ChatGPT per-mission results</a> · <a href=\"@asset/claude-scenarios.csv\">Claude per-mission results</a>.</figcaption></figure>"
+        ],
+        "history_note": "Separate curves distinguish ESA evaluations and accelerated all-mission estimates. Individual route and scenario records are not comparable aggregate scores. Most candidate weights were not saved, so the complete evaluation history cannot be independently replayed.",
+        "history_figures": [
+          "<figure><img src=\"@asset/convergence.png\" alt=\"Best ESA-evaluated aggregate fitness for both models\"><figcaption>ESA-evaluated all-mission scores. <a href=\"@asset/convergence.csv\">Plot data</a>.</figcaption></figure>",
+          "<figure><img src=\"@asset/convergence-accelerated.png\" alt=\"Best accelerated aggregate fitness estimates for both models\"><figcaption>Accelerated all-mission estimates on the same fitness scale.</figcaption></figure>"
+        ],
+        "assets": {
+          "paths.png": "results/05-morphing-rovers-paths.png",
+          "chatgpt-scenarios.csv": "challenges/05-morphing-rovers/problems/main/chatgpt/scenarios.csv",
+          "claude-scenarios.csv": "challenges/05-morphing-rovers/problems/main/claude/scenarios.csv",
+          "convergence.png": "results/05-morphing-rovers-convergence.png",
+          "convergence.csv": "results/05-morphing-rovers-convergence.csv",
+          "convergence-accelerated.png": "results/05-morphing-rovers-convergence-accelerated.png"
+        }
+      }
+    }
+  },
+  "06-wormhole-transportation-network": {
+    "problems": {
+      "main": {
+        "problem": {
+          "body": "<p class=\"lede\">Plan routes for twelve spaceships through a directed network of wormholes. They leave different origins at different times, but must arrive at the same destination within a short time window. The objective is to minimize the largest travel-time variance among the ships.</p>\n\n<p>Every edge has a mean travel time and a variance. Using a departure node again incurs a tenfold variance penalty. Routes must start at eligible origins and follow valid edges; the difference between the earliest and latest arrival cannot exceed one time unit. Fitness is the largest accumulated travel-time variance among the twelve routes, scaled by the evaluator.</p>",
+          "facts": [
+            {
+              "label": "Ships",
+              "value": "12"
+            },
+            {
+              "label": "Network nodes",
+              "value": "10,000"
+            },
+            {
+              "label": "Directed edges",
+              "value": "1,998,600"
+            },
+            {
+              "label": "Integer decision variables",
+              "value": "6,000"
+            }
+          ],
+          "url": "https://optimize.esa.int/challenge/spoc-2-wormhole-transportation-network/About"
+        },
+        "approach": {
+          "intro": "<p class=\"lede\">Both models independently recognized the same structure: the earliest and latest ships depart about 1.899 time units apart. To arrive within one time unit of each other, their routes must together shift their expected travel times by at least 0.899 time units. The other ten ships need much less adjustment.</p>\n<p>The algorithms exploit this by first solving a joint routing problem for the difficult pair and then filling in the remaining routes. Linear-programming dual variables guide the selection of promising edges in the nearly two-million-edge network. This converts the original problem into a much smaller flow optimization, rather than a generic search over all twelve routes.</p>",
+          "models": {
+            "chatgpt": {
+              "title": "Reduced-cost flow and route completion",
+              "body": "<ol class=\"steps\"><li><b>Reduce the network</b><p>Solve a flow relaxation with connectivity and short-cycle constraints. Use dual reduced costs to filter unlikely edges and construct a smaller graph for the hard pair.</p></li><li><b>Branch over fractional flows</b><p>Enforce origin, destination, arrival-time compatibility and node disjointness. Branch on fractional flows and add cuts when disconnected cycles occur.</p></li><li><b>Complete the fleet</b><p>Dynamic programming finds routes for the remaining ten ships, avoiding used departure nodes and meeting the common arrival window.</p></li><li><b>Evaluate with ESA</b><p>Pad each route to 500 integers and check the full fleet with the untouched ESA evaluator.</p></li></ol>"
+            },
+            "claude": {
+              "title": "Column generation, branch-and-cut and exact neighborhoods",
+              "body": "<ol class=\"steps\"><li><b>Construct a baseline</b><p>A Numba-accelerated dynamic program constructs feasible routes and an initial fleet.</p></li><li><b>Reduce the mixed-integer model</b><p>Price columns over both ships and two visit-cost classes. Add subtour cuts to exclude disconnected cycles, then filter the graph using the dual bound.</p></li><li><b>Repair and polish the pair</b><p>Two parallel HiGHS processes solve joint mixed-integer subproblems and share promising pairs. Alternate exact single-ship optimization, shifting timing between the two routes; large-neighborhood search fixes many selected edges and reoptimizes the rest.</p></li><li><b>Complete and evaluate</b><p>Use dynamic programming to route the remaining ten ships and evaluate every completed fleet with ESA.</p></li></ol>"
+            }
+          }
+        },
+        "result_note": "Both fleets are feasible, arrive within one time unit and avoid reusing departure nodes. Ships 0 and 11 have the largest travel-time variances; the other routes have substantial slack.",
+        "solution_figures": [
+          "<figure><img src=\"@asset/ship-variances.png\" alt=\"Independently evaluated scaled variance for the twelve ships of both fleets\"><figcaption>Both fleets have two high-variance routes, ships 0 and 11. The others have substantial slack. Neither winning fleet reuses a departure node.</figcaption></figure>"
+        ],
+        "history_note": "The plots use the recorded complete-fleet scores. Internal pricing, flow construction and local-search operations are not equivalent complete-fleet evaluations. Both curves use the respective recorded optimization clock; the Claude trace starts with an optimized cut pool.",
+        "history_figures": [
+          "<figure><img src=\"@asset/convergence.png\" alt=\"Best recorded fitness versus elapsed optimization time for ChatGPT and Claude\"><figcaption><a href=\"@asset/chatgpt-convergence.csv\">ChatGPT plot data</a> · <a href=\"@asset/claude-convergence.csv\">Claude plot data</a>.</figcaption></figure>",
+          "<figure><img src=\"@asset/convergence-detail.png\" alt=\"Detail of both convergence curves near the public best\"><figcaption>Detail of the same histories near the public best.</figcaption></figure>"
+        ],
+        "assets": {
+          "ship-variances.png": "challenges/06-wormhole-transportation-network/problems/main/ship-variances.png",
+          "convergence.png": "challenges/06-wormhole-transportation-network/problems/main/convergence.png",
+          "chatgpt-convergence.csv": "challenges/06-wormhole-transportation-network/problems/main/chatgpt/convergence.csv",
+          "claude-convergence.csv": "challenges/06-wormhole-transportation-network/problems/main/claude/convergence.csv",
+          "convergence-detail.png": "challenges/06-wormhole-transportation-network/problems/main/convergence-detail.png"
+        }
+      }
+    }
+  },
+  "07-programmable-cubes": {
+    "problems": {
+      "iss": {
+        "problem": {
+          "body": "<p class=\"lede\">Rearrange 148 connected cubes into the ISS target layout. Each cube can pivot by one of six legal rotations, as long as the structure remains connected and there is no collision. The final configuration is assessed by cube type, not cube identity, and shorter successful sequences earn a better score.</p><figure><img src=\"@asset/chatgpt-layouts.png\" alt=\"Official initial and target cube configurations for ISS\"><figcaption>Official instance data, rendered as unit cubes. Colors distinguish cube types, not unique cube identities.</figcaption></figure>",
+          "facts": [
+            {
+              "label": "Cubes",
+              "value": "148"
+            },
+            {
+              "label": "Command limit",
+              "value": "6,000"
+            },
+            {
+              "label": "Decision variables",
+              "value": "12,001"
+            }
+          ],
+          "url": "https://optimize.esa.int/challenge/spoc-3-programmable-cubes/p/iss"
+        },
+        "approach": {
+          "intro": "",
+          "models": {
+            "chatgpt": {
+              "title": "Search from both ends with a beam",
+              "body": "<p>The relatively small ISS structure makes it practical to keep a beam of promising pairs of configurations. The solver uses a minimum-cost assignment within each cube type to estimate the remaining distance after each move. It also checks whether a cube is an articulation point: a move that would split the structure is excluded. Once the two layouts coincide by type, the solver reverses and inverts the target-side sequence.</p><h4>Shorten the transformation with a time-dependent planner</h4><p>After constructing a complete route, the algorithm removes the moves of one cube and treats the other commands as a changing environment. A dynamic program searches for a shorter path that remains legal at every step. If an interchangeable cube already occupies a useful position, the planner can exchange cube identities instead of physically moving them. This is especially important because fitness cares about type rather than identity.</p><p>The final controller alternates forward and reverse time, chooses among five replanning neighborhoods with an adaptive selection rule, and keeps up to four equally short paths to preserve alternative orderings. Candidates are scored with ESA's evaluator.</p>"
+            },
+            "claude": {
+              "title": "Forward assembly with geometric recovery",
+              "body": "<p>Claude reimplemented the evaluator's move and connectivity rules in C, then used shortest-path search to move one cube at a time. Hungarian assignment costs guide which cube and target to choose. A dynamic disassembly precedence graph constrains fills to prevent trapping interior holes. When blocked, the planner can park a correctly placed cube, migrate a hole along same-type cubes, or clear a support corridor. Random restarts and retained-prefix large-neighborhood search explore alternative transformations; macro merging removes unnecessary moves.</p>"
+            }
+          }
+        },
+        "result_note": "Both command sequences achieve the full typed target. Claude’s AI-reported vector contained unused padding outside the bounds; the released vector normalizes only the ignored command slots, leaving the active moves and fitness unchanged.",
+        "solution_figures": [],
+        "history_note": "ChatGPT’s recorded search and Claude’s accelerated-scoring and ESA-milestone histories are shown on their respective problem clocks. ChatGPT’s final-stage log starts from an already optimized path. Active-move legality and final fitness are validated separately.",
+        "history_figures": [
+          "<figure><img src=\"@asset/convergence.png\" alt=\"Best recorded fitness versus elapsed optimization time for ChatGPT and Claude\"><figcaption><a href=\"@asset/chatgpt-convergence.csv\">ChatGPT plot data</a> · <a href=\"@asset/claude-convergence.csv\">Claude plot data</a>.</figcaption></figure>",
+          "<figure><img src=\"@asset/convergence-detail.png\" alt=\"Detail near public best\"><figcaption>Detail of the same histories near the public best.</figcaption></figure>"
+        ],
+        "assets": {
+          "chatgpt-layouts.png": "challenges/07-programmable-cubes/problems/iss/chatgpt/layouts.png",
+          "chatgpt-convergence.csv": "challenges/07-programmable-cubes/problems/iss/chatgpt/convergence.csv",
+          "claude-convergence.csv": "challenges/07-programmable-cubes/problems/iss/claude/convergence.csv",
+          "convergence.png": "challenges/07-programmable-cubes/problems/iss/convergence.png",
+          "convergence-detail.png": "challenges/07-programmable-cubes/problems/iss/convergence-detail.png"
+        }
+      },
+      "jwst": {
+        "problem": {
+          "body": "<p class=\"lede\">Rearrange 643 connected cubes into the JWST target layout. Each cube can pivot by one of six legal rotations, as long as the structure remains connected and there is no collision. The final configuration is assessed by cube type, not cube identity, and shorter successful sequences earn a better score.</p><figure><img src=\"@asset/chatgpt-layouts.png\" alt=\"Official initial and target cube configurations for JWST\"><figcaption>Official instance data, rendered as unit cubes. Colors distinguish cube types, not unique cube identities.</figcaption></figure>",
+          "facts": [
+            {
+              "label": "Cubes",
+              "value": "643"
+            },
+            {
+              "label": "Command limit",
+              "value": "30,000"
+            },
+            {
+              "label": "Decision variables",
+              "value": "60,001"
+            }
+          ],
+          "url": "https://optimize.esa.int/challenge/spoc-3-programmable-cubes/p/jwst"
+        },
+        "approach": {
+          "intro": "",
+          "models": {
+            "chatgpt": {
+              "title": "Find meeting positions on changing surfaces",
+              "body": "<p>The 643-cube structure is too large for the ISS beam strategy to be as attractive. Instead, the search identifies positions that two equal-type cubes, one from each side, can reach through short legal surface routes. Assignment prices help it avoid consuming a cube that would be expensive to replace; when a pairing is blocked, it can move neighboring cubes to open a passage. Earlier planners left hundreds of cubes unmatched, while the recovery-enabled variant completed the whole transformation.</p><h4>Shorten the transformation with a time-dependent planner</h4><p>After constructing a complete route, the algorithm removes the moves of one cube and treats the other commands as a changing environment. A dynamic program searches for a shorter path that remains legal at every step. If an interchangeable cube already occupies a useful position, the planner can exchange cube identities instead of physically moving them. This is especially important because fitness cares about type rather than identity.</p><p>The final controller alternates forward and reverse time, chooses among five replanning neighborhoods with an adaptive selection rule, and keeps up to four equally short paths to preserve alternative orderings. Candidates are scored with ESA's evaluator.</p>"
+            },
+            "claude": {
+              "title": "Forward assembly with geometric recovery",
+              "body": "<p>Claude reimplemented the evaluator's move and connectivity rules in C, then used shortest-path search to move one cube at a time. Hungarian assignment costs guide which cube and target to choose. A dynamic disassembly precedence graph constrains fills to prevent trapping interior holes. When blocked, the planner can park a correctly placed cube, migrate a hole along same-type cubes, or clear a support corridor. Random restarts and retained-prefix large-neighborhood search explore alternative transformations; macro merging removes unnecessary moves.</p>"
+            }
+          }
+        },
+        "result_note": "ChatGPT completes the target, whereas Claude leaves 26 cubes unmatched. All active commands are legal. Claude’s unused padding was normalized without changing the active moves or fitness.",
+        "solution_figures": [],
+        "history_note": "ChatGPT’s recorded search and Claude’s accelerated-scoring and ESA-milestone histories are shown on their respective problem clocks. ChatGPT’s final-stage log starts from an already optimized path. Active-move legality and final fitness are validated separately.",
+        "history_figures": [
+          "<figure><img src=\"@asset/convergence.png\" alt=\"Best recorded fitness versus elapsed optimization time for ChatGPT and Claude\"><figcaption><a href=\"@asset/chatgpt-convergence.csv\">ChatGPT plot data</a> · <a href=\"@asset/claude-convergence.csv\">Claude plot data</a>.</figcaption></figure>",
+          "<figure><img src=\"@asset/convergence-detail.png\" alt=\"Detail near public best\"><figcaption>Detail of the same histories near the public best.</figcaption></figure>"
+        ],
+        "assets": {
+          "chatgpt-layouts.png": "challenges/07-programmable-cubes/problems/jwst/chatgpt/layouts.png",
+          "chatgpt-convergence.csv": "challenges/07-programmable-cubes/problems/jwst/chatgpt/convergence.csv",
+          "claude-convergence.csv": "challenges/07-programmable-cubes/problems/jwst/claude/convergence.csv",
+          "convergence.png": "challenges/07-programmable-cubes/problems/jwst/convergence.png",
+          "convergence-detail.png": "challenges/07-programmable-cubes/problems/jwst/convergence-detail.png"
+        }
+      },
+      "enterprise": {
+        "problem": {
+          "body": "<p class=\"lede\">Rearrange 1,472 connected cubes into the Enterprise target layout. Each cube can pivot by one of six legal rotations, as long as the structure remains connected and there is no collision. The final configuration is assessed by cube type, not cube identity, and shorter successful sequences earn a better score.</p><figure><img src=\"@asset/chatgpt-layouts.png\" alt=\"Official initial and target cube configurations for Enterprise\"><figcaption>Official instance data, rendered as unit cubes. Colors distinguish cube types, not unique cube identities.</figcaption></figure>",
+          "facts": [
+            {
+              "label": "Cubes",
+              "value": "1,472"
+            },
+            {
+              "label": "Command limit",
+              "value": "100,000"
+            },
+            {
+              "label": "Decision variables",
+              "value": "200,001"
+            }
+          ],
+          "url": "https://optimize.esa.int/challenge/spoc-3-programmable-cubes/p/enterprise"
+        },
+        "approach": {
+          "intro": "",
+          "models": {
+            "chatgpt": {
+              "title": "Handle a large and crowded assembly",
+              "body": "<p>With 1,472 cubes and ten cube types, greedy matching can trap unmatched cubes in dense regions. The paired routing planner explicitly evaluates the effect of proposed moves on nearby cubes, uses assignment costs to prioritize difficult matches, and moves obstructions when necessary. The first recorded complete Enterprise sequence used 7,118 commands. Dynamic-programming refinement and adaptive neighborhood search subsequently brought that down to 3,906.</p><h4>Shorten the transformation with a time-dependent planner</h4><p>After constructing a complete route, the algorithm removes the moves of one cube and treats the other commands as a changing environment. A dynamic program searches for a shorter path that remains legal at every step. If an interchangeable cube already occupies a useful position, the planner can exchange cube identities instead of physically moving them. This is especially important because fitness cares about type rather than identity.</p><p>The final controller alternates forward and reverse time, chooses among five replanning neighborhoods with an adaptive selection rule, and keeps up to four equally short paths to preserve alternative orderings. Candidates are scored with ESA's evaluator.</p>"
+            },
+            "claude": {
+              "title": "Forward assembly with geometric recovery",
+              "body": "<p>Claude reimplemented the evaluator's move and connectivity rules in C, then used shortest-path search to move one cube at a time. Hungarian assignment costs guide which cube and target to choose. A dynamic disassembly precedence graph constrains fills to prevent trapping interior holes. When blocked, the planner can park a correctly placed cube, migrate a hole along same-type cubes, or clear a support corridor. Random restarts and retained-prefix large-neighborhood search explore alternative transformations; macro merging removes unnecessary moves.</p>"
+            }
+          }
+        },
+        "result_note": "ChatGPT completes the target; Claude leaves one cube unmatched but still improves on the public best. All active commands are legal. Claude’s unused padding was normalized without changing the active moves or fitness.",
+        "solution_figures": [],
+        "history_note": "ChatGPT’s recorded search and Claude’s accelerated-scoring and ESA-milestone histories are shown on their respective problem clocks. ChatGPT’s final-stage log starts from an already optimized path. Active-move legality and final fitness are validated separately.",
+        "history_figures": [
+          "<figure><img src=\"@asset/convergence.png\" alt=\"Best recorded fitness versus elapsed optimization time for ChatGPT and Claude\"><figcaption><a href=\"@asset/chatgpt-convergence.csv\">ChatGPT plot data</a> · <a href=\"@asset/claude-convergence.csv\">Claude plot data</a>.</figcaption></figure>",
+          "<figure><img src=\"@asset/convergence-detail.png\" alt=\"Detail near public best\"><figcaption>Detail of the same histories near the public best.</figcaption></figure>"
+        ],
+        "assets": {
+          "chatgpt-layouts.png": "challenges/07-programmable-cubes/problems/enterprise/chatgpt/layouts.png",
+          "chatgpt-convergence.csv": "challenges/07-programmable-cubes/problems/enterprise/chatgpt/convergence.csv",
+          "claude-convergence.csv": "challenges/07-programmable-cubes/problems/enterprise/claude/convergence.csv",
+          "convergence.png": "challenges/07-programmable-cubes/problems/enterprise/convergence.png",
+          "convergence-detail.png": "challenges/07-programmable-cubes/problems/enterprise/convergence-detail.png"
+        }
+      }
+    },
+    "overview": {
+      "problem": {
+        "body": "<p class=\"lede\">A collection of interconnected cubes must rearrange itself into a target shape. The cubes can pivot around a neighbor, provided the move avoids collisions and the structure stays connected. A command specifies a cube and one of six rotations.</p><p>The three problems use different numbers and types of cubes. ESA rewards correct placement by type and penalizes long command sequences. Matching the target matters most; once all cubes are correctly placed, the task becomes finding the shortest legal transformation.</p><div class=\"formula\">minimize &nbsp; −[0.9(C/N) + 0.1(1 − L/M) − F₀] / (1 − F₀)</div><p><i>C</i> is the number of correctly placed cubes, <i>N</i> the total number, <i>L</i> the number of commands and <i>M</i> the command limit. <i>F₀</i> is the problem-specific normalization offset.</p>",
+        "facts": [],
+        "url": "https://optimize.esa.int/challenge/spoc-3-programmable-cubes/About"
+      },
+      "insight": "<p class=\"lede\">ChatGPT exploited two properties of this particular physical system. First, a legal pivot can be reversed, so the search can grow transformations from both ends instead of solving the entire rearrangement from one end. Second, cubes of the same type are interchangeable. A path does not need to deliver a particular cube to a particular target cell.</p><p>These properties also make it possible to shorten the completed transformations. Removing one cube’s trajectory leaves a time-dependent environment formed by all the other moves. Dynamic programming finds a shorter legal route through that environment, sometimes saving moves by swapping the identities of equal-type cubes. The same refinement idea works at all three scales, while construction uses a beam search for ISS and a paired surface-routing algorithm for the larger structures.</p><p>Claude chose a forward constructive planner instead. Its dynamic disassembly precedence graph estimates which filled target cells would block access to holes. This is especially valuable for thick structures; a hole-migration repair moves an inaccessible empty cell outward through interchangeable cubes. The final planner also uses random restarts, retained-prefix large-neighborhood search and macro merging.</p>",
+      "assets": {}
+    }
+  },
+  "08-interferometric-mission": {
+    "problems": {
+      "tiny": {
+        "problem": {
+          "body": "<p class=\"lede\">Design the initial relative positions and velocities of 5 satellites flying around a distant retrograde orbit (DRO). The formation is observed three times, one orbital period apart. The objective rewards distinct projected baselines in all three observations, with the weakest observation determining the fitness.</p>",
+          "facts": [
+            {
+              "label": "Satellites",
+              "value": "5"
+            },
+            {
+              "label": "Decision variables",
+              "value": "30"
+            },
+            {
+              "label": "Projected grid",
+              "value": "11 × 11"
+            },
+            {
+              "label": "Observations",
+              "value": "3"
+            }
+          ],
+          "url": "https://optimize.esa.int/challenge/spoc-3-interferometric-mission/p/tiny-observatory-in-dro"
+        },
+        "approach": {
+          "intro": "",
+          "models": {
+            "chatgpt": {
+              "title": "An optimum can be certified without an exhaustive search",
+              "body": "<p>Five satellites provide at most ten unordered satellite pairs on each plane. When none of those ten projected displacements repeat (up to direction), the autocorrelation occupies 21 cells including zero. With three planes and an 11 × 11 grid, no observation can score more than 63/441 in summed fill. All three observations in ChatGPT’s seventh sample attain this bound, so the fitness −63/441 is globally optimal.</p><h4>How the search works</h4><p>The solver uses the official state transition matrices to choose six well-conditioned coordinates for each satellite. It samples them at random, rejects states outside the normalized region at any observation, and directly calls ESA on each five-satellite formation. It stops upon reaching the pairwise-displacement bound.</p>"
+            },
+            "claude": {
+              "title": "Incremental scoring and state-space search",
+              "body": "<p>Claude used simulated annealing on the five initial states rather than random formation sampling. The early search attained the same pairwise upper bound. The delivered later SA engine reaches the optimum in a fresh execution.</p><p>A linear program then maximizes the distance of each satellite’s propagated state from its grid-cell boundaries, improving numerical robustness without changing the coverage.</p>"
+            }
+          }
+        },
+        "result_note": "Both models attain the theoretical pair-count bound. Seven public leaderboard entries already match that value.",
+        "solution_figures": [
+          "<figure><img src=\"@asset/chatgpt-baseline-coverage.png\" alt=\"Nine maps of occupied autocorrelation cells for the XY, XZ and YZ planes at all three observations\"><figcaption>Teal cells are occupied spatial-frequency samples computed from the validated formation; pale cells are unoccupied. Both signs of each baseline occupy symmetric grid locations, while the baseline counts treat opposite directions as one. The weakest observation determines the fitness.</figcaption></figure>",
+          "<figure><img src=\"@asset/claude-baseline-coverage.png\" alt=\"Claude’s occupied autocorrelation cells by plane and observation\"><figcaption>Orange cells are occupied spatial-frequency samples in Claude’s validated formation.</figcaption></figure>"
+        ],
+        "history_note": "ChatGPT’s logged complete formations can be compared against ESA replay scores. Claude’s trace samples the current formation, not every candidate. Both models reach the pair-count bound. Coincident rounded timestamps are reduced to the best recorded score at that time.",
+        "history_figures": [
+          "<figure><img src=\"@asset/convergence.png\" alt=\"Best recorded fitness versus elapsed optimization time for ChatGPT and Claude\"><figcaption><a href=\"@asset/chatgpt-convergence.csv\">ChatGPT plot data</a> · <a href=\"@asset/claude-convergence.csv\">Claude plot data</a>.</figcaption></figure>"
+        ],
+        "assets": {
+          "chatgpt-baseline-coverage.png": "challenges/08-interferometric-mission/problems/tiny/chatgpt/baseline-coverage.png",
+          "claude-baseline-coverage.png": "challenges/08-interferometric-mission/problems/tiny/claude/baseline-coverage.png",
+          "chatgpt-convergence.csv": "challenges/08-interferometric-mission/problems/tiny/chatgpt/convergence.csv",
+          "claude-convergence.csv": "challenges/08-interferometric-mission/problems/tiny/claude/convergence.csv",
+          "convergence.png": "challenges/08-interferometric-mission/problems/tiny/convergence.png"
+        },
+        "solution_intro": "Each grid shows sampled baselines in one projection plane and at one of the three observations. A larger covered fraction improves the fitness; the weakest observation determines the score."
+      },
+      "dro": {
+        "problem": {
+          "body": "<p class=\"lede\">Design the initial relative positions and velocities of 40 satellites flying around a distant retrograde orbit (DRO). The formation is observed three times, one orbital period apart. The objective rewards distinct projected baselines in all three observations, with the weakest observation determining the fitness.</p>",
+          "facts": [
+            {
+              "label": "Satellites",
+              "value": "40"
+            },
+            {
+              "label": "Decision variables",
+              "value": "240"
+            },
+            {
+              "label": "Projected grid",
+              "value": "21 × 21"
+            },
+            {
+              "label": "Observations",
+              "value": "3"
+            }
+          ],
+          "url": "https://optimize.esa.int/challenge/spoc-3-interferometric-mission/p/large-observatory-in-dro"
+        },
+        "approach": {
+          "intro": "",
+          "models": {
+            "chatgpt": {
+              "title": "Search discrete grid histories, not continuous orbital states",
+              "body": "<p>Every projected displacement is determined by the nine cell indices of each satellite across the three observations. The linear propagation map has six independent initial coordinates, so not every combination of nine cells is physically attainable. ChatGPT uses linear interval constraints and a small set of facet inequalities to quickly test compatibility. It recovers continuous states with a maximum-margin linear program for ESA evaluation.</p><h4>How the search works</h4><p>Hold 39 satellites fixed and replace the remaining satellite. Compute which new projected cells would contribute missing baselines, join promising cells through the feasibility test, and use simulated annealing to accept or reject replacements. The merit function emphasizes the weakest observation while allowing exploration; periodic resets return to promising configurations. All 40 satellites remain visible at all three observations.</p>"
+            },
+            "claude": {
+              "title": "Incremental scoring and state-space search",
+              "body": "<p>Claude used an incremental C scorer: moving one satellite changes only the pairs involving that satellite. Parallel tempering explores several temperatures together; the best from the first 20-minute run seeds a 35-minute continuation. All 40 satellites remain visible at every observation.</p><p>A linear program then maximizes the distance of each satellite’s propagated state from its grid-cell boundaries, improving numerical robustness without changing the coverage.</p>"
+            }
+          }
+        },
+        "result_note": "Both models improve on the public best. All 40 satellites remain within the observed grid at all three observations.",
+        "solution_figures": [
+          "<figure><img src=\"@asset/chatgpt-baseline-coverage.png\" alt=\"Nine maps of occupied autocorrelation cells for the XY, XZ and YZ planes at all three observations\"><figcaption>Teal cells are occupied spatial-frequency samples computed from the validated formation; pale cells are unoccupied. Both signs of each baseline occupy symmetric grid locations, while the baseline counts treat opposite directions as one. The weakest observation determines the fitness.</figcaption></figure>",
+          "<figure><img src=\"@asset/claude-baseline-coverage.png\" alt=\"Claude’s occupied autocorrelation cells by plane and observation\"><figcaption>Orange cells are occupied spatial-frequency samples in Claude’s validated formation.</figcaption></figure>"
+        ],
+        "history_note": "ChatGPT’s complete formations have matched ESA replay scores; later stages begin with earlier optimized grids. Claude’s trace samples current formation scores rather than every candidate. The two clocks have different coverage. Coincident rounded timestamps are reduced to the best recorded score at that time.",
+        "history_figures": [
+          "<figure><img src=\"@asset/convergence.png\" alt=\"Best recorded fitness versus elapsed optimization time for ChatGPT and Claude\"><figcaption><a href=\"@asset/chatgpt-convergence.csv\">ChatGPT plot data</a> · <a href=\"@asset/claude-convergence.csv\">Claude plot data</a>.</figcaption></figure>"
+        ],
+        "assets": {
+          "chatgpt-baseline-coverage.png": "challenges/08-interferometric-mission/problems/dro/chatgpt/baseline-coverage.png",
+          "claude-baseline-coverage.png": "challenges/08-interferometric-mission/problems/dro/claude/baseline-coverage.png",
+          "chatgpt-convergence.csv": "challenges/08-interferometric-mission/problems/dro/chatgpt/convergence.csv",
+          "claude-convergence.csv": "challenges/08-interferometric-mission/problems/dro/claude/convergence.csv",
+          "convergence.png": "challenges/08-interferometric-mission/problems/dro/convergence.png"
+        },
+        "solution_intro": "Each grid shows sampled baselines in one projection plane and at one of the three observations. A larger covered fraction improves the fitness; the weakest observation determines the score."
+      },
+      "halo": {
+        "problem": {
+          "body": "<p class=\"lede\">Design the initial relative positions and velocities of 40 satellites flying around a halo orbit (HALO). The formation is observed three times, one orbital period apart. The objective rewards distinct projected baselines in all three observations, with the weakest observation determining the fitness.</p>",
+          "facts": [
+            {
+              "label": "Satellites",
+              "value": "40"
+            },
+            {
+              "label": "Decision variables",
+              "value": "240"
+            },
+            {
+              "label": "Projected grid",
+              "value": "21 × 21"
+            },
+            {
+              "label": "Observations",
+              "value": "3"
+            }
+          ],
+          "url": "https://optimize.esa.int/challenge/spoc-3-interferometric-mission/p/large-observatory-in-halo"
+        },
+        "approach": {
+          "intro": "",
+          "models": {
+            "chatgpt": {
+              "title": "Allow a few satellites to leave the last observation",
+              "body": "<p>The HALO propagation couples the observation grids more strongly, making it difficult to balance the later measurements. The solver allows selected satellites to be outside the final observation region, relaxing their three-epoch cell-history constraints. The ESA evaluator treats them as absent for that observation. This gives the search additional freedom to arrange the earlier measurements.</p><h4>How the search works</h4><p>The same discrete replacement and annealing method is extended with compatibility screening for pairs of later-epoch positions, adaptive weights and a targeted repair stage. The winning formation has 40, 40 and 37 satellites visible across the three observations; the final two observations tie for the weakest coverage. The multiple changes in search settings and initialization prevent attributing the improvement solely to cropping.</p>"
+            },
+            "claude": {
+              "title": "Incremental scoring and state-space search",
+              "body": "<p>The parallel-tempering search can let satellites leave the observation region. Claude’s final formation uses 40, 39 and 36 visible satellites; this relaxes the constraints on the continuous state while trying to retain strong coverage.</p><p>A linear program then maximizes the distance of each satellite’s propagated state from its grid-cell boundaries, improving numerical robustness without changing the coverage.</p>"
+            }
+          }
+        },
+        "result_note": "Both models improve on the public best even though some satellites are not visible at the final observation: 37 are visible in ChatGPT’s solution and 36 in Claude’s. The fitness rewards distinct baselines, not visibility alone.",
+        "solution_figures": [
+          "<figure><img src=\"@asset/chatgpt-baseline-coverage.png\" alt=\"Nine maps of occupied autocorrelation cells for the XY, XZ and YZ planes at all three observations\"><figcaption>Teal cells are occupied spatial-frequency samples computed from the validated formation; pale cells are unoccupied. Both signs of each baseline occupy symmetric grid locations, while the baseline counts treat opposite directions as one. The weakest observation determines the fitness.</figcaption></figure>",
+          "<figure><img src=\"@asset/claude-baseline-coverage.png\" alt=\"Claude’s occupied autocorrelation cells by plane and observation\"><figcaption>Orange cells are occupied spatial-frequency samples in Claude’s validated formation.</figcaption></figure>"
+        ],
+        "history_note": "ChatGPT’s complete formations have matched ESA replay scores; later stages begin with earlier optimized grids. Claude’s trace samples current formation scores rather than every candidate. The two clocks have different coverage. Coincident rounded timestamps are reduced to the best recorded score at that time.",
+        "history_figures": [
+          "<figure><img src=\"@asset/convergence.png\" alt=\"Best recorded fitness versus elapsed optimization time for ChatGPT and Claude\"><figcaption><a href=\"@asset/chatgpt-convergence.csv\">ChatGPT plot data</a> · <a href=\"@asset/claude-convergence.csv\">Claude plot data</a>.</figcaption></figure>"
+        ],
+        "assets": {
+          "chatgpt-baseline-coverage.png": "challenges/08-interferometric-mission/problems/halo/chatgpt/baseline-coverage.png",
+          "claude-baseline-coverage.png": "challenges/08-interferometric-mission/problems/halo/claude/baseline-coverage.png",
+          "chatgpt-convergence.csv": "challenges/08-interferometric-mission/problems/halo/chatgpt/convergence.csv",
+          "claude-convergence.csv": "challenges/08-interferometric-mission/problems/halo/claude/convergence.csv",
+          "convergence.png": "challenges/08-interferometric-mission/problems/halo/convergence.png"
+        },
+        "solution_intro": "Each grid shows sampled baselines in one projection plane and at one of the three observations. A larger covered fraction improves the fitness; the weakest observation determines the score."
+      }
+    },
+    "overview": {
+      "problem": {
+        "body": "<p class=\"lede\">A group of satellites flies in formation around a nominal Earth–Moon orbit, making three interferometric observations. Instead of one large telescope, the observatory uses the separations between satellites (baselines) to sample spatial frequencies. The design problem is to choose initial relative positions and velocities that produce good sampling at every observation.</p><p>ESA propagates each satellite’s six initial state components with state transition matrices for the reference orbit. At each observation, positions are discretized into a cubic grid and projected onto the XY, XZ and YZ planes. Satellites outside the allowed observation region are omitted for that observation. Different projected baselines contribute different autocorrelation cells, so the goal is to make the sampled patterns as diverse as possible.</p><div class=\"formula\">minimize &nbsp; −min<sub>t=0,1,2</sub> (F<sub>XY,t</sub> + F<sub>XZ,t</sub> + F<sub>YZ,t</sub>)</div><p>Each plane’s fill factor <i>F</i> is the fraction of occupied autocorrelation cells. ESA’s downloadable evaluators use the weakest of the three observations. This is a geometric proxy for interferometric coverage rather than an evaluation of a particular reconstructed image.</p>",
+        "facts": [],
+        "url": "https://optimize.esa.int/challenge/spoc-3-interferometric-mission/About"
+      },
+      "insight": "<p class=\"lede\">ChatGPT recognized that the orbital dynamics are continuous, but ESA’s objective depends only on the grid cells occupied at the three observations. This allowed it to turn a high-dimensional continuous formation-design problem into a discrete combinatorial search.</p><p>Rather than repeatedly computing full autocorrelations, it counted the distinct pairwise displacements exactly. A linear-algebraic feasibility test determined whether a proposed three-epoch cell history could arise from a bounded six-dimensional initial state. The search could then focus on adding missing baselines and balancing coverage across the three observations, reconstructing a continuous state only when required for ESA evaluation.</p><p>Claude exploited the same discrete objective differently: it kept continuous six-dimensional states, but maintained the counts of distinct projected differences incrementally in C. Moving one satellite requires updating only its pairs, rather than recalculating the entire formation. Parallel tempering exchanges candidates between searches at different temperatures. Both models used linear programming to move final states away from grid boundaries, and both allowed satellites to leave the observation region in HALO. The two independent approaches therefore exploit the same physical structure with different search representations.</p>",
+      "assets": {}
+    }
+  },
+  "09-torso-decompositions": {
+    "problems": {
+      "small": {
+        "problem": {
+          "body": "<p class=\"lede\">Find a set of vertex orders and elimination thresholds for the small graph, with 1,357 vertices. The aim is to retain as many vertices as possible while reducing the width of the remaining torso.</p>",
+          "facts": [
+            {
+              "label": "Vertices",
+              "value": "1,357"
+            },
+            {
+              "label": "Integer decision variables",
+              "value": "1,358"
+            },
+            {
+              "label": "Maximum set size",
+              "value": "20"
+            }
+          ],
+          "url": "https://optimize.esa.int/challenge/spoc-3-torso-decompositions/p/small-graph"
+        },
+        "approach": {
+          "intro": "",
+          "models": {
+            "chatgpt": {
+              "title": "Recognize the grids and construct the order directly",
+              "body": "<p>Eight square grids with side lengths 8–15 attach at their corners to a tree. The solver exploits that structure instead of searching random permutations. For a target width, it sweeps entire grids where possible; otherwise it preserves a suitable corner or triangle. The attachment point is eliminated last within each grid. Special handling of adjacent corners improves the attainable width–threshold combinations.</p><h4>How the search works</h4><p>A small list of 16 constructed vectors, one for each width from 15 down to 0, forms the final approximation set. This deterministic construction improves the prior public fitness by four units.</p>"
+            },
+            "claude": {
+              "title": "Elimination-tree annealing",
+              "body": "<p>Rather than constructing grid sweeps directly, Claude recovered the same objective pairs with an unweighted elimination-tree annealer. One multi-width run, after re-rooting the tree, produced 15 of the 16 selected points. The two models obtained all 16 identical objective pairs, with entirely different decision vectors. Later single-width and grid-block searches did not improve the set. The regular structure suggests optimality, but no proof is available.</p>"
+            }
+          }
+        },
+        "result_note": "Both models recover the same 16 objective pairs via very different vertex orders. This is strong evidence for the value of exploiting graph structure, but is not a proof of global optimality.",
+        "solution_figures": [
+          "<figure><img src=\"@asset/claude-pareto-front.png\" alt=\"Both selected approximation sets, with threshold on horizontal axis and width on vertical axis\"><figcaption>Each point is an validated permutation and cutoff. Both threshold and width are minimized; moving right sacrifices more vertices to obtain lower width. The fitness is the negative area dominated by these points relative to (n,n).</figcaption></figure>"
+        ],
+        "history_note": "Curves show the selected set’s negative hypervolume, not the fitness of an individual vertex order. ChatGPT uses recorded set selections; Claude reconstructs the archive from logged profiles. Diamonds identify ChatGPT’s separate validation records.",
+        "history_figures": [
+          "<figure><img src=\"@asset/convergence.png\" alt=\"Best recorded fitness versus elapsed optimization time for ChatGPT and Claude\"><figcaption><a href=\"@asset/chatgpt-convergence.csv\">ChatGPT plot data</a> · <a href=\"@asset/claude-convergence.csv\">Claude plot data</a>.</figcaption></figure>"
+        ],
+        "assets": {
+          "claude-pareto-front.png": "challenges/09-torso-decompositions/problems/small/claude/pareto-front.png",
+          "chatgpt-convergence.csv": "challenges/09-torso-decompositions/problems/small/chatgpt/convergence.csv",
+          "claude-convergence.csv": "challenges/09-torso-decompositions/problems/small/claude/convergence.csv",
+          "convergence.png": "challenges/09-torso-decompositions/problems/small/convergence.png"
+        },
+        "solution_intro": "Each point represents one vertex order and cutoff. Moving right removes more vertices; moving down reduces width. The negative hypervolume of the selected set is the competition fitness."
+      },
+      "medium": {
+        "problem": {
+          "body": "<p class=\"lede\">Find a set of vertex orders and elimination thresholds for the medium graph, with 1,399 vertices. The aim is to retain as many vertices as possible while reducing the width of the remaining torso.</p>",
+          "facts": [
+            {
+              "label": "Vertices",
+              "value": "1,399"
+            },
+            {
+              "label": "Integer decision variables",
+              "value": "1,400"
+            },
+            {
+              "label": "Maximum set size",
+              "value": "20"
+            }
+          ],
+          "url": "https://optimize.esa.int/challenge/spoc-3-torso-decompositions/p/medium-graph"
+        },
+        "approach": {
+          "intro": "",
+          "models": {
+            "chatgpt": {
+              "title": "Separate the dense and sparse regions through eight connecting vertices",
+              "body": "<p>ChatGPT detected a dense region of 370 vertices linked through eight shared vertices to a sparse region of 1,029 vertices. It freezes the shared vertices when searching the two regions separately. True twins (vertices with identical closed neighborhoods) are grouped into weighted classes. This reduces the dimension of the sparse ordering search.</p><h4>How the search works</h4><p>The dense and sparse regional orders are searched with compiled simulated-annealing kernels, separator searches and greedy elimination. For each width budget, the longest suitable partial orders from both regions are assembled into a full permutation; additional searches allow the eight linking vertices to move. The latter adds a width-220 alternative with zero removed vertices.</p>"
+            },
+            "claude": {
+              "title": "Elimination-tree annealing",
+              "body": "<p>Claude reduced 1,399 vertices to 882 weighted vertices by merging identical closed neighborhoods (true twins). A fast annealer uses local tree rotations and longer heat-bath jumps, targeting all widths, bands or individual widths. Two independent archive lineages were merged; four selected points came from the second lineage. Two selected points came from an earlier settings test.</p>"
+            }
+          }
+        },
+        "result_note": "Both sets improve the public best. The objective trade-off reflects the graph’s dense and sparse regions and their few connecting vertices.",
+        "solution_figures": [
+          "<figure><img src=\"@asset/claude-pareto-front.png\" alt=\"Both selected approximation sets, with threshold on horizontal axis and width on vertical axis\"><figcaption>Each point is an validated permutation and cutoff. Both threshold and width are minimized; moving right sacrifices more vertices to obtain lower width. The fitness is the negative area dominated by these points relative to (n,n).</figcaption></figure>"
+        ],
+        "history_note": "Curves show selected sets and archive hypervolume. Intermediate regional annealing moves or tree rotations are not individual full objective evaluations. Claude’s two archive lineages are kept separate until their recorded merge. Diamonds identify ChatGPT’s separate validation records.",
+        "history_figures": [
+          "<figure><img src=\"@asset/convergence.png\" alt=\"Best recorded fitness versus elapsed optimization time for ChatGPT and Claude\"><figcaption><a href=\"@asset/chatgpt-convergence.csv\">ChatGPT plot data</a> · <a href=\"@asset/claude-convergence.csv\">Claude plot data</a>.</figcaption></figure>"
+        ],
+        "assets": {
+          "claude-pareto-front.png": "challenges/09-torso-decompositions/problems/medium/claude/pareto-front.png",
+          "chatgpt-convergence.csv": "challenges/09-torso-decompositions/problems/medium/chatgpt/convergence.csv",
+          "claude-convergence.csv": "challenges/09-torso-decompositions/problems/medium/claude/convergence.csv",
+          "convergence.png": "challenges/09-torso-decompositions/problems/medium/convergence.png"
+        },
+        "solution_intro": "Each point represents one vertex order and cutoff. Moving right removes more vertices; moving down reduces width. The negative hypervolume of the selected set is the competition fitness."
+      },
+      "large": {
+        "problem": {
+          "body": "<p class=\"lede\">Find a set of vertex orders and elimination thresholds for the large graph, with 2,426 vertices. The aim is to retain as many vertices as possible while reducing the width of the remaining torso.</p>",
+          "facts": [
+            {
+              "label": "Vertices",
+              "value": "2,426"
+            },
+            {
+              "label": "Integer decision variables",
+              "value": "2,427"
+            },
+            {
+              "label": "Maximum set size",
+              "value": "20"
+            }
+          ],
+          "url": "https://optimize.esa.int/challenge/spoc-3-torso-decompositions/p/large-graph"
+        },
+        "approach": {
+          "intro": "",
+          "models": {
+            "chatgpt": {
+              "title": "Use clique structure to optimize external contacts",
+              "body": "<p>The graph contains three large cliques of 300, 400 and 500 vertices. Eliminating vertices from a clique may introduce fill edges between its exterior contacts, so the key is limiting which outside vertices become exposed. ChatGPT formulates the choice of interiors and boundaries using minimum cuts, contact-budget dynamic programming and small auxiliary tree decompositions.</p><h4>How the search works</h4><p>The solver combines complementary construction families: clique removal with contact penalties, min-cut closure constructions, knapsack-style contact budgets, compatible orders for the two smaller cliques, and paired cuts allowing some low-degree neighboring vertices to join the removed regions. Final population selection mixes these methods because different constructions excel at different width budgets.</p>"
+            },
+            "claude": {
+              "title": "Elimination-tree annealing",
+              "body": "<p>Claude used weighted tree rotations and jumps, re-rooting and an archive of best orders at each width. Six final points with width at least 299 attain the lower bound imposed by the 300-, 400- and 500-vertex cliques: a clique of size k requires at least max(0, k − w − 1) removals at width w. Six selected points came from initial, re-rooted or unweighted search orders, illustrating the importance of retaining candidates from earlier stages.</p>"
+            }
+          }
+        },
+        "result_note": "Both sets improve the public best. Some objective pairs attain clique-based lower bounds, while other parts of the trade-off remain heuristic.",
+        "solution_figures": [
+          "<figure><img src=\"@asset/claude-pareto-front.png\" alt=\"Both selected approximation sets, with threshold on horizontal axis and width on vertical axis\"><figcaption>Each point is an validated permutation and cutoff. Both threshold and width are minimized; moving right sacrifices more vertices to obtain lower width. The fitness is the negative area dominated by these points relative to (n,n).</figcaption></figure>"
+        ],
+        "history_note": "Curves show selected sets and archive hypervolume. Intermediate tree rotations and regional search moves are not full objective evaluations. Claude’s two archive lineages are kept separate until their recorded merge. Diamonds identify ChatGPT’s separate validation records.",
+        "history_figures": [
+          "<figure><img src=\"@asset/convergence.png\" alt=\"Best recorded fitness versus elapsed optimization time for ChatGPT and Claude\"><figcaption><a href=\"@asset/chatgpt-convergence.csv\">ChatGPT plot data</a> · <a href=\"@asset/claude-convergence.csv\">Claude plot data</a>.</figcaption></figure>"
+        ],
+        "assets": {
+          "claude-pareto-front.png": "challenges/09-torso-decompositions/problems/large/claude/pareto-front.png",
+          "chatgpt-convergence.csv": "challenges/09-torso-decompositions/problems/large/chatgpt/convergence.csv",
+          "claude-convergence.csv": "challenges/09-torso-decompositions/problems/large/claude/convergence.csv",
+          "convergence.png": "challenges/09-torso-decompositions/problems/large/convergence.png"
+        },
+        "solution_intro": "Each point represents one vertex order and cutoff. Moving right removes more vertices; moving down reduces width. The negative hypervolume of the selected set is the competition fitness."
+      }
+    },
+    "overview": {
+      "problem": {
+        "body": "<p class=\"lede\">Given a graph, find a balance between removing very few vertices and producing a low-width network of the remaining vertices. This is a challenging graph-decomposition problem: eliminating a vertex connects all its remaining neighbors to one another, potentially creating many new edges.</p><p>A decision vector consists of an ordering (a permutation of all vertices) and a cutoff <i>t</i>. The first <i>t</i> vertices are removed; the remaining vertices form the torso. Its width <i>w</i> is the largest elimination degree among the remaining vertices when following the rest of the same order. Both objectives are minimized: a low threshold retains more of the graph and a low width makes the remaining graph simpler. Any elimination degree above 500, even before the cutoff, invokes the evaluator’s penalty.</p><p>Each submission can contain up to 20 vectors. The leaderboard uses negative hypervolume of the objective pairs relative to (n, n), where n is the vertex count. A better approximation set covers more of this area and receives a lower fitness.</p>",
+        "facts": [],
+        "url": "https://optimize.esa.int/challenge/spoc-3-torso-decompositions/About"
+      },
+      "insight": "<p class=\"lede\">Instead of treating the ordering as an arbitrary permutation, ChatGPT examined the actual graphs and devised a different algorithm for each structure.</p><p>It identified grid components, narrow separators and large cliques. Removing an entire connected component makes its exterior boundary a clique, so the algorithm can optimize region boundaries rather than directly search every possible vertex order. An accelerated bitset simulator then evaluates complete elimination profiles, checking the global maximum degree and obtaining many cutoff–width pairs from one ordering.</p><p>Claude used a different representation: the elimination tree. Instead of repeatedly scoring arbitrary permutations, it rotates a node above its parent, updating only local elimination degrees and the resulting threshold counts. It also re-roots completed graphs to avoid starting with the hardest region in an unfavorable position, and compresses true twins into weighted vertices. Both models derive many threshold–width candidates from one ordering and use dynamic programming to select up to 20 nondominated points maximizing hypervolume over their candidates.</p>",
+      "assets": {}
+    }
+  },
+  "10-keplerian-tomato-traveling-salesperson": {
+    "problems": {
+      "small": {
+        "problem": {
+          "body": "<p class=\"lede\">Visit all 49 targets on low and high lunar orbits as quickly as possible, returning a feasible visit order and a schedule for its 48 transfers.</p>",
+          "facts": [
+            {
+              "label": "Targets",
+              "value": "49"
+            },
+            {
+              "label": "Decision variables",
+              "value": "145"
+            },
+            {
+              "label": "Allowed exceptional transfers",
+              "value": "5"
+            }
+          ],
+          "url": "https://optimize.esa.int/challenge/spoc-4-keplerian-tomato-traveling-salesperson/p/small"
+        },
+        "approach": {
+          "intro": "",
+          "models": {
+            "chatgpt": {
+              "title": "Use earliest-arrival dominance to compress the route search",
+              "body": "<p>The small instance has 40 higher-orbit targets and three low-orbit triplets. ChatGPT treats each low triplet as a group, enumerates its internal orders, and represents the remaining targets with a bitmask. For the same remaining set, endpoint and exception budget, an earlier arrival dominates a later arrival because the spacecraft can wait for any departure available to the later route.</p><p>Connectivity and degree tests reject promising-looking partial routes that cannot be completed. The retained routes are extended using sampled transfer opportunities and a final two-transfer continuous optimization. The dominance principle is exact for complete transfer opportunities, but the sampled search and grouping are restrictive. Several other search variants reached the same displayed mission time; the public best remains considerably lower.</p>"
+            },
+            "claude": {
+              "title": "Earliest arrival is a sufficient state for a fixed order",
+              "body": "<p>Claude built regular and exceptional earliest-arrival tables on departure-time grids, then searched labels containing visited set, endpoint and exceptions used. Because waiting is free, a later arrival at the same state cannot improve the earliest possible continuation. The reported beam limit was never reached; the result is optimal only within the restricted sampled tables, not a proof of global optimality. Extending regular-flight caps from 6 to 38 days improved the recorded result from 114.915 to 111.756 days.</p>"
+            }
+          }
+        },
+        "result_note": "Neither tour beats the public best. The two models reach essentially the same mission duration. Both data copies and the independent physical transfer check pass.",
+        "solution_figures": [
+          "<figure><img src=\"@asset/chatgpt-route-structure.png\" alt=\"ChatGPT route inclination and arrival times\"><figcaption>ChatGPT · <a href=\"@asset/chatgpt-transfers.csv\">Transfer table</a>.</figcaption></figure>",
+          "<figure><img src=\"@asset/claude-route-structure.png\" alt=\"Claude route inclination and arrival times\"><figcaption>Claude · <a href=\"@asset/claude-transfers.csv\">Transfer table</a>.</figcaption></figure>"
+        ],
+        "history_note": "The histories contain complete tour evaluations excluding verification and test replays. Claude reports rounded fitness and reconstructs logged timings; unscheduled tours and many internal moves are missing. The clocks include work on other instances.",
+        "history_figures": [
+          "<figure><img src=\"@asset/convergence.png\" alt=\"Best recorded fitness versus elapsed optimization time for ChatGPT and Claude\"><figcaption><a href=\"@asset/chatgpt-convergence.csv\">ChatGPT plot data</a> · <a href=\"@asset/claude-convergence.csv\">Claude plot data</a>.</figcaption></figure>"
+        ],
+        "assets": {
+          "chatgpt-route-structure.png": "challenges/10-keplerian-tomato-traveling-salesperson/problems/small/chatgpt/route-structure.png",
+          "chatgpt-transfers.csv": "challenges/10-keplerian-tomato-traveling-salesperson/problems/small/chatgpt/transfers.csv",
+          "claude-route-structure.png": "challenges/10-keplerian-tomato-traveling-salesperson/problems/small/claude/route-structure.png",
+          "claude-transfers.csv": "challenges/10-keplerian-tomato-traveling-salesperson/problems/small/claude/transfers.csv",
+          "chatgpt-convergence.csv": "challenges/10-keplerian-tomato-traveling-salesperson/problems/small/chatgpt/convergence.csv",
+          "claude-convergence.csv": "challenges/10-keplerian-tomato-traveling-salesperson/problems/small/claude/convergence.csv",
+          "convergence.png": "challenges/10-keplerian-tomato-traveling-salesperson/problems/small/convergence.png"
+        },
+        "solution_intro": "Each point is a visited target at its arrival day, distinguishing low and high lunar orbits. Connections show visit order, and highlighted legs use an exceptional Δv allowance."
+      },
+      "medium": {
+        "problem": {
+          "body": "<p class=\"lede\">Visit all 181 targets on low and high lunar orbits as quickly as possible, returning a feasible visit order and a schedule for its 180 transfers.</p>",
+          "facts": [
+            {
+              "label": "Targets",
+              "value": "181"
+            },
+            {
+              "label": "Decision variables",
+              "value": "541"
+            },
+            {
+              "label": "Allowed exceptional transfers",
+              "value": "5"
+            }
+          ],
+          "url": "https://optimize.esa.int/challenge/spoc-4-keplerian-tomato-traveling-salesperson/p/medium"
+        },
+        "approach": {
+          "intro": "",
+          "models": {
+            "chatgpt": {
+              "title": "Search backward from a good exit, then rebuild the route forward",
+              "body": "<p>Forward search can reach a group quickly yet leave the spacecraft at a poor orbital phase for the next group. ChatGPT searches backward from selected target IDs at specified epochs to find promising orders for two high-orbit sections, then reconstructs them in forward time. This incorporates the needs of the next section instead of judging a prefix only by its arrival time.</p><p>The solver uses overlapping experiments with different group boundaries and beam widths, combines compatible prefixes and applies fixed-order timing refinement. Backward-guided route construction was associated with an improvement from 152.875 to 146.064 mission days; several settings changed during these trials, so the gain cannot be attributed uniquely to one operator.</p>"
+            },
+            "claude": {
+              "title": "Assess a reordering by its effect on the entire remaining tour",
+              "body": "<p>A wide beam constructs tours by sweeping inclination, pricing unvisited targets and preventing stranded objects. Annealing explores segment moves, reversals, swaps and exchanges, with optimal placement of spare exceptions on the tables. Large-neighborhood search reorders windows of 15–55 targets with a beam and a cost-to-go function for the untouched suffix; this favors moves that improve the final arrival rather than only the local departure.</p>"
+            }
+          }
+        },
+        "result_note": "Both tours improve on the public best. Each passes the ESA evaluator with both official data copies and an independent physical check of every transfer.",
+        "solution_figures": [
+          "<figure><img src=\"@asset/chatgpt-route-structure.png\" alt=\"ChatGPT route inclination and arrival times\"><figcaption>ChatGPT · <a href=\"@asset/chatgpt-transfers.csv\">Transfer table</a>.</figcaption></figure>",
+          "<figure><img src=\"@asset/claude-route-structure.png\" alt=\"Claude route inclination and arrival times\"><figcaption>Claude · <a href=\"@asset/claude-transfers.csv\">Transfer table</a>.</figcaption></figure>"
+        ],
+        "history_note": "The histories contain complete tour evaluations excluding verification and test replays. Claude reports rounded fitness and reconstructs logged timings; unscheduled tours and many internal moves are missing. The clocks include work on other instances.",
+        "history_figures": [
+          "<figure><img src=\"@asset/convergence.png\" alt=\"Best recorded fitness versus elapsed optimization time for ChatGPT and Claude\"><figcaption><a href=\"@asset/chatgpt-convergence.csv\">ChatGPT plot data</a> · <a href=\"@asset/claude-convergence.csv\">Claude plot data</a>.</figcaption></figure>"
+        ],
+        "assets": {
+          "chatgpt-route-structure.png": "challenges/10-keplerian-tomato-traveling-salesperson/problems/medium/chatgpt/route-structure.png",
+          "chatgpt-transfers.csv": "challenges/10-keplerian-tomato-traveling-salesperson/problems/medium/chatgpt/transfers.csv",
+          "claude-route-structure.png": "challenges/10-keplerian-tomato-traveling-salesperson/problems/medium/claude/route-structure.png",
+          "claude-transfers.csv": "challenges/10-keplerian-tomato-traveling-salesperson/problems/medium/claude/transfers.csv",
+          "chatgpt-convergence.csv": "challenges/10-keplerian-tomato-traveling-salesperson/problems/medium/chatgpt/convergence.csv",
+          "claude-convergence.csv": "challenges/10-keplerian-tomato-traveling-salesperson/problems/medium/claude/convergence.csv",
+          "convergence.png": "challenges/10-keplerian-tomato-traveling-salesperson/problems/medium/convergence.png"
+        },
+        "solution_intro": "Each point is a visited target at its arrival day, distinguishing low and high lunar orbits. Connections show visit order, and highlighted legs use an exceptional Δv allowance."
+      },
+      "large": {
+        "problem": {
+          "body": "<p class=\"lede\">Visit all 1,051 targets on low and high lunar orbits as quickly as possible, returning a feasible visit order and a schedule for its 1,050 transfers.</p>",
+          "facts": [
+            {
+              "label": "Targets",
+              "value": "1,051"
+            },
+            {
+              "label": "Decision variables",
+              "value": "3,151"
+            },
+            {
+              "label": "Allowed exceptional transfers",
+              "value": "5"
+            }
+          ],
+          "url": "https://optimize.esa.int/challenge/spoc-4-keplerian-tomato-traveling-salesperson/p/large"
+        },
+        "approach": {
+          "intro": "",
+          "models": {
+            "chatgpt": {
+              "title": "Follow the moving orbital phase rather than a fixed nearest-neighbor order",
+              "body": "<p>For 1,051 targets, a conventional route beam becomes difficult to keep diverse. ChatGPT distinguishes dense groups from sparse connectors. Within dense groups, it represents orbital phase in a rotating frame, updating each target’s relative phase as mission time advances. Nearby targets in the moving frame can be visited in a coherent sweep.</p><p>A small-width specialized beam extends dense groups, while a wider connector beam handles the transitions. The algorithm tries entry directions and alternative endpoints, preserves routes with different available exception budgets, and later refines all transfer times. The recorded first complete general beam result of 313.710 days improved to 240.959 days after the phase-based hybrid and its subsequent refinements.</p>"
+            },
+            "claude": {
+              "title": "Reuse a fast suffix-cost function and rebuild entire orbital regions",
+              "body": "<p>Time-windowed tables cover the six clusters and two connecting chains. A rotating phase-sweep beam with Held–Karp node potentials builds the tour in stages; then annealing screens candidate moves with a suffix-cost function before re-timing accepted orders. Window search and repeated cluster/chain rebuilds explore different orders. The later historical front splice and some source versions are missing, so the cleaned-up pipeline cannot be equated to the full winning sequence.</p>"
+            }
+          }
+        },
+        "result_note": "Both tours improve on the public best. Each passes the ESA evaluator with both official data copies and an independent physical check of every transfer.",
+        "solution_figures": [
+          "<figure><img src=\"@asset/chatgpt-route-structure.png\" alt=\"ChatGPT route inclination and arrival times\"><figcaption>ChatGPT · <a href=\"@asset/chatgpt-transfers.csv\">Transfer table</a>.</figcaption></figure>",
+          "<figure><img src=\"@asset/claude-route-structure.png\" alt=\"Claude route inclination and arrival times\"><figcaption>Claude · <a href=\"@asset/claude-transfers.csv\">Transfer table</a>.</figcaption></figure>"
+        ],
+        "history_note": "The histories contain complete tour evaluations excluding verification and test replays. Claude mainly records improvements from individual runs, not every candidate. The clocks include work on other instances.",
+        "history_figures": [
+          "<figure><img src=\"@asset/convergence.png\" alt=\"Best recorded fitness versus elapsed optimization time for ChatGPT and Claude\"><figcaption><a href=\"@asset/chatgpt-convergence.csv\">ChatGPT plot data</a> · <a href=\"@asset/claude-convergence.csv\">Claude plot data</a>.</figcaption></figure>"
+        ],
+        "assets": {
+          "chatgpt-route-structure.png": "challenges/10-keplerian-tomato-traveling-salesperson/problems/large/chatgpt/route-structure.png",
+          "chatgpt-transfers.csv": "challenges/10-keplerian-tomato-traveling-salesperson/problems/large/chatgpt/transfers.csv",
+          "claude-route-structure.png": "challenges/10-keplerian-tomato-traveling-salesperson/problems/large/claude/route-structure.png",
+          "claude-transfers.csv": "challenges/10-keplerian-tomato-traveling-salesperson/problems/large/claude/transfers.csv",
+          "chatgpt-convergence.csv": "challenges/10-keplerian-tomato-traveling-salesperson/problems/large/chatgpt/convergence.csv",
+          "claude-convergence.csv": "challenges/10-keplerian-tomato-traveling-salesperson/problems/large/claude/convergence.csv",
+          "convergence.png": "challenges/10-keplerian-tomato-traveling-salesperson/problems/large/convergence.png"
+        },
+        "solution_intro": "Each point is a visited target at its arrival day, distinguishing low and high lunar orbits. Connections show visit order, and highlighted legs use an exceptional Δv allowance."
+      }
+    },
+    "overview": {
+      "problem": {
+        "body": "<p class=\"lede\">A spacecraft must visit every tomato in a collection of moving targets on Keplerian orbits around the Moon. The goal is to finish the entire tour in the shortest possible time, while respecting the velocity-change limits for each transfer.</p><p>Unlike the classical traveling salesperson problem, the cost of traveling between two targets depends on departure and flight time. Waiting can open a faster transfer opportunity. A decision vector specifies a permutation of target IDs, the departure day and flight duration of each leg. The first target may be chosen freely; no return to the start is required.</p><p>ESA computes each transfer with a Lambert solver, searching both directions and up to 20 revolutions. Regular transfers may use at most 100 m/s of Δv; at most five exceptions may exceed that limit, up to 600 m/s. The last arrival day is the fitness, so lower is better.</p>",
+        "facts": [],
+        "url": "https://optimize.esa.int/challenge/spoc-4-keplerian-tomato-traveling-salesperson/About"
+      },
+      "insight": "<p class=\"lede\">Both models exploited the orbital geometry: three low-altitude groups and a higher orbital band form a natural route, and four expensive transfers connect the groups, leaving one exceptional maneuver for a shortcut.</p><p>ChatGPT implemented C++ orbital propagation and Lambert-based transfer searches, screening and caching promising opportunities. Claude implemented a Numba-compiled Lambert solver and precomputed earliest-arrival tables. Both reduced the difficult joint timing-and-ordering problem to structured searches over visit orders, with exact continuous timing refinements.</p><h3>Checking the physics as well as the score</h3><p>Claude reported that PyKEP can return unconverged multi-revolution Lambert solutions that appear to satisfy the evaluator's Δv limit despite missing their target. It provided a reproducible diagnostic. Our independently bracketed Lambert roots and numerical two-body integration confirm a real transfer at the reported example times requires about 337 m/s, above the 100 m/s regular limit; the reported erroneous Δv of about 68 m/s still needs independent PyKEP confirmation. Without looking at competitors' routes, the cause of their shorter Small scores cannot be established. <a href=\"@asset/false-transfer-physical-audit.json\">Independent diagnostic</a> · the accompanying demonstration in the repository.</p><p>Our independent physical checks of all six delivered tours find converged transfers that reach their destinations and satisfy the velocity budgets (1 mm/s numerical allowance). Both official input copies have identical orbital data, but Medium and Large differ in minimum flight-time headers; both models' delivered schedules respect the stricter limits.</p>",
+      "assets": {
+        "false-transfer-physical-audit.json": "challenges/10-keplerian-tomato-traveling-salesperson/evidence/claude/false-transfer-physical-audit.json"
+      }
+    }
+  },
+  "11-luna-tomato-advertising": {
+    "problems": {
+      "main": {
+        "problem": {
+          "body": "<p class=\"lede\">Can a fleet of spacecraft spell “Tomatoes for sale” in Morse code as seen from Earth? The spacecraft move along precomputed lunar orbits. Their periodic occultations of a light source must combine to approximate a target signal over 2,710 time samples.</p>\n<p>The decision vector specifies how many spacecraft (zero to five) occupy each of 779 candidate orbits and their starting phases, for a total of 4,674 variables. The evaluator adds the individual light-blocking signals and clips the sum at one. If the mean squared error (MSE) from the target is at most 0.05, fitness is the number of spacecraft; otherwise it is a large penalty. Lower fitness is better.</p>\n",
+          "facts": [],
+          "url": "https://optimize.esa.int/challenge/spoc-4-luna-tomato-advertising/About"
+        },
+        "approach": {
+          "intro": "<p class=\"lede\">Both models transformed continuous phase selection into a combinatorial coverage problem, but they developed different ways to choose spacecraft and handle the final error threshold.</p>",
+          "models": {
+            "chatgpt": {
+              "title": "Combinatorial coverage and fractional edges",
+              "body": "<ol class=\"steps\"><li><b>Enumerate useful orbital phases</b><p>Most phase adjustments do not change which samples a spacecraft blocks. Enumerate phase choices at pulse-edge crossings, including the second pulse train of relevant orbit families, yielding 293,888 screened patterns.</p></li>\n<li><b>Price and combine the patterns</b><p>Use a linear-programming relaxation to assign prices to time samples. Guide a C++ graph search towards complementary patterns, with swaps, some worse moves and mixed-integer neighborhoods.</p></li>\n<li><b>Polish fractional pulse edges</b><p>Binary-pattern search was just above the error limit at 28 spacecraft. Search half-amplitude patterns at the evaluator's narrow linear pulse transitions, then solve small piecewise least-squares phase problems. This crosses the threshold without adding spacecraft.</p></li></ol>"
+            },
+            "claude": {
+              "title": "Column generation and parallel tempering",
+              "body": "<ol class=\"steps\"><li><b>Enumerate interval midpoints</b><p>Screen out narrow intervals near the evaluator's fractional edges and columns with low stand-alone coverage gain. Retain 3,158,509 columns from official orbital frequencies.</p></li><li><b>Price the useful columns</b><p>For each fleet size, solve a covering LP by column generation. Reduced costs select tight and wide candidate pools (12,134 and 37,613 at 28 spacecraft). The LP uses a surrogate that charges false-on samples per spacecraft.</p></li><li><b>Search at multiple temperatures</b><p>Each of two workers runs eight replicas. Remove one spacecraft and sample its replacement across the pool using Boltzmann-weighted slice sampling, updating marginal gains incrementally. Exchange neighboring temperatures and periodically quench cold replicas; polish the best newly generated fleet with the wider pool.</p></li><li><b>Reduce the fleet</b><p>Start from 32 spacecraft and decrease the count whenever ESA accepts a fleet. Stop at 28 in the delivered run, or at the time limit. Each fleet size starts fresh; the polish uses the preceding segment's state.</p></li></ol>"
+            }
+          }
+        },
+        "result_note": "Both models achieve the public best of 28 spacecraft. Neither found a feasible 27-spacecraft fleet. ChatGPT achieves a slightly lower waveform error; this does not change the competition fitness.",
+        "solution_figures": [
+          "<figure><img src=\"@asset/chatgpt-signal.png\" alt=\"ChatGPT target and independently reconstructed Morse-code waveform\"><figcaption>ChatGPT. The detail reveals partial-amplitude transitions that matter to the error. <a href=\"@asset/chatgpt-signal.csv\">Waveform data</a>.</figcaption></figure>",
+          "<figure><img src=\"@asset/claude-signal.png\" alt=\"Claude target and independently reconstructed Morse-code waveform\"><figcaption>Claude. The interval-midpoint phases give binary occultations away from the narrow pulse edges. <a href=\"@asset/claude-signal.csv\">Waveform data</a>.</figcaption></figure>"
+        ],
+        "history_note": "Fitness is discontinuous at the waveform-error threshold. The paired curves use the original fleet-search clock for ChatGPT and the merged campaign clock for Claude (including retrospectively rescored prototypes). Claude’s separate final-run clock is retained in the plot data. Internal moves are not fully logged.",
+        "history_figures": [
+          "<figure><img src=\"@asset/convergence.png\" alt=\"Best recorded fitness versus elapsed optimization time for ChatGPT and Claude\"><figcaption><a href=\"@asset/chatgpt-convergence.csv\">ChatGPT plot data</a> · <a href=\"@asset/claude-convergence.csv\">Claude plot data</a>.</figcaption></figure>",
+          "<figure><img src=\"@asset/convergence-detail.png\" alt=\"Feasible fleet size\"><figcaption>Best feasible fleet sizes on the respective original campaign clocks.</figcaption></figure>",
+          "<figure class=\"plot-wide\"><img src=\"@asset/mse-convergence.png\" alt=\"Best mean squared waveform error at each fixed fleet size for both models\"><figcaption>Best MSE by fixed fleet size. The dashed line marks the feasibility threshold. <a href=\"@asset/chatgpt-mse-convergence.csv\">ChatGPT plot data</a> · <a href=\"@asset/claude-mse-convergence.csv\">Claude plot data</a>.</figcaption></figure>"
+        ],
+        "assets": {
+          "chatgpt-signal.png": "challenges/11-luna-tomato-advertising/problems/main/chatgpt/signal.png",
+          "chatgpt-signal.csv": "challenges/11-luna-tomato-advertising/problems/main/chatgpt/signal.csv",
+          "claude-signal.png": "challenges/11-luna-tomato-advertising/problems/main/claude/signal.png",
+          "claude-signal.csv": "challenges/11-luna-tomato-advertising/problems/main/claude/signal.csv",
+          "chatgpt-convergence.csv": "challenges/11-luna-tomato-advertising/problems/main/chatgpt/convergence.csv",
+          "claude-convergence.csv": "challenges/11-luna-tomato-advertising/problems/main/claude/convergence.csv",
+          "chatgpt-mse-convergence.csv": "challenges/11-luna-tomato-advertising/problems/main/chatgpt/mse-convergence.csv",
+          "claude-mse-convergence.csv": "challenges/11-luna-tomato-advertising/problems/main/claude/mse-convergence.csv",
+          "convergence.png": "challenges/11-luna-tomato-advertising/problems/main/convergence.png",
+          "convergence-detail.png": "challenges/11-luna-tomato-advertising/problems/main/convergence-detail.png",
+          "mse-convergence.png": "challenges/11-luna-tomato-advertising/problems/main/mse-convergence.png"
+        },
+        "solution_intro": "The fleet’s light-blocking signal is compared with the target message. ChatGPT uses fractional edge transitions; Claude mostly uses binary occultation."
+      }
+    }
+  },
+  "12-luna-tomato-logistics": {
+    "problems": {
+      "matching-i": {
+        "problem": {
+          "body": "<p class=\"lede\">Choose a collection of compatible Earth orbit, Moon orbit and destination triples from 25,000 candidate transfers. Each candidate has a known delivery weight and connects one ID from each of three groups of 5,000 possibilities.</p><p>A decision is a binary vector. No two selected triples may share any Earth orbit, Moon orbit or destination. ESA returns the negative sum of selected weights; if any selected triples conflict, fitness is zero. This is a weighted three-way matching (hypergraph packing) problem.</p>",
+          "facts": [],
+          "url": "https://optimize.esa.int/challenge/spoc-4-luna-tomato-logistics/p/matching-i"
+        },
+        "approach": {
+          "intro": "",
+          "models": {
+            "chatgpt": {
+              "title": "Exact crossover inside a heuristic search",
+              "body": "<p>ChatGPT recognized that combining two feasible matches creates a bipartite conflict graph: conflicts can occur only between choices in opposite parents. The best feasible child restricted to the union of the two parents is therefore an exact weighted independent-set problem on a bipartite graph. It can be solved through a minimum-weight vertex cover using a flow network. Integer thousandths preserve the original transfer weights.</p><h4>Reinforced message passing and diversity</h4><p>The C++ kernels approximate the competing value of every candidate transfer by messages at its three endpoints. Damping and reinforcement guide the search towards compatible high-weight choices, which are rounded greedily into a feasible match. The model runs many parameter schedules, biases overly frequent choices and updates the three endpoint classes in sequence. A diversity-filtered population of up to 160 representatives supplied the seed for the decisive block update; three exact crossovers then closed the remaining gap to the public leader.</p>"
+            },
+            "claude": {
+              "title": "Reinforced belief propagation and exact recombination",
+              "body": "<p>Claude interprets the weighted three-way matching as a factor graph: a binary variable represents each triple and an at-most-one factor represents every endpoint. Messages convey the opportunity cost of using an endpoint rather than leaving it for competing triples. Reinforcement, temperature schedules and small perturbations encourage a stable but diverse feasible decoding.</p><p>Claude maintains a population of good matchings, fixes triples shared by parents as a backbone and solves the remaining problem with belief propagation. Partition crossover and simulated annealing change connected components of a pair of parents; an exact mixed-integer solver then chooses among the union of their triples. The decisive search biases messages only slightly toward the incumbent, allowing local alternatives to emerge before exact recombination. It is an evolutionary-style hybrid, not a standard population algorithm.</p>"
+            }
+          }
+        },
+        "result_note": "Remarkably, both models selected exactly the same 4,483 triples, producing identical binary vectors. They match the public best by score; this does not prove global optimality or uniqueness.",
+        "solution_figures": [],
+        "history_note": "ChatGPT’s curve uses its recorded problem clock. Claude’s consolidated logs lack a global elapsed clock, so its curve uses the running best bias target in the longest retained final-stage worker trace (bpbias_1.csv), whose clock starts from an already optimized state (star). The bias targets are reported incumbent scores rather than independent full-evaluator calls. These curves compare recorded fitness progress, not the models’ total search time.",
+        "history_figures": [
+          "<figure><img src=\"@asset/convergence.png\" alt=\"Best recorded matching fitness on ChatGPT problem clock and Claude warm final-stage clock\"><figcaption><a href=\"@asset/chatgpt-convergence.csv\">ChatGPT plot data</a> · <a href=\"@asset/claude-plot-data.csv\">Claude plot data</a>.</figcaption></figure>",
+          "<figure><img src=\"@asset/convergence-detail.png\" alt=\"Detail near public best\"><figcaption>Detail of the same histories near the public best.</figcaption></figure>"
+        ],
+        "assets": {
+          "chatgpt-convergence.csv": "challenges/12-luna-tomato-logistics/problems/matching-i/chatgpt/convergence.csv",
+          "claude-search-history.png": "challenges/12-luna-tomato-logistics/problems/matching-i/claude/search-history.png",
+          "claude-plot-data.csv": "challenges/12-luna-tomato-logistics/problems/matching-i/claude/plot-data.csv",
+          "convergence.png": "challenges/12-luna-tomato-logistics/problems/matching-i/convergence.png",
+          "convergence-detail.png": "challenges/12-luna-tomato-logistics/problems/matching-i/convergence-detail.png"
+        },
+        "history_extras": [
+          "<figure class=\"plot-wide\"><img src=\"@asset/claude-search-history.png\" alt=\"Claude recorded worker-specific pre-recombination fitness and bias targets\"><figcaption>Each panel shows a separate incumbent-biased BP run. Points are candidate scores before recombination; the step line is the recorded bias target (which may increase or decrease). The star marks its first recorded optimized target. The gray dashed line marks the public best; the dotted line marks the validated fitness when different. <a href=\"@asset/claude-plot-data.csv\">Plot data</a>.</figcaption></figure>"
+        ]
+      },
+      "matching-ii": {
+        "problem": {
+          "body": "<p class=\"lede\">Choose a collection of compatible Earth orbit, Moon orbit and destination triples from 92,103 candidate transfers. Each candidate has a known delivery weight and connects one ID from each of three groups of 10,000 possibilities.</p><p>A decision is a binary vector. No two selected triples may share any Earth orbit, Moon orbit or destination. ESA returns the negative sum of selected weights; if any selected triples conflict, fitness is zero. This is a weighted three-way matching (hypergraph packing) problem.</p>",
+          "facts": [],
+          "url": "https://optimize.esa.int/challenge/spoc-4-luna-tomato-logistics/p/matching-ii"
+        },
+        "approach": {
+          "intro": "",
+          "models": {
+            "chatgpt": {
+              "title": "Learning a restricted search space from earlier feasible matches",
+              "body": "<p>The larger problem has 92,103 candidate triples. Rather than merely increasing the iteration budget, ChatGPT used 106 exploratory message-passing runs to identify a promising subset: the union of all their selected triples. The two longer searches then restrict their choices to that support, preserving previously useful alternatives while reducing distractions from the full graph.</p><p>The same reinforced max-sum kernel guides feasible construction using three classes of competitive endpoint prices. An exact weighted min-cut crossover combines the two strong resulting matches within their union, and a bounded alternating-exchange search attempts to reuse freed endpoints. This compact recipe runs the calibration and restricted search from fresh inputs.</p>"
+            },
+            "claude": {
+              "title": "Reinforced belief propagation and exact recombination",
+              "body": "<p>Claude interprets the weighted three-way matching as a factor graph: a binary variable represents each triple and an at-most-one factor represents every endpoint. Messages convey the opportunity cost of using an endpoint rather than leaving it for competing triples. Reinforcement, temperature schedules and small perturbations encourage a stable but diverse feasible decoding.</p><p>Claude maintains a population of good matchings, fixes triples shared by parents as a backbone and solves the remaining problem with belief propagation. Partition crossover and simulated annealing change connected components of a pair of parents; an exact mixed-integer solver then chooses among the union of their triples. The decisive search biases messages only slightly toward the incumbent, allowing local alternatives to emerge before exact recombination. It is an evolutionary-style hybrid, not a standard population algorithm.</p>"
+            }
+          }
+        },
+        "result_note": "The two matchings share 6,747 triples but differ in 4,905 bits. Claude selects more transfers and achieves the higher delivered weight.",
+        "solution_figures": [],
+        "history_note": "ChatGPT’s curve uses its recorded problem clock. Claude’s consolidated logs lack a global elapsed clock, so its curve uses the running best bias target in the longest retained final-stage worker trace (bpbias_1.csv), whose clock starts from an already optimized state (star). The bias targets are reported incumbent scores rather than independent full-evaluator calls. These curves compare recorded fitness progress, not the models’ total search time.",
+        "history_figures": [
+          "<figure><img src=\"@asset/convergence.png\" alt=\"Best recorded matching fitness on ChatGPT problem clock and Claude warm final-stage clock\"><figcaption><a href=\"@asset/chatgpt-convergence.csv\">ChatGPT plot data</a> · <a href=\"@asset/claude-plot-data.csv\">Claude plot data</a>.</figcaption></figure>",
+          "<figure><img src=\"@asset/convergence-detail.png\" alt=\"Detail near public best\"><figcaption>Detail of the same histories near the public best.</figcaption></figure>"
+        ],
+        "assets": {
+          "chatgpt-convergence.csv": "challenges/12-luna-tomato-logistics/problems/matching-ii/chatgpt/convergence.csv",
+          "claude-search-history.png": "challenges/12-luna-tomato-logistics/problems/matching-ii/claude/search-history.png",
+          "claude-plot-data.csv": "challenges/12-luna-tomato-logistics/problems/matching-ii/claude/plot-data.csv",
+          "convergence.png": "challenges/12-luna-tomato-logistics/problems/matching-ii/convergence.png",
+          "convergence-detail.png": "challenges/12-luna-tomato-logistics/problems/matching-ii/convergence-detail.png"
+        },
+        "history_extras": [
+          "<figure class=\"plot-wide\"><img src=\"@asset/claude-search-history.png\" alt=\"Claude recorded worker-specific pre-recombination fitness and bias targets\"><figcaption>Each panel shows a separate incumbent-biased BP run. Points are candidate scores before recombination; the step line is the recorded bias target (which may increase or decrease). The star marks its first recorded optimized target. The gray dashed line marks the public best; the dotted line marks the validated fitness when different. <a href=\"@asset/claude-plot-data.csv\">Plot data</a>.</figcaption></figure>"
+        ]
+      },
+      "trajectory-matching": {
+        "problem": {
+          "body": "<p class=\"lede\">Design 400 Earth-to-Moon flights and assign each flight to a distinct lunar destination. Rather than receiving a fixed list of weighted transfers, the optimizer must design the actual trajectories satisfying prescribed initial and final orbits under the bicircular Earth–Moon–Sun dynamics.</p><p>Each flight has 21 decision values: three assignment IDs, a departure epoch and six-dimensional initial state, three three-dimensional impulses, and two coast durations. The ESA evaluator checks the departure orbit, propagates the coasts with collision detection, checks the arrival orbit and computes the post-burn cargo. Each lunar route has a specified daily transport capacity. The delivered payload is the smaller of the remaining cargo and the route capacity over the time left in a 200-day mission. The fitness is negative total delivered mass.</p>",
+          "facts": [],
+          "url": "https://optimize.esa.int/challenge/spoc-4-luna-tomato-logistics/p/trajectory-matching"
+        },
+        "approach": {
+          "intro": "",
+          "models": {
+            "chatgpt": {
+              "title": "Discovering low-energy transfers by working backwards",
+              "body": "<p>ChatGPT first constructed direct flights with two-impulse rendezvous and continuous shooting. To find alternatives, it sampled lunar periapses and propagated backwards in the official bicircular dynamics. Earth periapses from 540,000 sampled initial conditions formed a library of potential low-energy arcs. Promising arcs were then corrected to meet the prescribed endpoint orbits, using variational equations to compute mismatch derivatives and local impulse-minimizing directions in the continuity null space.</p><h4>Choosing the trajectory according to the entire delivery route</h4><p>Longer low-energy flights save propellant and increase cargo, but leave less time for the lunar leg. The model recognized that flight duration is particularly expensive for the 39 destinations whose best delivery rate is at most 3.5 kg/day. It reserved short flights for these and another group of rate-constrained destinations, while using slower transfers where the remaining transport capacity was sufficient.</p><p>For a fixed Earth–Moon pairing, the model calculated the best delivered mass for every candidate arc and destination and solved a linear assignment. This step is exact for the fixed arc library and pairing; the continuous trajectory search and pairing remain heuristic.</p>"
+            },
+            "claude": {
+              "title": "Quality-diversity search over orbital families",
+              "body": "<p>Like ChatGPT, Claude propagates backwards from lunar periapses to discover low-energy Earth–Moon transfers. Claude implements a vectorized C++ DOP853 integrator for the evaluator’s bicircular dynamics. A MAP-Elites archive partitions promising encounters into flight-time and inclination bins; new initial states are sampled randomly or by perturbing existing elites. This preserves a diverse set of trajectory families rather than a single best arc.</p><h4>Multiple shooting, continuation and coupled logistics</h4><p>Claude uses multiple-shooting SQP to correct orbital endpoints, then continuation in orbital parameters to adapt the arcs to assigned pairs. It attempts two- and three-impulse designs and reduces redundant impulses. It distinguishes fast flight regimes for low-capacity lunar destinations from slower, propellant-efficient alternatives for higher-capacity routes. Alternating linear assignments choose Earth–Moon pairs and destinations; the official Heyoka integrator is used for final correction and scoring.</p>"
+            }
+          }
+        },
+        "result_note": "Both fleets pass all 400 ESA flight checks. ChatGPT improves on the public best; Claude’s fitness is worse than the public best. A separate high-accuracy SciPy propagation exceeds the ESA endpoint tolerance on 13 Claude flights, illustrating numerical sensitivity; the competition evaluator accepts all of them.",
+        "solution_figures": [
+          "<figure><img src=\"@asset/chatgpt-flight-tradeoff.png\" alt=\"Independently validated flight duration and delivered mass, distinguished by route or payload limit\"><figcaption>Each point is a validated flight, with highly overlapping points for similar trajectories. The most capacity-constrained routes use short flights; the other groups exploit the low-energy captures. <a href=\"@asset/chatgpt-transfers.csv\">Transfer table</a>.</figcaption></figure>",
+          "<figure><img src=\"@asset/claude-flight-tradeoff.png\" alt=\"Claude flight duration and delivered mass\"><figcaption>Derived from the AI-reported decision vector and official capacity table. <a href=\"@asset/claude-transfers.csv\">Transfer table</a> · <a href=\"@asset/claude-physical-verification.json\">Secondary propagation check</a>.</figcaption></figure>"
+        ],
+        "history_note": "Only six ChatGPT and four Claude completed full-fleet evaluations are recorded. Claude has no elapsed timestamps for these assemblies, so the common plot uses their ordinal position among recorded full-fleet evaluations, not a count of all objective evaluations or elapsed time. Both first scored fleets follow earlier transfer-library construction (stars).",
+        "history_figures": [
+          "<figure><img src=\"@asset/convergence.png\" alt=\"Best fitness after each recorded full-fleet evaluation for both models\"><figcaption><a href=\"@asset/chatgpt-convergence.csv\">ChatGPT plot data</a> · <a href=\"@asset/claude-plot-data.csv\">Claude plot data</a>.</figcaption></figure>"
+        ],
+        "assets": {
+          "chatgpt-flight-tradeoff.png": "challenges/12-luna-tomato-logistics/problems/trajectory-matching/chatgpt/flight-tradeoff.png",
+          "chatgpt-transfers.csv": "challenges/12-luna-tomato-logistics/problems/trajectory-matching/chatgpt/transfers.csv",
+          "claude-flight-tradeoff.png": "challenges/12-luna-tomato-logistics/problems/trajectory-matching/claude/flight-tradeoff.png",
+          "claude-transfers.csv": "challenges/12-luna-tomato-logistics/problems/trajectory-matching/claude/transfers.csv",
+          "claude-physical-verification.json": "challenges/12-luna-tomato-logistics/problems/trajectory-matching/claude/physical-verification.json",
+          "chatgpt-convergence.csv": "challenges/12-luna-tomato-logistics/problems/trajectory-matching/chatgpt/convergence.csv",
+          "claude-plot-data.csv": "challenges/12-luna-tomato-logistics/problems/trajectory-matching/claude/plot-data.csv",
+          "convergence.png": "challenges/12-luna-tomato-logistics/problems/trajectory-matching/convergence.png",
+          "chatgpt-time-history.png": "challenges/12-luna-tomato-logistics/problems/trajectory-matching/chatgpt/convergence.png"
+        },
+        "solution_intro": "Each point is a flight in a validated fleet. Longer low-energy transfers can save propellant but leave less time for transport along the lunar route.",
+        "history_extras": [
+          "<figure><img src=\"@asset/chatgpt-time-history.png\" alt=\"ChatGPT completed fleet evaluations on its elapsed clock\"><figcaption>ChatGPT’s six scored fleet assemblies on its available problem-specific clock. The interrupted attempts and individual transfer searches are not scored points. <a href=\"@asset/chatgpt-convergence.csv\">Plot data</a>.</figcaption></figure>"
+        ]
+      }
+    },
+    "overview": {
+      "problem": {
+        "body": "<p class=\"lede\">Deliver as many tomatoes as possible from Earth orbits to lunar orbits and then to destinations on the Moon. The challenge combines two large three-way matching problems with continuous spacecraft trajectory design.</p><p>In the first two problems the candidate transfers and their weights are given. In Trajectory Matching, the transfer itself must be designed and validated by orbital propagation; its delivered mass also depends on the capacity of the lunar route. All three fitness values are minimized.</p>",
+        "facts": [],
+        "url": "https://optimize.esa.int/challenge/spoc-4-luna-tomato-logistics/About"
+      },
+      "insight": "<p>The matching problems admit graph-based search over fixed weighted triples. Both models used reinforced message passing alongside recombination that improves feasible matchings. The trajectory problem instead requires continuous orbital design: both models discovered low-energy transfers by propagating backwards from lunar encounters and then combined their flight libraries with assignment optimization. The individual reports describe the distinct methods and results.</p>",
+      "assets": {}
+    }
+  }
+}

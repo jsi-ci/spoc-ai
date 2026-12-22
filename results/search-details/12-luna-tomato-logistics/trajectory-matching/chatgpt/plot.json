@@ -2,7 +2,7 @@
   "points": 6,
   "source": "Six completed records preserved in the audit metadata; interrupted evaluations omitted.",
   "status": "available",
-  "warm_start": null,
+  "warm_start": "The first full-fleet evaluation follows construction of transfer libraries.",
   "evaluation_count_plot": false,
   "plot_points_sha256": "729daed00b4f33b1706ea19408579aa60c6cd88cff4b6a5d0814cf5c991cb627"
 }

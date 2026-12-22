@@ -72,7 +72,7 @@ def convergence(c):
     ax.step(times+[last*scale],scores+[scores[-1]],where='post',color='#1459a0',lw=2,label='ChatGPT')
     ax.scatter(times[-1],scores[-1],color='#1459a0',zorder=3,s=25)
     ax.axhline(public,color='#747780',ls='--',label='Public best (Dec 18)')
-    ax.set(xlabel=f'Elapsed time since problem search start ({"ms" if scale==1000 else "s"})',ylabel='Official fitness (lower is better)')
+    ax.set(xlabel=f'Elapsed time since problem search start ({"ms" if scale==1000 else "s"})',ylabel='Fitness (lower is better)')
     ax.grid(alpha=.22);ax.legend(frameon=False);ax.ticklabel_format(axis='y',style='plain',useOffset=False)
     fig.tight_layout();fig.savefig(m/'convergence.png',dpi=180);plt.close(fig)
 
@@ -85,7 +85,8 @@ def coverage(c,model='chatgpt'):
     g=r['grid_width'];dim=2*g-1
     cells=np.array([ord(x)-65 for x in r['grid']],dtype=int).reshape((-1,3,3)).transpose(1,0,2)
     fig,axs=plt.subplots(3,3,figsize=(8.5,8.5),layout='constrained')
-    planes=['XY','XZ','YZ'];colors=ListedColormap(['#ecf0f3','#1459a0' if model=='chatgpt' else '#b85b29'])
+    from plot_style import MODELS
+    planes=['XY','XZ','YZ'];colors=ListedColormap(['#ecf0f3',MODELS[model][1]])
     for j in range(3):
         e=r['epochs'][j];visible=(cells[j]!=21).all(axis=1);points=cells[j][visible]
         assert len(points)==e['visible_satellites']
@@ -105,4 +106,10 @@ def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--problem',choices=IDS);a=p.parse_args()
     for pid in (a.problem,) if a.problem else IDS:
         c=problem_path(CID,pid);convergence(c);coverage(c);print('Plotted',pid,flush=True)
-if __name__=='__main__':main()
+if __name__=='__main__':
+    main()
+    from plot_website import redraw
+    import sys
+    selected=next((v.split('=',1)[1] for v in sys.argv[1:] if v.startswith('--problem=')),None)
+    if '--problem' in sys.argv:selected=sys.argv[sys.argv.index('--problem')+1]
+    redraw(8,selected)

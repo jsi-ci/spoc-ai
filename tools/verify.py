@@ -26,7 +26,10 @@ def main():
         for pid in (IDS if a.problem is None else (a.problem,)):
             c=problem_path(a.challenge,pid)
             for model in MODELS if a.model=='both' else (a.model,):
-                x=load_json(a.vector or c/model/'solution.json');r=summary(audit_vector(c,pid,x))
+                x=load_json(a.vector or c/model/'solution.json')
+                try:r=summary(audit_vector(c,pid,x))
+                except ImportError as e:
+                    p.exit(2, f'Cannot load the Logistics evaluator for {pid}: {e}. Use the matching NumPy or the pinned Linux trajectory environment described on the problem page.\n')
                 if not a.vector:r.update(comparison(c,pid,r,x,model))
                 ok=ok and r['feasible'] and r['arithmetic_agrees'] and (a.vector is not None or r['fitness_within_1e_8'] is not False)
                 results.append(record(pid,model,r))

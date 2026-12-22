@@ -18,6 +18,22 @@ The models independently found exactly the same 25,000-bit solution for Matching
 
 ## Verify and execute
 
+To verify the four matching solutions on a Mac, and the two trajectory solutions with a working Docker installation, run from the repository root:
+
+```sh
+python tools/batch_reproduce.py --mode verify --challenge 12 --problem matching-i matching-ii
+bash tools/run_linux_batch.sh --mode verify --challenge 12 --problem trajectory-matching
+```
+
+On Linux x86-64, use a single batch:
+
+```sh
+python tools/batch_reproduce.py --mode verify --challenge 12
+```
+
+These commands install the required evaluator environments and need no original archives or optimized starting states. Keep the compact batch reports for inspection. See the [challenge execution section](../../docs/reproduce/index.html#status) for details.
+
+
 Use the challenge-specific Conda instructions on the three problem pages. The original C++ matching kernels and trajectory environment were tested under Linux x86-64. Windows users can run the Linux commands in WSL 2; macOS users can use a Linux x86-64 VM or container for the pinned reference environment.
 
 From the repository root in the appropriate environment:

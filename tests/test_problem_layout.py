@@ -21,12 +21,21 @@ class LayoutTest(unittest.TestCase):
   with patch.object(common,'challenge_manifest',return_value=manifest):
    with self.assertRaises(ValueError):common.problem_path('test-multiple')
    self.assertEqual(common.problem_path('test-multiple','b').name,'b')
-  with tempfile.TemporaryDirectory(dir=ROOT) as td,patch.object(site,'DOCS',Path(td)),patch.dict(site.RENDERERS,{'test':lambda c,p,root:f'<a href="{root}index.html">{p["title"]}</a>'}):
-   site.build_challenge(manifest)
-   base=Path(td)/'challenges/test-multiple'
+  # All real multi-problem challenge pages share the same route conventions.
+  manifests=[json.loads(p.read_text()) for p in sorted((ROOT/'challenges').glob('*/challenge.json'))]
+  count=0
+  cat=site.catalog(manifests,'../')
+  for c in manifests:
+   if len(c['problems'])<2:continue
+   count+=1
+   base=ROOT/'docs'/'challenges'/c['challenge_id']
    hub=(base/'index.html').read_text()
-   for pid in ('a','b'):
+   for p in c['problems']:
+    pid=p['problem_id']
     self.assertIn(f'href="problems/{pid}/index.html"',hub)
+    self.assertIn(f'href="../challenges/{c["challenge_id"]}/problems/{pid}/index.html"',cat)
     content=(base/'problems'/pid/'index.html').read_text()
     self.assertIn('../../../../index.html',content)
+  self.assertEqual(count,5)
+
 if __name__=='__main__':unittest.main()

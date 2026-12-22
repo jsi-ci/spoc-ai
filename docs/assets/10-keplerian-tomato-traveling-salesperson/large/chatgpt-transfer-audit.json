@@ -1,6 +1,0 @@
-{
-  "leg_count": 1050,
-  "all_leg_ids_and_exception_flags_match": true,
-  "all_times_match_within_1e_12_days": true,
-  "max_delta_v_difference_m_s": 0
-}

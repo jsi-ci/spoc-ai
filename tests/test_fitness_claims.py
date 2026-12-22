@@ -41,9 +41,9 @@ class FitnessClaimsTests(unittest.TestCase):
                     self.assertTrue(r['matches_reported_fitness'])
                     self.assertTrue(r['matches_independently_verified_fitness'])
                 self.assertEqual(by_key[cid,p,m]['agreement'],r['reported_fitness_agreement'])
-                website_claim=load_json(ROOT/'docs/assets'/cid/p/f'{m}-reported-result.json')
-                self.assertEqual(website_claim['reported_fitness'],claim['reported_fitness'])
-                self.assertEqual(website_claim['independently_verified_fitness'],baseline)
+                self.assertEqual(by_key[cid,p,m]['reported_fitness'],claim['reported_fitness'])
+                self.assertEqual(float(by_key[cid,p,m]['independently_verified_fitness']),baseline)
+        self.assertEqual((ROOT/'docs/assets/fitness-claims.csv').read_bytes(),(ROOT/'results/fitness-claims.csv').read_bytes())
     def test_agreement_categories(self):
         self.assertEqual(agreement(-9.593932151794434,'-9.593932','rounded_decimal',6),'within_reported_precision')
         self.assertEqual(agreement(-9.593933,'-9.593932','rounded_decimal',6),'different')
@@ -73,8 +73,8 @@ class FitnessClaimsTests(unittest.TestCase):
                 page=ROOT/'docs/challenges'/cid
                 if len(c['problems'])>1:page=page/'problems'/p['problem_id']
                 text=(page/'index.html').read_text()
-                self.assertIn('id="fitness-validation"',text)
-                self.assertIn('Original reported fitness',text)
-                self.assertIn('Independently verified fitness',text)
+                self.assertIn('id="results"',text)
+                self.assertIn('AI-reported fitness',text)
+                self.assertIn('Validated fitness',text)
 
 if __name__=='__main__':unittest.main()

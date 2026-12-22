@@ -225,6 +225,10 @@ class Batch:
                 snapshot+='import pykep; assert pykep.version=="2.6.4"; native["pykep"]=pykep.version; '
             if r.special=='interferometric':
                 snapshot+='import heyoka; assert heyoka.__version__=="3.2.0"; native["heyoka"]=heyoka.__version__; '
+            if r.name=='trappist-verify':
+                snapshot+='import pykep,pygmo; assert pykep.version=="2.6.4" and pygmo.__version__=="2.19.7"; native.update(pykep=pykep.version,pygmo=pygmo.__version__); '
+            if r.name=='kttsp-verify-native':
+                snapshot+='import pykep; assert pykep.version=="2.6.4"; native["pykep"]=pykep.version; '
             if r.name=='qcc-verify-native':
                 snapshot+='import pykep,pygmo; assert pykep.version=="2.6.4" and pygmo.__version__=="2.19.7"; native.update(pykep=pykep.version,pygmo=pygmo.__version__); '
             if r.name=='torso-verify-native':
@@ -324,8 +328,11 @@ class Batch:
         """Keep all JSON dictionaries, exact original run-report ZIPs, bounded log tails."""
         dest=self.path/'batch-report.zip';tmp=dest.with_suffix('.tmp')
         self.state['last_export_utc']=now();self.save()
+        from batch_summary import write_summary
+        summary=write_summary(self.state,self.path)
         with zipfile.ZipFile(tmp,'w',zipfile.ZIP_DEFLATED) as z:
             z.write(self.path/'batch.json','batch.json')
+            z.write(summary,'summary.csv')
             for p in sorted(self.path.rglob('*')):
                 if not p.is_file():continue
                 rel=p.relative_to(self.path)

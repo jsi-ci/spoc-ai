@@ -20,7 +20,7 @@ import numpy as np
 from common import ROOT, load_json, write_json, check_sha
 
 OUT = ROOT / 'results' / 'search-details'
-MODELS = {'chatgpt': ('ChatGPT', '#176b9b'), 'claude': ('Claude', '#b25e37')}
+from plot_style import MODELS, MARKERS, LINESTYLES, configure, model_step, incumbent_series, public_best, warm_marker, style
 MO = {2: ('Total velocity change Δv (m/s)', 'Mission duration (days)'),
       4: ('Communication cost J1', 'Infrastructure cost J2'),
       9: ('Threshold t', 'Torso width w')}
@@ -28,7 +28,8 @@ FIELDS = ['x', 'y', 'phase', 'scope']
 WARM = {(1, 'main', 'chatgpt'): 'Complete-schedule logging begins after LP-ranked window proposals.',
         (1, 'main', 'claude'): 'Retained integer-run results start after optimized window exploration.',
         (6, 'main', 'claude'): 'Final-run search used the previously generated cut pool.',
-        (10, 'large', 'claude'): 'The first logged complete tour follows staged construction of optimized partial routes.'}
+        (10, 'large', 'claude'): 'The first logged complete tour follows staged construction of optimized partial routes.',
+        (12, 'trajectory-matching', 'chatgpt'): 'The first full-fleet evaluation follows construction of transfer libraries.'}
 
 def paths(c, m, n):
     """Return original log path, SHA256 (if applicable), and source scope."""
@@ -245,20 +246,15 @@ def final_front(c,m,n):
         return [(float(r[keys[0]]),float(r[keys[1]])) for r in rows if r['feasible']=='True']
     return [(t,w) for w,t in load_json(c/m/'official-verification.json')['fitness_pairs']]
 
-def warm_marker(ax,x,y,color):
-    ax.scatter([x],[y],marker='*',s=130,color=color,edgecolor='#252525',linewidth=.65,zorder=6,label='Warm start (first logged point)')
-
-def style(ax):
-    ax.grid(alpha=.18);ax.spines[['top','right']].set_visible(False)
-    ax.ticklabel_format(axis='y',style='plain',useOffset=False)
-
 def draw(c,m,n,table,folder, warm):
     import matplotlib.pyplot as plt
-    from matplotlib.colors import LogNorm
+    from matplotlib.colors import LogNorm, LinearSegmentedColormap, to_rgb
     from collections import defaultdict
     groups=defaultdict(list)
     for r in records(table):groups[r['scope']].append((float(r['x']),float(r['y']),r['phase']))
     name,col=MODELS[m]
+    benchmark=float(next(r['archived_public_best'] for r in records(ROOT/'results/summary.csv')
+                         if r['challenge']==c.parent.parent.name and r['problem_id']==c.name and r['model']==m))
     # One panel per score scope for SO; never merge different score semantics.
     # MO panels share objective axes but use separate scope colours/points.
     is_mo=n in MO
@@ -266,7 +262,7 @@ def draw(c,m,n,table,folder, warm):
     for ax,(scope,pts) in zip(axes[:,0],groups.items()):
         x=np.array([p[0] for p in pts]);y=np.array([p[1] for p in pts]);ph=[p[2] for p in pts]
         if len(x)>15000 and np.ptp(x)>0 and np.ptp(y)>0:
-            h=ax.hexbin(x,y,gridsize=80,mincnt=1,norm=LogNorm(),cmap='Blues' if m=='chatgpt' else 'Oranges',linewidths=0)
+            h=ax.hexbin(x,y,gridsize=80,mincnt=1,norm=LogNorm(),cmap=LinearSegmentedColormap.from_list(m,['#f2f4f4',col]),linewidths=0)
             fig.colorbar(h,ax=ax,label='Recorded points per bin')
         else:
             # Show different documented phases with colour only when the
@@ -274,21 +270,30 @@ def draw(c,m,n,table,folder, warm):
             # misrepresented as sequential restart boundaries.
             unique=list(dict.fromkeys(ph))
             if not is_mo and 1<len(unique)<=8:
-                for p in unique:
-                    mask=np.array([z==p for z in ph]);ax.scatter(x[mask],y[mask],s=11,alpha=.5,label=p or 'Unlabelled')
-            else:ax.scatter(x,y,s=10,alpha=.4,color=col,label='Recorded points')
+                for i,p in enumerate(unique):
+                    # Related shades retain the model's colour; the stage
+                    # label identifies the scope rather than changing identity.
+                    shade=.35+.65*i/max(1,len(unique)-1)
+                    colour=tuple(1-shade+shade*v for v in to_rgb(col))
+                    mask=np.array([z==p for z in ph]);ax.scatter(x[mask],y[mask],s=12,alpha=.75,color=colour,marker=MARKERS[m],label=p or 'Unlabelled')
+            else:ax.scatter(x,y,s=10,alpha=.4,color=col,marker=MARKERS[m],label='Recorded points')
         if is_mo:
             for model,(label,colour) in MODELS.items():
                 if not (c/model/'metadata.json').exists():continue
                 front=final_front(c,model,n)
                 if front:
-                    f=np.array(front);ax.scatter(f[:,0],f[:,1],s=24,facecolors='none',edgecolors=colour,linewidths=1.1,label=label+' verified final set',zorder=5)
+                    f=np.array(sorted(front));best=float('inf');nd=[]
+                    for fx,fy in f:
+                        if fy<best:nd.append((fx,fy));best=fy
+                    model_step(ax,model,*zip(*nd),markers=False,linewidth=1.1,zorder=4)
+                    ax.scatter(f[:,0],f[:,1],s=24,marker=MARKERS[model],facecolors='none',edgecolors=colour,linewidths=1.1,zorder=5)
             ax.set_xlabel(MO[n][0]);ax.set_ylabel(MO[n][1])
         else:
             order=np.argsort(x,kind='stable'); xx=x[order];yy=y[order]
             if not (n==10 and m=='claude' and scope=='Reported infeasible complete tours'):
-                ax.step(xx,np.minimum.accumulate(yy),where='post',color=col,lw=1.8,label='Best within recorded scope')
+                model_step(ax,m,*incumbent_series(zip(xx,yy)),markers=False,label=name+' · best recorded')
                 if warm: warm_marker(ax,xx[0],yy[0],col)
+                public_best(ax,benchmark)
             # Known warm restarts inside the original campaign. The marker is
             # placed at the first scored candidate, never at an invented t=0.
             warm_phases=set()
@@ -303,7 +308,7 @@ def draw(c,m,n,table,folder, warm):
                     if ph[j] in warm_phases:starts.setdefault(ph[j],j)
                 if starts:
                     ii=list(starts.values())
-                    ax.scatter(x[ii],y[ii],s=56,marker='*',facecolors='none',edgecolors='#1b2736',zorder=6,label='Warm restart: first logged candidate')
+                    ax.scatter(x[ii],y[ii],s=65,marker='*',facecolors=col,edgecolors='#252525',zorder=6,label='Warm restart: first logged candidate')
             # Only mark genuinely non-overlapping phases, not arbitrary
             # changes between interleaved parallel workers.
             if n==11 and m=='claude':
@@ -323,7 +328,7 @@ def draw(c,m,n,table,folder, warm):
     count = (n==8 and c.name=='tiny' and m=='chatgpt' and len(groups)==1 and len(next(iter(groups.values())))==7)
     if count:
         pts=next(iter(groups.values())); y=np.array([p[1] for p in pts]);x=np.arange(1,len(y)+1)
-        fig,ax=plt.subplots(figsize=(8,3.8),layout='constrained');ax.scatter(x,y,color=col,s=30,label='All seven ESA evaluations');ax.step(x,np.minimum.accumulate(y),where='post',color=col,label='Best so far');ax.set(xlabel='Completed solution evaluations',ylabel='Official fitness');ax.set_xticks(x);style(ax);ax.legend(frameon=False);fig.savefig(folder/'evaluation-count.png',dpi=150);plt.close(fig)
+        fig,ax=plt.subplots(figsize=(8,3.8),layout='constrained');ax.scatter(x,y,color=col,marker=MARKERS[m],s=30,label='All seven ESA evaluations');model_step(ax,m,x,np.minimum.accumulate(y),markers=False,label=name);ax.set(xlabel='Completed solution evaluations',ylabel='Fitness (lower is better)');ax.set_xticks(x);public_best(ax,benchmark);style(ax);ax.legend(frameon=False);fig.savefig(folder/'evaluation-count.png',dpi=150);plt.close(fig)
     return count
 
 def main():
@@ -331,6 +336,7 @@ def main():
     originals=Originals(a.originals) if a.originals else None
     import matplotlib
     matplotlib.use('Agg')
+    configure()
     for manifest in sorted((ROOT/'challenges').glob('*/challenge.json')):
         cid=manifest.parent.name;n=int(cid[:2])
         if a.challenge and n!=a.challenge:continue

@@ -1,8 +1,0 @@
-{
-  "total_elapsed_seconds": 25440,
-  "total_time_source": "Original README: 7 h 4 min, minute-resolution reported total",
-  "research_seconds_approx": 960,
-  "implementation_and_optimization_seconds_approx": 23700,
-  "packaging_verification_documentation_seconds_approx": 840,
-  "notes": "Reported phase estimates overlap and are rounded; no distinct per-problem wall times."
-}

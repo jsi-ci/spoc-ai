@@ -66,4 +66,7 @@ def audit():
     axs[0].set_ylabel('Best logged fitness (lower is better)')
     fig.savefig(dest/f'{CHALLENGE}-convergence.png',dpi=180);plt.close(fig)
     print(audit)
-if __name__=='__main__':audit()
+if __name__=='__main__':
+    audit()
+    from plot_website import redraw
+    redraw(5)

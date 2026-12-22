@@ -1,0 +1,11 @@
+# Official trajectory and hypervolume evaluation only.
+name: spoc-ai-trappist-verify
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pykep=2.6.4
+  - pygmo=2.19.7
+  - numpy
+  - scipy
+  - matplotlib

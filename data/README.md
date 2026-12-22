@@ -1,4 +1,6 @@
-# External dataset (ignored by Git)
+# Local research data (ignored by Git)
+
+Restore required files from the per-model, per-challenge ZIP files in the Zenodo record. The normalized directories below are local derivatives for plotting and conditional replay, not an additional publication archive.
 
 The following input files are expected in `--source-dir` for the pilot:
 
@@ -32,7 +34,7 @@ Resulting layout:
   source-manifest.json
 ```
 
-`load-pools.zip` is a **reproduction input**, not a log. The solver wrapper checks all seven expected entry digests and extracts only the listed members into the new run directory. The supplied original archive checksum is checked by the assembly tool; the reproduction wrapper also checks individual member hashes, so an identical-content rezip can be used. The normalized schedule logs are generated derivatives, never presented as contemporaneous model output. Raw files preserve original bytes. For a later Zenodo release, archive the complete `01-delivery-scheduling/main/` tree and the corresponding data for all other challenges, keeping source manifests. Retain the original as-collected model archives separately.
+`load-pools.zip` is a **reproduction input**, not a log. The solver wrapper checks all seven expected entry digests and extracts only the listed members into the new run directory. The supplied original archive checksum is checked by the assembly tool; the reproduction wrapper also checks individual member hashes, so an identical-content rezip can be used. The normalized schedule logs are generated derivatives, never presented as contemporaneous model output. Raw files preserve original bytes. Keep the as-collected model archives unchanged. The normalized tree can be regenerated locally from the published ZIP files and source manifests.
 
 
 ## Trappist Tour

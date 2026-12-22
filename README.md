@@ -23,7 +23,7 @@ The study examines the capability demonstrated by each model rather than treatin
 | 11 Luna Tomato Advertising | 1 | [Reports](challenges/11-luna-tomato-advertising/README.md) · [Web page](docs/challenges/11-luna-tomato-advertising/index.html) |
 | 12 Luna Tomato Logistics | 3 | [Both models](challenges/12-luna-tomato-logistics/README.md) · [Web page](docs/challenges/12-luna-tomato-logistics/index.html) |
 
-All 44 delivered model–problem results (22 problems across 12 challenges) have been independently evaluated with the official code. Thirty-one improve the public best, and at least one model matches or improves it on 21 of the 22 problems. Problem-level original results are recorded in [results/summary.csv](results/summary.csv), with session wall times in [results/challenge-timing.csv](results/challenge-timing.csv). The repository reports concise reproducibility assessments; all new execution outputs and diagnostic reports remain local under the Git-ignored runs/ folder.
+All 44 delivered model–problem results (22 problems across 12 challenges) have been independently evaluated with the official code. Thirty-one improve the public best, and at least one model matches or improves it on 21 of the 22 problems. Problem-level validated results are recorded in [results/summary.csv](results/summary.csv), with session wall times in [results/challenge-timing.csv](results/challenge-timing.csv). The repository reports concise reproducibility assessments; all new execution outputs and diagnostic reports remain local under the Git-ignored runs/ folder.
 
 ## Verify the reported fitness
 
@@ -31,7 +31,7 @@ For each available model and problem, [results/fitness-claims.csv](results/fitne
 
 **Batch tests:** `python tools/batch_reproduce.py --mode verify` installs/reuses the required isolated Conda environments and verifies every available archived solution. Use `--mode full` for original fresh-data executions and new-run verification, or filter by challenge/model/problem. For native macOS compatibility checks and Linux x86-64 containers, use the [platform-specific instructions](REPRODUCIBILITY.md#native-apple-silicon-verification). See the [batch reproduction instructions](REPRODUCIBILITY.md#batch-verification-and-reproduction) for platform requirements, smoke tests, resumable execution and compact report export.
 
-Running `python tools/verify.py <challenge-id>` recomputes the original solution's fitness and reports the original claim, independently verified reference, new evaluation, and both agreement checks. Rounded reports are compared at their actual reported precision, and problem-specific evaluator tolerances are identified separately. See the [reproduction guide](docs/reproduce/index.html) for the distinction between verifying a saved solution and verifying a new run.
+Running `python tools/verify.py <challenge-id>` evaluates the saved solution and reports the AI-reported fitness, validated fitness, newly computed fitness, and both agreement checks. Rounded reports are compared at their actual reported precision, and problem-specific evaluator tolerances are identified separately. See [Validate](docs/validate/index.html) for saved solutions and [Reproduce](docs/reproduce/index.html) for rerunning the AI-developed algorithms.
 
 ## Get started
 
@@ -83,11 +83,12 @@ Extract each model's complete original result ZIP into `results_all/chatgpt/` or
 
 ### Large data and plots
 
-The large evaluation logs and intermediate files are retained in an external data archive. See [data/README.md](data/README.md) for assembly and use instructions. Small derived convergence tables, figures and plot-ready coordinates are included in the repository; the latter are losslessly compressed CSVs in [results/search-details/](results/search-details/README.md). All official fitness plots use the competition's fitness convention. Original evaluation logs (including decision vectors, internal search records and auxiliary fields) remain in the external archive.
+The large evaluation logs and intermediate files are available within the model–challenge ZIP files in the Zenodo record. See [data/README.md](data/README.md) for assembly and use instructions. Small derived convergence tables, figures and plot-ready coordinates are included in the repository; the latter are losslessly compressed CSVs in [results/search-details/](results/search-details/README.md). All official fitness plots use the competition's fitness convention. Original evaluation logs (including decision vectors, internal search records and auxiliary fields) remain in the Zenodo record.
 
-For convergence we retain the recorded elapsed time and indicate warm-started search scopes by a star at their first logged scored point. The time spent constructing an inherited state may not be included in the recorded clock. Detailed plots show individual recorded scores or, for multi-objective problems, recorded objective-space points and verified final sets. Dense records are represented as hexbin counts. Evaluation counts are used only when a cold start and a complete, meaningful evaluation ledger are established. The original timing and hardware do not constitute a controlled performance benchmark.
+Convergence and Pareto fronts use step curves. Main comparisons show both models together with a shared vertical scale; equal rounded timestamps are reduced to their best recorded fitness before computing the running minimum. Logistics uses the available Claude final-stage bias-target clock for matching and recorded full-fleet assembly order for trajectory matching, as explained on those problem pages. The common visual convention is teal circles and a solid line for ChatGPT, orange squares and a dash-dot line for Claude, and a gray dashed line for the public best. For convergence we retain the recorded elapsed time and indicate warm-started search scopes by a star at their first logged scored point. The time spent constructing an inherited state may not be included in the recorded clock. Detailed plots show individual recorded scores or, for multi-objective problems, recorded objective-space points and verified final sets. Dense records are represented as hexbin counts. Evaluation counts are used only when a cold start and a complete, meaningful evaluation ledger are established. The original timing and hardware do not constitute a controlled performance benchmark.
 
-    # Redraw figures from the bundled lossless numeric tables
+    # Redraw convergence, fronts and detailed histories from bundled numeric tables
+    python tools/plot_website.py
     python tools/plot_search_details.py
     # Also extract any restored original logs; missing logs are reported, not invented
     python tools/plot_search_details.py --extract
@@ -103,6 +104,6 @@ Open [docs/index.html](docs/index.html) locally to browse the site. Configure Gi
 python tools/build_website.py
 ```
 
-When adding a model result or validating another execution, update the corresponding starting-input and fresh-execution assessment in `tools/website_execution.py` so the problem page and the study-wide reproduction overview remain consistent.
+After assessing a new reproduction run, update `tools/website_execution.py` to reflect the evidence in the shared Reproduce page. Update the study data and fitness claims when validating a new saved solution.
 
-The publication will include the refactored algorithm code and final solutions, a separate archive of original model output, and a separate archive of large data needed for analyses. Archive locations and citation details will be added once assigned. Confirm redistribution permissions for third-party materials before publishing.
+The [GitHub repository](https://github.com/jsi-ci/spoc-ai) contains the AI-developed algorithms, saved solutions, validation results, plot data and website. A single Zenodo record (DOI: TODO) contains the ZIP files for each model and challenge, including the retrospective explanations, available evaluation logs and intermediate files. The record also includes the optimization and retrospective explanation prompts. Set the record URL in `tools/website_links.json` and rebuild the website when the DOI is assigned.

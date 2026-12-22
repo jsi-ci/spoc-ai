@@ -1,5 +1,5 @@
 """Batch coordinator tests; use a stub environment, never install or run long searches."""
-import json,sys,tempfile,unittest,zipfile
+import csv,json,sys,tempfile,unittest,zipfile
 from pathlib import Path
 from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[1]
@@ -42,6 +42,57 @@ class BatchTests(unittest.TestCase):
             j=b.jobs([num],['chatgpt'],['trajectory-matching'] if num=='12' else None)[0]
             self.assertTrue(b.recipes(j['challenge'],j['problem_id'],j['model'],'verify',False).linux_only)
 
+    def test_logistics_verify_only(self):
+        for model in ('chatgpt','claude'):
+            for pid in ('matching-i','matching-ii'):
+                r=b.recipes('12-luna-tomato-logistics',pid,model,'verify',False)
+                self.assertEqual(r.packages,('numpy==2.3.5',))
+                self.assertFalse(r.linux_only)
+                self.assertFalse(r.special)
+                self.assertFalse(r.requirements)
+            r=b.recipes('12-luna-tomato-logistics','trajectory-matching',model,'verify',False)
+            self.assertTrue(r.linux_only)
+            self.assertEqual(r.special,'logistics')
+    def test_saved_solution_environments_are_shared_and_lightweight(self):
+        for j in b.jobs():
+            cid,pid=j['challenge'],j['problem_id']
+            for linux in (True,False):
+                a=b.recipes(cid,pid,'chatgpt','verify',linux)
+                c=b.recipes(cid,pid,'claude','verify',linux)
+                self.assertEqual(a,c,(cid,pid,linux))
+                self.assertEqual(a.linux_only if not linux else False,
+                    (cid.startswith('08-') or cid.startswith('12-') and pid=='trajectory-matching') if not linux else False)
+        for num in ('02','06','07','09','10'):
+            j=b.jobs([num],['chatgpt'])[0]
+            args=(j['challenge'],j['problem_id'],'chatgpt')
+            for linux in (True,False):
+                self.assertNotEqual(b.recipes(*args,'verify',linux),b.recipes(*args,'execute',linux))
+        for num,excluded in [('06',('highspy','numba','igraph','scipy')),('07',('scipy',)),('09',('numba','igraph','networkx'))]:
+            j=b.jobs([num],['chatgpt'])[0]
+            r=b.recipes(j['challenge'],j['problem_id'],'chatgpt','verify',True)
+            spec=' '.join(r.packages+r.conda_packages)+' '.join((ROOT/f).read_text() for f in r.requirements)
+            for x in excluded:self.assertNotIn(x,spec)
+        j=b.jobs(['10'],['chatgpt'])[0]
+        r=b.recipes(j['challenge'],j['problem_id'],'chatgpt','verify',False)
+        spec=(ROOT/r.yaml).read_text()
+        self.assertNotIn('  - cxx-compiler',spec)
+        self.assertNotIn('  - make',spec)
+        self.assertNotIn('make',b.recipes(j['challenge'],j['problem_id'],'chatgpt','verify',True).conda_packages)
+
+    def test_batch_summary_keeps_reference_and_current_fitness_distinct(self):
+        from batch_summary import rows
+        j=b.jobs(['12'],['chatgpt'],['matching-i'])[0]
+        j['steps']={'archived':{'status':'passed','dictionary':'result.json'}}
+        with tempfile.TemporaryDirectory(dir=ROOT) as td:
+            p=Path(td)
+            (p/'result.json').write_text(json.dumps({'recomputed_fitness':-33567.56399999998,'feasible':True,
+               'matches_reported_fitness':True,'matches_independently_verified_fitness':True}))
+            row=list(rows({'jobs':[j],'mode':'verify'},p))[0]
+            self.assertEqual(row['current_fitness'],-33567.56399999998)
+            self.assertTrue(row['matches_ai_reported'])
+            self.assertTrue(row['matches_validated'])
+            self.assertEqual(row['compared_with_public_best'],'matched')
+
     def test_json_identity(self):
         j=b.jobs(['01'],['chatgpt'])[0]
         v={k:j[k] for k in ('challenge','problem_id','model')}
@@ -54,7 +105,7 @@ class BatchTests(unittest.TestCase):
         ident={k:j[k] for k in ('challenge','problem_id','model')}
         with tempfile.TemporaryDirectory(dir=ROOT) as td:
             root=Path(td);batchdir=root/'batch';batchdir.mkdir()
-            state={'jobs':[j],'environments':{}}
+            state={'jobs':[j],'environments':{},'mode':'full'}
             class Stub(b.Batch):
                 def environment(self,r):
                     return (root,r)
@@ -81,6 +132,11 @@ class BatchTests(unittest.TestCase):
                 self.assertEqual(j['steps']['new_verification']['status'],'failed')
                 with zipfile.ZipFile(runner.archive()) as z:
                     self.assertIn('batch.json',z.namelist())
+                    rows=list(csv.DictReader(z.read('summary.csv').decode().splitlines()))
+                    self.assertEqual([r['check'] for r in rows],['validation','reproduction'])
+                    self.assertEqual(rows[1]['status'],'failed')
+                    self.assertEqual(rows[1]['current_fitness'],'')
+                    self.assertTrue(rows[0]['ai_reported_fitness'])
                     self.assertIn('cases/'+j['key']+'/run-report.zip',z.namelist())
                     self.assertIn('cases/'+j['key']+'/new_verification.json',z.namelist())
                     self.assertIsNone(z.testzip())

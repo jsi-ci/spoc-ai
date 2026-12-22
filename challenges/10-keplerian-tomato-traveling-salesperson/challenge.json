@@ -15,7 +15,10 @@
       "models_available": [
         "chatgpt",
         "claude"
-      ]
+      ],
+      "specification": {
+        "decision_variables": 145
+      }
     },
     {
       "problem_id": "medium",
@@ -27,7 +30,10 @@
       "models_available": [
         "chatgpt",
         "claude"
-      ]
+      ],
+      "specification": {
+        "decision_variables": 541
+      }
     },
     {
       "problem_id": "large",
@@ -39,7 +45,10 @@
       "models_available": [
         "chatgpt",
         "claude"
-      ]
+      ],
+      "specification": {
+        "decision_variables": 3151
+      }
     }
   ]
 }

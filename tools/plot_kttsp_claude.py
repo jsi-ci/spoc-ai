@@ -16,7 +16,7 @@ def plot(pid):
     ax.scatter(x,y,s=14,color='#b25e37')
     if a['warm_start']:ax.scatter([x[0]],[y[0]],marker='*',s=130,color='#b25e37',edgecolor='#252525',zorder=6,label='First complete tour after staged construction')
     ax.axhline(meta['leaderboard']['best_official_fitness'],linestyle='--',color='#53616c',label='Public best (Dec 18)')
-    ax.set(xlim=(0,None),xlabel='Elapsed time on merged per-problem log clock (s)',ylabel='Reported official fitness (days)')
+    ax.set(xlim=(0,None),xlabel='Elapsed time on merged per-problem log clock (s)',ylabel='Fitness (days)')
     ax.grid(alpha=.22);ax.legend(fontsize=8);fig.savefig(m/'convergence.png',dpi=180);plt.close(fig)
     v=load_json(m/'solution.json');d,f,ids=decompose(c,v);orbits=np.loadtxt(c/'official/github'/f'{FILES[pid]}.kttsp',skiprows=5)
     times=np.array([0,*[a+b for a,b in zip(d,f)]])
@@ -31,3 +31,5 @@ def plot(pid):
     fig.savefig(m/'route-structure.png',dpi=180);plt.close(fig)
 if __name__=='__main__':
     for pid in IDS:plot(pid)
+    from plot_website import redraw
+    redraw(10)

@@ -65,29 +65,9 @@ def audit(model,f,select):
     if model=='claude':d.update(worker_max_exact_eval_counters=worker_max,total_worker_exact_evaluations_lower_bound=sum(worker_max.values()),recorded_final_uncapped_fitness=last_uncapped)
     return rows,d
 def plots(rows):
-    import matplotlib
-    matplotlib.use('Agg')
-    import matplotlib.pyplot as plt
-    colors={'chatgpt':'#246f9b','claude':'#ba6539'}
-    out=ROOT/'results';fig,ax=plt.subplots(1,2,figsize=(11,4.2),layout='constrained')
-    for m in colors:
-        r=[v for v in rows if v['model']==m and v['elapsed_seconds']>0]
-        label='ChatGPT · screened designs' if m=='chatgpt' else 'Claude · retained designs'
-        off=load_json(C/m/'official-verification.json')
-        for q in ax:
-            q.step([v['elapsed_seconds']/60 for v in r],[v['best_capped_fitness_from_recorded_objectives'] for v in r],where='post',label=label,color=colors[m],lw=1.8)
-            q.scatter(r[-1]['elapsed_seconds']/60,off['official_fitness'],s=42,marker='D',color=colors[m],edgecolor='white',linewidth=.6,zorder=4)
-    for q in ax:
-        q.axhline(LEADER,color='#666',ls='--',label='Leaderboard best');q.set_xscale('log');q.set_xlabel('Elapsed optimization time (min, log scale)');q.grid(alpha=.22)
-    ax[0].set_ylabel('Fitness (−10,000 × hypervolume)');ax[0].set_title('Entire logged history');ax[1].set_ylim(-6570,-6380);ax[1].set_title('Detail near leaderboard best');ax[1].legend(fontsize=8,loc='upper right')
-    fig.savefig(out/f'{CHALLENGE}-convergence.png',dpi=180);plt.close(fig)
-    fig,ax=plt.subplots(1,2,figsize=(11,4.2),layout='constrained')
-    for m in colors:
-        r=load_json(C/m/'official-verification.json')['members'];j2=[v['J2'] for v in r];j1=[v['J1'] for v in r]
-        for q in ax:q.plot(j2,j1,'o-',ms=2.7,lw=1,color=colors[m],alpha=.85,label='ChatGPT' if m=='chatgpt' else 'Claude')
-    for q in ax:q.set(xlabel='Infrastructure cost J2',ylabel='Communication cost J1');q.grid(alpha=.22)
-    ax[0].set_title('Complete trade-off sets');ax[1].set_title('Low infrastructure cost');ax[1].set_xlim(0,.25);ax[0].legend()
-    fig.savefig(out/f'{CHALLENGE}-pareto.png',dpi=180);plt.close(fig)
+    # The compact convergence table has already been saved by main().
+    from plot_website import redraw
+    redraw(4)
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--chatgpt-zip',type=Path);p.add_argument('--claude-zip',type=Path);a=p.parse_args()
     select=selector();rows=[];audits={}

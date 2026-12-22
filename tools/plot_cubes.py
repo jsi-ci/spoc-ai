@@ -63,7 +63,7 @@ def convergence(c):
         ax.step(times+[candidates[-1]['time']],scores+[scores[-1]],where='post',color='#1459a0',lw=2,label='ChatGPT')
         ax.axhline(public,color='#747780',ls='--',label='Public best (Dec 18)')
         ax.scatter(times[-1],scores[-1],color='#1459a0',s=17,zorder=3)
-        ax.set_title(title,loc='left',fontsize=11,fontweight='bold');ax.set_ylabel('Official fitness');ax.grid(alpha=.22);ax.ticklabel_format(axis='y',style='plain',useOffset=False)
+        ax.set_title(title,loc='left',fontsize=11,fontweight='bold');ax.set_ylabel('Fitness');ax.grid(alpha=.22);ax.ticklabel_format(axis='y',style='plain',useOffset=False)
     axes[0].legend(loc='upper right',frameon=False);axes[-1].set_xlabel('Elapsed time since problem search start (s)')
     fig.tight_layout();fig.savefig(m/'convergence.png',dpi=180);plt.close(fig)
 
@@ -93,4 +93,10 @@ def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--problem',choices=NAMES);a=p.parse_args()
     for pid in (a.problem,) if a.problem else NAMES:
         c=problem_path(CID,pid);convergence(c);layouts(c);print('Plotted',pid,flush=True)
-if __name__=='__main__':main()
+if __name__=='__main__':
+    main()
+    from plot_website import redraw
+    import sys
+    selected=next((v.split('=',1)[1] for v in sys.argv[1:] if v.startswith('--problem=')),None)
+    if '--problem' in sys.argv:selected=sys.argv[sys.argv.index('--problem')+1]
+    redraw(7,selected)

@@ -92,4 +92,7 @@ def main():
     with (ROOT/'results'/f'{CHALLENGE}-convergence.csv').open('w',newline='') as f:
         w=csv.DictWriter(f,fieldnames=allrows[0]);w.writeheader();w.writerows(allrows)
     write_json(ROOT/'results'/f'{CHALLENGE}-log-audit.json',audits);figures(allrows)
-if __name__=='__main__':main()
+if __name__=='__main__':
+    main()
+    from plot_website import redraw
+    redraw(3)

@@ -75,13 +75,11 @@ def summary_sections(manifests, results=None, timing=None):
         spec=p.get('specification',{})
         n=spec.get('decision_variables')
         dim=f'{n:,}' if n is not None else '—'
-        eq=spec.get('explicit_equalities');ineq=spec.get('explicit_inequalities')
-        cons=f'<span title="{eq} equality and {ineq} inequality residuals">{eq+ineq:,}</span>' if eq is not None and ineq is not None else '—'
         objective='2' if p['objective_type']=='multi_objective' else '1'
         subtype='<small class="muted">Hypervolume</small>' if objective=='2' else ''
         places=9 if any(r['comparison']=='numerical improvement due to summation order' for r in (g,a)) else 6
         benchmark=g['archived_public_best']
-        rows.append(f'<tr><th scope="row"><a href="{escape(href)}">{escape(name)}</a></th><td class="summary-num">{dim}</td><td class="summary-num">{objective}{subtype}</td><td class="summary-num">{cons}</td><td class="summary-score"><span title="{escape(benchmark)}">{scoreformat(benchmark,places)}</span></td>{score_cell(g,places)}{score_cell(a,places)}</tr>')
+        rows.append(f'<tr><th scope="row"><a href="{escape(href)}">{escape(name)}</a></th><td class="summary-num">{dim}</td><td class="summary-num">{objective}{subtype}</td><td class="summary-score"><span title="{escape(benchmark)}">{scoreformat(benchmark,places)}</span></td>{score_cell(g,places)}{score_cell(a,places)}</tr>')
     delivery=any(r['comparison']=='numerical improvement due to summation order' for _,_,g,a in pairs for r in (g,a))
     precision_note=('<p class="muted">Delivery Scheduling: Claude matches the public fitness; ChatGPT’s slightly lower official score results from floating-point summation order. Both schedules achieve the same exact minimum material total.</p>' if delivery else '')
     if delivery and total-improved==2:
@@ -90,16 +88,16 @@ def summary_sections(manifests, results=None, timing=None):
         improvement_note=f'<p class="lede">Across the {len(pairs)} problems shown, {improved} of {total} independently verified model results improve on the archived public best.</p>'
     at_least=sum(any(r['comparison'] in ('improved','matched','matched_optimum','numerical improvement due to summation order') for r in (g,a)) for _,_,g,a in pairs)
     if len(pairs)==22:
-        improvement_note+=f'<p>At least one model matches or improves on the public best in {at_least} of {len(pairs)} problems. On the remaining problem, Keplerian Tomato Traveling Salesperson — Small, both models fall short. For the multi-problem challenges the combined competition standings determine the projected challenge winner.</p>'
+        improvement_note+=f'<p>At least one model matches or improves on the public best in {at_least} of {len(pairs)} problems. The sole exception is Keplerian Tomato Traveling Salesperson — Small. Using the individual and combined leaderboards, at least one model would have placed first or shared first in each of the 12 challenges. These are hypothetical placements; no solutions were submitted.</p>'
     results_html=sect('Results',''.join([
-        f'<p class="eyebrow summary-scope">{len(challenge_ids)} challenges with results available for both models</p>',
+        
         improvement_note,
         f'<div class="bigstats study-stats"><div><b>{len(pairs)}</b><span>Problems compared</span></div><div><b>{feasible}/{total}</b><span>Feasible model results</span></div><div><b>{improved}</b><span>Improvements over the public best</span></div></div>',
-        '<p>Independently verified official fitness (lower is better). Public benchmark checked on December 18. Negative hypervolume is the official fitness for the two-objective problems.</p>',
-        '<div class="scroll" tabindex="0" role="region" aria-label="Verified fitness comparison"><table class="study-results"><thead><tr><th scope="col">Problem</th><th scope="col">Variables</th><th scope="col">Objectives</th><th scope="col">Explicit<br>constraints</th><th scope="col">Public best</th><th scope="col" class="gpt-heading">ChatGPT</th><th scope="col" class="claude-heading">Claude</th></tr></thead><tbody>',
+        '<p>Validated fitness (lower is better). Public benchmark checked on December 18. Negative hypervolume is the competition fitness for the two-objective problems.</p>',
+        '<div class="scroll" tabindex="0" role="region" aria-label="Verified fitness comparison"><table class="study-results"><thead><tr><th scope="col">Problem</th><th scope="col">Variables</th><th scope="col">Objectives</th><th scope="col">Public best</th><th scope="col" class="gpt-heading">ChatGPT</th><th scope="col" class="claude-heading">Claude</th></tr></thead><tbody>',
         ''.join(rows),'</tbody></table></div>',
         precision_note,
-        '<p class="muted">Displayed fitness is rounded for readability; the linked reports contain full-precision values. Counts of explicit constraints exclude variable bounds and requirements encoded inside the evaluator. The linked reports give the independent verification and original score source for each result.</p>'
+        '<p class="muted">Displayed fitness is rounded for readability; the linked reports contain full-precision values. Decision vector length does not measure problem difficulty; many feasibility requirements are encoded directly in the evaluator. The linked reports show the AI-reported fitness and its agreement with the validated fitness.</p>'
     ]),'results')
     pending=[r for r in results if r.get('verification_status')=='official_verification_pending']
     if pending:
@@ -147,8 +145,8 @@ def summary_sections(manifests, results=None, timing=None):
         bars.append(f'<div class="time-comparison-row"><a href="challenges/{escape(c["challenge_id"])}/index.html">{name}</a><div class="time-bar-pair">{"".join(bar_group)}</div></div>')
         cells=''.join(f'<td>{Decimal(v):,.3f}</td>' for v in (g,a))
         data_rows.append(f'<tr><th scope="row">{name}</th>{cells}</tr>')
-    timing_html=sect('Measured time by challenge',f'''<p class="lede">Reported total elapsed wall-clock time for the original tasks, including research, implementation, optimization and the reported final deliverable preparation.</p>
+    timing_html=sect('Measured time by challenge',f'''<p class="lede">Reported total elapsed wall-clock time for the AI tasks, including research, implementation, optimization and the reported final deliverable preparation.</p>
 <div class="card timing-figure"><div class="timing-legend"><span><i class="swatch chatgpt"></i> ChatGPT</span><span><i class="swatch claude"></i> Claude</span></div><div class="time-comparison" role="group" aria-label="Original total task time on a common linear scale"><div class="time-axis"><div></div><div class="time-axis-inner"><div class="time-ticks">{labels}</div><div></div></div></div>{''.join(bars)}</div></div>
-<p class="muted">Bars share the same linear time scale. These are elapsed times, not equivalent computational budgets or measurements of algorithm speed. Phase definitions and the final measured endpoint vary between experiments; see the linked challenge reports for the original timing breakdowns and limitations.</p>
+<p class="muted">Bars share the same linear time scale. These are elapsed times, not equivalent computational budgets or measurements of algorithm speed. Phase definitions and the final measured endpoint vary between experiments; see the linked challenge reports for the task timings and search-clock scope.</p>
 <details><summary>Reported durations in seconds</summary><div class="scroll" tabindex="0" role="region" aria-label="Exact recorded total elapsed time"><table class="study-timing-table"><thead><tr><th scope="col">Challenge</th><th scope="col" class="gpt-heading">ChatGPT (s)</th><th scope="col" class="claude-heading">Claude (s)</th></tr></thead><tbody>{''.join(data_rows)}</tbody></table></div><p class="muted">Reported totals are shown in seconds; precision differs by original report.</p></details>''','timing')
     return results_html+timing_html

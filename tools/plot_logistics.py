@@ -27,7 +27,7 @@ def main():
             ax.scatter(t,s,alpha=.72,color='#64748b',s=30,label='Completed ESA evaluations')
         ax.step(tx,value,where='post',color='#166d9a',lw=2,label='Best official fitness')
         ax.axhline(meta['leaderboard']['best_official_fitness'],color='#b45309',ls='--',label='Public best')
-        ax.set(xlabel='Elapsed time (s)',ylabel='Official fitness (lower is better)',xlim=(0,end*1.03))
+        ax.set(xlabel='Elapsed time (s)',ylabel='Fitness (lower is better)',xlim=(0,end*1.03))
         ax.ticklabel_format(axis='y',style='plain',useOffset=False)
         ax.grid(alpha=.22);ax.legend(frameon=False,loc='best');ax.set_title({'matching-i':'Matching I','matching-ii':'Matching II','trajectory-matching':'Trajectory Matching'}[pid]+': original optimization progress',loc='left',weight='bold')
         fig.tight_layout();fig.savefig(m/'convergence.png',bbox_inches='tight');plt.close(fig)
@@ -39,4 +39,7 @@ def main():
         ax.scatter(days[mask],mass[mask],s=22,alpha=.7,color=color,marker=marker,label=f'{label} ({sum(mask)})')
     ax.axvline(15,color='#64748b',ls=':',label='15-day reference');ax.set(xlabel='Earth-to-Moon flight duration (days)',ylabel='Delivered tomatoes (kg)')
     ax.set_title('The 400 independently verified flights',loc='left',weight='bold');ax.grid(alpha=.22);ax.legend(frameon=False,loc='center right');fig.tight_layout();fig.savefig(m/'flight-tradeoff.png',bbox_inches='tight');plt.close(fig)
-if __name__=='__main__':main()
+if __name__=='__main__':
+    main()
+    from plot_website import redraw
+    redraw(12)

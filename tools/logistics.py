@@ -33,7 +33,7 @@ def evaluator(c,pid):
             filename='trajectory_matching.py' if pid=='trajectory-matching' else 'matching_'+pid.split('-')[-1]+'.py'
             if pid=='trajectory-matching':
                 import heyoka as hy,pykep as pk,gc
-                if hy.__version__!='7.15.0' or pk.__version__.get('major')!=2 or pk.__version__.get('minor')!=6:raise RuntimeError('Use the pinned Heyoka and PyKEP 2.6.4 reference environment.')
+                if hy.__version__!='7.15.0' or getattr(pk,'version',None)!='2.6.4':raise RuntimeError('Use the pinned Heyoka 7.15.0 and PyKEP 2.6.4 reference environment.')
                 hy.set_nthreads(1)
                 if hasattr(hy.llvm_state,'set_memcache_limit'):hy.llvm_state.set_memcache_limit(40*1024**2)
                 if hasattr(hy.llvm_state,'set_diskcache_enabled'):hy.llvm_state.set_diskcache_enabled(False)

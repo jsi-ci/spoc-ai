@@ -23,7 +23,7 @@ def plot(c):
     rows=list(csv.DictReader((m/'convergence.csv').open()));x=[float(r['elapsed_seconds']) for r in rows];y=[float(r['fitness']) for r in rows]
     fig,ax=plt.subplots(figsize=(8,4.2));ax.step(x+[a['last_log_time_seconds']],y+[y[-1]],where='post',color='#b85b29',lw=2,label='Claude · recorded incumbent')
     ax.scatter(x[-1],y[-1],color='#b85b29',s=24,zorder=3);ax.axhline(p,ls='--',color='#747780',label='Public best (Dec 18)')
-    ax.set(xlabel='Elapsed time on original campaign clock (s)',ylabel='Official fitness scale (lower is better)');ax.grid(alpha=.22);ax.legend(frameon=False);fig.tight_layout();fig.savefig(m/'convergence.png',dpi=180);plt.close(fig)
+    ax.set(xlabel='Elapsed time on original campaign clock (s)',ylabel='Fitness (lower is better)');ax.grid(alpha=.22);ax.legend(frameon=False);fig.tight_layout();fig.savefig(m/'convergence.png',dpi=180);plt.close(fig)
     coverage(c,model='claude')
 
 def main():
@@ -32,4 +32,10 @@ def main():
         c=problem_path(CID,pid)
         if not a.stored_curve:regenerate(c)
         plot(c)
-if __name__=='__main__':main()
+if __name__=='__main__':
+    main()
+    from plot_website import redraw
+    import sys
+    selected=next((v.split('=',1)[1] for v in sys.argv[1:] if v.startswith('--problem=')),None)
+    if '--problem' in sys.argv:selected=sys.argv[sys.argv.index('--problem')+1]
+    redraw(8,selected)

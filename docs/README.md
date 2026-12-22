@@ -1,12 +1,23 @@
 # spoc-ai website
 
-This static website is served from `docs/`. Open `index.html` in a browser or configure GitHub Pages to publish from the `docs/` directory on the chosen branch.
+The static website is served from `docs/`. Open `index.html` in a browser or configure GitHub Pages to publish from `docs/` on the chosen branch.
 
-- Study: `index.html` (paired-model verified results and timing summary, common design, shared interpretation and challenge catalog).
-- Challenges: `challenges/index.html`; each challenge appears at `challenges/<challenge-id>/`. Multiple-problem challenges get a challenge landing page with links to `problems/<problem-id>/`; a single-problem report is shown directly.
-- Reproduce: `reproduce/index.html` (shared Conda and OS-specific instructions).
-- Data and code: `data/index.html` (research artifacts and layout).
+- **Study:** `index.html` — study design, overall results, timings and algorithm insights.
+- **Challenges:** `challenges/index.html` — challenge cards with direct problem links. All 22 problem reports use the same structure; the five multi-problem challenge overviews use a common compact results table.
+- **Validate:** `validate/index.html` — independent validation results and a single guide for checking saved solutions.
+- **Reproduce:** `reproduce/index.html` — reproduction status and a single guide for executing the AI-developed algorithms.
+- **Data & code:** `data/index.html` — GitHub and Zenodo links, experimental prompts and plot interpretation.
 
-Run `python tools/build_website.py` from the repository root to regenerate the site from challenge manifests and audited problem artifacts. Add a problem renderer when an additional adapter is implemented. Full evaluation histories and large intermediate inputs are not website assets.
+Regenerate the site from the repository root with:
 
-The Study overview is generated from `results/summary.csv` and `results/challenge-timing.csv`; only audited problems with independently verified results for both models appear in the paired comparison. Problem-size fields are optional manifest specifications.
+```sh
+python tools/build_website.py
+```
+
+For plot-only changes, first run `python tools/plot_website.py` (paired convergence, solution-characteristic and approximation-set figures) and `python tools/plot_search_details.py` (recorded-point figures). Both work from the bundled compact data and use the same style definitions in `tools/plot_style.py`. Rebuild the website afterwards.
+
+The shared templates live in `tools/build_website.py`, `tools/website_results.py` and `tools/website_guides.py`. Problem-specific scientific descriptions and figures are in `tools/website_content.json`, with figure sources pointing to the committed research artifacts. The authoritative numeric data are the manifests, model metadata, `results/summary.csv`, `results/fitness-claims.csv` and `results/challenge-timing.csv`; edit these rather than the generated HTML. Update `tools/website_execution.py` after assessing new reproduction evidence.
+
+Set the Zenodo record URL in `tools/website_links.json` before publishing. The GitHub URL is already configured.
+
+The Zenodo record contains the original AI experiment ZIPs, including model-authored explanations, available evaluation logs and large intermediate files, as well as the optimization and retrospective explanation prompts. The website contains curated analysis, saved solutions, validation records, compact plot data and prompts. Unreferenced generated challenge assets are removed during a build; research artifacts in the repository are not changed.

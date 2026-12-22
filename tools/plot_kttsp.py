@@ -18,7 +18,7 @@ def plot(c,convergence):
     ax.step(xs+[end],ys+[ys[-1]],where='post',color='#166c76',linewidth=2,label='ChatGPT best feasible')
     ax.scatter(xs,ys,s=14,color='#166c76',zorder=3)
     ax.axhline(best,linestyle='--',color='#a35b36',label='Public best (Dec 18)')
-    ax.set_xlim(left=0);ax.set_xlabel('Elapsed time on shared search clock (s)');ax.set_ylabel('Official fitness (days)');ax.grid(alpha=.22);ax.legend(fontsize=9)
+    ax.set_xlim(left=0);ax.set_xlabel('Elapsed time on shared search clock (s)');ax.set_ylabel('Fitness (days)');ax.grid(alpha=.22);ax.legend(fontsize=9)
     fig.savefig(m/'convergence.png',dpi=180);plt.close(fig)
 
     x=load_json(m/'solution.json');d,f,ids=decompose(c,x)
@@ -50,4 +50,10 @@ def main():
         assert curve==a['convergence']
         plot(c,curve)
         print(pid,'verified raw log and regenerated figures')
-if __name__=='__main__':main()
+if __name__=='__main__':
+    main()
+    from plot_website import redraw
+    import sys
+    selected=next((v.split('=',1)[1] for v in sys.argv[1:] if v.startswith('--problem=')),None)
+    if '--problem' in sys.argv:selected=sys.argv[sys.argv.index('--problem')+1]
+    redraw(10,selected)

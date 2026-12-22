@@ -114,4 +114,10 @@ def main():
             for k,v in new.items():
                 if __import__('json').loads(__import__('json').dumps(v))!=old[k]:raise ValueError(f'{pid}: audit disagreement on {k}')
         plot(c);print(pid,'plotted',flush=True)
-if __name__=='__main__':main()
+if __name__=='__main__':
+    main()
+    from plot_website import redraw
+    import sys
+    selected=next((v.split('=',1)[1] for v in sys.argv[1:] if v.startswith('--problem=')),None)
+    if '--problem' in sys.argv:selected=sys.argv[sys.argv.index('--problem')+1]
+    redraw(9,selected)

@@ -7,8 +7,8 @@ if ! command -v docker >/dev/null || ! docker info >/dev/null 2>&1; then
     exit 1
 fi
 if [[ $# -eq 0 ]]; then
-    # Previous native blockers + the cross-platform rover discrepancy.
-    set -- --mode verify --challenge 04 05 08 09 11 12
+    # Only problems with pinned Linux-only evaluator recipes.
+    set -- --mode verify --challenge 08 12 --problem tiny dro halo trajectory-matching
 fi
 image=spoc-ai-repro:linux-amd64
 docker build --platform linux/amd64 --tag "$image" "$root/tools/docker"

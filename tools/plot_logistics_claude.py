@@ -38,7 +38,7 @@ def main():
             xx=[d[0] for d in data];yy=[d[2] for d in data]
             ax.plot(xx,yy,'o-',color='#b56b38');ax.scatter(xx[0],yy[0],marker='*',s=130,color='#b56b38',zorder=4)
             ax.axhline(load_json(c/'chatgpt/metadata.json')['leaderboard']['best_official_fitness'],color='#555',ls='--',lw=.8,label='Public best')
-            ax.set(xticks=xx,xlabel='Recorded full-fleet assembly (not total evaluations)',ylabel='Official fitness');ax.legend()
+            ax.set(xticks=xx,xlabel='Recorded full-fleet assembly (not total evaluations)',ylabel='Fitness');ax.legend()
         with (m/'plot-data.csv').open('w',newline='') as f:w=csv.writer(f);w.writerow(header);w.writerows(data)
         fig.savefig(m/'search-history.png',bbox_inches='tight');plt.close(fig)
         if pid=='trajectory-matching':
@@ -49,4 +49,7 @@ def main():
                 ax.scatter([float(r['duration_days']) for r in st],[float(r['delivered_mass_kg']) for r in st],s=14,alpha=.6,color=color,label=label)
             ax.set(xlabel='Earth–Moon flight duration (days)',ylabel='Delivered mass (kg)');ax.legend()
             fig.savefig(m/'flight-tradeoff.png',bbox_inches='tight');plt.close(fig)
-if __name__=='__main__':main()
+if __name__=='__main__':
+    main()
+    from plot_website import redraw
+    redraw(12)

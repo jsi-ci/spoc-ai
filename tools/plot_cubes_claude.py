@@ -28,4 +28,10 @@ def plot(pid,compact_only=False):
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--problem',choices=NAMES);p.add_argument('--compact-only',action='store_true');a=p.parse_args()
     for pid in (a.problem,) if a.problem else NAMES:plot(pid,a.compact_only)
-if __name__=='__main__':main()
+if __name__=='__main__':
+    main()
+    from plot_website import redraw
+    import sys
+    selected=next((v.split('=',1)[1] for v in sys.argv[1:] if v.startswith('--problem=')),None)
+    if '--problem' in sys.argv:selected=sys.argv[sys.argv.index('--problem')+1]
+    redraw(7,selected)

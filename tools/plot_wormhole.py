@@ -40,7 +40,7 @@ def main(argv=None):
             from plot_search_details import warm_marker
             warm_marker(ax,times[0],values[0],colors[model])
         ax.axhline(benchmark,ls='--',color='#777',label='Public best (Dec 18)')
-        ax.set(title=names[model],xlabel='Original optimization clock (s)',ylabel='Official fitness (lower is better)');ax.grid(alpha=.2);ax.legend(fontsize=8)
+        ax.set(title=names[model],xlabel='Original optimization clock (s)',ylabel='Fitness (lower is better)');ax.grid(alpha=.2);ax.legend(fontsize=8)
         ax.margins(x=.06,y=.15)
     fig.tight_layout();fig.savefig(c/'convergence.png',dpi=180);plt.close(fig)
     # A shared physical quantity: independently scored scaled variance for each ship.
@@ -49,4 +49,7 @@ def main(argv=None):
         v=[s['scaled_variance'] for s in meta[model]['result']['ships']]
         ax.bar(xx+(i-.5)*.37,v,.37,label=names[model],color=colors[model])
     ax.set(xlabel='Ship (zero-based)',ylabel='Scaled travel-time variance',xticks=xx);ax.grid(axis='y',alpha=.2);ax.legend();fig.tight_layout();fig.savefig(c/'ship-variances.png',dpi=180);plt.close(fig)
-if __name__=='__main__':main()
+if __name__=='__main__':
+    main()
+    from plot_website import redraw
+    redraw(6)

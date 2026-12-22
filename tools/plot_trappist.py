@@ -91,23 +91,6 @@ def main():
     with name.open('w',newline='') as f:
         w=csv.DictWriter(f,fieldnames=allrows[0]);w.writeheader();w.writerows(allrows)
     write_json(out/f'{CHALLENGE}-log-audit.json',audits)
-    import matplotlib
-    matplotlib.use('Agg')
-    import matplotlib.pyplot as plt
-    colors={'chatgpt':'#246f9b','claude':'#ba6539'}
-    fig,ax=plt.subplots(1,2,figsize=(11,4.1),layout='constrained')
-    for m in colors:
-        r=[x for x in allrows if x['model']==m and x['elapsed_seconds']>0 and x['official_fitness_from_recorded_objectives']<0]
-        for axes in ax:
-            axes.step([x['elapsed_seconds'] for x in r],[x['official_fitness_from_recorded_objectives'] for x in r],where='post',label='ChatGPT' if m=='chatgpt' else 'Claude',color=colors[m],lw=1.8)
-    for axes in ax:
-        axes.axhline(-5870436.818,color='#666',ls='--',label='Leaderboard best');axes.set_xscale('log');axes.set_xlabel('Elapsed optimization time (s, log scale)');axes.grid(alpha=.22);axes.ticklabel_format(axis='y',style='plain',useOffset=False)
-    ax[0].set_ylabel('Fitness (negative hypervolume)');ax[0].set_title('Entire logged history');ax[1].set_ylim(-5910000,-5850000);ax[1].set_title('Detail near leaderboard best');ax[1].legend(loc='upper right',fontsize=8)
-    fig.savefig(out/f'{CHALLENGE}-convergence.png',dpi=180);plt.close(fig)
-    fig,axes=plt.subplots(figsize=(8,4.7),layout='constrained')
-    for m in colors:
-        with (C/m/'front-original.csv').open() as f:r=list(csv.DictReader(f))
-        d=[float(x['delta_v_m_s' if m=='chatgpt' else 'dv_m_s']) for x in r];t=[float(x['days' if m=='chatgpt' else 'time_days']) for x in r]
-        axes.plot(d,t,'o-',ms=2.8,lw=.9,alpha=.85,label='ChatGPT' if m=='chatgpt' else 'Claude',color=colors[m])
-    axes.set(xlabel='Total velocity change Δv (m/s)',ylabel='Mission duration (days)');axes.grid(alpha=.22);axes.legend();fig.savefig(out/f'{CHALLENGE}-pareto.png',dpi=180);plt.close(fig)
+    from plot_website import redraw
+    redraw(2)
 if __name__=='__main__':main()

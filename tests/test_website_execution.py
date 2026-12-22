@@ -1,21 +1,27 @@
-"""Regression checks for the shared execution instructions and status matrix."""
-import json,re,sys,unittest
+"""Regression checks for the shared problem template and centralized guides."""
+import csv,json,re,sys,unittest
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit,unquote
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'tools'))
-from website_execution import STATUS,execution_section,overview
-from build_website import reproduce_page
+from website_execution import STATUS
+from build_website import reproduce_page,validate_page,CONTENT,LINKS
+from website_results import problem_key,record,score,REPORTED,VALIDATED
 
 class PageParser(HTMLParser):
+    VOID={'area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr'}
     def __init__(self):
-        super().__init__();self.ids=[];self.links=[]
+        super().__init__();self.ids=[];self.links=[];self.stack=[];self.errors=[]
     def handle_starttag(self,tag,attrs):
         attrs=dict(attrs)
         if 'id' in attrs:self.ids.append(attrs['id'])
         for key in ('href','src'):
             if key in attrs:self.links.append(attrs[key])
+        if tag not in self.VOID:self.stack.append(tag)
+    def handle_endtag(self,tag):
+        if not self.stack or self.stack[-1]!=tag:self.errors.append((tag,self.stack[-3:]))
+        else:self.stack.pop()
 
 class WebsiteExecutionTests(unittest.TestCase):
     @classmethod
@@ -24,35 +30,69 @@ class WebsiteExecutionTests(unittest.TestCase):
     def test_status_coverage(self):
         keys={(c['challenge_id'][:2],p['problem_id']) for c in self.manifests for p in c['problems']}
         self.assertEqual(keys,set(STATUS))
+        self.assertEqual(len(keys),22)
+        self.assertEqual(set(CONTENT),{c['challenge_id'] for c in self.manifests})
+        repro=reproduce_page(self.manifests)
         for c in self.manifests:
+            self.assertEqual(set(CONTENT[c['challenge_id']]['problems']),{p['problem_id'] for p in c['problems']})
             for p in c['problems']:
-                self.assertEqual(STATUS[c['challenge_id'][:2],p['problem_id']][1] is not None,p['status']=='audited')
-        self.assertEqual(overview(self.manifests).count('#starting-inputs'),len(keys))
-    def test_steps_and_commands(self):
+                self.assertIn(f'id="{problem_key(c,p)}"',repro)
+    def test_shared_problem_template_and_centralized_commands(self):
+        docs=ROOT/'docs'
         for c in self.manifests:
-            cid=c['challenge_id']
+            cid=c['challenge_id'];base=docs/'challenges'/cid
             for p in c['problems']:
-                with self.subTest(challenge=cid,problem=p['problem_id']):
-                    s=execution_section(c,p,'../../')
-                    headings=re.findall(r'<h3(?: [^>]*)?>(\d\. [^<]+)</h3>',s)
-                    self.assertEqual(headings,['1. Set up the environment','2. Verify the archived solution(s)','3. Execute from fresh official data','4. Verify the generated run report'])
-                    self.assertIn('id="starting-inputs"',s)
-                    self.assertIn('python tools/verify.py '+cid,s)
-                    self.assertIn('python tools/optimize.py '+cid+' chatgpt',s)
-                    self.assertIn('python tools/list_runs.py',s)
-                    self.assertIn('class="copy-code"',s)
-                    fresh=s.split('3. Execute from fresh official data',1)[1].split('4. Verify the generated run report',1)[0]
-                    for flag in ('--conditional','--decisive','--cached','--archived-seeds','--with-development-cuts'):
-                        self.assertNotIn(flag,fresh)
-                    self.assertEqual('python tools/optimize.py '+cid+' claude' in fresh,p['status']=='audited')
+                path=base/'index.html' if len(c['problems'])==1 else base/'problems'/p['problem_id']/'index.html'
+                html=path.read_text()
+                headings=re.findall(r'<section class="section" id="([^"]+)"><h2>(.*?)</h2>',html)
+                standard=[('problem','Problem'),('results','Results'),('methods','AI-developed algorithms'),('convergence','Search progress'),('materials','Download solutions')]
+                self.assertEqual([x for x in headings if x[0]!='characteristics'],standard,str(path))
+                self.assertIn(REPORTED,html);self.assertIn(VALIDATED,html)
+                self.assertIn('Matches AI-reported fitness',html);self.assertIn('Compared with public best',html)
+                benchmark=re.search(r'<tr class="benchmark-row">(.*?)</tr>',html).group(1)
+                self.assertEqual(benchmark.count('<td>'),2)
+                self.assertEqual(*re.findall(r'<td>(.*?)</td>',benchmark))
+                self.assertNotIn('Estimated rank',html)
+                history=re.search(r'<section class="section" id="convergence">(.*?)</section>',html,re.S).group(1)
+                self.assertIn('class="plot-grid"',history)
+                self.assertIn(f'assets/{cid}/{p["problem_id"]}/convergence.png',history)
+                self.assertNotIn('/chatgpt-convergence.png',history)
+                self.assertNotIn('/claude-convergence.png',history)
+                self.assertIn('convergence.png',CONTENT[cid]['problems'][p['problem_id']]['assets'])
+                if cid.startswith('10'):
+                    visual=re.search(r'<section class="section" id="characteristics">(.*?)</section>',html,re.S).group(1)
+                    self.assertIn('class="plot-grid"',visual)
+                    self.assertIn('chatgpt-route-structure.png',visual);self.assertIn('claude-route-structure.png',visual)
+                if cid.startswith('11'):
+                    self.assertIn('/mse-convergence.png',history)
+                    self.assertNotIn('/chatgpt-mse-convergence.png',history)
+                    self.assertNotIn('/claude-mse-convergence.png',history)
+                for m in ['chatgpt','claude']:
+                    r,_,fields=record(c,p,m)
+                    self.assertIn(score(fields['reported_fitness_text']),html)
+                    self.assertIn(score(r['official_fitness']),html)
+                self.assertNotIn('<pre><code>',html)
+                self.assertNotIn('python tools/batch_reproduce.py',html)
+                self.assertNotIn('python tools/optimize.py',html)
+                self.assertIn('validate/index.html?problem=',html)
+                self.assertIn('reproduce/index.html#'+problem_key(c,p),html)
+            if len(c['problems'])>1:
+                hub=(base/'index.html').read_text()
+                self.assertIn('Total task time (whole challenge)',hub)
+                self.assertNotIn('class="card metric',hub)
+                self.assertNotIn('python tools/',hub)
+                for p in c['problems']:
+                    self.assertIn(f'href="problems/{p["problem_id"]}/index.html"',hub)
     def test_generated_links_and_authors(self):
         docs=ROOT/'docs';parsed={}
         for path in docs.rglob('*.html'):
             html=path.read_text();p=PageParser();p.feed(html);parsed[path.resolve()]=p
+            self.assertEqual(p.errors,[],str(path));self.assertEqual(p.stack,[],str(path))
             self.assertEqual(len(p.ids),len(set(p.ids)),str(path))
             self.assertIn('Tea Tušar and Jordan N. Cork',html)
             self.assertIn('Department of Intelligent Systems, Jožef Stefan Institute, Ljubljana, Slovenia',html)
             self.assertEqual(html.count('<pre><code>'),html.count('class="code-block"'),str(path))
+        self.assertEqual(len(parsed),32)
         for path,p in parsed.items():
             for href in p.links:
                 u=urlsplit(href)
@@ -61,9 +101,37 @@ class WebsiteExecutionTests(unittest.TestCase):
                 self.assertTrue(target.exists(),f'{path}: {href}')
                 if u.fragment and target in parsed:
                     self.assertIn(unquote(u.fragment),parsed[target].ids,f'{path}: {href}')
-    def test_report_interpretation(self):
-        html=reproduce_page(self.manifests)
-        for text in ('reported_historical_search_inputs_used','same_official_fitness','exit code 0','exit code 2','conditional','id="status"'):
-            self.assertIn(text,html)
+    def test_curated_public_website(self):
+        docs=ROOT/'docs'
+        for c in self.manifests:
+            assets=docs/'assets'/c['challenge_id']
+            self.assertFalse(any(p.suffix in ('.md','.log') for p in assets.rglob('*') if p.is_file()))
+        self.assertEqual((docs/'assets/prompts.md').read_bytes(),(ROOT/'prompts/PROMPTS.md').read_bytes())
+        self.assertEqual((docs/'assets/fitness-claims.csv').read_bytes(),(ROOT/'results/fitness-claims.csv').read_bytes())
+        home=(docs/'index.html').read_text()
+        self.assertNotIn('id="artifacts"',home)
+        self.assertIn('<h3>Bi-objective optimization</h3>',home)
+        self.assertIn('3,151',home);self.assertIn('44/44',home)
+        for sid in re.findall(r'<section class="section" id="([^"]+)">',home):self.assertIn(f'href="#{sid}"',home)
+        data=(docs/'data/index.html').read_text()
+        self.assertIn('https://github.com/jsi-ci/spoc-ai',data)
+        self.assertIn('single Zenodo record',data)
+        self.assertIn('TODO: insert Zenodo DOI',data)
+    def test_central_pages_and_selectors(self):
+        for mode,html in [('verify',validate_page(self.manifests)),('full',reproduce_page(self.manifests))]:
+            self.assertIn(f'data-command-mode="{mode}"',html)
+            self.assertIn(f'python tools/batch_reproduce.py --mode {mode}',html)
+            self.assertIn('summary.csv',html)
+            for c in self.manifests:
+                for p in c['problems']:
+                    self.assertIn(f'value="{problem_key(c,p)}"',html)
+        repro=reproduce_page(self.manifests)
+        self.assertIn('<h1>Reproduce the solutions</h1>',repro)
+        self.assertIn('Reproduced fitness',repro)
+        self.assertIn('previously optimized inputs',repro)
+        valid=validate_page(self.manifests)
+        self.assertIn('<h1>Validate the solutions</h1>',valid)
+        self.assertIn('44/44',valid)
+        self.assertIn('36</b>',valid);self.assertIn('8</b>',valid)
 
 if __name__=='__main__':unittest.main()

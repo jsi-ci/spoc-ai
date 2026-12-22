@@ -40,6 +40,7 @@ original paths. No original data are changed. All currently bundled point tables
 redrawn without downloading the larger logs:
 
 ```sh
+python tools/plot_website.py  # convergence and approximation-set figures
 python tools/plot_search_details.py
 python tools/build_website.py
 ```

@@ -1,0 +1,10 @@
+# Saved solutions: no C++ compiler, Make or search dependencies.
+name: spoc-ai-kttsp-verify
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pykep=2.6.4
+  - numpy=2.3.5
+  - scipy=1.17.0
+  - matplotlib-base=3.10.8

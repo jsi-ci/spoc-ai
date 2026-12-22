@@ -32,7 +32,7 @@ def main():
     fig,(ax,bx)=plt.subplots(2,1,figsize=(9,5.5),sharex=True,gridspec_kw={'height_ratios':[1.15,1]})
     for a in (ax,bx):a.grid(alpha=.22);a.set_xlim(0,end)
     t=[r[1] for r in curve]+[end];s=[r[2] for r in curve]+[curve[-1][2]]
-    ax.step(t,s,where='post',color='#166d9a',lw=2);ax.set_ylabel('Official fitness');ax.set_title('Best official fitness on the original optimization clock',loc='left',weight='bold')
+    ax.step(t,s,where='post',color='#166d9a',lw=2);ax.set_ylabel('Fitness');ax.set_title('Best official fitness on the original optimization clock',loc='left',weight='bold')
     valid=[r for r in curve if r[2]<3895]
     bx.step([r[1] for r in valid]+[end],[r[2] for r in valid]+[valid[-1][2]],where='post',lw=2,color='#166d9a')
     bx.axhline(28,color='#b45309',ls='--',label='Public best: 28');bx.set_ylim(27.75,29.3);bx.set_yticks([28,29]);bx.set_ylabel('Feasible fitness');bx.set_xlabel('Elapsed time (s)');bx.legend(loc='upper right',frameon=False)
@@ -52,4 +52,7 @@ def main():
     ax.set_xlim(t[0],t[-1]);ax.set_title('28-spacecraft Morse-code advertisement',loc='left',weight='bold');ax.legend(loc='lower right',bbox_to_anchor=(1,1.02),ncol=2,frameon=False)
     bx.set_xlim(t[0],t[0]+(t[-1]-t[0])*.13);bx.set_title('Detail: start of the advertisement',loc='left',weight='bold')
     fig.tight_layout();fig.savefig(c/'signal.png',bbox_inches='tight');plt.close(fig)
-if __name__=='__main__':main()
+if __name__=='__main__':
+    main()
+    from plot_website import redraw
+    redraw(11)

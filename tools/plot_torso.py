@@ -70,4 +70,10 @@ def main():
             if json.loads(json.dumps(a[key]))!=previous[key]:raise ValueError(f'Raw-log audit mismatch: {pid} {key}')
         plot(m,a,ref,NODES[pid],meta['leaderboard']['best_official_fitness'])
         print(pid,'audited and plotted')
-if __name__=='__main__':main()
+if __name__=='__main__':
+    main()
+    from plot_website import redraw
+    import sys
+    selected=next((v.split('=',1)[1] for v in sys.argv[1:] if v.startswith('--problem=')),None)
+    if '--problem' in sys.argv:selected=sys.argv[sys.argv.index('--problem')+1]
+    redraw(9,selected)
