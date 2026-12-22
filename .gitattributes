@@ -1,0 +1,20 @@
+# Preserve byte hashes of original source, evaluators and original artifacts across platforms.
+challenges/**/algorithm/** -text
+challenges/**/problem/** -text
+challenges/**/solutions.json -text
+challenges/**/solution.json -text
+challenges/**/canonical.json -text
+challenges/**/evidence/** -text
+challenges/**/explanations.md -text
+challenges/**/original-readme.md -text
+challenges/**/front-original.csv -text
+challenges/**/best-original.json -text
+challenges/**/submission-original.json -text
+challenges/**/official/** -text
+challenges/**/original-approach.md -text
+challenges/**/original-sources.md -text
+challenges/**/original-direct-readme.md -text
+challenges/**/original-best.json -text
+challenges/**/original-summary.json -text
+challenges/**/original-final.txt -text
+challenges/**/original-results.md -text

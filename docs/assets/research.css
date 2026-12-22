@@ -194,3 +194,9 @@ pre,code {font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
 .plot-grid>figure img{width:100%;height:auto}
 .plot-grid figcaption{font-size:.84rem;line-height:1.55}
 @media(max-width:780px){.plot-grid{grid-template-columns:minmax(0,1fr);gap:12px}.plot-grid>figure:only-child:not(.plot-wide){width:100%}.plot-grid>.plot-wide{grid-column:auto}}
+
+/* Package inventory: align with the homepage's paired model tables. */
+.package-usage th[scope="row"]{width:42%;font-weight:550;background:white;text-align:left}
+.package-usage td{width:29%;font-variant-numeric:normal}
+.package-usage tr:last-child th{border-bottom:0}
+.package-usage th,.package-usage td{padding:9px 14px}

@@ -129,6 +129,28 @@ class WebsiteExecutionTests(unittest.TestCase):
         core=re.search(r'(?<=```text\n)Examine all official challenge materials.*?(?=\n\nDeliverables:)',prompts,re.S).group()
         self.assertEqual(actual,"See ESA's Space Optimization Competition challenge <NAME>: <LINK>\n\n"+core)
         self.assertIn('href="assets/prompts.md">complete experimental prompts</a>',design)
+    def test_algorithm_package_inventory(self):
+        from website_packages import package_inventory
+        inventory=package_inventory()
+        expected={(c['challenge_id'], p['problem_id'])
+                  for c in self.manifests for p in c['problems']}
+        self.assertEqual(set(inventory),expected)
+        self.assertEqual(len(inventory),22)
+        home=(ROOT/'docs/index.html').read_text(encoding='utf-8')
+        section=re.search(r'<section class="section" id="package-usage">(.*?)</section>',home,re.S).group(1)
+        self.assertIn('href="#package-usage">Libraries</a>',home)
+        table=re.search(r'<table class="package-usage">(.*?)</table>',section,re.S).group(1)
+        self.assertEqual(table.count('<tr>'),23)
+        self.assertEqual(table.count('<td>'),44)
+        from website_results import problem_href
+        for c in self.manifests:
+            for p in c['problems']:
+                self.assertIn(f'href="{problem_href(c,p)}"',table)
+        self.assertIn('OR-Tools<sup>†</sup>',table)
+        self.assertIn('no documented use of a general-purpose evolutionary computation framework',section)
+        self.assertNotIn('package-usage.csv',section)
+        self.assertFalse((ROOT/'docs/assets/package-usage.csv').exists())
+
     def test_share_metadata_and_assets(self):
         docs=ROOT/'docs'
         base=LINKS['website_url'].rstrip('/')+'/'

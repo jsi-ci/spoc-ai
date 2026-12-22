@@ -1,0 +1,23 @@
+challenge,problem_id,chatgpt_search,chatgpt_exploratory,claude_search,claude_exploratory
+01-delivery-scheduling,main,highspy,OR-Tools,highspy; SciPy,OR-Tools
+02-trappist-tour,main,SciPy,,SciPy; Numba,
+03-mining,main,SciPy,,Numba,
+04-quantum-communications-constellations,main,SGP4,,,Numba
+05-morphing-rovers,main,,,,
+06-wormhole-transportation-network,main,highspy; SciPy; NetworkX; igraph,OR-Tools,highspy; SciPy; Numba,PySCIPOpt
+07-programmable-cubes,iss,,,,
+07-programmable-cubes,jwst,,,,
+07-programmable-cubes,enterprise,,,,
+08-interferometric-mission,tiny,,,SciPy,
+08-interferometric-mission,dro,SciPy,,SciPy,
+08-interferometric-mission,halo,SciPy,,SciPy,
+09-torso-decompositions,small,,,Numba,NetworkX
+09-torso-decompositions,medium,,,Numba,NetworkX
+09-torso-decompositions,large,NetworkX; igraph,,Numba,NetworkX
+10-keplerian-tomato-traveling-salesperson,small,SciPy,,Numba,
+10-keplerian-tomato-traveling-salesperson,medium,,,Numba,
+10-keplerian-tomato-traveling-salesperson,large,,,Numba,
+11-luna-tomato-advertising,main,SciPy,,highspy; Numba,SciPy
+12-luna-tomato-logistics,matching-i,,SciPy,highspy; OR-Tools; SciPy,
+12-luna-tomato-logistics,matching-ii,,,highspy; OR-Tools; SciPy,
+12-luna-tomato-logistics,trajectory-matching,SciPy; heyoka,,SciPy; heyoka,
