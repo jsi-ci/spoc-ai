@@ -116,7 +116,9 @@ class WebsiteExecutionTests(unittest.TestCase):
         data=(docs/'data/index.html').read_text()
         self.assertIn('https://github.com/jsi-ci/spoc-ai',data)
         self.assertIn('single Zenodo record',data)
-        self.assertIn('TODO: insert Zenodo DOI',data)
+        self.assertIn('https://zenodo.org/records/25509660',data)
+        self.assertNotIn('TODO: insert Zenodo DOI',data)
+        self.assertEqual((docs/'assets/public-best-evidence.json').read_bytes(),(ROOT/'results/public-best-evidence.json').read_bytes())
     def test_central_pages_and_selectors(self):
         for mode,html in [('verify',validate_page(self.manifests)),('full',reproduce_page(self.manifests))]:
             self.assertIn(f'data-command-mode="{mode}"',html)

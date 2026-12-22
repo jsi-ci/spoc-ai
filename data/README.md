@@ -1,6 +1,6 @@
 # Local research data (ignored by Git)
 
-Restore required files from the per-model, per-challenge ZIP files in the Zenodo record. The normalized directories below are local derivatives for plotting and conditional replay, not an additional publication archive.
+Restore required files from the per-model, per-challenge ZIP files in the [Zenodo record](https://zenodo.org/records/25509660). The normalized directories below are local derivatives for plotting and conditional replay, not an additional publication archive.
 
 The following input files are expected in `--source-dir` for the pilot:
 

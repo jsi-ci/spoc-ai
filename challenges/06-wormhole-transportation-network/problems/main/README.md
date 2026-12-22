@@ -4,6 +4,8 @@
 
 Both models found feasible fleets scoring below the public best of 273.335 (checked December 18, estimated first for each).
 
+The [public leaderboard screenshot](leaderboard/snapshot.png) independently confirms the public best at the website’s displayed precision; [transcribed scores](leaderboard/displayed-scores.csv) retain the ten visible rows.
+
 | Model | Official fitness | Total task time | Fresh delivered search |
 |---|---:|---:|---|
 | ChatGPT | 273.2498964815022 | 852.070 s | Exact winning vector recovered |

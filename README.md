@@ -6,6 +6,14 @@ Each model was prompted independently for each challenge in a new chat with memo
 
 The study examines the capability demonstrated by each model rather than treating the two models as competitors under a fixed compute budget. For complete context, see the [study website](docs/index.html), the [reproduction guide](REPRODUCIBILITY.md) and the [research-data conventions](SCHEMA.md).
 
+## Citation
+
+If you use this work, please cite the accompanying preprint:
+
+> Tea Tušar and Jordan N. Cork. *Artificial intelligence finds better solutions to hard optimization problems*. 2026. arXiv identifier pending.
+
+Machine-readable citation metadata are in [CITATION.cff](CITATION.cff). The preprint link and identifier will be added when assigned.
+
 ## Challenges
 
 | Challenge | Problems | Report |
@@ -83,7 +91,7 @@ Extract each model's complete original result ZIP into `results_all/chatgpt/` or
 
 ### Large data and plots
 
-The large evaluation logs and intermediate files are available within the model–challenge ZIP files in the Zenodo record. See [data/README.md](data/README.md) for assembly and use instructions. Small derived convergence tables, figures and plot-ready coordinates are included in the repository; the latter are losslessly compressed CSVs in [results/search-details/](results/search-details/README.md). All official fitness plots use the competition's fitness convention. Original evaluation logs (including decision vectors, internal search records and auxiliary fields) remain in the Zenodo record.
+The large evaluation logs and intermediate files are available within the model–challenge ZIP files in the [Zenodo record](https://zenodo.org/records/25509660). See [data/README.md](data/README.md) for assembly and use instructions. Small derived convergence tables, figures and plot-ready coordinates are included in the repository; the latter are losslessly compressed CSVs in [results/search-details/](results/search-details/README.md). All official fitness plots use the competition's fitness convention. Original evaluation logs (including decision vectors, internal search records and auxiliary fields) remain in the Zenodo record.
 
 Convergence and Pareto fronts use step curves. Main comparisons show both models together with a shared vertical scale; equal rounded timestamps are reduced to their best recorded fitness before computing the running minimum. Logistics uses the available Claude final-stage bias-target clock for matching and recorded full-fleet assembly order for trajectory matching, as explained on those problem pages. The common visual convention is teal circles and a solid line for ChatGPT, orange squares and a dash-dot line for Claude, and a gray dashed line for the public best. For convergence we retain the recorded elapsed time and indicate warm-started search scopes by a star at their first logged scored point. The time spent constructing an inherited state may not be included in the recorded clock. Detailed plots show individual recorded scores or, for multi-objective problems, recorded objective-space points and verified final sets. Dense records are represented as hexbin counts. Evaluation counts are used only when a cold start and a complete, meaningful evaluation ledger are established. The original timing and hardware do not constitute a controlled performance benchmark.
 
@@ -106,4 +114,4 @@ python tools/build_website.py
 
 After assessing a new reproduction run, update `tools/website_execution.py` to reflect the evidence in the shared Reproduce page. Update the study data and fitness claims when validating a new saved solution.
 
-The [GitHub repository](https://github.com/jsi-ci/spoc-ai) contains the AI-developed algorithms, saved solutions, validation results, plot data and website. A single Zenodo record (DOI: TODO) contains the ZIP files for each model and challenge, including the retrospective explanations, available evaluation logs and intermediate files. The record also includes the optimization and retrospective explanation prompts. Set the record URL in `tools/website_links.json` and rebuild the website when the DOI is assigned.
+The [GitHub repository](https://github.com/jsi-ci/spoc-ai) contains the AI-developed algorithms, saved solutions, validation results, plot data and website. A single [Zenodo record](https://zenodo.org/records/25509660) contains the ZIP files for each model and challenge, including the retrospective explanations, available evaluation logs and intermediate files. The record also includes the optimization and retrospective explanation prompts. The leaderboard reference evidence for all 22 problems is summarized in [results/public-best-evidence.json](results/public-best-evidence.json).

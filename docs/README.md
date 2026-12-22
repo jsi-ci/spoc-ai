@@ -20,6 +20,6 @@ For plot-only changes, first run `python tools/plot_website.py` (paired converge
 
 The shared templates live in `tools/build_website.py`, `tools/website_results.py` and `tools/website_guides.py`. Problem-specific scientific descriptions and figures are in `tools/website_content.json`, with figure sources pointing to the committed research artifacts. The authoritative numeric data are the manifests, model metadata, `results/summary.csv`, `results/fitness-claims.csv` and `results/challenge-timing.csv`; edit these rather than the generated HTML. Update `tools/website_execution.py` after assessing new reproduction evidence.
 
-Set the Zenodo record URL in `tools/website_links.json` before publishing. The GitHub URL is already configured.
+The GitHub and [Zenodo record](https://zenodo.org/records/25509660) URLs are configured in `tools/website_links.json`. Add the arXiv URL there when the preprint identifier is assigned.
 
 The Zenodo record contains the original AI experiment ZIPs, including model-authored explanations, available evaluation logs and large intermediate files, as well as the optimization and retrospective explanation prompts. The website contains curated analysis, saved solutions, validation records, compact plot data and prompts. Unreferenced generated challenge assets are removed during a build; research artifacts in the repository are not changed.

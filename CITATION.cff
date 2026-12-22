@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the accompanying paper. The arXiv identifier will be added when assigned."
+title: "spoc-ai — AI finds better solutions to hard optimization problems"
+type: software
+authors:
+  - family-names: "Tušar"
+    given-names: "Tea"
+    affiliation: "Jožef Stefan Institute"
+  - family-names: "Cork"
+    given-names: "Jordan N."
+    affiliation: "Jožef Stefan Institute"
+repository-code: "https://github.com/jsi-ci/spoc-ai"
+url: "https://jsi-ci.github.io/spoc-ai/"
+preferred-citation:
+  type: article
+  title: "Artificial intelligence finds better solutions to hard optimization problems"
+  authors:
+    - family-names: "Tušar"
+      given-names: "Tea"
+    - family-names: "Cork"
+      given-names: "Jordan N."
+  year: 2026
+  # TODO: add the arXiv URL and identifier once the preprint has been assigned one.

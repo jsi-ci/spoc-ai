@@ -26,6 +26,8 @@ The four chosen rovers must have official minimum separation of 3,000 km. The sa
 
 The archived public best was -6466.645 (leaderboard checked on December 18). Both final sets are feasible and nondominated, and their scores were independently evaluated using the identical official source and roster. All original vector digits and the submission wrappers are preserved. The evaluator's objective values and constraints match ChatGPT's original table exactly and Claude's to floating-point rounding (max objective difference 2.22e-16). Independent area integration agrees exactly with official PyGMO aggregation.
 
+The [public leaderboard screenshot](leaderboard/snapshot.png) independently confirms the public best at the website’s displayed precision; [transcribed scores](leaderboard/displayed-scores.csv) retain the ten visible rows.
+
 [Verified Pareto fronts](../../../../results/04-quantum-communications-constellations-pareto.png). The main visual difference appears at low infrastructure cost, where Claude's Pareto front often has lower communication cost. The two sets are much closer at larger costs.
 
 ### Timings
