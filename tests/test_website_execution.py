@@ -129,6 +129,33 @@ class WebsiteExecutionTests(unittest.TestCase):
         core=re.search(r'(?<=```text\n)Examine all official challenge materials.*?(?=\n\nDeliverables:)',prompts,re.S).group()
         self.assertEqual(actual,"See ESA's Space Optimization Competition challenge <NAME>: <LINK>\n\n"+core)
         self.assertIn('href="assets/prompts.md">complete experimental prompts</a>',design)
+    def test_share_metadata_and_assets(self):
+        docs=ROOT/'docs'
+        base=LINKS['website_url'].rstrip('/')+'/'
+        for path in docs.rglob('index.html'):
+            html=path.read_text(encoding='utf-8')
+            folder=path.parent.relative_to(docs).as_posix()
+            canonical=base+('' if folder=='.' else folder+'/')
+            og=dict(re.findall(r'<meta property="og:([^"]+)" content="([^"]+)">',html))
+            twitter=dict(re.findall(r'<meta name="twitter:([^"]+)" content="([^"]+)">',html))
+            self.assertEqual(og['url'],canonical)
+            self.assertIn(f'<link rel="canonical" href="{canonical}">',html)
+            self.assertEqual(og['type'],'website')
+            self.assertTrue(og['title'])
+            self.assertTrue(og['description'])
+            self.assertEqual(og['image'],base+'assets/social-preview.png')
+            self.assertEqual((og['image:width'],og['image:height']),('1200','630'))
+            self.assertEqual(twitter['card'],'summary_large_image')
+            for key in ('title','description','image','image:alt'):
+                self.assertEqual(twitter[key],og[key])
+            self.assertIn('rel="apple-touch-icon"',html)
+        from PIL import Image
+        for name,dimensions in [('social-preview.png',(1200,630)),('favicon-32.png',(32,32)),('apple-touch-icon.png',(180,180))]:
+            with Image.open(docs/'assets'/name) as im:
+                self.assertEqual(im.size,dimensions)
+                im.verify()
+        with Image.open(docs/'favicon.ico') as im:
+            self.assertTrue({(16,16),(32,32),(48,48),(64,64)}.issubset(im.ico.sizes()))
     def test_central_pages_and_selectors(self):
         for mode,html in [('verify',validate_page(self.manifests)),('full',reproduce_page(self.manifests))]:
             self.assertIn(f'data-command-mode="{mode}"',html)

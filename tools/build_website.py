@@ -15,13 +15,42 @@ def write(path,content):
     path.parent.mkdir(parents=True,exist_ok=True)
     path.write_text(content,encoding='utf-8')
 def code(commands):return '<div class="code-block"><button type="button" class="copy-code" hidden>Copy</button><pre><code>'+esc(commands.strip())+'</code></pre></div>'
-def page(title,root,hero,body,section_links='',active='study'):
+SHARE_DESCRIPTIONS={
+    'study':'Two frontier language models develop and execute optimization algorithms across 12 ESA challenges, improving or matching the public best on 21 of 22 problems.',
+    'challenges':'Explore the optimization problems, AI-developed algorithms, validated results and search histories for all 12 ESA SpOC challenges.',
+    'validate':'Independent validation of the AI-reported solutions, with instructions for checking their fitness and feasibility.',
+    'reproduce':'Run the AI-developed optimization algorithms and compare their newly obtained results with the AI-reported fitness.',
+    'data':'Access the study’s code, Zenodo archives, experimental prompts and research artifacts.'
+}
+def sharing_metadata(title,root,active,canonical_path=None,description=None):
+    base=LINKS['website_url'].rstrip('/')+'/'
+    if canonical_path is None:
+        canonical_path={'study':'','challenges':'challenges/','validate':'validate/',
+                        'reproduce':'reproduce/','data':'data/'}[active]
+    canonical=base+canonical_path
+    preview=base+'assets/social-preview.png'
+    description=description or SHARE_DESCRIPTIONS[active]
+    alt='Study title, two schematic convergence curves crossing a benchmark, and the number of challenges, optimization problems and validated results.'
+    og={'title':title,'type':'website','description':description,'url':canonical,
+        'site_name':'spoc-ai','image':preview,'image:type':'image/png',
+        'image:width':'1200','image:height':'630','image:alt':alt}
+    twitter={'card':'summary_large_image','title':title,'description':description,
+             'image':preview,'image:alt':alt}
+    return (f'<meta name="description" content="{esc(description)}">'
+            f'<link rel="canonical" href="{esc(canonical)}">'
+            +''.join(f'<meta property="og:{k}" content="{esc(v)}">' for k,v in og.items())
+            +''.join(f'<meta name="twitter:{k}" content="{esc(v)}">' for k,v in twitter.items())
+            +f'<link rel="icon" href="{root}favicon.ico" sizes="16x16 32x32 48x48 64x64">'
+            +f'<link rel="icon" type="image/png" sizes="32x32" href="{root}assets/favicon-32.png">'
+            +f'<link rel="apple-touch-icon" sizes="180x180" href="{root}assets/apple-touch-icon.png">')
+
+def page(title,root,hero,body,section_links='',active='study',*,canonical_path=None,share_title=None,description=None):
     links=[('study','Study','index.html'),('challenges','Challenges','challenges/index.html'),('validate','Validate','validate/index.html'),('reproduce','Reproduce','reproduce/index.html'),('data','Data &amp; code','data/index.html')]
     browser_title=STUDY_TITLE if active=='study' else title+' · spoc-ai'
-    social_title=f'<meta property="og:title" content="{esc(browser_title)}">' if active=='study' else ''
+    social=sharing_metadata(share_title or browser_title,root,active,canonical_path,description)
     nav=''.join(f'<a {"aria-current=page" if key==active else ""} href="{root+path}">{label}</a>' for key,label,path in links)
     return f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(browser_title)}</title>{social_title}<link rel="stylesheet" href="{root}assets/research.css"><script defer src="{root}assets/research.js"></script></head>
+<html lang="en" prefix="og: https://ogp.me/ns#"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(browser_title)}</title>{social}<link rel="stylesheet" href="{root}assets/research.css"><script defer src="{root}assets/research.js"></script></head>
 <body id="top"><a class="skip" href="#main">Skip to content</a><header><nav><a class="brand" href="{root}index.html">spoc-ai <span>· Optimization with LLMs</span></a><div class="links">{nav}</div></nav><div class="hero">{hero}</div></header>
 <main id="main" class="container">{section_links}{body}</main>
 <footer><div><span>spoc-ai · ESA SpOC optimization study</span><p class="authors"><strong>Tea Tušar and Jordan N. Cork</strong><br>Department of Intelligent Systems, Jožef Stefan Institute, Ljubljana, Slovenia</p></div><a href="#top">Back to top ↑</a></footer></body></html>'''
@@ -170,7 +199,11 @@ def problem_page(c,p,root):
     if not mo:history+=more
     body+=sect('Search progress',history,'convergence');links.append(('convergence','Search progress'))
     body+=materials(c,p,root);links.append(('materials','Solutions'))
-    return page(title,root,hero(title,intro,crumb),body,section_nav(links),active='challenges')
+    url_path=f'challenges/{cid}/'+('' if single else f'problems/{pid}/')
+    full_title=title if single else f'{c["title"]} — {title}'
+    description=f'{full_title}: AI-developed optimization algorithms, validated fitness comparisons and search histories from the ESA SpOC study.'
+    return page(title,root,hero(title,intro,crumb),body,section_nav(links),active='challenges',
+                canonical_path=url_path,share_title=full_title+' · spoc-ai',description=description)
 
 # Describe fitness comparisons without assigning hypothetical individual ranks.
 HUB_NOTES={
@@ -192,7 +225,9 @@ def hub_page(c,root):
     for p in c['problems']:
         cards.append(f'<article class="card catalog-card"><h3>{esc(p["title"])}</h3><a href="problems/{esc(p["problem_id"])}/index.html">Read problem report →</a></article>')
     body+=sect('Problems','<div class="grid problem-grid">'+''.join(cards)+'</div>','problems');links.append(('problems','Problems'))
-    return page(c['title'],root,hero(c['title'],f'{len(c["problems"])} optimization problems',f'<a href="{root}challenges/index.html">Challenges</a> / {esc(c["title"])}'),body,section_nav(links),active='challenges')
+    return page(c['title'],root,hero(c['title'],f'{len(c["problems"])} optimization problems',f'<a href="{root}challenges/index.html">Challenges</a> / {esc(c["title"])}'),body,section_nav(links),active='challenges',
+                canonical_path=f'challenges/{cid}/',
+                description=f'{c["title"]}: validated results and AI-developed optimization approaches for all {len(c["problems"])} problems in this ESA SpOC challenge.')
 
 def data_page():
     github=LINKS['github_url'];zenodo=LINKS['zenodo_url']
