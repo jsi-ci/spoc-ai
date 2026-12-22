@@ -53,6 +53,15 @@ class BatchTests(unittest.TestCase):
             r=b.recipes('12-luna-tomato-logistics','trajectory-matching',model,'verify',False)
             self.assertTrue(r.linux_only)
             self.assertEqual(r.special,'logistics')
+
+    def test_interferometric_runtime_includes_tbb(self):
+        r=b.recipes('08-interferometric-mission','tiny','chatgpt','verify',True)
+        self.assertIn('tbb=2021.*',r.conda_packages)
+        prefix=ROOT/'runs'/'example-prefix'
+        extra=b.Batch.extra_env(None,r,prefix)
+        self.assertEqual(extra['LD_LIBRARY_PATH'].split(b.os.pathsep),
+                         [str(prefix/'interferometric-venv/lib'),str(prefix/'lib')])
+        self.assertTrue(r.linux_only)
     def test_saved_solution_environments_are_shared_and_lightweight(self):
         for j in b.jobs():
             cid,pid=j['challenge'],j['problem_id']

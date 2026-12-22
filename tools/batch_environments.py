@@ -49,7 +49,9 @@ def recipes(cid, pid, model, phase, linux=True):
             return Recipe('cubes-verify',packages=('numpy==2.3.5','numba==0.68.1','llvmlite==0.50.0','matplotlib==3.10.8'))
         return Recipe('cubes',requirements=(f'{c}/problems/iss/chatgpt/algorithm/requirements.txt',))
     if n=='08':
-        return Recipe('interferometric',special='interferometric',linux_only=True)
+        # The SHA-pinned heyoka binaries depend on the oneTBB ABI (libtbb.so.12).
+        # Supply this runtime explicitly, rather than relying on host packages.
+        return Recipe('interferometric',conda_packages=('tbb=2021.*',),special='interferometric',linux_only=True)
     if n=='09':
         if verify and not linux:
             return Recipe('torso-verify-native',conda_packages=('numpy=2.3.5','scipy=1.17.0','matplotlib-base=3.10.8','pygmo=2.19.7'),

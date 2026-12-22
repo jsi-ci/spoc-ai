@@ -39,7 +39,7 @@ conda activate spoc-ai-rovers-verify
 python tools/verify.py 05-morphing-rovers
 ```
 
-Native Windows verification has not been tested; use WSL if a wheel is unavailable. Native macOS verification can be attempted with the platform's CPU wheels instead (untested):
+Native Windows verification has not been tested; use WSL if a wheel is unavailable. Native macOS verification uses the platform's CPU wheels instead; see the cross-platform check below:
 
 ```sh
 conda create -n spoc-ai-rovers-verify python=3.12 pip -y
@@ -100,4 +100,4 @@ The two large raw CSVs are required for convergence only; the trajectory plot us
 
 ### Cross-platform saved-solution check
 
-Native macOS verification matched Claude’s reference fitness. ChatGPT’s controller remained feasible (30/30 samples), but the native evaluator returned 1.3660098314285278 instead of the Linux reference 1.364320993423462, with 480 rather than 464 moves on the longest mission. The reason is not established; the reference fitness and verification tolerance are unchanged.
+Native macOS verification matched Claude’s reference fitness. ChatGPT’s controller remained feasible (30/30 samples), but the native evaluator returned 1.3660098314285278 instead of the Linux reference 1.364320993423462, with 480 rather than 464 moves on the longest mission. A repeat check in Linux x86-64 Docker matched both reference fitness values exactly. The cause of the platform difference is not established.

@@ -8,7 +8,7 @@ The static website is served from `docs/`. Open `index.html` in a browser or con
 - **Challenges:** `challenges/index.html` — challenge cards with direct problem links. All 22 problem reports use the same structure; the five multi-problem challenge overviews use a common compact results table.
 - **Validate:** `validate/index.html` — independent validation results and a single guide for checking saved solutions.
 - **Reproduce:** `reproduce/index.html` — reproduction status and a single guide for executing the AI-developed algorithms.
-- **Data & code:** `data/index.html` — GitHub and Zenodo links, experimental prompts and plot interpretation.
+- **Data & code:** `data/index.html` — GitHub and Zenodo links, experimental prompts, plot interpretation, licensing, funding and AI disclosure.
 
 Regenerate the site from the repository root with:
 

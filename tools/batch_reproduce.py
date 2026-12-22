@@ -163,6 +163,10 @@ class Batch:
         return [*base,'python',*args]
 
     def extra_env(self, r, prefix):
+        if r.special=='interferometric':
+            # Use the byte-identical libraries unpacked by the original installer
+            # first, followed by its isolated Conda runtime (including oneTBB).
+            return {'LD_LIBRARY_PATH':os.pathsep.join(map(str,(prefix/'interferometric-venv/lib',prefix/'lib')))}
         if r.special=='logistics':
             pk=prefix/'logistics-pk/.pk2/lib'
             return {'PYTHONPATH':str(pk/'python3.12/site-packages'),'LD_LIBRARY_PATH':str(pk)}
@@ -202,7 +206,7 @@ class Batch:
                 if r.special=='interferometric':
                     steps.append(('original-installer',[self.conda,'run','--no-capture-output','-p',str(prefix),'bash',
                                                        str(ROOT/INTERFEROMETRIC/'install.sh'),str(prefix/'interferometric-venv')],
-                                  {'PYTHON':str(prefix/'bin/python')}))
+                                  {'PYTHON':str(prefix/'bin/python'),**self.extra_env(r,prefix)}))
                 for label,cmd,extra in steps:
                     ev=self.call(cmd,self.path/'environments'/key/f'{len(item["steps"]):02d}-{label}.log',
                                  extra={'CONDA_ALWAYS_YES':'true',**extra})

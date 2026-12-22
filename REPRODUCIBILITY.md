@@ -96,9 +96,10 @@ QCC and Torso use conda-forge's PyGMO 2.19.7 instead of the Linux PyPI
 2.20.0 build. The Torso verifier uses native PyTorch 2.6.0. Advertising tries
 the exact Heyoka Python binding via conda-forge (`heyoka.py=7.15.0`).
 These compatibility recipes are not replacement optimization environments.
-Not all have been tested on Apple Silicon; in particular the pinned Heyoka
-Conda build may not exist. Native rover verification differed slightly from
-the Linux reference for ChatGPT. No version downgrade is made.
+The December 22 native Apple Silicon batch successfully repeated 35 of the
+36 evaluable model–problem checks; ChatGPT's feasible rover solution differed
+slightly from the Linux reference. All eight Linux-only checks were skipped
+natively. No version downgrade is made.
 The native recipe and imported versions are recorded in the batch manifest.
 If a setup fails or the result differs, use the reference recipe below.
 
@@ -131,6 +132,24 @@ bash tools/run_linux_batch.sh --mode verify --challenge 12 --problem trajectory-
 bash tools/run_linux_batch.sh --mode full --challenge 08 --model chatgpt --problem tiny
 ```
 
+All 44 saved model–problem results were successfully validated again on
+December 22, using native macOS and Linux x86-64 in Docker. Of these, 40
+matched the reference fitness exactly and four within the documented
+evaluator tolerances. The Linux batches confirmed both Logistics trajectory
+results, both Morphing Rovers results and all six Interferometric Mission
+results. The Interferometric Mission environment supplies oneTBB alongside
+the original SHA-pinned libraries; the setup and all six checks were
+confirmed in Docker. To validate just that challenge:
+
+```sh
+bash tools/run_linux_batch.sh --mode verify --challenge 08
+```
+
+This creates a new batch and does not overwrite previous reports. See the
+[repeat-validation summary](results/repeat-validation.csv) and
+[batch evidence](results/repeat-validation-evidence.json) for the recorded
+outcomes.
+
 The same launcher also accepts the batch controller's `--plan`, `--resume`,
 and other arguments, with paths relative to the repository root.
 A report produced in the container uses Linux paths internally; the archive
@@ -152,7 +171,7 @@ require network access; unavailable pins or data are recorded as setup failures
 rather than silently replacing dependencies. The Linux KTTSP verification recipe
 uses the delivered SHA-pinned minimal PyKEP installer; the Interferometric and
 Logistics installers are likewise reused. No historical optimized input is
-supplied to the new search. Claude's unavailable Logistics results are skipped.
+supplied to the new search.
 
 Every batch produces `runs/batches/<batch-id>/batch-report.zip`. This and all other new reproduction outputs stay local in the Git-ignored runs/ folder. Use zenodo/ for local preparation of publication archives. The public repository records only concise reproduction assessments. The batch includes:
 
@@ -170,6 +189,11 @@ Upload **only the final batch-report ZIP** for review, or send individual run
 reports if preferred. The batch manifest records whether verification passed;
 a valid new result can legitimately differ from the historical winner. Review
 log tails before sharing if they contain private local path names.
+
+The compact public repeat-validation assessment is generated from saved-solution
+batch reports using `tools/audit_validation_batches.py`. Supply all relevant
+report ZIPs together to keep the history of platform-specific attempts. Raw
+reports, commands, local paths and installation logs are not published.
 
 Press Ctrl+C once to interrupt the current batch and generate a partial report.
 Resume unfinished jobs without repeating completed steps by using the exact

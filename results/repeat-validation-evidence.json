@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "total_cases": 44,
+  "counts": {
+    "matched": 44
+  },
+  "receipts": [
+    {
+      "sha256": "068dce0c2174de4324cce78620ace01f6a2baced8a9c6a799499ab7d2a235009",
+      "platform": "macOS arm64",
+      "completed_utc": "2026-12-22T02:34:29.174954+00:00",
+      "counts": {
+        "passed": 35,
+        "failed": 1,
+        "unsupported_platform": 8
+      },
+      "tool_hash_count": 91,
+      "tool_hash_differences": [
+        "batch_environments.py",
+        "batch_reproduce.py",
+        "build_website.py",
+        "website_guides.py"
+      ]
+    },
+    {
+      "sha256": "98d50108fff49f41356f205764f1d8916ff16647fd74170e7668fec358bae2d6",
+      "platform": "Linux x86-64 (Docker)",
+      "completed_utc": "2026-12-22T02:30:30.394015+00:00",
+      "counts": {
+        "setup_failed": 6,
+        "passed": 2
+      },
+      "tool_hash_count": 91,
+      "tool_hash_differences": [
+        "batch_environments.py",
+        "batch_reproduce.py",
+        "build_website.py",
+        "website_guides.py"
+      ]
+    },
+    {
+      "sha256": "ebe02775fdf1f42da21d36690baa6f23856945884dd03f66a907267f03f88abc",
+      "platform": "Linux x86-64 (Docker)",
+      "completed_utc": "2026-12-22T02:44:44.442946+00:00",
+      "counts": {
+        "passed": 2,
+        "setup_failed": 6
+      },
+      "tool_hash_count": 91,
+      "tool_hash_differences": [
+        "batch_environments.py",
+        "batch_reproduce.py",
+        "build_website.py",
+        "website_guides.py"
+      ]
+    },
+    {
+      "sha256": "853470f9ee6458e6920a616c1f9dad1f4e735096ce77bd208624338312f947b6",
+      "platform": "Linux x86-64 (Docker)",
+      "completed_utc": "2026-12-22T02:55:29.670138+00:00",
+      "counts": {
+        "passed": 6
+      },
+      "tool_hash_count": 92,
+      "tool_hash_differences": [
+        "build_website.py",
+        "website_guides.py"
+      ]
+    }
+  ],
+  "evaluated_attempts": 46,
+  "all_evaluated_attempts_feasible": true
+}

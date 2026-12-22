@@ -41,9 +41,37 @@ def validate_page(manifests):
     total=exact+rounded+other
     body=sect('What we validated',f'''<p class="lede">Validation checks the solutions reported by the two AI models, not the optimization algorithms used to obtain them. We recomputed the competition fitness and checked solution feasibility using ESA’s evaluation code and problem data.</p><div class="bigstats study-stats"><div><b>{feasible}/{total}</b><span>Feasible results</span></div><div><b>{exact}</b><span>Exact fitness matches</span></div><div><b>{rounded}</b><span>Matches at reported precision</span></div></div><p>All {total} model–problem results agree with the reported fitness at its stated precision. For a bi-objective problem, validation evaluates the complete delivered set and computes its negative hypervolume. The <a href="../challenges/index.html">problem reports</a> show the public best, {REPORTED}, {VALIDATED}, agreement and solution properties.</p><p>Programmable Cubes is a special case: Claude’s saved vectors contained invalid unused padding. The repository normalizes only the ignored slots, without changing the active command sequences or fitness. Delivery Scheduling also has a small floating-point summation-order effect; its physical objective is unchanged.</p>''','assessment')
     body+=sect('Validation results','''<p>The values below are validated fitness; agreement is with the AI-reported fitness. Select a problem for the full comparison.</p><div class="scroll"><table class="validation-table"><thead><tr><th scope="col">Problem</th><th scope="col" class="gpt-heading">ChatGPT</th><th scope="col" class="claude-heading">Claude</th></tr></thead><tbody>'''+''.join(entries)+'</tbody></table></div><p><a href="../assets/fitness-claims.csv">Download the full comparison (CSV)</a>.</p>','results')
+    nav=[('assessment','Our validation'),('results','Results')]
+    evidence_path=ROOT/'results/repeat-validation-evidence.json'
+    if evidence_path.is_file():
+        evidence=load_json(evidence_path);counts=evidence['counts'];matched=counts.get('matched',0)
+        discrepancy=counts.get('evaluated_without_match',0);failed=counts.get('setup_failed',0)
+        import csv
+        with (ROOT/'results/repeat-validation.csv').open(newline='',encoding='utf-8') as f:
+            attempts=list(csv.DictReader(f))
+        repeat_text=f'<p>We repeated the saved-solution checks on a second computer, using native macOS and Linux x86-64 in Docker. <strong>{matched} of {evidence["total_cases"]}</strong> model–problem results matched on at least one of the tested platforms.'
+        from decimal import Decimal
+        exact_cases={(r['challenge'],r['problem_id'],r['model']) for r in attempts if r['status']=='passed' and Decimal(r['current_fitness'])==Decimal(r['validated_fitness'])}
+        if matched:
+            repeat_text+=f' {len(exact_cases)} matched the reference fitness exactly'
+            if matched>len(exact_cases):repeat_text+=f'; {matched-len(exact_cases)} matched within the documented evaluator tolerance'
+            repeat_text+='.'
+        if discrepancy:repeat_text+=f' {discrepancy} returned a different fitness without a matching repeat check yet.'
+        if failed:repeat_text+=f' {failed} could not yet be evaluated because environment installation failed.'
+        repeat_text+='</p>'
+        if evidence['all_evaluated_attempts_feasible']:repeat_text+='<p>Every solution evaluated in these repeat checks was feasible.</p>'
+        rover=next((r for r in attempts if r['challenge']=='05-morphing-rovers' and r['model']=='chatgpt' and r['platform']=='macOS arm64' and r['status']=='failed'),None)
+        if rover:
+            rover_linux_matches={r['model'] for r in attempts if r['challenge']=='05-morphing-rovers' and r['platform'].startswith('Linux') and r['status']=='passed'}
+            resolved=' Both models’ Morphing Rovers results matched the reference fitness exactly on Linux.' if rover_linux_matches==set(MODELS) else ' The reference computation used Linux.'
+            repeat_text+=f'<p>ChatGPT’s Morphing Rovers solution returned {score(float(rover["current_fitness"]),9)} on macOS, compared with the reference {score(float(rover["validated_fitness"]),9)}. It still improves on the public best.{resolved}</p>'
+        if any(r['status']=='setup_failed' and 'libtbb.so.12' in r['note'] for r in attempts):
+            if failed:repeat_text+='<p>The remaining checks are for Interferometric Mission, where a missing runtime library prevented evaluator initialization on Linux. These attempts did not evaluate the solutions.</p>'
+        repeat_text+='<p><a href="../assets/repeat-validation.csv">Repeat-validation results (CSV)</a> · <a href="../assets/repeat-validation-evidence.json">Batch provenance (JSON)</a>. These checks are kept separate from the reference validation above.</p>'
+        body+=sect('Repeat validation',repeat_text,'repeat-results');nav.append(('repeat-results','Repeat validation'))
     body+=sect('Validate on your computer',setup(code)+'<h3>All solutions</h3>'+code('python tools/batch_reproduce.py --mode verify')+'<p>No optimizer execution or Zenodo archive is needed. The script prepares ESA data where necessary. '+ 'It writes a concise <code>summary.csv</code> comparison and the full result dictionaries to a compact <code>batch-report.zip</code> under <code>runs/batches/</code>.</p><h3 id="individual">A particular solution</h3>'+selector(manifests,'verify',code)+ '<h3>Platform requirements</h3>'+linux_notes(code,'verify'),'run')
     body+=sect('Understand the result','''<p>In the summary, look at the current fitness, feasibility and whether it matches the AI-reported fitness and our validated fitness. Both agreement flags should be true for a successful repeat validation. A rounded report is compared at its stated precision, not as though all digits were reported.</p><p>A successful validation is evidence that the solution achieves its fitness. It does not show that rerunning the algorithm finds that solution. For the latter, see <a href="../reproduce/index.html">Reproduce</a>.</p>''','interpret')
-    return page('Validate','../',hero('Validate the solutions','Check the fitness and feasibility of the AI-reported solutions using the ESA evaluators.'),body,section_nav([('assessment','Our validation'),('results','Results'),('run','Validate yourself'),('interpret','Interpretation')]),active='validate')
+    return page('Validate','../',hero('Validate the solutions','Check the fitness and feasibility of the AI-reported solutions using the ESA evaluators.'),body,section_nav(nav+[('run','Validate yourself'),('interpret','Interpretation')]),active='validate')
 
 def reproduce_page(manifests):
     from build_website import page,hero,sect,code,section_nav

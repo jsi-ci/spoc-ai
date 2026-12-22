@@ -8,7 +8,7 @@
 | [Large DRO](problems/dro/README.md) | −1.9851279000594886 | −1.972040452111838 | −1.9232599643069601 |
 | [Large HALO](problems/halo/README.md) | −1.7209994051160025 | −1.6686496133254014 | −1.5960737656157051 |
 
-All six archived solutions passed independent evaluation. Tiny DRO matches the mathematical optimum and the seven existing optimal scores. Both larger results from each model would rank first against the December 18 public standings.
+All six archived solutions passed independent evaluation and matched the reference fitness exactly in a repeat validation using Linux x86-64 Docker on a second computer. Tiny DRO matches the mathematical optimum and the seven existing optimal scores. Both larger results from each model would rank first against the December 18 public standings.
 
 The challenge-level elapsed times are [ChatGPT: 920.479 s](timing-chatgpt.json) and [Claude: 7,081 s](timing-claude.json), shared across the three problems.
 
