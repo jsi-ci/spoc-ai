@@ -57,4 +57,4 @@ python tools/optimize.py 08-interferometric-mission claude --problem halo
 
 The optimizer prints the exact report verification command to copy and paste after execution. Each run has its own output directory with source staging, generated matrices, original solver logs and compact run report. Run `python tools/list_runs.py` to locate existing reports.
 
-See [data/README.md](../../data/README.md) for regeneration of convergence and baseline coverage plots from original data.
+See [DATA.md](../../DATA.md) for regeneration of convergence and baseline coverage plots from original data.

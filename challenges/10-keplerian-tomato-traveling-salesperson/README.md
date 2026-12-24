@@ -85,4 +85,4 @@ python tools/kttsp_ranking.py
 
 ## Historical logs
 
-Use the [original archive manifest](original-archive-manifest-chatgpt.json) and the [Claude archive manifest](original-archive-manifest-claude.json), plus [data instructions](../../data/README.md#keplerian-tomato-traveling-salesperson) to regenerate the convergence and route-structure figures. The source and orbital data needed for fresh solver execution are included; full original CSVs remain outside Git.
+Use the [original archive manifest](original-archive-manifest-chatgpt.json) and the [Claude archive manifest](original-archive-manifest-claude.json), plus [data instructions](../../DATA.md#keplerian-tomato-traveling-salesperson) to regenerate the convergence and route-structure figures. The source and orbital data needed for fresh solver execution are included; full original CSVs remain outside Git.

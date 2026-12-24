@@ -53,7 +53,7 @@ The wrapper validates the full log hash and copies only the original pre-diversi
 
 ## Historical data
 
-The original log is external. The small derived convergence plot and the verification/audit files are bundled. See [data instructions](../../../../data/README.md#luna-tomato-logistics). The [website reproducibility assessment](../../../../docs/reproduce/index.html#12-luna-tomato-logistics-matching-i) records actual new executions.
+The original log is external. The small derived convergence plot and the verification/audit files are bundled. See [data instructions](../../../../DATA.md#luna-tomato-logistics). The [website reproducibility assessment](../../../../docs/reproduce/index.html#12-luna-tomato-logistics-matching-i) records actual new executions.
 
 ## Observed reproduction outcome
 

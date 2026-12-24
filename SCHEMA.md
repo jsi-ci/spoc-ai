@@ -65,3 +65,17 @@ The canonical `solution.json` contains 779 integer orbit counts (0–5) followed
 Matching I and II use binary decision vectors of 25,000 and 92,103 entries, respectively. A selected triple reserves exactly one ID in each of three groups. The official fitness is negative delivered weight, or zero for conflicting selections. The original gzip journals contain packed, Base64-encoded full vectors with evaluation IDs and per-run provenance. The two concatenated gzip members of Matching I must both be read. New runs use the original differential XOR representation; the wrapper expands it to compare the incumbent and records a small convergence table.
 
 Trajectory Matching uses 400 rows of 21 values (three assignment IDs, epoch, initial state, three impulses and two coast durations). The six complete historic evaluations reference full JSON representations. Original arithmetic-only and interrupted records remain separate. The independently checked transfer table records the physical flight duration, delta-v, available mass, delivery capacity and delivered mass, with original ESA transfer validity. The wrapper regenerates pairing and cold arc libraries from official data; the separately labeled warm run uses nine archived optimized arc/state files. Original problem clocks overlap, so the complete challenge wall time is reported once, in `timing-chatgpt.json`.
+
+
+## Consolidated reproduction campaign
+
+`results/reproduction-summary.json` contains one entry per model–problem pair,
+derived from the four full-run batches. It records the selected report identifier,
+report digest, platform, elapsed time when available, validated fitness, public
+best, reproduced fitness (only for feasible newly evaluated results), comparison
+with the validated fitness, public comparison, and concise failure notes. Exact
+and roundoff-scale agreement are separate. A failed feasibility check is not a
+comparable reproduced fitness; a hardware-incompatible case is not an executed
+search. The most recent batch covering each pair is selected, not the best score.
+The file contains no decision vectors, raw logs or full run reports. Rebuild it
+with `tools/audit_reproduction_batches.py` using the local batch-report ZIPs.

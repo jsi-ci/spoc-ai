@@ -51,4 +51,4 @@ python tools/optimize.py 06-wormhole-transportation-network claude --with-develo
 
 This uses the original solver and the original cut pool, with both byte hashes checked. Parallel timed search makes exact matching uncertain. Full runs may take longer than the nominal solver budget because the original root preparation and shutdown are not strictly time-limited.
 
-Copy the verification command printed at the end of either optimization. Raw logs remain outside Git; see [data instructions](../../../../data/README.md).
+Copy the verification command printed at the end of either optimization. Raw logs remain outside Git; see [data instructions](../../../../DATA.md).

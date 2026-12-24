@@ -11,4 +11,4 @@ Select spacecraft orbits and phases so that their combined occultations approxim
 
 Both original 4,674-variable vectors pass the bounds and ESA's evaluator. ChatGPT's 2,660 official records replayed exactly. Claude's merged 54,705-row log includes selected prototype fleets rescored after search and 2,916 final-run official worker calls; all final-run calls were independently replayed within CSV rounding precision. No global optimum is established.
 
-See the [problem README](problems/main/README.md) for the Conda environment, verification, fresh selected-branch execution and optional conditional replay. The full log remains external to Git; see the [data instructions](../../data/README.md#luna-tomato-advertising).
+See the [problem README](problems/main/README.md) for the Conda environment, verification, fresh selected-branch execution and optional conditional replay. The full log remains external to Git; see the [data instructions](../../DATA.md#luna-tomato-advertising).

@@ -58,4 +58,4 @@ Recompute the projected rank offline from the original public snapshot:
 python tools/logistics_ranking.py
 ```
 
-The complete original evaluation records and large intermediate diagnostics remain outside Git. See the original archive manifests ([ChatGPT](original-archive-manifest-chatgpt.json), [Claude](original-archive-manifest-claude.json)) and [external research-data instructions](../../data/README.md#luna-tomato-logistics).
+The complete original evaluation records and large intermediate diagnostics remain outside Git. See the original archive manifests ([ChatGPT](original-archive-manifest-chatgpt.json), [Claude](original-archive-manifest-claude.json)) and [external research-data instructions](../../DATA.md#luna-tomato-logistics).

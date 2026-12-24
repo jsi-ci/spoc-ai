@@ -48,7 +48,7 @@ The original 11-iteration warm driver starts from nine saved optimized arc and s
 
 ## Historical data
 
-The original log is external. The small derived convergence plot and the verification/audit files are bundled. See [data instructions](../../../../data/README.md#luna-tomato-logistics). The [website reproducibility assessment](../../../../docs/reproduce/index.html#12-luna-tomato-logistics-trajectory-matching) records actual new executions.
+The original log is external. The small derived convergence plot and the verification/audit files are bundled. See [data instructions](../../../../DATA.md#luna-tomato-logistics). The [website reproducibility assessment](../../../../docs/reproduce/index.html#12-luna-tomato-logistics-trajectory-matching) records actual new executions.
 
 ## Observed reproduction outcome
 

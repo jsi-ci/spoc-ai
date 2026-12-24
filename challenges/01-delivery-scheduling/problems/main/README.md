@@ -88,4 +88,4 @@ python tools/reproduce.py 01-delivery-scheduling claude --pool-archive "/path/to
 
 The first command uses ChatGPT's original ten saved seed proposals and original generator defaults. The second runs the existing delivered fixed-window optimizer at the original seed and target. The Claude check uses recovered historical load pools and the winning pattern, with the final delivered source and an explicitly chosen replay limit. These are conditional optimization checks. On Windows via WSL, use a Linux-style pool path such as `/mnt/c/path/to/load-pools.zip`.
 
-See the [external data instructions](../../../../data/README.md) for historical logs and convergence, and the [challenge web page](../../../../docs/challenges/01-delivery-scheduling/index.html) for the accessible research summary.
+See the [external data instructions](../../../../DATA.md) for historical logs and convergence, and the [challenge web page](../../../../docs/challenges/01-delivery-scheduling/index.html) for the accessible research summary.

@@ -28,7 +28,7 @@ python tools/optimize.py 07-programmable-cubes chatgpt --problem enterprise
 
 The same verification commands apply on native Windows and macOS where the pinned dependencies are available. For macOS native optimization, GNU g++ (not the Apple Clang alias) is required and untested; using Linux is recommended. The optimizer prints the exact report verification command to copy and paste after execution. Each problem's optional `--decisive` mode uses an original optimized starting path and only repeats final refinement.
 
-See [data/README.md](../../data/README.md) for regeneration of the convergence and layout plots. The original source, including exploratory branches, is preserved; use the repository-level commands for execution in the refactored layout.
+See [DATA.md](../../DATA.md) for regeneration of the convergence and layout plots. The original source, including exploratory branches, is preserved; use the repository-level commands for execution in the refactored layout.
 
 ### Claude
 

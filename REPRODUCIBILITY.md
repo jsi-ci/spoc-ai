@@ -16,6 +16,25 @@ The new-run verifier `tools/verify_run.py` distinguishes the new run's reported 
 
 ## Batch verification and reproduction
 
+### Reproduction campaign results
+
+The four full-run batches produced feasible new solutions or sets for 38 of the
+44 model–problem combinations, with 15 matching the validated fitness (13
+exactly and two to numerical precision), nine improving it and 14 obtaining
+worse fitness. Thirty matched or improved on the public best. Three executions
+did not produce feasible solutions; three Claude Luna Tomato Logistics programs
+could not run on the tested hardware because they require AVX-512 and GNU
+libmvec on Linux x86-64. The results are presented on the study homepage,
+individual problem pages and the [Reproduce page](docs/reproduce/index.html).
+
+The compact `results/reproduction-summary.json` is derived from the four
+batch-report ZIPs using `tools/audit_reproduction_batches.py`. It selects the
+most recent batch for each case rather than the best score; it excludes
+quick tests, conditional replays, and earlier development tests. The full
+reports and newly generated solutions are retained locally under `runs/`.
+The historical search sequences are not established by this campaign.
+
+
 Use the batch controller if you want to test many problems without manually
 creating and activating every Conda environment. From the repository root, in
 a Conda-enabled terminal (Python 3.10 or later for the controller):
@@ -340,7 +359,7 @@ Windows PowerShell:
 New-Item -ItemType Directory -Force results_all/chatgpt, results_all/claude
 ```
 
-Extract the complete original model outputs into the corresponding folders. The data-processing instructions in [data/README.md](data/README.md) support building external historical datasets from the preserved archives.
+Extract the complete original model outputs into the corresponding folders. The data-processing instructions in [DATA.md](DATA.md) support building external historical datasets from the preserved archives.
 
 ## Validation status
 

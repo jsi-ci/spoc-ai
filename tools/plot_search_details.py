@@ -1,7 +1,7 @@
 """Generate plot-ready, representation-free histories and detailed search figures.
 
 Original large data are extracted with the challenge's preparation instructions in
-data/README.md. Never synthesize missing points from improvement-only curves.
+DATA.md. Never synthesize missing points from improvement-only curves.
 Default regenerates figures from committed compact data; --extract refreshes
 them from available, hash-checked originals, preserving existing compact data.
 """

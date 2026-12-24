@@ -7,6 +7,7 @@ import csv
 from common import ROOT, load_json, problem_path
 from study_summary import duration
 from fitness_claims import comparison_fields
+from reproduction_results import entry, badge, public_label, compact
 
 MODELS=('chatgpt','claude')
 NAMES={'chatgpt':'ChatGPT','claude':'Claude'}
@@ -64,8 +65,11 @@ def outcome(row):
 def row(label,values,cls=''):
     return '<tr'+(f' class="{cls}"' if cls else '')+'><th scope="row">'+escape(label)+'</th>'+''.join('<td>'+str(v)+'</td>' for v in values)+'</tr>'
 
-def paired_table(rows,cls='paired-results'):
-    return '<div class="scroll"><table class="'+cls+'"><thead><tr><th scope="col">Measure</th><th scope="col" class="gpt-heading">ChatGPT</th><th scope="col" class="claude-heading">Claude</th></tr></thead><tbody>'+''.join(rows)+'</tbody></table></div>'
+def paired_table(groups,cls='paired-results'):
+    bodies=[]
+    for title,rows in groups:
+        bodies.append('<tbody><tr class="results-group"><th scope="rowgroup" colspan="3">'+escape(title)+'</th></tr>'+''.join(rows)+'</tbody>')
+    return '<div class="scroll"><table class="'+cls+'"><thead><tr><th scope="col">Measure</th><th scope="col" class="gpt-heading">ChatGPT</th><th scope="col" class="claude-heading">Claude</th></tr></thead>'+''.join(bodies)+'</table></div>'
 
 def property_rows(num,pid,results):
     g,a=results
@@ -96,26 +100,39 @@ def problem_results(c,p):
     g,a=records
     public=g[0]['archived_public_best']
     if Decimal(public)!=Decimal(a[0]['archived_public_best']):raise ValueError('Public benchmarks differ')
-    rows=[row(PUBLIC,[score(public),score(public)],'benchmark-row'),
-          row(REPORTED,[score(f['reported_fitness_text']) for _,_,f in records]),
-          row(VALIDATED,[score(r['official_fitness']) for r,_,_ in records],'validated-row'),
-          row('Matches AI-reported fitness',[escape(AGREEMENT[f['reported_fitness_agreement']]) for _,_,f in records]),
-          row('Compared with public best',[outcome(r) for r,_,_ in records]),
-          row('Feasible',['Yes' if m['result']['feasible'] else 'No' for _,m,_ in records])]
-    rows+=property_rows(c['challenge_id'][:2],p['problem_id'],[m['result'] for _,m,_ in records])
-    if len(c['problems'])==1:rows.append(row('Total task time',[escape(duration(timing_index()[c['challenge_id'],m]['total_elapsed_seconds'])) for m in MODELS]))
-    return '<p class="muted">Lower fitness is better. Public best checked on December 18.</p>'+paired_table(rows)
+    solutions=[row(PUBLIC,[score(public),score(public)],'benchmark-row'),
+               row(REPORTED,[score(f['reported_fitness_text']) for _,_,f in records])]
+    solutions+=property_rows(c['challenge_id'][:2],p['problem_id'],[m['result'] for _,m,_ in records])
+    if len(c['problems'])==1:solutions.append(row('Total task time',[escape(duration(timing_index()[c['challenge_id'],m]['total_elapsed_seconds'])) for m in MODELS]))
+    validation=[row(VALIDATED,[score(r['official_fitness']) for r,_,_ in records],'validated-row'),
+                row('Feasible',['Yes' if m['result']['feasible'] else 'No' for _,m,_ in records]),
+                row('Matches AI-reported fitness',[escape(AGREEMENT[f['reported_fitness_agreement']]) for _,_,f in records]),
+                row('Compared with public best',[outcome(r) for r,_,_ in records])]
+    groups=[('AI-delivered solutions',solutions),('Validation',validation)]
+    reproduction=[entry(c['challenge_id'],p['problem_id'],m) for m in MODELS]
+    notes=''
+    if all(reproduction):
+        reproduced=[
+            row('Reproduced fitness',[score(e['reproduced_fitness']) for e in reproduction],'reproduced-row'),
+            row('Reproduction status',[badge(e) for e in reproduction]),
+            row('Reproduced vs. public best',[escape(public_label(e)[0]) for e in reproduction])
+        ]
+        groups.append(('Reproduction',reproduced))
+        notes=''.join(f'<p class="muted"><strong>Reproduction — {NAMES[m]}:</strong> {escape(e["note"])}</p>' for m,e in zip(MODELS,reproduction) if e['note'])
+    return ('<p class="muted">Lower fitness is better. Public best checked on December 18. Solution properties are calculated independently from the AI-delivered solutions. Validation checks those same solutions; reproduction measures newly generated results.</p>'
+            +paired_table(groups)+notes)
 
 def hub_results(c):
     rows=[]
     for p in c['problems']:
         g,a=[record(c,p,m) for m in MODELS]
         pub=g[0]['archived_public_best']
-        vals=[score(r['official_fitness'],9 if c['challenge_id'].startswith('08') else 6)+'<small>'+outcome(r)+'</small>' for r,_,_ in (g,a)]
+        places=9 if c['challenge_id'].startswith('08') else 6
+        vals=[score(r['official_fitness'],places)+'<small>'+outcome(r)+'</small>'+compact(entry(c['challenge_id'],p['problem_id'],model),lambda v:score(v,places)) for (r,_,_),model in zip((g,a),MODELS)]
         link=f'<a href="problems/{escape(p["problem_id"])}/index.html">{escape(p["title"])}</a>'
         rows.append(f'<tr><th scope="row">{link}</th><td>{score(pub,9 if c["challenge_id"].startswith("08") else 6)}</td>'+''.join(f'<td>{x}</td>' for x in vals)+'</tr>')
     times=[duration(timing_index()[c['challenge_id'],m]['total_elapsed_seconds']) for m in MODELS]
-    return '<p class="muted">Validated fitness (lower is better). Public best checked on December 18.</p><div class="scroll"><table class="hub-results"><thead><tr><th scope="col">Problem</th><th scope="col">'+PUBLIC+'</th><th scope="col" class="gpt-heading">ChatGPT</th><th scope="col" class="claude-heading">Claude</th></tr></thead><tbody>'+''.join(rows)+'</tbody><tfoot><tr><th scope="row" colspan="2">Total task time (whole challenge)</th>'+''.join('<td>'+escape(x)+'</td>' for x in times)+'</tr></tfoot></table></div><p class="muted">The models worked on these problems in a single session. Search stages can overlap, so the task time belongs to the whole challenge.</p>'
+    return '<p class="muted">Validated fitness (compared with the public best) and reproduced fitness (compared with the validated fitness). Lower is better. Public best checked on December 18.</p><div class="scroll"><table class="hub-results"><thead><tr><th scope="col">Problem</th><th scope="col">'+PUBLIC+'</th><th scope="col" class="gpt-heading">ChatGPT</th><th scope="col" class="claude-heading">Claude</th></tr></thead><tbody>'+''.join(rows)+'</tbody><tfoot><tr><th scope="row" colspan="2">Total task time (whole challenge)</th>'+''.join('<td>'+escape(x)+'</td>' for x in times)+'</tr></tfoot></table></div><p class="muted">The models worked on these problems in a single session. Search stages can overlap, so the task time belongs to the whole challenge.</p>'
 
 def problem_href(c,p,root=''):
     return root+'challenges/'+c['challenge_id']+'/'+('problems/'+p['problem_id']+'/' if len(c['problems'])>1 else '')+'index.html'

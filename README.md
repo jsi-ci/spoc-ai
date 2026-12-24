@@ -55,7 +55,7 @@ See the [study website](https://jsi-ci.github.io/spoc-ai/) for the full results,
 - `docs/`: website source; see [website development instructions](docs/README.md).
 - `prompts/`: the [exact experimental prompts](prompts/PROMPTS.md).
 
-The [Zenodo record](https://zenodo.org/records/25509660) preserves the complete collected AI experiment outputs, including available evaluation logs, large intermediate files, retrospective explanations and prompts. Large data are not required to validate the saved solutions. For historical data restoration, see [data/README.md](data/README.md).
+The [Zenodo record](https://zenodo.org/records/25509660) preserves the complete collected AI experiment outputs, including available evaluation logs, large intermediate files, retrospective explanations and prompts. Large data are not required to validate the saved solutions. For historical data restoration, see [DATA.md](DATA.md).
 
 ## Validate and reproduce
 

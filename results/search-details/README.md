@@ -35,7 +35,7 @@ candidates are not equal to counts of solver-internal proposals.
 The `--extract` command streams the original log paths documented by the per-challenge data
 and audit manifests, checking SHA-256 where available, and writes the compact tables. If a
 source is missing, its plot manifest records that status and existing derived data remain
-available. Use [the data assembly instructions](../../data/README.md) to restore the
+available. Use [the data assembly instructions](../../DATA.md) to restore the
 original paths. No original data are changed. All currently bundled point tables can be
 redrawn without downloading the larger logs:
 
