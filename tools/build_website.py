@@ -79,18 +79,29 @@ def catalog(manifests,root):
     return '<div class="grid catalog-grid">'+''.join(cards)+'</div>'
 
 def optimization_prompt():
-    """Display the single-problem task instructions verbatim from the prompt archive."""
+    """Present the core task and three expandable full prompt templates."""
     prompts=(ROOT/'prompts/PROMPTS.md').read_text(encoding='utf-8')
+    opening="See ESA's Space Optimization Competition challenge <NAME>: <URL>"
     single=prompts.split('## OPT-SINGLE',1)[1].split('## OPT-MULTI',1)[0]
-    common=single.split('**Then use the following common instructions:**\n\n```text\n',1)[1]
-    core,_=common.split('\n\nDeliverables:',1)
-    opening="See ESA's Space Optimization Competition challenge <NAME>: <LINK>"
+    multi=prompts.split('## OPT-MULTI',1)[1].split('## EXPLAIN',1)[0]
+    explain=prompts.split('## EXPLAIN',1)[1]
+    def common(section):
+        return section.split('**Then use the following common instructions:**\n\n```text\n',1)[1].split('\n```',1)[0]
+    single_text=common(single)
+    multi_text=common(multi)
+    explanation=explain.split('```text\n',1)[1].split('\n```',1)[0]
+    core=single_text.split('\n\nDeliverables:',1)[0]
     paragraphs=''.join(f'<p>{esc(p)}</p>' for p in (opening,*core.split('\n\n')))
-    return ('<div class="experiment-prompt"><h3>Core optimization prompt</h3>'
-            '<blockquote cite="assets/prompts.md">'+paragraphs+'</blockquote>'
+    variants=[('Optimization prompt — single-problem challenges',opening+'\n\n'+single_text),
+              ('Optimization prompt — multi-problem challenges',opening+'\n\n'+multi_text),
+              ('Retrospective explanation prompt',explanation)]
+    details=''.join(f'<details class="prompt-details"><summary>{esc(label)}</summary><pre class="full-prompt">{esc(content)}</pre></details>' for label,content in variants)
+    return ('<div class="experiment-prompt" id="experimental-prompts"><h3>Core optimization prompt</h3>'
+            '<blockquote class="core-prompt">'+paragraphs+'</blockquote>'
             '<p>For multi-problem challenges, the objective was to achieve first place on all current leaderboards. '
-            'The <a href="assets/prompts.md">complete experimental prompts</a> include the requested deliverables, '
-            'both optimization prompt variants and the retrospective explanation prompt.</p></div>')
+            'The full optimization prompts below include the deliverables requested from the models. The placeholders '
+            '<code>&lt;NAME&gt;</code> and <code>&lt;URL&gt;</code> were replaced with the corresponding challenge name and URL.</p>'
+            +details+'</div>')
 
 def home(manifests):
     intro='Given only a simple prompt, two frontier language models would have won all 12 challenges in ESA’s Space Optimization Competition (SpOC).'
@@ -99,7 +110,7 @@ def home(manifests):
 <div class="grid"><article class="card gpt"><h3>ChatGPT</h3><p>ChatGPT 6.3 Astra Pro</p></article><article class="card claude"><h3>Claude</h3><p>Claude Opus 5.5 Extra</p></article></div><p class="muted" style="margin-top:12px">Model names are the labels used when the experiments were conducted.</p>''','question')
     body+=summary_sections(manifests)
     body+=sect('Experimental design','''<div class="process"><article><h3>Independent sessions</h3><p>Each model was prompted separately for every challenge in a new chat, with memory disabled. Challenges with several problems were handled together in that challenge's session.</p></article><article><h3>A simple task</h3><p>The models examined the ESA challenge materials, designed and executed optimization algorithms, and were asked to improve upon the public leaderboard. They could choose their own algorithms, libraries and computational strategies.</p></article><article><h3>Deliverables</h3><p>Each model was asked for runnable Python code, a description of its approach, final solutions and scores, evaluation logs, and measured elapsed time.</p></article><article><h3>Independent assessment</h3><p>We validate the AI-reported solutions using the ESA evaluators and analyze the algorithms and recorded search histories. We also attempt to reproduce the solutions by running the AI-developed algorithms.</p></article></div>'''+optimization_prompt()+'''
-<p>The public leaderboards were checked on December 18. At least one model would have placed first or shared first in every challenge, based on the December 18 standings and the estimated combined rankings for multi-problem challenges. Submissions were reported unavailable because of a <a href="https://github.com/esa/SpOC4/issues/14">competition website issue</a>.</p>''','design')
+<p>The public leaderboards were checked on December 18. At least one model would have placed first or shared first in every challenge, based on the December 18 standings and the estimated combined rankings for multi-problem challenges. Submissions were unavailable because of a <a href="https://github.com/esa/SpOC4/issues/14">competition website issue</a>.</p>''','design')
     with (ROOT/'results/fitness-claims.csv').open(newline='',encoding='utf-8') as f:
         claims=list(csv.DictReader(f))
     exact=sum(r['agreement']=='exact' for r in claims)
@@ -243,8 +254,7 @@ def data_page():
     body+=sect('Citation',f'<p>Tea Tušar and Jordan N. Cork. <i>{esc(title)}</i>. 2026. {paper_link}.</p>','citation')
     body+=sect('Using the repository','''<p>The repository is organized by challenge, problem and model. The same interface supports every problem: <a href="../validate/index.html">Validate</a> checks the saved solutions, and <a href="../reproduce/index.html">Reproduce</a> reruns the algorithms. Newly generated runs remain in the Git-ignored <code>runs/</code> folder. Large files from Zenodo can be used locally when needed; instructions are in <code>DATA.md</code>.</p><p>Our independent validation and analysis are distinct from the AI models’ own reports. The full fitness comparison is in <a href="../assets/fitness-claims.csv">fitness-claims.csv</a>; its provenance fields identify the source of each AI-reported fitness. <a href="../assets/public-best-evidence.json">Public best evidence</a> records the leaderboard references for all 22 problems.</p>''','organization')
     body+=sect('Understanding the plots','''<p>Fitness always uses the competition’s minimization convention. For the bi-objective problems, set quality is measured by negative hypervolume; candidate objectives are shown separately in objective space. Convergence uses the available recorded elapsed optimization time, with right-continuous steps at improvements. Both models appear on the same comparison axes. Where a common elapsed clock is unavailable, the problem page describes the specific recorded stage or full-fleet sequence used. Approximation sets are shown as step fronts through the validated objective pairs. Teal circles identify ChatGPT, orange squares identify Claude, and a gray dashed line marks the public best where a scalar benchmark is relevant. A star marks the first recorded candidate if the plotted search begins from an already optimized state. Different clocks, hardware and evaluation scopes mean these plots are not controlled speed comparisons.</p><p>Detailed search-history panels show recorded non-improving candidates where available. Dense data are shown with hexagonal counts. Evaluation-count plots are used only when a fresh start and complete meaningful evaluation history are established. Small plot-ready data and scripts are included in the repository; the full evaluation logs are in the Zenodo archives.</p>''','plots')
-    shutil.copy2(ROOT/'prompts/PROMPTS.md',DOCS/'assets/prompts.md')
-    body+=sect('Experimental prompts','<p>We used a challenge-specific opening sentence and one of two common instruction sets, for single- or multi-problem challenges. A separate follow-up asked the models for a factual retrospective without further optimization. <a href="../assets/prompts.md">Download the exact prompts</a>.</p>','prompts')
+    body+=sect('Experimental prompts','<p>We used a challenge-specific opening sentence and one of two common instruction sets, for single- or multi-problem challenges. A separate follow-up asked the models for a factual retrospective without further optimization. <a href="../index.html#experimental-prompts">Read the three prompt templates</a>; the exact challenge-specific wording is retained in the Zenodo archives.</p>','prompts')
     shutil.copy2(ROOT/'LICENSE',DOCS/'assets/LICENSE.txt')
     body+=sect('License','<p>The project’s own source code is released under the <a href="../assets/LICENSE.txt">Mozilla Public License, version 2.0 (MPL-2.0)</a>, unless otherwise noted. ESA and other third-party code and data retain their applicable licenses and notices, including MPL-2.0 and GPL-3.0 where specified.</p>','license')
     body+=sect('Acknowledgments and AI disclosure','''<p>We acknowledge financial support from the Slovenian Research and Innovation Agency (young researchers program and research core funding No. P2-0209, and project No. GC-0001 “Artificial Intelligence for Science”).</p><p>ChatGPT 6.3 Astra Pro and Claude Opus 5.5 Extra were used to develop and execute the optimization algorithms and retrospectively document their own results. ChatGPT 6.2 Sol High was used for the subsequent audit and validation, repository and website preparation, analysis, figures and tables, and manuscript preparation. The authors retain responsibility for the scientific claims and final manuscript.</p>''','acknowledgments')
@@ -270,6 +280,7 @@ def main():
         source=ROOT/'results'/name
         if source.is_file():shutil.copy2(source,DOCS/'assets'/name)
     (DOCS/'assets/package-usage.csv').unlink(missing_ok=True)
+    (DOCS/'assets/prompts.md').unlink(missing_ok=True)
     write(DOCS/'index.html',home(manifests))
     write(DOCS/'challenges/index.html',page('Challenges','../',hero('Challenge reports','Explore the 12 ESA challenges and their 22 optimization problems.'),sect('All challenges',catalog(manifests,'../'),'reports'),active='challenges'))
     write(DOCS/'validate/index.html',validate_page(manifests))

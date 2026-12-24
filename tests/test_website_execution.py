@@ -107,7 +107,7 @@ class WebsiteExecutionTests(unittest.TestCase):
         for c in self.manifests:
             assets=docs/'assets'/c['challenge_id']
             self.assertFalse(any(p.suffix in ('.md','.log') for p in assets.rglob('*') if p.is_file()))
-        self.assertEqual((docs/'assets/prompts.md').read_bytes(),(ROOT/'prompts/PROMPTS.md').read_bytes())
+        self.assertFalse((docs/'assets/prompts.md').exists())
         self.assertEqual((docs/'assets/fitness-claims.csv').read_bytes(),(ROOT/'results/fitness-claims.csv').read_bytes())
         home=(docs/'index.html').read_text()
         self.assertNotIn('id="artifacts"',home)
@@ -123,12 +123,18 @@ class WebsiteExecutionTests(unittest.TestCase):
     def test_homepage_optimization_prompt(self):
         home=(ROOT/'docs/index.html').read_text(encoding='utf-8')
         design=re.search(r'<section class="section" id="design">(.*?)</section>',home,re.S).group(1)
-        quote=re.search(r'<blockquote cite="assets/prompts.md">(.*?)</blockquote>',design,re.S).group(1)
+        quote=re.search(r'<blockquote class="core-prompt">(.*?)</blockquote>',design,re.S).group(1)
         actual='\n\n'.join(unescape(p) for p in re.findall(r'<p>(.*?)</p>',quote,re.S))
         prompts=(ROOT/'prompts/PROMPTS.md').read_text(encoding='utf-8')
         core=re.search(r'(?<=```text\n)Examine all official challenge materials.*?(?=\n\nDeliverables:)',prompts,re.S).group()
-        self.assertEqual(actual,"See ESA's Space Optimization Competition challenge <NAME>: <LINK>\n\n"+core)
-        self.assertIn('href="assets/prompts.md">complete experimental prompts</a>',design)
+        opening="See ESA's Space Optimization Competition challenge <NAME>: <URL>"
+        self.assertEqual(actual,opening+"\n\n"+core)
+        matches=re.findall(r'<details class="prompt-details"><summary>(.*?)</summary><pre class="full-prompt">(.*?)</pre></details>',design,re.S)
+        self.assertEqual(len(matches),3)
+        exact=re.findall(r'```text\n(.*?)\n```',prompts,re.S)
+        self.assertEqual([unescape(x[1]) for x in matches],[opening+"\n\n"+exact[1],opening+"\n\n"+exact[3],exact[4]])
+        self.assertNotIn('assets/prompts.md',design)
+        self.assertIn('href="../index.html#experimental-prompts"',(ROOT/'docs/data/index.html').read_text(encoding='utf-8'))
     def test_algorithm_package_inventory(self):
         from website_packages import package_inventory
         inventory=package_inventory()

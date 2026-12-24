@@ -218,3 +218,9 @@ pre,code {font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
 .paired-results .results-group th{background:#e8f0f2;color:var(--ink);font-weight:650;font-size:.81rem;padding:8px 13px;border-top:1px solid #c8d8dc;text-align:left}
 .paired-results tbody:first-of-type .results-group th{border-top:0}
 .paired-results .reproduced-row th,.paired-results .reproduced-row td{border-top:0}
+
+/* Expandable prompt templates, with original text in a readable proportional font. */
+.experiment-prompt .prompt-details{margin:8px 0;padding:0;border:1px solid var(--line);border-radius:8px;background:#fff}
+.prompt-details summary{padding:10px 15px;cursor:pointer;font-size:.95rem;font-weight:600;color:var(--teal)}
+.prompt-details[open] summary{border-bottom:1px solid var(--line)}
+.prompt-details .full-prompt{margin:0;padding:16px 20px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;overflow:visible;font:inherit;font-size:.92rem;line-height:1.55;background:#f6faf9;color:var(--ink);border:0;border-radius:0 0 8px 8px}
